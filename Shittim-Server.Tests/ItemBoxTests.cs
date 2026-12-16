@@ -14,6 +14,7 @@ using Xunit;
 namespace Shittim_Server.Tests;
 
 // What a selection box hands over is whatever its recipe chain resolves to, and the chain lives in the dumped excels, so these run against the real ones. Anything that skips it and assumes a character writes a character row keyed by a furniture id, and one of those is enough to make the client abort every later login sync.
+[Trait("ExternalExcel", "true")]
 public class ItemBoxTests
 {
     [Fact]

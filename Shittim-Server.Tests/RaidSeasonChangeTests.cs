@@ -27,6 +27,7 @@ using EventHandler = Shittim_Server.Core.NetworkProtocol.Handlers.EventHandler;
 namespace Shittim_Server.Tests;
 
 [Collection("exceldb-paths")]
+[Trait("ExternalExcel", "true")]
 public class RaidSeasonChangeTests : IDisposable
 {
     private readonly string _path = Path.Combine(Path.GetTempPath(), $"shittim-season-{Guid.NewGuid():N}.sqlite3");

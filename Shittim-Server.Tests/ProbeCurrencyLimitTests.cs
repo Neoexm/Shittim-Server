@@ -6,6 +6,7 @@ using Xunit;
 namespace Shittim_Server.Tests;
 
 // Started life as a dump of CurrencyExcel and one stage's reward group. The two things it was actually being read for are asserted now: AP is the only currency that auto-charges past its limit, and every stage reward group carries its FirstClear/ThreeStar rows at prob 10000 in among the Default drops, which is why rolling the whole group hands out the clear bonus on every sweep.
+[Trait("ExternalExcel", "true")]
 public class ProbeCurrencyLimitTests
 {
     [Fact]

@@ -18,6 +18,7 @@ using Xunit;
 namespace Shittim_Server.Tests;
 
 // Every reward group carries its FirstClear and ThreeStar rows at 100% next to the drops, so any path that rolls the whole group pays the once-per-account pyroxene on every replay - which is exactly what sweeps and sub-stage clears did.
+[Trait("ExternalExcel", "true")]
 public class CampaignRewardGatingTests
 {
     [Fact]

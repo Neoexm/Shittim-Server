@@ -15,6 +15,7 @@ using Xunit;
 namespace Shittim_Server.Tests;
 
 // a craft slot that grew past the legal five nodes (the old SelectNode kept appending tier-4 dupes once the final node rolled no leaves) is resent forever by Craft_List, and the client replays a broken node animation and bails to the lobby on every menu open.
+[Trait("ExternalExcel", "true")]
 public class CraftRecoveryTests
 {
     [Fact]

@@ -13,6 +13,7 @@ using Xunit;
 namespace Shittim_Server.Tests;
 
 // The client clamps the AP counter at CurrencyExcel's OverChargeLimit (999), so any stored value past it makes spending look like a no-op: 1400 minus 30 still displays 999. Official never stores the excess - it goes to the mailbox as an InventoryFull mail.
+[Trait("ExternalExcel", "true")]
 public class ActionPointOverflowTests
 {
     [Fact]

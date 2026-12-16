@@ -14,6 +14,7 @@ using Xunit;
 namespace Shittim_Server.Tests;
 
 // a character delivered as a mail attachment went through ParcelResolver.UpdateCharacter, which never set StarGrade, so every 3-star welfare student arrived at 1 star. gacha and the GM paths were unaffected because they build the row themselves.
+[Trait("ExternalExcel", "true")]
 public class MailCharacterStarTests
 {
     [Fact]

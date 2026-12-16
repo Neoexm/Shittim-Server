@@ -23,6 +23,7 @@ using Xunit;
 namespace Shittim_Server.Tests;
 
 // a character row that goes missing leaves its ServerId behind in every echelon slot that held it and in RepresentCharacterServerId, and the client stops on a blank lobby instead of reporting it, so an account in that state can never be fixed from in game.
+[Trait("ExternalExcel", "true")]
 public class EchelonRepairTests
 {
     [Fact]

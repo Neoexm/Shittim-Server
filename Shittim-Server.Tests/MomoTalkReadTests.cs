@@ -14,6 +14,7 @@ using Xunit;
 namespace Shittim_Server.Tests;
 
 // The client rebuilds the transcript and walks new arrivals from LatestMessageGroupId entirely on its own (MomoTalkDBService), so the outline must mirror exactly the group the client says it displayed. A server-computed successor can park Latest on an unanswered Answer group, and from there the client resolves the branch off the first row and never shows the prompt.
+[Trait("ExternalExcel", "true")]
 public class MomoTalkReadTests
 {
     [Fact]

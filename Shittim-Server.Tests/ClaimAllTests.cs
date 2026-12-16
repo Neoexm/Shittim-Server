@@ -15,6 +15,7 @@ using Xunit;
 namespace Shittim_Server.Tests;
 
 [Collection("exceldb-paths")]
+[Trait("ExternalExcel", "true")]
 public class ClaimAllTests
 {
     [Fact]

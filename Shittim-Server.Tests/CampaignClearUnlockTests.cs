@@ -17,6 +17,7 @@ namespace Shittim_Server.Tests;
 
 // The client's CampaignService filters histories on IsClearedEver before comparing StageUniqueIds against a stage's prerequisites - it is the only field a history row unlocks anything with.
 // The sub-stage and strategy-skip clear paths built their rows through the ctor, which never set it, so hard tabs, extra stages and the next chapter stayed locked no matter how much was cleared.
+[Trait("ExternalExcel", "true")]
 public class CampaignClearUnlockTests
 {
     [Fact]

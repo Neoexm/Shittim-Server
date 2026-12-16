@@ -5,6 +5,7 @@ using Xunit;
 
 namespace Shittim_Server.Tests;
 
+[Trait("ExternalExcel", "true")]
 public class ProbeRefreshShopTests
 {
     // ShopRefreshExcel only carries a GoodsId; the cost and the reward both come from GoodsExcel. A row whose GoodsId does not resolve builds a shop slot that sells nothing, which is what a mismatched excel dump looks like from the client side.

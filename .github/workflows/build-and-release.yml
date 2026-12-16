@@ -26,10 +26,10 @@ jobs:
         with:
           global-json-file: global.json
 
-      - name: Run tests
+      - name: Run tests without local Excel dump
         shell: pwsh
         run: |
-          dotnet test .\Shittim-Server.Tests\Shittim-Server.Tests.csproj -c Release --nologo
+          dotnet test .\Shittim-Server.Tests\Shittim-Server.Tests.csproj -c Release --nologo --filter "ExternalExcel!=true"
 
       - name: Resolve release tag
         id: version

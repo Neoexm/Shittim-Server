@@ -12,6 +12,7 @@ using Xunit;
 
 namespace Shittim_Server.Tests;
 
+[Trait("ExternalExcel", "true")]
 public class TimeAttackRoomTests
 {
     [Fact]
