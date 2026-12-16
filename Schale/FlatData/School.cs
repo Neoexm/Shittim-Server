@@ -24,6 +24,7 @@ public enum School : int
   Tokiwadai = 14,
   Sakugawa = 15,
   Highlander = 16,
+  Odyssey = 17,
 };
 
 

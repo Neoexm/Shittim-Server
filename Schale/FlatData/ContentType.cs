@@ -32,6 +32,7 @@ public enum ContentType : int
   MinigameDefense = 22,
   InteractiveWorldRaid = 23,
   PermanentRaid = 24,
+  TacticalRelay = 25,
 };
 
 

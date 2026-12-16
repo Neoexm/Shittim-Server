@@ -17,6 +17,7 @@ public enum TutorialFailureContentType : int
   EliminateRaid = 7,
   MultiFloorRaid = 8,
   InteractiveWorldRaid = 9,
+  TacticalRelay = 10,
 };
 
 

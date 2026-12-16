@@ -16,10 +16,26 @@ namespace Schale.Data.GameModel
         public Dictionary<long, List<long>> ReceivedEventStageTotalRewards { get; set; } = [];
 
         public OptionDB Option { get; set; } = new();
+        public Dictionary<long, DateTime> StudentFrameReceiveDates { get; set; } = [];
+        public long StudentFrameUniqueId { get; set; }
         public List<CraftPresetSlotDB> CraftPresets { get; set; } = [];
         public List<ShiftingCraftInfoDB> ShiftingCrafts { get; set; } = [];
         public FriendIdCardDB IdCard { get; set; } = new();
         public List<FieldSnapshot> FieldSeasons { get; set; } = [];
+        public Dictionary<long, SeasonRecordProgress> SeasonRecords { get; set; } = [];
+        public Dictionary<long, StreakRecordProgress> StreakRecords { get; set; } = [];
+        public DateTime? LastClanVisitTime { get; set; }
+        public List<ClanAssistSlotDB> ClanAssistSlots { get; set; } = [];
+        public PermanentRaidBattleHistoryDB? PermanentRaidBattle { get; set; }
+        public RaidScoreInfo? PermanentRaidLastScore { get; set; }
+        public Dictionary<long, long> PermanentRaidBestScores { get; set; } = [];
+    }
+
+    public class SeasonRecordProgress
+    {
+        public DateTime LastLoginDay { get; set; }
+        public int CurrentDay { get; set; }
+        public int ReceivedRewardDay { get; set; }
     }
 
     public class RaidDataInfo
@@ -46,6 +62,7 @@ namespace Schale.Data.GameModel
     public class ArenaDataInfo
     {
         public long SeasonId { get; set; } = 1;
+        public List<ArenaDamageReportDB> BattleHistory { get; set; } = [];
         public long CumulativeTimeReward { get; set; }
         public DateTime? TimeRewardLastUpdateTime { get; set; }
         public DateTime? LastDailyRewardClaimTime { get; set; }

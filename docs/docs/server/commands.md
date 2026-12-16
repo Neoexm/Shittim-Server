@@ -28,8 +28,8 @@ Commands are written with a leading `!` in the console. Through the API, send th
 | `currency` | `!currency [currencyId or name] [amount]` | `!currency show` prints the balances |
 | `mail` | `!mail [type] [id,...] [amount]` | send mail with attachments |
 | `gacha` | `!gacha [rate\|guarantee\|reset\|show] [value] [rate]` | e.g. `!gacha rate ssr 30` |
-| `setseason` | `!setseason [total\|grand\|drill\|final] [seasonId]` | `show` prints the current ones |
-| `setraid` | `!setraid [type] [options] [snapshotid] [battleId]` | content team data |
+| `setseason` | `!setseason [grand\|drill\|final] [seasonId]` | `show` prints the current ones |
+| `setraid` | `!setraid grand [options] [snapshotid] [battleId]` | grand assault team data |
 | `setaccount` | `!setaccount [property] [value]` | change an account property |
 | `setting` | `!setting [trackpvp\|usefinal\|bypassteam\|bypasssummon\|changetime] [enable\|disable\|offset]` | `changetime` takes a numeric offset |
 | `unlockall` | `!unlockall [campaign\|story\|weekdungeon\|schooldungeon\|battlepass\|mission]` | unlock a content area |

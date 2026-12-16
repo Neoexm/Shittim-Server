@@ -7,6 +7,8 @@ using Schale.Data.ModelMapping;
 using Schale.MX.GameLogic.DBModel;
 using Schale.MX.NetworkProtocol;
 using Schale.MX.GameLogic.Parcel;
+using Schale.MX.Logic.Battles;
+using Schale.MX.Logic.Battles.Summary;
 using Schale.FlatData;
 using Shittim_Server.Core;
 using Shittim_Server.Services;
@@ -23,18 +25,21 @@ public class ArenaHandler : ProtocolHandlerBase
     private readonly ExcelTableService _excelService;
     private readonly ParcelHandler _parcelHandler;
     private readonly IMapper _mapper;
+    private readonly MissionService _missionService;
 
     public ArenaHandler(
         IProtocolHandlerRegistry registry,
         ISessionKeyService sessionService,
         ExcelTableService excelService,
         ParcelHandler parcelHandler,
-        IMapper mapper) : base(registry)
+        IMapper mapper,
+        MissionService missionService) : base(registry)
     {
         _sessionService = sessionService;
         _excelService = excelService;
         _parcelHandler = parcelHandler;
         _mapper = mapper;
+        _missionService = missionService;
     }
 
     private ArenaPlayerInfoDB BuildPlayerInfo(AccountDBServer account)
@@ -150,6 +155,9 @@ public class ArenaHandler : ProtocolHandlerBase
     {
         var account = await _sessionService.GetAuthenticatedUser(db, request.SessionKey);
 
+        if (request.OpponentAccountServerId == account.ServerId)
+            throw new WebAPIException(WebAPIErrorCode.ArenaInvalidRequest);
+
         var attackingUser = new ArenaUserDB
         {
             AccountServerId = account.ServerId,
@@ -227,6 +235,30 @@ public class ArenaHandler : ProtocolHandlerBase
 
         response.AccountCurrencyDB ??= db.GetAccountCurrencies(account.ServerId).FirstMapTo(_mapper);
 
+        response.MissionProgressDBs = _missionService.UpdateMissionProgress(db, account, MissionCompleteConditionType.Reset_JoinArenaCount);
+        _missionService.UpdateMissionProgress(db, account, MissionCompleteConditionType.Achieve_JoinArenaCount);
+
+        if (request.ArenaBattleDB?.BattleSummary != null && request.ArenaBattleDB.AttackingUserDB?.AccountServerId == account.ServerId)
+        {
+            var battle = request.ArenaBattleDB;
+            var summary = battle.BattleSummary;
+            var history = account.ContentInfo.ArenaDataInfo.BattleHistory;
+            history.Insert(0, new ArenaDamageReportDB
+            {
+                ArenaBattleServerId = battle.ArenaBattleServerId != 0 ? battle.ArenaBattleServerId : account.GameSettings.ServerDateTime().Ticks,
+                WinnerAccountServerId = summary.Winner == GroupTag.Group01 ? battle.AttackingUserDB.AccountServerId : battle.DefendingUserDB?.AccountServerId ?? 0,
+                AttackerUserDB = battle.AttackingUserDB,
+                DefenderUserDB = battle.DefendingUserDB,
+                BattleEndTime = account.GameSettings.ServerDateTime(),
+                AttackerDamageReport = (summary.Group01Summary?.Heroes ?? []).Concat(summary.Group01Summary?.Supporters ?? []).ToDictionary(x => x.CharacterId, x => x.GivenNumericLogs?.Where(y => y.Category == BattleLogCategory.Damage).Sum(y => y.AppliedSum) ?? 0),
+                DefenderDamageReport = (summary.Group02Summary?.Heroes ?? []).Concat(summary.Group02Summary?.Supporters ?? []).ToDictionary(x => x.CharacterId, x => x.GivenNumericLogs?.Where(y => y.Category == BattleLogCategory.Damage).Sum(y => y.AppliedSum) ?? 0)
+            });
+            if (history.Count > 30)
+                history.RemoveAt(history.Count - 1);
+            db.Entry(account).Property(x => x.ContentInfo).IsModified = true;
+        }
+        await db.SaveChangesAsync();
+
         return response;
     }
 
@@ -238,6 +270,9 @@ public class ArenaHandler : ProtocolHandlerBase
         ArenaEnterBattleResponse response)
     {
         var account = await _sessionService.GetAuthenticatedUser(db, request.SessionKey);
+
+        if (request.OpponentAccountServerId == account.ServerId)
+            throw new WebAPIException(WebAPIErrorCode.ArenaInvalidRequest);
 
         var opponentAccount = await db.Accounts.FirstOrDefaultAsync(x => x.ServerId == request.OpponentAccountServerId);
         var defendingUser = opponentAccount != null
@@ -396,11 +431,10 @@ public class ArenaHandler : ProtocolHandlerBase
         ArenaHistoryRequest request,
         ArenaHistoryResponse response)
     {
-        await _sessionService.GetAuthenticatedUser(db, request.SessionKey);
+        var account = await _sessionService.GetAuthenticatedUser(db, request.SessionKey);
 
-        // No arena battle persistence yet; an empty (non-null) list keeps the client happy.
         response.ArenaHistoryDBs = [];
-        response.ArenaDamageReportDB = [];
+        response.ArenaDamageReportDB = account.ContentInfo.ArenaDataInfo.BattleHistory.Where(x => x.BattleEndTime < request.SearchStartDate).Take(request.Count > 0 ? request.Count : 10).ToList();
 
         return response;
     }

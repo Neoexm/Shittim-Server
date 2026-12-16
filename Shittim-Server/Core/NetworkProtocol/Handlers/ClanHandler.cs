@@ -13,6 +13,7 @@ using Shittim_Server.Core;
 using Shittim_Server.Services;
 using Shittim_Server.GameClient;
 using Microsoft.Extensions.Configuration;
+using BlueArchiveAPI.Configuration;
 
 namespace Shittim_Server.Core.NetworkProtocol.Handlers;
 
@@ -54,9 +55,9 @@ public class ClanHandler : ProtocolHandlerBase
 
         response.IrcConfig = new IrcServerConfig
         {
-            HostAddress = _configuration["Irc:Address"] ?? "localhost",
-            Port = int.Parse(_configuration["Irc:Port"] ?? "6667"),
-            Password = _configuration["Irc:Password"] ?? ""
+            HostAddress = Config.Instance.IrcConfiguration.IrcAddress,
+            Port = Config.Instance.IrcConfiguration.IrcPort,
+            Password = Config.Instance.IrcConfiguration.IrcPassword
         };
 
         // the president's represent-character field carries the character's UNIQUE id (16013 in the recovered official lobby), not a CharacterDB ServerId.
@@ -78,6 +79,8 @@ public class ClanHandler : ProtocolHandlerBase
         };
 
         var accountCharacter = db.Characters.FirstOrDefault(c => c.ServerId == account.RepresentCharacterServerId);
+        var visitTime = DateTime.Now;
+        account.ContentInfo.LastClanVisitTime = visitTime;
 
         // official's own member entry carries no AttachmentDB; other members' do.
         response.AccountClanMemberDB = new ClanMemberDB
@@ -90,7 +93,7 @@ public class ClanHandler : ProtocolHandlerBase
             AccountNickName = account.Nickname ?? "Sensei",
             AttendanceCount = 33,
             GameLoginDate = account.LastConnectTime,
-            LastLoginDate = account.LastConnectTime,
+            LastLoginDate = visitTime,
             JoinDate = account.CreateDate
         };
 
@@ -130,8 +133,9 @@ public class ClanHandler : ProtocolHandlerBase
             response.MissionProgressDBs = updatedMissions;
 
         // the delivering response itself carries NewMailArrived: the official Clan_Lobby recovered from the non-truncated capture (its clan notice's raw control chars broke strict JSON, it was never actually cut) shows ServerNotification=4, mailbox empty at entry, so no bit 8.
-        if (await GrantClanAttendanceReward(db, account))
+        if (GrantClanAttendanceReward(db, account))
             response.ServerNotification |= ServerNotificationFlag.NewMailArrived;
+        await db.SaveChangesAsync();
 
         return response;
     }
@@ -153,7 +157,7 @@ public class ClanHandler : ProtocolHandlerBase
 
     // official claims the day's clan attendance reward on Clan_Lobby rather than on a protocol of its own. in the non-truncated capture Clan_Check reports 2048 over an empty mailbox, the client then calls Clan_Lobby, and from the next response onwards ServerNotification is 8 with Mail_Check reporting one common mail - the reward is delivered as mail and 2048 has cleared by the following Clan_Check.
     // the other capture never calls Clan_Lobby and keeps 2048 across all three of its checks, the same rule seen from the other side.
-    private async Task<bool> GrantClanAttendanceReward(SchaleDataContext db, AccountDBServer account)
+    private bool GrantClanAttendanceReward(SchaleDataContext db, AccountDBServer account)
     {
         if (HasClaimedClanAttendance(db, account))
             return false;
@@ -194,7 +198,6 @@ public class ClanHandler : ProtocolHandlerBase
             RemainParcelInfos = null
         });
 
-        await db.SaveChangesAsync();
         return true;
     }
 
@@ -235,10 +238,9 @@ public class ClanHandler : ProtocolHandlerBase
         ClanMyAssistListRequest request,
         ClanMyAssistListResponse response)
     {
-        await _sessionService.GetAuthenticatedUser(db, request.SessionKey);
+        var account = await _sessionService.GetAuthenticatedUser(db, request.SessionKey);
 
-        // "which of my characters am I lending out" - legitimately empty on a solo server, but the list itself must be present or the client faults on it.
-        response.ClanAssistSlotDBs = [];
+        response.ClanAssistSlotDBs = account.ContentInfo.ClanAssistSlots;
 
         return response;
     }
@@ -251,6 +253,21 @@ public class ClanHandler : ProtocolHandlerBase
     {
         var account = await _sessionService.GetAuthenticatedUser(db, request.SessionKey);
 
+        if (request.CharacterDBId != 0 && !db.GetAccountCharacters(account.ServerId).Any(x => x.ServerId == request.CharacterDBId))
+            return response;
+
+        var slots = account.ContentInfo.ClanAssistSlots;
+        var slot = slots.FirstOrDefault(x => x.EchelonType == request.EchelonType && x.SlotNumber == request.SlotNumber);
+        if (slot != null)
+            slots.Remove(slot);
+
+        if (request.CharacterDBId == 0)
+        {
+            db.Entry(account).Property(x => x.ContentInfo).IsModified = true;
+            await db.SaveChangesAsync();
+            return response;
+        }
+
         response.ClanAssistSlotDB = new ClanAssistSlotDB
         {
             EchelonType = request.EchelonType,
@@ -259,6 +276,12 @@ public class ClanHandler : ProtocolHandlerBase
             CombatStyleIndex = request.CombatStyleIndex,
             DeployDate = account.GameSettings.ServerDateTime()
         };
+
+        response.ParcelResultDB = new ParcelResultDB { IncludeEmptyDisplaySequence = true };
+
+        slots.Add(response.ClanAssistSlotDB);
+        db.Entry(account).Property(x => x.ContentInfo).IsModified = true;
+        await db.SaveChangesAsync();
 
         return response;
     }
@@ -303,11 +326,11 @@ public class ClanHandler : ProtocolHandlerBase
             AccountNickName = account.Nickname ?? "Sensei",
             AttendanceCount = 33,
             GameLoginDate = account.LastConnectTime,
-            LastLoginDate = account.LastConnectTime,
+            LastLoginDate = account.ContentInfo.LastClanVisitTime ?? account.CreateDate,
             JoinDate = account.CreateDate
         };
 
-        response.ClanAssistSlotDBs = [];
+        response.ClanAssistSlotDBs = account.ContentInfo.ClanAssistSlots;
 
         return response;
     }
@@ -375,7 +398,7 @@ public class ClanHandler : ProtocolHandlerBase
             ClanSocialGrade = target == account ? ClanSocialGrade.Member : ClanSocialGrade.President,
             AccountNickName = target.Nickname ?? "Sensei",
             GameLoginDate = target.LastConnectTime,
-            LastLoginDate = target.LastConnectTime,
+            LastLoginDate = target == account ? target.ContentInfo.LastClanVisitTime ?? target.CreateDate : target.LastConnectTime,
             JoinDate = target.CreateDate,
             AttachmentDB = targetAttachment?.ToMap(_mapper)
         };
@@ -458,7 +481,7 @@ public class ClanHandler : ProtocolHandlerBase
                 AccountNickName = account.Nickname ?? "Sensei",
                 AttendanceCount = 33,
                 GameLoginDate = account.LastConnectTime,
-                LastLoginDate = account.LastConnectTime,
+                LastLoginDate = account.ContentInfo.LastClanVisitTime ?? account.CreateDate,
                 JoinDate = account.CreateDate
             }
         };
@@ -515,9 +538,9 @@ public class ClanHandler : ProtocolHandlerBase
 
         var irc = new IrcServerConfig
         {
-            HostAddress = _configuration["Irc:Address"] ?? "localhost",
-            Port = int.Parse(_configuration["Irc:Port"] ?? "6667"),
-            Password = _configuration["Irc:Password"] ?? ""
+            HostAddress = Config.Instance.IrcConfiguration.IrcAddress,
+            Port = Config.Instance.IrcConfiguration.IrcPort,
+            Password = Config.Instance.IrcConfiguration.IrcPassword
         };
 
         // the president's represent-character field carries the character's UNIQUE id (16013 in the recovered official lobby), not a CharacterDB ServerId.
@@ -549,7 +572,7 @@ public class ClanHandler : ProtocolHandlerBase
             AccountNickName = account.Nickname ?? "Sensei",
             AttendanceCount = 33,
             GameLoginDate = account.LastConnectTime,
-            LastLoginDate = account.LastConnectTime,
+            LastLoginDate = account.ContentInfo.LastClanVisitTime ?? account.CreateDate,
             JoinDate = account.CreateDate
         };
 

@@ -1,12 +1,6 @@
-using AutoMapper;
-using Microsoft.EntityFrameworkCore;
 using BlueArchiveAPI.Services;
 using Schale.Data;
-using Schale.Data.GameModel;
-using Schale.Data.ModelMapping;
-using Schale.MX.GameLogic.Services;
 using Schale.MX.NetworkProtocol;
-using Schale.FlatData;
 using Shittim_Server.Core;
 
 namespace Shittim_Server.Core.NetworkProtocol.Handlers;
@@ -14,15 +8,12 @@ namespace Shittim_Server.Core.NetworkProtocol.Handlers;
 public class OpenConditionHandler : ProtocolHandlerBase
 {
     private readonly ISessionKeyService _sessionService;
-    private readonly IMapper _mapper;
 
     public OpenConditionHandler(
         IProtocolHandlerRegistry registry,
-        ISessionKeyService sessionService,
-        IMapper mapper) : base(registry)
+        ISessionKeyService sessionService) : base(registry)
     {
         _sessionService = sessionService;
-        _mapper = mapper;
     }
 
     [ProtocolHandler(Protocol.OpenCondition_List)]
@@ -34,7 +25,7 @@ public class OpenConditionHandler : ProtocolHandlerBase
         await _sessionService.GetAuthenticatedUser(db, request.SessionKey);
 
         // same content set the auth/sync StaticOpenConditions dictionary covers
-        response.ConditionContents = [.. AccountHandler.BuildOfficialStaticOpenConditions().Keys];
+        response.ConditionContents = [.. AccountHandler.BuildStaticOpenConditions().Keys];
 
         return response;
     }
@@ -59,11 +50,10 @@ public class OpenConditionHandler : ProtocolHandlerBase
         OpenConditionEventListRequest request,
         OpenConditionEventListResponse response)
     {
-        var account = await _sessionService.GetAuthenticatedUser(db, request.SessionKey);
+        await _sessionService.GetAuthenticatedUser(db, request.SessionKey);
 
         response.ConquestTiles = new();
-        response.WorldRaidLocalBossDBs = db.GetAccountWorldRaidLocalBosses(account.ServerId).ToMapList(_mapper)
-            .GroupBy(x => x.GroupId).ToDictionary(x => x.Key, x => x.ToList());
+        response.WorldRaidLocalBossDBs = new();
         // Official OpenCondition_EventList responses carry no StaticOpenConditions
         // (that dict only appears on Account_Auth / Account_LoginSync).
 

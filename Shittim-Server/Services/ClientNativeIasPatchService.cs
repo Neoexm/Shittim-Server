@@ -11,64 +11,6 @@ namespace Shittim_Server.Services
 
         private static readonly Encoding Ascii = Encoding.ASCII;
 
-        private static readonly byte[] HttpsSchemeBuilder = Convert.FromBase64String("SMdF9wgAAABIuGh0dHBzOi8vSIlF58ZF7wA=");
-        private static readonly byte[] HttpSchemeBuilder = Convert.FromBase64String("SMdF9wcAAABIuGh0dHA6Ly8ASIlF58ZF7wA=");
-
-        // IMS base URLs used by gamescale's alternative URL builder (sub_1806FC110 / sub_18007F550). These build the IMS base WITHOUT /v1 appended; the caller appends /v1/<path>. The null terminator is included in the 36/40-byte signatures to avoid false matches with the /v1 variants which have '/' at that position rather than '\0'.
-        private static readonly BinaryPatchDefinition[] GamescaleBinaryPatches =
-        [
-            new(
-                "ims-live-base",
-                [.. Ascii.GetBytes("https://signin.nexon.com/ims/public"), 0],
-                [.. Ascii.GetBytes("http://127.0.0.1:5000/ims/public"), 0, 0, 0, 0],
-                "https://signin.nexon.com/ims/public",
-                "http://127.0.0.1:5000/ims/public"),
-            new(
-                "ims-pre-base",
-                [.. Ascii.GetBytes("https://signin.nexon.com/ims/pre/public"), 0],
-                [.. Ascii.GetBytes("http://127.0.0.1:5000/ims/pre/public"), 0, 0, 0, 0],
-                "https://signin.nexon.com/ims/pre/public",
-                "http://127.0.0.1:5000/ims/pre/public"),
-            new(
-                "ims-dev-base",
-                [.. Ascii.GetBytes("https://dev-signin.nexon.com/ims/public"), 0],
-                [.. Ascii.GetBytes("http://127.0.0.1:5000/ims/public"), 0, 0, 0, 0, 0, 0, 0, 0],
-                "https://dev-signin.nexon.com/ims/public",
-                "http://127.0.0.1:5000/ims/public"),
-            // The native Bolt sign-in (IFGameAuth signInWithTicket worker sub_18006A500) builds its URL as <scheme><toy-host>/signInWithTicket.nx. The live toy host is this static string, appended by the toy base builder (sub_180046230) with a FIXED length of 0x1C (28).
-            // The native gamescale HTTP client (a) refuses to send an http:// request to an EXTERNAL host and (b) pins its TLS so mitm cannot intercept its https:// request - so the Bolt POST to public.api.nexon.com never reaches our server either way and login hangs on "Now Loading" right after get_primary_link.
-            // Redirect the host to our LOOPBACK server (where plain http works, exactly like the IAS/IMS loopback calls). The replacement MUST stay exactly 28 bytes (the append copies a fixed 0x1C) so we keep the same length with a harmless userinfo prefix: curl connects to 127.0.0.1:5000 and POSTs /toy/sdk/signInWithTicket.nx; the "userx@" userinfo is never sent to the server.
-            // Requires the toy scheme builder to be http:// - ResolveSchemePatches puts every gamescale scheme builder there.
-            new(
-                "toy-bolt-host-loopback",
-                [.. Ascii.GetBytes("public.api.nexon.com/toy/sdk")],
-                [.. Ascii.GetBytes("userx@127.0.0.1:5000/toy/sdk")],
-                "public.api.nexon.com/toy/sdk",
-                "userx@127.0.0.1:5000/toy/sdk"),
-            // IFInpay (cash shop) "Enter" precondition suppress.
-            // On the Steam build IFInpay::CheckPreConditions reports 0x2FCDB393 (802010003, "Failed Enter Request") because the product catalog loads from Steam IAP and an offline server has none, so its GTable/Stamp checks fail. It is raised entirely client-side - live capture across five triggers shows no HTTP to answer - and the popup returns on every lobby entry.
-            // The code is an immediate (`mov edx,0x2FCDB393`) in three failure branches just before the error result is built; zeroing it yields success and no popup. Anchored on surrounding bytes because the patched form (`mov edx,0` / BA 00 00 00 00) is common enough to match unrelated code and corrupt the DLL on restore.
-            // The 4th occurrence (`mov eax,0x2FCDB393`/B8, in a transaction-status function) is left alone - patching it produces a spurious "Your product is on the way" popup.
-            new(
-                "ifinpay-checkprecond-enter-suppress-1",
-                Hex("4C 8D 4D 68 BA 93 B3 CD 2F 4C 8D 45 C8 48 8D 4C 24 48"),
-                Hex("4C 8D 4D 68 BA 00 00 00 00 4C 8D 45 C8 48 8D 4C 24 48"),
-                "mov edx,802010003 (IFInpay Failed Enter Request #1)",
-                "mov edx,0 (suppress IAP enter precondition error)"),
-            new(
-                "ifinpay-checkprecond-enter-suppress-2",
-                Hex("48 8B CB E8 85 5A 25 00 BA 93 B3 CD 2F 48 8D 4D 48"),
-                Hex("48 8B CB E8 85 5A 25 00 BA 00 00 00 00 48 8D 4D 48"),
-                "mov edx,802010003 (IFInpay Failed Enter Request #2)",
-                "mov edx,0 (suppress IAP enter precondition error)"),
-            new(
-                "ifinpay-checkprecond-enter-suppress-3",
-                Hex("BA 93 B3 CD 2F 48 8D 4D 48 48 8B D8"),
-                Hex("BA 00 00 00 00 48 8D 4D 48 48 8B D8"),
-                "mov edx,802010003 (IFInpay Failed Enter Request #3)",
-                "mov edx,0 (suppress IAP enter precondition error)"),
-        ];
-
         private static readonly StringPatchDefinition[] NativeStringPatches =
         [
             new("ias-live-full-base", true, "/ias/live/public", "", 44, PatchPadding.Null,
@@ -76,76 +18,11 @@ namespace Shittim_Server.Services
                 "https://public.api.nexon.com/ias/live/public",
                 "http://192.168.20.1:5000/ias/live/public/xxx"
             ]),
-            new("ias-pre-full-base", true, "/ias/pre/public", "", 43, PatchPadding.Null,
-            [
-                "https://public.api.nexon.com/ias/pre/public",
-                "http://192.168.20.1:5000/ias/pre/public/xxx"
-            ]),
-            new("ias-alpha-full-base", true, "/ias/alpha/public", "", 46, PatchPadding.Null,
-            [
-                "https://public.api.nexon.com/ias/alpha/public",
-                "https://sandbox.api.nexon.com/ias/alpha/public",
-                "http://192.168.20.1:5000/ias/alpha/public/xxx",
-                "http://192.168.20.1:5000/ias/alpha/public/xxxx"
-            ]),
-            new("ias-qa-full-base", true, "/ias/qa/public", "", 43, PatchPadding.Null,
-            [
-                "https://public.api.nexon.com/ias/qa/public",
-                "https://sandbox.api.nexon.com/ias/qa/public",
-                "http://192.168.20.1:5000/ias/qa/public/xxx",
-                "http://192.168.20.1:5000/ias/qa/public/xxxx"
-            ]),
-            new("ias-live-host-base", false, "/ias/live/public", "", 36, PatchPadding.Null,
-            [
-                "public.api.nexon.com/ias/live/public",
-                "192.168.20.1:5000/ias/live/public/xx"
-            ]),
-            new("ias-pre-host-base", false, "/ias/pre/public", "", 35, PatchPadding.Null,
-            [
-                "public.api.nexon.com/ias/pre/public",
-                "192.168.20.1:5000/ias/pre/public/xx"
-            ]),
-            new("ias-alpha-host-base", false, "/ias/alpha/public", "", 38, PatchPadding.Null,
-            [
-                "public.api.nexon.com/ias/alpha/public",
-                "sandbox.api.nexon.com/ias/alpha/public",
-                "192.168.20.1:5000/ias/alpha/public/xx",
-                "192.168.20.1:5000/ias/alpha/public/xxx"
-            ]),
-            new("ias-qa-host-base", false, "/ias/qa/public", "", 35, PatchPadding.Null,
-            [
-                "public.api.nexon.com/ias/qa/public",
-                "sandbox.api.nexon.com/ias/qa/public",
-                "192.168.20.1:5000/ias/qa/public/xx",
-                "192.168.20.1:5000/ias/qa/public/xxx"
-            ]),
-            new("ims-live-v1-base", true, "/ims/public", "/v1", 38, PatchPadding.Null,
-            [
-                "https://signin.nexon.com/ims/public/v1",
-                "http://192.168.20.1:5000/ims/public/v1"     // also matches a stale LAN IP left by an earlier patch run
-            ]),
-            new("ims-pre-v1-base", true, "/ims/pre/public", "/v1", 42, PatchPadding.Null,
-            [
-                "https://signin.nexon.com/ims/pre/public/v1",
-                "http://192.168.20.1:5000/ims/pre/public/v1" // also matches a stale LAN IP left by an earlier patch run
-            ]),
-            new("ims-dev-test-v1-base", true, "/ims/public", "/v1", 43, PatchPadding.Null,
-            [
-                "https://dev-signin.nexon.com/ims/public/v1",
-                "https://test-signin.nexon.com/ims/public/v1",
-                "http://192.168.20.1:5000/ims/public/v1"     // also matches a stale LAN IP left by an earlier patch run
-            ],
-            false,
-            false),
-            // gamescale maps any non-200 from stamp to 801010009, which the title screen shows before login, so this base has to reach us without mitm in front of it. The full form also matches the live01 slot; patching that one alongside is harmless, it is the same service.
-            new("stamp-live-full-base", true, "/stamp/live", "", 40, PatchPadding.Null,
+            // stamp copies the base at its shipped length, and the server matches stamp calls by their endpoint suffix.
+            new("stamp-live-full-base", true, "/stamp/live", "", 40, PatchPadding.PathSegment,
             [
                 "https://public.api.nexon.com/stamp/live"
-            ]),
-            new("stamp-live-host-base", false, "/stamp/live", "", 32, PatchPadding.Null,
-            [
-                "public.api.nexon.com/stamp/live"
-            ])
+            ], SearchRoute: false)
         ];
 
         private static readonly ModulePatchDefinition[] Modules =
@@ -161,8 +38,6 @@ namespace Shittim_Server.Services
                 [
                     SteamGameLocator.CombineGamePath(Path.Combine("BlueArchive_Data", "Plugins", "x86_64", "gamescale.core.dll")) ?? ""
                 ],
-                3,
-                GamescaleBinaryPatches,
                 NativeStringPatches)
         ];
 
@@ -255,6 +130,7 @@ namespace Shittim_Server.Services
                 }
 
                 logger.LogInformation("{ModuleName} IAS patch disabled; restoring existing patch state: {StatePath}", module.DisplayName, statePath);
+                state.ModulePath = path;
                 RestoreModule(state);
             }
             catch (Exception ex)
@@ -287,12 +163,19 @@ namespace Shittim_Server.Services
             var data = File.ReadAllBytes(path);
             var activePatches = new List<PatchResult>();
 
-            if (module.SchemeBuilderMatches > 0)
-                activePatches.AddRange(ResolveSchemePatches(module, data, existingState));
-
-            foreach (var definition in module.BinaryPatches)
+            if (existingState != null && !DescribesModule(existingState, data))
             {
-                activePatches.AddRange(ResolveBinaryPatch(module, data, existingState, definition));
+                logger.LogInformation("{ModuleName} is not the build its IAS patch state was written for, starting a new one: {ModulePath}", module.DisplayName, path);
+                existingState = null;
+            }
+
+            // Servers that carried the hash across a Steam update left the old build's original in state that now describes the new one. A file still byte for byte what we last wrote can only restore to one thing, so work that out instead of trusting the record.
+            if (existingState?.PatchedSha256 is { Length: > 0 } last && last == Sha256(data))
+            {
+                var unpatched = (byte[])data.Clone();
+                foreach (var entry in existingState.Patches)
+                    Convert.FromBase64String(entry.Original).CopyTo(unpatched, entry.Offset);
+                existingState.OriginalSha256 = Sha256(unpatched);
             }
 
             foreach (var definition in module.StringPatches)
@@ -354,7 +237,8 @@ namespace Shittim_Server.Services
                 WriteAtomic(path, content);
             }
 
-            state.PatchedSha256 = Sha256(content);
+            // Only a start that wrote the module gets to call it ours. Taking the hash of a file we left alone would adopt whatever else changed it since, and the original above would then be worked out from the tampered copy.
+            state.PatchedSha256 = writePlans.Count > 0 || existingState == null ? Sha256(content) : existingState.PatchedSha256;
             SaveState(statePath, state);
 
             foreach (var plan in activePatches.Except(writePlans))
@@ -454,6 +338,22 @@ namespace Shittim_Server.Services
             var reverted = 0;
             var content = File.ReadAllBytes(path);
 
+            if (!DescribesModule(state, content))
+            {
+                logger.LogInformation("{ModuleName} is not the build its IAS patch state was written for, nothing to restore: {ModulePath}", state.DisplayName, path);
+                File.Delete(statePath);
+                return;
+            }
+
+            // Servers that carried the hash across a Steam update left the old build's original in state that now describes the new one. A file still byte for byte what we last wrote can only restore to one thing, so work that out instead of trusting the record.
+            if (state.PatchedSha256 is { Length: > 0 } last && last == Sha256(content))
+            {
+                var unpatched = (byte[])content.Clone();
+                foreach (var entry in state.Patches)
+                    Convert.FromBase64String(entry.Original).CopyTo(unpatched, entry.Offset);
+                state.OriginalSha256 = Sha256(unpatched);
+            }
+
             foreach (var patch in state.Patches)
             {
                 var original = Convert.FromBase64String(patch.Original);
@@ -491,7 +391,7 @@ namespace Shittim_Server.Services
             if (reverted > 0)
                 WriteAtomic(path, content);
 
-            // The file has to hash back to what it was before we touched it, or it is not the official client any more no matter how many individual reverts reported success. A module that only mostly matches is the one that leaves the game sat on "Unpacking game resources" until Steam verifies the files, so say which file and keep the state so the next start tries again.
+            // The file has to hash back to what it was before we touched it, or it is not the official client any more no matter how many individual reverts reported success. A module that only mostly matches is the one that leaves the game sat on "Unpacking game resources" until Steam verifies the files, so say which file. Saying it once is all this gets: our bytes are all back by now, so the next start cannot tell the file from a Steam update and starts over from it.
             if (state.OriginalSha256 is { Length: > 0 } expected)
             {
                 var actual = Sha256(content);
@@ -509,134 +409,27 @@ namespace Shittim_Server.Services
             logger.LogInformation("Restored {ModuleName} IAS routing: {ModulePath}", state.DisplayName, path);
         }
 
-        private List<PatchResult> ResolveSchemePatches(ModulePatchDefinition module, byte[] data, ModulePatchState existingState)
+        // A Steam update swaps the module out from under the state file. Any of our bytes still in place means this is the file we patched, however partially; otherwise only the hash can say it is the same build, and state from before the hashes has to make do with a recorded site still holding what it held.
+        private static bool DescribesModule(ModulePatchState state, byte[] data)
         {
-            // The scheme builder is the compiled code `mov rax,'https://'; len=8` (HttpsSchemeBuilder pattern) that gamescale.core.dll / NexonPlatformModules.dll use to prepend a scheme to a HOST-only base (e.g. "127.0.0.1:5000/ias/live/public").
-            // gamescale builds several IAS/IMS calls this way, so if the builder stays https:// it produces https://127.0.0.1:5000/ias/... and the native curl client does a TLS handshake against our plain-HTTP Kestrel - which fails with no response, surfacing in-game as "ias api failed. StatusCode: 0(803020008)". (The IAS LoginLink survives only because it uses a separate FULL http:// base string.)
-            // It MUST be patched to http:// here, exactly like NexonPlatformModules.
-            // This does NOT affect the Bolt sign-in / toy calls to public.api.nexon.com: their TLS is not pinned, so mitm intercepts and rewrites them to our server whether they go out as http or https. gamescale has no native bolt URL string of its own; bolt_url comes from the JS bundle.
-            var offsets = new SortedSet<long>();
-
-            foreach (var entry in existingState?.Patches.Where(x => x.Name.StartsWith("ias-http-scheme-builder", StringComparison.Ordinal)) ?? [])
+            var untouched = false;
+            foreach (var patch in state.Patches)
             {
-                if (entry.Offset >= 0 && entry.Offset + HttpSchemeBuilder.Length <= data.LongLength)
-                    offsets.Add(entry.Offset);
-            }
-
-            foreach (var offset in FindAll(data, HttpsSchemeBuilder))
-                offsets.Add(offset);
-
-            foreach (var offset in FindAll(data, HttpSchemeBuilder))
-                offsets.Add(offset);
-
-            // ALL scheme-builder constants (each the compiled `mov [len],8; mov rax,'https://'` sequence) are patched to http://.
-            // gamescale has three of these inside sibling base-URL builders (toy/Bolt = sub_180046230, IAS = sub_180049870, IMS = sub_18004B650); every one of those bases is routed to our LOOPBACK server (the IAS/IMS bases via string patches and the toy/Bolt host via the "toy-bolt-host-loopback" binary patch), and the loopback server is plain HTTP, so the scheme MUST be http:// for all of them.
-            long keepHttpsOffset = -1;
-
-            var results = new List<PatchResult>();
-            var index = 1;
-
-            foreach (var offset in offsets)
-            {
-                var current = Slice(data, offset, HttpSchemeBuilder.Length);
-                var isHttps = current.SequenceEqual(HttpsSchemeBuilder);
-                var isHttp = current.SequenceEqual(HttpSchemeBuilder);
-                if (!isHttps && !isHttp)
+                var original = Convert.FromBase64String(patch.Original);
+                if (patch.Offset < 0 || patch.Offset + original.Length > data.LongLength)
                     continue;
 
-                var keepHttps = offset == keepHttpsOffset;
-                var desired = keepHttps ? HttpsSchemeBuilder : HttpSchemeBuilder;
+                var current = Slice(data, patch.Offset, original.Length);
+                if (current.SequenceEqual(Convert.FromBase64String(patch.Patched)))
+                    return true;
 
-                var existingEntry = FindExistingPatch(existingState, "ias-http-scheme-builder", offset);
-                // Clean (unpatched) form of this constant is always https://; record that as Original so an on-shutdown restore returns the DLL to its pristine state regardless of which scheme we currently want.
-                var original = existingEntry?.Original ?? Convert.ToBase64String(HttpsSchemeBuilder);
-                var name = existingEntry?.Name ?? $"ias-http-scheme-builder-{index}";
-
-                results.Add(new PatchResult(new NativeIasPatchEntry
-                {
-                    Name = name,
-                    Offset = offset,
-                    Original = original,
-                    Patched = Convert.ToBase64String(desired),
-                    Before = isHttps ? "https://" : "http://",
-                    After = keepHttps ? "https:// (kept for external Bolt)" : "http://"
-                }, current));
-
-                index++;
+                untouched |= current.SequenceEqual(original);
             }
 
-            if (results.Count != module.SchemeBuilderMatches)
-            {
-                logger.LogError("{ModuleName} IAS https/http scheme builder matched {MatchCount} constants, expected {Expected} - skipping it. The module is a build these offsets were not measured against.",
-                    module.DisplayName, results.Count, module.SchemeBuilderMatches);
-                return [];
-            }
+            if (state.OriginalSha256 is { Length: > 0 } expected)
+                return Sha256(data) == expected;
 
-            return results;
-        }
-
-        private List<PatchResult> ResolveBinaryPatch(ModulePatchDefinition module, byte[] data, ModulePatchState existingState, BinaryPatchDefinition definition)
-        {
-            if (definition.Original.Length != definition.Patched.Length)
-                throw new InvalidOperationException($"native IAS binary patch {definition.Name} has mismatched byte lengths");
-
-            var offsets = new SortedSet<long>();
-
-            foreach (var entry in existingState?.Patches.Where(x => x.Name.StartsWith(definition.Name, StringComparison.Ordinal)) ?? [])
-            {
-                if (entry.Offset >= 0 && entry.Offset + definition.Original.Length <= data.LongLength)
-                    offsets.Add(entry.Offset);
-            }
-
-            foreach (var offset in FindAll(data, definition.Original))
-                offsets.Add(offset);
-
-            var claimed = existingState?.Patches.Where(x => !x.Name.StartsWith(definition.Name, StringComparison.Ordinal)).Select(x => x.Offset).ToHashSet() ?? [];
-
-            // ims-live-base and ims-dev-base land on the same bytes down to the trailing nulls, so once both are applied each one finds the other's site as well and the pair gets refused for matching twice. The saved offsets are all that still tells them apart.
-            foreach (var offset in FindAll(data, definition.Patched))
-            {
-                if (!claimed.Contains(offset))
-                    offsets.Add(offset);
-            }
-
-            var results = new List<PatchResult>();
-            foreach (var offset in offsets)
-            {
-                var current = Slice(data, offset, definition.Original.Length);
-                var existingEntry = FindExistingPatch(existingState, definition.Name, offset);
-
-                if (!current.SequenceEqual(definition.Original) && !current.SequenceEqual(definition.Patched))
-                {
-                    if (existingEntry == null)
-                        continue;
-
-                    var existingOriginal = Convert.FromBase64String(existingEntry.Original);
-                    var existingPatched = Convert.FromBase64String(existingEntry.Patched);
-                    if (!current.SequenceEqual(existingOriginal) && !current.SequenceEqual(existingPatched))
-                        continue;
-                }
-
-                results.Add(new PatchResult(new NativeIasPatchEntry
-                {
-                    Name = definition.Name,
-                    Offset = offset,
-                    Original = existingEntry?.Original ?? Convert.ToBase64String(current),
-                    Patched = Convert.ToBase64String(definition.Patched),
-                    Before = definition.Before,
-                    After = definition.After
-                }, current));
-            }
-
-            // A byte signature that hits a different number of sites than it was written against is not the code we studied, so there is nothing to say about which of the matches is the right one. Refusing the whole definition costs a broken IAS route; guessing costs a corrupted DLL the user has to verify through Steam.
-            if (results.Count != definition.ExpectedMatches)
-            {
-                logger.LogError("{ModuleName} IAS binary patch {PatchName} matched {MatchCount} locations, expected {Expected} - skipping it. The module is a build this signature was not written for.",
-                    module.DisplayName, definition.Name, results.Count, definition.ExpectedMatches);
-                return [];
-            }
-
-            return results;
+            return untouched;
         }
 
         private List<PatchResult> ResolveStringPatch(ModulePatchDefinition module, byte[] data, ModulePatchState existingState, StringPatchDefinition definition, IasPatchTarget target)
@@ -651,7 +444,7 @@ namespace Shittim_Server.Services
                     offsets.Add(entry.Offset);
             }
 
-            // once patched the ims slots all read the same loopback url, so a definition that rescans by target text lands on its neighbours' slots too and records their shipped urls as its own original
+            // a definition that rescans by target text must not adopt a slot another definition already recorded, or it records that slot's shipped url as its own original
             var claimed = existingState?.Patches.Where(x => !x.Name.StartsWith(definition.Name, StringComparison.Ordinal)).Select(x => x.Offset).Where(x => !offsets.Contains(x)).ToHashSet() ?? [];
 
             var candidates = definition.SearchTargetText
@@ -693,7 +486,7 @@ namespace Shittim_Server.Services
                     Offset = offset,
                     Original = existingEntry?.Original ?? Convert.ToBase64String(current),
                     Patched = Convert.ToBase64String(patched),
-                    Before = currentText,
+                    Before = existingEntry?.Before ?? currentText,
                     After = targetText
                 }, current));
             }
@@ -714,10 +507,10 @@ namespace Shittim_Server.Services
             if (definition.Padding == PatchPadding.Null)
                 return cleanText;
 
-            if (cleanText.Length > definition.SlotLength)
+            if (cleanText.Length >= definition.SlotLength)
                 throw new InvalidOperationException($"native IAS patch {definition.Name} replacement is too long: {cleanText}");
 
-            var paddingLength = definition.SlotLength - cleanText.Length;
+            var paddingLength = definition.SlotLength - cleanText.Length - 1;
             if (paddingLength == 0)
                 return cleanText;
 
@@ -730,7 +523,7 @@ namespace Shittim_Server.Services
             if (bytes.Length > length)
                 throw new InvalidOperationException($"native IAS patch {name} replacement is too long: {value}");
 
-            if (padding == PatchPadding.PathSegment && bytes.Length != length)
+            if (padding == PatchPadding.PathSegment && bytes.Length != length - 1)
                 throw new InvalidOperationException($"native IAS patch {name} replacement has the wrong padded length: {value}");
 
             var output = new byte[length];
@@ -755,7 +548,7 @@ namespace Shittim_Server.Services
             if (text == targetText || definition.Candidates.Any(candidate => text == candidate))
                 return true;
 
-            return LooksLikeSameIasSlot(text, definition);
+            return definition.SearchRoute && LooksLikeSameIasSlot(text, definition);
         }
 
         private static bool LooksLikeSameIasSlot(string text, StringPatchDefinition definition)
@@ -827,16 +620,6 @@ namespace Shittim_Server.Services
             }
 
             return matches;
-        }
-
-        private static byte[] Hex(string value)
-        {
-            var clean = value.Replace(" ", "", StringComparison.Ordinal);
-            var bytes = new byte[clean.Length / 2];
-            for (var i = 0; i < bytes.Length; i++)
-                bytes[i] = Convert.ToByte(clean.Substring(i * 2, 2), 16);
-
-            return bytes;
         }
 
         private static byte[] Slice(byte[] data, long offset, int length)
@@ -934,7 +717,7 @@ namespace Shittim_Server.Services
 
         private static void SaveState(string statePath, ModulePatchState state)
         {
-            File.WriteAllText(statePath, JsonSerializer.Serialize(state, JsonOptions));
+            WriteAtomic(statePath, JsonSerializer.SerializeToUtf8Bytes(state, JsonOptions));
         }
 
         private enum PatchPadding
@@ -953,17 +736,7 @@ namespace Shittim_Server.Services
             string PathEnvironmentVariable,
             Func<string> GetConfiguredPath,
             Func<string[]> GetDefaultPaths,
-            int SchemeBuilderMatches,
-            BinaryPatchDefinition[] BinaryPatches,
             StringPatchDefinition[] StringPatches);
-
-        private sealed record BinaryPatchDefinition(
-            string Name,
-            byte[] Original,
-            byte[] Patched,
-            string Before,
-            string After,
-            int ExpectedMatches = 1);
 
         private sealed record StringPatchDefinition(
             string Name,

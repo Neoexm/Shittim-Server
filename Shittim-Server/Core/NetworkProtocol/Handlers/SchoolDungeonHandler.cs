@@ -64,11 +64,13 @@ public class SchoolDungeonHandler : ProtocolHandlerBase
     {
         var account = await _sessionService.GetAuthenticatedUser(db, request.SessionKey);
 
-        var (historyDb, parcelResultDb) = await _schoolDungeonManager.SchoolDungeonBattleResult(db, account, request);
+        var (historyDb, parcelResultDb, missionProgress) = await _schoolDungeonManager.SchoolDungeonBattleResult(db, account, request);
 
         response.SchoolDungeonStageHistoryDB = historyDb.ToMap(_mapper);
         response.LevelUpCharacterDBs = new();
         response.ParcelResultDB = parcelResultDb;
+        if (missionProgress.Count > 0)
+            response.MissionProgressDBs = missionProgress;
 
         return response;
     }

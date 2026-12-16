@@ -15,7 +15,6 @@ Each flag is one bit the client checks. Setting one makes the client do somethin
 | HasUnreadMail | lights the mailbox badge - the server raises this by itself whenever the account has unread mail |
 | NewToastDetected | client fetches and shows its queued toast notifications |
 | CanReceiveArenaDailyReward | badges the arena daily reward as claimable |
-| CanReceiveRaidReward | badges Total Assault rewards |
 | CanReceiveEliminateRaidReward | badges Grand Assault rewards |
 | CanReceiveMultiFloorRaidReward | badges Final Restriction rewards |
 | CanReceiveClanAttendanceReward | badges the club attendance reward |

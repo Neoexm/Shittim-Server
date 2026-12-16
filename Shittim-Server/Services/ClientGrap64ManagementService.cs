@@ -23,6 +23,21 @@ namespace Shittim_Server.Services
             {
                 if (!IsEnabled())
                 {
+                    var path = GetGrap64Path();
+                    if (!string.IsNullOrWhiteSpace(path) && File.Exists(path + ".bak"))
+                    {
+                        var bundledStubPath = GetStubPath();
+                        if (!File.Exists(path) || (!string.IsNullOrWhiteSpace(bundledStubPath) && File.Exists(bundledStubPath) && new FileInfo(path).Length == new FileInfo(bundledStubPath).Length && File.ReadAllBytes(path).SequenceEqual(File.ReadAllBytes(bundledStubPath))))
+                        {
+                            File.Move(path + ".bak", path, true);
+                            logger.LogInformation("Restored real grap64.dll from backup: {Path}", path);
+                        }
+                        else
+                        {
+                            logger.LogWarning("grap64.dll backup exists but active file is not the bundled stub: {Path}", path);
+                        }
+                    }
+
                     logger.LogInformation("grap64.dll management disabled");
                     return Task.CompletedTask;
                 }

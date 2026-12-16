@@ -88,6 +88,7 @@ public struct ItemExcel : IFlatbufferObject
   public Schale.FlatData.GachaTicketType GachaTicket { get { int o = __p.__offset(70); return o != 0 ? (Schale.FlatData.GachaTicketType)__p.bb.GetInt(o + __p.bb_pos) : Schale.FlatData.GachaTicketType.None; } }
   public long AlertPopupId { get { int o = __p.__offset(72); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
   public long ShiftingCraftRecipe { get { int o = __p.__offset(74); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public bool ShowContents { get { int o = __p.__offset(76); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
 
   public static Offset<Schale.FlatData.ItemExcel> CreateItemExcel(FlatBufferBuilder builder,
       long Id = 0,
@@ -125,8 +126,9 @@ public struct ItemExcel : IFlatbufferObject
       long ShortcutTypeId = 0,
       Schale.FlatData.GachaTicketType GachaTicket = Schale.FlatData.GachaTicketType.None,
       long AlertPopupId = 0,
-      long ShiftingCraftRecipe = 0) {
-    builder.StartTable(36);
+      long ShiftingCraftRecipe = 0,
+      bool ShowContents = false) {
+    builder.StartTable(37);
     ItemExcel.AddShiftingCraftRecipe(builder, ShiftingCraftRecipe);
     ItemExcel.AddAlertPopupId(builder, AlertPopupId);
     ItemExcel.AddShortcutTypeId(builder, ShortcutTypeId);
@@ -159,6 +161,7 @@ public struct ItemExcel : IFlatbufferObject
     ItemExcel.AddLocalizeEtcId(builder, LocalizeEtcId);
     ItemExcel.AddProductionStep(builder, ProductionStep);
     ItemExcel.AddRarity(builder, Rarity);
+    ItemExcel.AddShowContents(builder, ShowContents);
     ItemExcel.AddIsOverrideExpiration(builder, IsOverrideExpiration);
     ItemExcel.AddIsCollaboration(builder, isCollaboration);
     ItemExcel.AddCanTierUpgrade(builder, CanTierUpgrade);
@@ -166,7 +169,7 @@ public struct ItemExcel : IFlatbufferObject
     return ItemExcel.EndItemExcel(builder);
   }
 
-  public static void StartItemExcel(FlatBufferBuilder builder) { builder.StartTable(36); }
+  public static void StartItemExcel(FlatBufferBuilder builder) { builder.StartTable(37); }
   public static void AddId(FlatBufferBuilder builder, long id) { builder.AddLong(0, id, 0); }
   public static void AddGroupId(FlatBufferBuilder builder, long groupId) { builder.AddLong(1, groupId, 0); }
   public static void AddRarity(FlatBufferBuilder builder, Schale.FlatData.Rarity rarity) { builder.AddInt(2, (int)rarity, 0); }
@@ -213,6 +216,7 @@ public struct ItemExcel : IFlatbufferObject
   public static void AddGachaTicket(FlatBufferBuilder builder, Schale.FlatData.GachaTicketType gachaTicket) { builder.AddInt(33, (int)gachaTicket, 0); }
   public static void AddAlertPopupId(FlatBufferBuilder builder, long alertPopupId) { builder.AddLong(34, alertPopupId, 0); }
   public static void AddShiftingCraftRecipe(FlatBufferBuilder builder, long shiftingCraftRecipe) { builder.AddLong(35, shiftingCraftRecipe, 0); }
+  public static void AddShowContents(FlatBufferBuilder builder, bool showContents) { builder.AddBool(36, showContents, false); }
   public static Offset<Schale.FlatData.ItemExcel> EndItemExcel(FlatBufferBuilder builder) {
     int o = builder.EndTable();
     return new Offset<Schale.FlatData.ItemExcel>(o);
@@ -262,6 +266,7 @@ public struct ItemExcel : IFlatbufferObject
     _o.GachaTicket = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.GachaTicket, key) : this.GachaTicket;
     _o.AlertPopupId = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.AlertPopupId, key) : this.AlertPopupId;
     _o.ShiftingCraftRecipe = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.ShiftingCraftRecipe, key) : this.ShiftingCraftRecipe;
+    _o.ShowContents = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.ShowContents, key) : this.ShowContents;
   }
   public static Offset<Schale.FlatData.ItemExcel> Pack(FlatBufferBuilder builder, ItemExcelT _o) {
     if (_o == null) return default(Offset<Schale.FlatData.ItemExcel>);
@@ -315,7 +320,8 @@ public struct ItemExcel : IFlatbufferObject
       _o.ShortcutTypeId,
       _o.GachaTicket,
       _o.AlertPopupId,
-      _o.ShiftingCraftRecipe);
+      _o.ShiftingCraftRecipe,
+      _o.ShowContents);
   }
 }
 
@@ -357,6 +363,7 @@ public class ItemExcelT
   public Schale.FlatData.GachaTicketType GachaTicket { get; set; }
   public long AlertPopupId { get; set; }
   public long ShiftingCraftRecipe { get; set; }
+  public bool ShowContents { get; set; }
 
   public ItemExcelT() {
     this.Id = 0;
@@ -395,6 +402,7 @@ public class ItemExcelT
     this.GachaTicket = Schale.FlatData.GachaTicketType.None;
     this.AlertPopupId = 0;
     this.ShiftingCraftRecipe = 0;
+    this.ShowContents = false;
   }
 }
 
@@ -440,6 +448,7 @@ static public class ItemExcelVerify
       && verifier.VerifyField(tablePos, 70 /*GachaTicket*/, 4 /*Schale.FlatData.GachaTicketType*/, 4, false)
       && verifier.VerifyField(tablePos, 72 /*AlertPopupId*/, 8 /*long*/, 8, false)
       && verifier.VerifyField(tablePos, 74 /*ShiftingCraftRecipe*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 76 /*ShowContents*/, 1 /*bool*/, 1, false)
       && verifier.VerifyTableEnd(tablePos);
   }
 }

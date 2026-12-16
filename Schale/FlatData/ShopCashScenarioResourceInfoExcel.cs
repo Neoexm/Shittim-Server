@@ -29,22 +29,42 @@ public struct ShopCashScenarioResourceInfoExcel : IFlatbufferObject
   public ArraySegment<byte>? GetIconPathBytes() { return __p.__vector_as_arraysegment(8); }
 #endif
   public byte[] GetIconPathArray() { return __p.__vector_as_array<byte>(8); }
+  public string RecommendIconPath { get { int o = __p.__offset(10); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+#if ENABLE_SPAN_T
+  public Span<byte> GetRecommendIconPathBytes() { return __p.__vector_as_span<byte>(10, 1); }
+#else
+  public ArraySegment<byte>? GetRecommendIconPathBytes() { return __p.__vector_as_arraysegment(10); }
+#endif
+  public byte[] GetRecommendIconPathArray() { return __p.__vector_as_array<byte>(10); }
+  public string RecommendPrefabPath { get { int o = __p.__offset(12); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+#if ENABLE_SPAN_T
+  public Span<byte> GetRecommendPrefabPathBytes() { return __p.__vector_as_span<byte>(12, 1); }
+#else
+  public ArraySegment<byte>? GetRecommendPrefabPathBytes() { return __p.__vector_as_arraysegment(12); }
+#endif
+  public byte[] GetRecommendPrefabPathArray() { return __p.__vector_as_array<byte>(12); }
 
   public static Offset<Schale.FlatData.ShopCashScenarioResourceInfoExcel> CreateShopCashScenarioResourceInfoExcel(FlatBufferBuilder builder,
       long ScenarioResrouceInfoId = 0,
       long ShopCashId = 0,
-      StringOffset IconPathOffset = default(StringOffset)) {
-    builder.StartTable(3);
+      StringOffset IconPathOffset = default(StringOffset),
+      StringOffset RecommendIconPathOffset = default(StringOffset),
+      StringOffset RecommendPrefabPathOffset = default(StringOffset)) {
+    builder.StartTable(5);
     ShopCashScenarioResourceInfoExcel.AddShopCashId(builder, ShopCashId);
     ShopCashScenarioResourceInfoExcel.AddScenarioResrouceInfoId(builder, ScenarioResrouceInfoId);
+    ShopCashScenarioResourceInfoExcel.AddRecommendPrefabPath(builder, RecommendPrefabPathOffset);
+    ShopCashScenarioResourceInfoExcel.AddRecommendIconPath(builder, RecommendIconPathOffset);
     ShopCashScenarioResourceInfoExcel.AddIconPath(builder, IconPathOffset);
     return ShopCashScenarioResourceInfoExcel.EndShopCashScenarioResourceInfoExcel(builder);
   }
 
-  public static void StartShopCashScenarioResourceInfoExcel(FlatBufferBuilder builder) { builder.StartTable(3); }
+  public static void StartShopCashScenarioResourceInfoExcel(FlatBufferBuilder builder) { builder.StartTable(5); }
   public static void AddScenarioResrouceInfoId(FlatBufferBuilder builder, long scenarioResrouceInfoId) { builder.AddLong(0, scenarioResrouceInfoId, 0); }
   public static void AddShopCashId(FlatBufferBuilder builder, long shopCashId) { builder.AddLong(1, shopCashId, 0); }
   public static void AddIconPath(FlatBufferBuilder builder, StringOffset iconPathOffset) { builder.AddOffset(2, iconPathOffset.Value, 0); }
+  public static void AddRecommendIconPath(FlatBufferBuilder builder, StringOffset recommendIconPathOffset) { builder.AddOffset(3, recommendIconPathOffset.Value, 0); }
+  public static void AddRecommendPrefabPath(FlatBufferBuilder builder, StringOffset recommendPrefabPathOffset) { builder.AddOffset(4, recommendPrefabPathOffset.Value, 0); }
   public static Offset<Schale.FlatData.ShopCashScenarioResourceInfoExcel> EndShopCashScenarioResourceInfoExcel(FlatBufferBuilder builder) {
     int o = builder.EndTable();
     return new Offset<Schale.FlatData.ShopCashScenarioResourceInfoExcel>(o);
@@ -59,15 +79,21 @@ public struct ShopCashScenarioResourceInfoExcel : IFlatbufferObject
     _o.ScenarioResrouceInfoId = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.ScenarioResrouceInfoId, key) : this.ScenarioResrouceInfoId;
     _o.ShopCashId = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.ShopCashId, key) : this.ShopCashId;
     _o.IconPath = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.IconPath, key) : this.IconPath;
+    _o.RecommendIconPath = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.RecommendIconPath, key) : this.RecommendIconPath;
+    _o.RecommendPrefabPath = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.RecommendPrefabPath, key) : this.RecommendPrefabPath;
   }
   public static Offset<Schale.FlatData.ShopCashScenarioResourceInfoExcel> Pack(FlatBufferBuilder builder, ShopCashScenarioResourceInfoExcelT _o) {
     if (_o == null) return default(Offset<Schale.FlatData.ShopCashScenarioResourceInfoExcel>);
     var _IconPath = _o.IconPath == null ? default(StringOffset) : builder.CreateString(_o.IconPath);
+    var _RecommendIconPath = _o.RecommendIconPath == null ? default(StringOffset) : builder.CreateString(_o.RecommendIconPath);
+    var _RecommendPrefabPath = _o.RecommendPrefabPath == null ? default(StringOffset) : builder.CreateString(_o.RecommendPrefabPath);
     return CreateShopCashScenarioResourceInfoExcel(
       builder,
       _o.ScenarioResrouceInfoId,
       _o.ShopCashId,
-      _IconPath);
+      _IconPath,
+      _RecommendIconPath,
+      _RecommendPrefabPath);
   }
 }
 
@@ -76,11 +102,15 @@ public class ShopCashScenarioResourceInfoExcelT
   public long ScenarioResrouceInfoId { get; set; }
   public long ShopCashId { get; set; }
   public string IconPath { get; set; }
+  public string RecommendIconPath { get; set; }
+  public string RecommendPrefabPath { get; set; }
 
   public ShopCashScenarioResourceInfoExcelT() {
     this.ScenarioResrouceInfoId = 0;
     this.ShopCashId = 0;
     this.IconPath = null;
+    this.RecommendIconPath = null;
+    this.RecommendPrefabPath = null;
   }
 }
 
@@ -93,6 +123,8 @@ static public class ShopCashScenarioResourceInfoExcelVerify
       && verifier.VerifyField(tablePos, 4 /*ScenarioResrouceInfoId*/, 8 /*long*/, 8, false)
       && verifier.VerifyField(tablePos, 6 /*ShopCashId*/, 8 /*long*/, 8, false)
       && verifier.VerifyString(tablePos, 8 /*IconPath*/, false)
+      && verifier.VerifyString(tablePos, 10 /*RecommendIconPath*/, false)
+      && verifier.VerifyString(tablePos, 12 /*RecommendPrefabPath*/, false)
       && verifier.VerifyTableEnd(tablePos);
   }
 }

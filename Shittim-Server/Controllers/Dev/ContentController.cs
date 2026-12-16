@@ -25,7 +25,6 @@ namespace Shittim.Controllers.Dev
         [Route("content")]
         public ContentResult GameContent()
         {
-            var raidData = excelTableService.GetTable<RaidSeasonManageExcelT>();
             var timeAttackDungeonData = excelTableService.GetTable<TimeAttackDungeonSeasonManageExcelT>();
             var TADExcel = excelTableService.GetTable<TimeAttackDungeonExcelT>();
             var eliminateRaidData = excelTableService.GetTable<EliminateRaidSeasonManageExcelT>();
@@ -64,9 +63,6 @@ namespace Shittim.Controllers.Dev
                 <br>
                 <table border='1'>
                     <tr>
-                        <th>Raid Boss</th>
-                        <th>Date</th>
-                        <th>Action</th>
                         <th>Time Attack Dungeon Enemy</th>
                         <th>Date</th>
                         <th>Action</th>
@@ -78,25 +74,11 @@ namespace Shittim.Controllers.Dev
                         <th>Action</th>
                     </tr>";
 
-            int maxRows = Math.Max(raidData.Count, Math.Max(timeAttackDungeonData.Count, Math.Max(eliminateRaidData.Count, multiFloorRaidData.Count)));
+            int maxRows = Math.Max(timeAttackDungeonData.Count, Math.Max(eliminateRaidData.Count, multiFloorRaidData.Count));
 
             for (int i = 0; i < maxRows; i++)
             {
                 html += "<tr>";
-
-                // Raid Data
-                if (i < raidData.Count)
-                {
-                    var raid = raidData[i];
-                    html += $@"
-                        <td>[{raid.SeasonId}] {raid.OpenRaidBossGroup.FirstOrDefault() ?? "N/A"}</td>
-                        <td>{raid.SeasonStartData}</td>
-                        <td><button onclick=""applyContent({raid.SeasonId}, 'raid')"">Apply</button></td>";
-                }
-                else
-                {
-                    html += "<td colspan='3'></td>";
-                }
 
                 // Time Attack Dungeon Data
                 if (i < timeAttackDungeonData.Count)
@@ -227,9 +209,6 @@ namespace Shittim.Controllers.Dev
 
             switch (request.type.ToLower())
             {
-                case "raid":
-                    await ContentGM.SetRaidSeason(context, userAccount, excelTableService, request.id);
-                    break;
                 case "timeattack":
                     await ContentGM.SetTimeAttackDungeonSeason(context, userAccount, request.id);
                     break;

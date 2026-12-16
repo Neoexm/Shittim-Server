@@ -56,14 +56,17 @@ public struct ScenarioContentCollectionExcel : IFlatbufferObject
   public ArraySegment<byte>? GetFullResourceBytes() { return __p.__vector_as_arraysegment(24); }
 #endif
   public byte[] GetFullResourceArray() { return __p.__vector_as_array<byte>(24); }
-  public uint LocalizeEtcId { get { int o = __p.__offset(26); return o != 0 ? __p.bb.GetUint(o + __p.bb_pos) : (uint)0; } }
-  public string SubNameLocalizeCodeId { get { int o = __p.__offset(28); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public float FullResourcePosX { get { int o = __p.__offset(26); return o != 0 ? __p.bb.GetFloat(o + __p.bb_pos) : (float)0.0f; } }
+  public float FullResourcePosY { get { int o = __p.__offset(28); return o != 0 ? __p.bb.GetFloat(o + __p.bb_pos) : (float)0.0f; } }
+  public float FullResourceScale { get { int o = __p.__offset(30); return o != 0 ? __p.bb.GetFloat(o + __p.bb_pos) : (float)0.0f; } }
+  public uint LocalizeEtcId { get { int o = __p.__offset(32); return o != 0 ? __p.bb.GetUint(o + __p.bb_pos) : (uint)0; } }
+  public string SubNameLocalizeCodeId { get { int o = __p.__offset(34); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetSubNameLocalizeCodeIdBytes() { return __p.__vector_as_span<byte>(28, 1); }
+  public Span<byte> GetSubNameLocalizeCodeIdBytes() { return __p.__vector_as_span<byte>(34, 1); }
 #else
-  public ArraySegment<byte>? GetSubNameLocalizeCodeIdBytes() { return __p.__vector_as_arraysegment(28); }
+  public ArraySegment<byte>? GetSubNameLocalizeCodeIdBytes() { return __p.__vector_as_arraysegment(34); }
 #endif
-  public byte[] GetSubNameLocalizeCodeIdArray() { return __p.__vector_as_array<byte>(28); }
+  public byte[] GetSubNameLocalizeCodeIdArray() { return __p.__vector_as_array<byte>(34); }
 
   public static Offset<Schale.FlatData.ScenarioContentCollectionExcel> CreateScenarioContentCollectionExcel(FlatBufferBuilder builder,
       long Id = 0,
@@ -77,14 +80,20 @@ public struct ScenarioContentCollectionExcel : IFlatbufferObject
       StringOffset EmblemResourceOffset = default(StringOffset),
       StringOffset ThumbResourceOffset = default(StringOffset),
       StringOffset FullResourceOffset = default(StringOffset),
+      float FullResourcePosX = 0.0f,
+      float FullResourcePosY = 0.0f,
+      float FullResourceScale = 0.0f,
       uint LocalizeEtcId = 0,
       StringOffset SubNameLocalizeCodeIdOffset = default(StringOffset)) {
-    builder.StartTable(13);
+    builder.StartTable(16);
     ScenarioContentCollectionExcel.AddUnlockConditionCount(builder, UnlockConditionCount);
     ScenarioContentCollectionExcel.AddGroupId(builder, GroupId);
     ScenarioContentCollectionExcel.AddId(builder, Id);
     ScenarioContentCollectionExcel.AddSubNameLocalizeCodeId(builder, SubNameLocalizeCodeIdOffset);
     ScenarioContentCollectionExcel.AddLocalizeEtcId(builder, LocalizeEtcId);
+    ScenarioContentCollectionExcel.AddFullResourceScale(builder, FullResourceScale);
+    ScenarioContentCollectionExcel.AddFullResourcePosY(builder, FullResourcePosY);
+    ScenarioContentCollectionExcel.AddFullResourcePosX(builder, FullResourcePosX);
     ScenarioContentCollectionExcel.AddFullResource(builder, FullResourceOffset);
     ScenarioContentCollectionExcel.AddThumbResource(builder, ThumbResourceOffset);
     ScenarioContentCollectionExcel.AddEmblemResource(builder, EmblemResourceOffset);
@@ -96,7 +105,7 @@ public struct ScenarioContentCollectionExcel : IFlatbufferObject
     return ScenarioContentCollectionExcel.EndScenarioContentCollectionExcel(builder);
   }
 
-  public static void StartScenarioContentCollectionExcel(FlatBufferBuilder builder) { builder.StartTable(13); }
+  public static void StartScenarioContentCollectionExcel(FlatBufferBuilder builder) { builder.StartTable(16); }
   public static void AddId(FlatBufferBuilder builder, long id) { builder.AddLong(0, id, 0); }
   public static void AddGroupId(FlatBufferBuilder builder, long groupId) { builder.AddLong(1, groupId, 0); }
   public static void AddUnlockConditionType(FlatBufferBuilder builder, Schale.FlatData.CollectionUnlockType unlockConditionType) { builder.AddInt(2, (int)unlockConditionType, 0); }
@@ -113,8 +122,11 @@ public struct ScenarioContentCollectionExcel : IFlatbufferObject
   public static void AddEmblemResource(FlatBufferBuilder builder, StringOffset emblemResourceOffset) { builder.AddOffset(8, emblemResourceOffset.Value, 0); }
   public static void AddThumbResource(FlatBufferBuilder builder, StringOffset thumbResourceOffset) { builder.AddOffset(9, thumbResourceOffset.Value, 0); }
   public static void AddFullResource(FlatBufferBuilder builder, StringOffset fullResourceOffset) { builder.AddOffset(10, fullResourceOffset.Value, 0); }
-  public static void AddLocalizeEtcId(FlatBufferBuilder builder, uint localizeEtcId) { builder.AddUint(11, localizeEtcId, 0); }
-  public static void AddSubNameLocalizeCodeId(FlatBufferBuilder builder, StringOffset subNameLocalizeCodeIdOffset) { builder.AddOffset(12, subNameLocalizeCodeIdOffset.Value, 0); }
+  public static void AddFullResourcePosX(FlatBufferBuilder builder, float fullResourcePosX) { builder.AddFloat(11, fullResourcePosX, 0.0f); }
+  public static void AddFullResourcePosY(FlatBufferBuilder builder, float fullResourcePosY) { builder.AddFloat(12, fullResourcePosY, 0.0f); }
+  public static void AddFullResourceScale(FlatBufferBuilder builder, float fullResourceScale) { builder.AddFloat(13, fullResourceScale, 0.0f); }
+  public static void AddLocalizeEtcId(FlatBufferBuilder builder, uint localizeEtcId) { builder.AddUint(14, localizeEtcId, 0); }
+  public static void AddSubNameLocalizeCodeId(FlatBufferBuilder builder, StringOffset subNameLocalizeCodeIdOffset) { builder.AddOffset(15, subNameLocalizeCodeIdOffset.Value, 0); }
   public static Offset<Schale.FlatData.ScenarioContentCollectionExcel> EndScenarioContentCollectionExcel(FlatBufferBuilder builder) {
     int o = builder.EndTable();
     return new Offset<Schale.FlatData.ScenarioContentCollectionExcel>(o);
@@ -138,6 +150,9 @@ public struct ScenarioContentCollectionExcel : IFlatbufferObject
     _o.EmblemResource = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.EmblemResource, key) : this.EmblemResource;
     _o.ThumbResource = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.ThumbResource, key) : this.ThumbResource;
     _o.FullResource = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.FullResource, key) : this.FullResource;
+    _o.FullResourcePosX = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.FullResourcePosX, key) : this.FullResourcePosX;
+    _o.FullResourcePosY = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.FullResourcePosY, key) : this.FullResourcePosY;
+    _o.FullResourceScale = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.FullResourceScale, key) : this.FullResourceScale;
     _o.LocalizeEtcId = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.LocalizeEtcId, key) : this.LocalizeEtcId;
     _o.SubNameLocalizeCodeId = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.SubNameLocalizeCodeId, key) : this.SubNameLocalizeCodeId;
   }
@@ -165,6 +180,9 @@ public struct ScenarioContentCollectionExcel : IFlatbufferObject
       _EmblemResource,
       _ThumbResource,
       _FullResource,
+      _o.FullResourcePosX,
+      _o.FullResourcePosY,
+      _o.FullResourceScale,
       _o.LocalizeEtcId,
       _SubNameLocalizeCodeId);
   }
@@ -183,6 +201,9 @@ public class ScenarioContentCollectionExcelT
   public string EmblemResource { get; set; }
   public string ThumbResource { get; set; }
   public string FullResource { get; set; }
+  public float FullResourcePosX { get; set; }
+  public float FullResourcePosY { get; set; }
+  public float FullResourceScale { get; set; }
   public uint LocalizeEtcId { get; set; }
   public string SubNameLocalizeCodeId { get; set; }
 
@@ -198,6 +219,9 @@ public class ScenarioContentCollectionExcelT
     this.EmblemResource = null;
     this.ThumbResource = null;
     this.FullResource = null;
+    this.FullResourcePosX = 0.0f;
+    this.FullResourcePosY = 0.0f;
+    this.FullResourceScale = 0.0f;
     this.LocalizeEtcId = 0;
     this.SubNameLocalizeCodeId = null;
   }
@@ -220,8 +244,11 @@ static public class ScenarioContentCollectionExcelVerify
       && verifier.VerifyString(tablePos, 20 /*EmblemResource*/, false)
       && verifier.VerifyString(tablePos, 22 /*ThumbResource*/, false)
       && verifier.VerifyString(tablePos, 24 /*FullResource*/, false)
-      && verifier.VerifyField(tablePos, 26 /*LocalizeEtcId*/, 4 /*uint*/, 4, false)
-      && verifier.VerifyString(tablePos, 28 /*SubNameLocalizeCodeId*/, false)
+      && verifier.VerifyField(tablePos, 26 /*FullResourcePosX*/, 4 /*float*/, 4, false)
+      && verifier.VerifyField(tablePos, 28 /*FullResourcePosY*/, 4 /*float*/, 4, false)
+      && verifier.VerifyField(tablePos, 30 /*FullResourceScale*/, 4 /*float*/, 4, false)
+      && verifier.VerifyField(tablePos, 32 /*LocalizeEtcId*/, 4 /*uint*/, 4, false)
+      && verifier.VerifyString(tablePos, 34 /*SubNameLocalizeCodeId*/, false)
       && verifier.VerifyTableEnd(tablePos);
   }
 }

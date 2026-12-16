@@ -26,6 +26,14 @@ public struct PickupFirstGetBonusExcel : IFlatbufferObject
   public Schale.FlatData.ParcelType RewardParcelType { get { int o = __p.__offset(10); return o != 0 ? (Schale.FlatData.ParcelType)__p.bb.GetInt(o + __p.bb_pos) : Schale.FlatData.ParcelType.None; } }
   public long RewardParcelId { get { int o = __p.__offset(12); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
   public long RewardParcelAmount { get { int o = __p.__offset(14); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long ShopCashIds(int j) { int o = __p.__offset(16); return o != 0 ? __p.bb.GetLong(__p.__vector(o) + j * 8) : (long)0; }
+  public int ShopCashIdsLength { get { int o = __p.__offset(16); return o != 0 ? __p.__vector_len(o) : 0; } }
+#if ENABLE_SPAN_T
+  public Span<long> GetShopCashIdsBytes() { return __p.__vector_as_span<long>(16, 8); }
+#else
+  public ArraySegment<byte>? GetShopCashIdsBytes() { return __p.__vector_as_arraysegment(16); }
+#endif
+  public long[] GetShopCashIdsArray() { return __p.__vector_as_array<long>(16); }
 
   public static Offset<Schale.FlatData.PickupFirstGetBonusExcel> CreatePickupFirstGetBonusExcel(FlatBufferBuilder builder,
       long ShopRecruitId = 0,
@@ -33,24 +41,32 @@ public struct PickupFirstGetBonusExcel : IFlatbufferObject
       long PickupCharacterId = 0,
       Schale.FlatData.ParcelType RewardParcelType = Schale.FlatData.ParcelType.None,
       long RewardParcelId = 0,
-      long RewardParcelAmount = 0) {
-    builder.StartTable(6);
+      long RewardParcelAmount = 0,
+      VectorOffset ShopCashIdsOffset = default(VectorOffset)) {
+    builder.StartTable(7);
     PickupFirstGetBonusExcel.AddRewardParcelAmount(builder, RewardParcelAmount);
     PickupFirstGetBonusExcel.AddRewardParcelId(builder, RewardParcelId);
     PickupFirstGetBonusExcel.AddPickupCharacterId(builder, PickupCharacterId);
     PickupFirstGetBonusExcel.AddRecruitSellectionShopId(builder, RecruitSellectionShopId);
     PickupFirstGetBonusExcel.AddShopRecruitId(builder, ShopRecruitId);
+    PickupFirstGetBonusExcel.AddShopCashIds(builder, ShopCashIdsOffset);
     PickupFirstGetBonusExcel.AddRewardParcelType(builder, RewardParcelType);
     return PickupFirstGetBonusExcel.EndPickupFirstGetBonusExcel(builder);
   }
 
-  public static void StartPickupFirstGetBonusExcel(FlatBufferBuilder builder) { builder.StartTable(6); }
+  public static void StartPickupFirstGetBonusExcel(FlatBufferBuilder builder) { builder.StartTable(7); }
   public static void AddShopRecruitId(FlatBufferBuilder builder, long shopRecruitId) { builder.AddLong(0, shopRecruitId, 0); }
   public static void AddRecruitSellectionShopId(FlatBufferBuilder builder, long recruitSellectionShopId) { builder.AddLong(1, recruitSellectionShopId, 0); }
   public static void AddPickupCharacterId(FlatBufferBuilder builder, long pickupCharacterId) { builder.AddLong(2, pickupCharacterId, 0); }
   public static void AddRewardParcelType(FlatBufferBuilder builder, Schale.FlatData.ParcelType rewardParcelType) { builder.AddInt(3, (int)rewardParcelType, 0); }
   public static void AddRewardParcelId(FlatBufferBuilder builder, long rewardParcelId) { builder.AddLong(4, rewardParcelId, 0); }
   public static void AddRewardParcelAmount(FlatBufferBuilder builder, long rewardParcelAmount) { builder.AddLong(5, rewardParcelAmount, 0); }
+  public static void AddShopCashIds(FlatBufferBuilder builder, VectorOffset shopCashIdsOffset) { builder.AddOffset(6, shopCashIdsOffset.Value, 0); }
+  public static VectorOffset CreateShopCashIdsVector(FlatBufferBuilder builder, long[] data) { builder.StartVector(8, data.Length, 8); for (int i = data.Length - 1; i >= 0; i--) builder.AddLong(data[i]); return builder.EndVector(); }
+  public static VectorOffset CreateShopCashIdsVectorBlock(FlatBufferBuilder builder, long[] data) { builder.StartVector(8, data.Length, 8); builder.Add(data); return builder.EndVector(); }
+  public static VectorOffset CreateShopCashIdsVectorBlock(FlatBufferBuilder builder, ArraySegment<long> data) { builder.StartVector(8, data.Count, 8); builder.Add(data); return builder.EndVector(); }
+  public static VectorOffset CreateShopCashIdsVectorBlock(FlatBufferBuilder builder, IntPtr dataPtr, int sizeInBytes) { builder.StartVector(1, sizeInBytes, 1); builder.Add<long>(dataPtr, sizeInBytes); return builder.EndVector(); }
+  public static void StartShopCashIdsVector(FlatBufferBuilder builder, int numElems) { builder.StartVector(8, numElems, 8); }
   public static Offset<Schale.FlatData.PickupFirstGetBonusExcel> EndPickupFirstGetBonusExcel(FlatBufferBuilder builder) {
     int o = builder.EndTable();
     return new Offset<Schale.FlatData.PickupFirstGetBonusExcel>(o);
@@ -68,9 +84,16 @@ public struct PickupFirstGetBonusExcel : IFlatbufferObject
     _o.RewardParcelType = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.RewardParcelType, key) : this.RewardParcelType;
     _o.RewardParcelId = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.RewardParcelId, key) : this.RewardParcelId;
     _o.RewardParcelAmount = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.RewardParcelAmount, key) : this.RewardParcelAmount;
+    _o.ShopCashIds = new List<long>();
+    for (var _j = 0; _j < this.ShopCashIdsLength; ++_j) {_o.ShopCashIds.Add(TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.ShopCashIds(_j), key) : this.ShopCashIds(_j));}
   }
   public static Offset<Schale.FlatData.PickupFirstGetBonusExcel> Pack(FlatBufferBuilder builder, PickupFirstGetBonusExcelT _o) {
     if (_o == null) return default(Offset<Schale.FlatData.PickupFirstGetBonusExcel>);
+    var _ShopCashIds = default(VectorOffset);
+    if (_o.ShopCashIds != null) {
+      var __ShopCashIds = _o.ShopCashIds.ToArray();
+      _ShopCashIds = CreateShopCashIdsVector(builder, __ShopCashIds);
+    }
     return CreatePickupFirstGetBonusExcel(
       builder,
       _o.ShopRecruitId,
@@ -78,7 +101,8 @@ public struct PickupFirstGetBonusExcel : IFlatbufferObject
       _o.PickupCharacterId,
       _o.RewardParcelType,
       _o.RewardParcelId,
-      _o.RewardParcelAmount);
+      _o.RewardParcelAmount,
+      _ShopCashIds);
   }
 }
 
@@ -90,6 +114,7 @@ public class PickupFirstGetBonusExcelT
   public Schale.FlatData.ParcelType RewardParcelType { get; set; }
   public long RewardParcelId { get; set; }
   public long RewardParcelAmount { get; set; }
+  public List<long> ShopCashIds { get; set; }
 
   public PickupFirstGetBonusExcelT() {
     this.ShopRecruitId = 0;
@@ -98,6 +123,7 @@ public class PickupFirstGetBonusExcelT
     this.RewardParcelType = Schale.FlatData.ParcelType.None;
     this.RewardParcelId = 0;
     this.RewardParcelAmount = 0;
+    this.ShopCashIds = null;
   }
 }
 
@@ -113,6 +139,7 @@ static public class PickupFirstGetBonusExcelVerify
       && verifier.VerifyField(tablePos, 10 /*RewardParcelType*/, 4 /*Schale.FlatData.ParcelType*/, 4, false)
       && verifier.VerifyField(tablePos, 12 /*RewardParcelId*/, 8 /*long*/, 8, false)
       && verifier.VerifyField(tablePos, 14 /*RewardParcelAmount*/, 8 /*long*/, 8, false)
+      && verifier.VerifyVectorOfData(tablePos, 16 /*ShopCashIds*/, 8 /*long*/, false)
       && verifier.VerifyTableEnd(tablePos);
   }
 }

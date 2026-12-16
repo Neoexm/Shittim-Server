@@ -206,10 +206,6 @@ def request(flow: http.HTTPFlow) -> None:
             {"Content-Type": "text/plain"}
         )
         return
-    if flow.request.url.endswith("client.all.secure"):
-        rlog("  -> KILL client.all.secure")
-        kill_or_stub(flow)
-        return
     if flow.request.url.endswith("sdk-api/user-meta/last-login"):
         rlog("  -> KILL sdk-api/user-meta/last-login")
         kill_or_stub(flow)

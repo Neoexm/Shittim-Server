@@ -9,6 +9,8 @@ using Schale.MX.GameLogic.Parcel;
 using Schale.MX.Logic.Battles;
 using Schale.MX.Logic.Battles.Summary;
 using Schale.MX.NetworkProtocol;
+using Schale.Crypto;
+using System.Text;
 
 namespace Shittim_Server.Services;
 
@@ -95,6 +97,8 @@ public class WeekDungeonManager
         var dungeonRewards = _excelTableService.GetTable<WeekDungeonRewardExcelT>();
         var rewardDatas = dungeonRewards.GetAllRewardsByGroupId(weekDungeonExcel.StageRewardId);
         var parcelInfo = GetCalcProbability(rewardDatas);
+        if (weekDungeonExcel.WeekDungeonType == WeekDungeonType.FindGift)
+            parcelInfo.AddRange(GetFindGiftRewards(weekDungeonExcel, req.Summary.WeekDungeonSummary?.FindGifts?.FirstOrDefault()?.ClearCount ?? 0, _excelTableService.GetTable<GroundModuleRewardExcelT>()));
 
         AddExperience(parcelInfo, weekDungeonExcel);
 
@@ -193,6 +197,31 @@ public class WeekDungeonManager
                 rewardExcel.RewardParcelId,
                 rewardExcel.RewardParcelAmount);
             result.Add(parcelInfo);
+        }
+        return result;
+    }
+
+    internal static List<ParcelResult> GetFindGiftRewards(WeekDungeonExcelT stage, int boxCount, IEnumerable<GroundModuleRewardExcelT> rewardExcels)
+    {
+        using var hasher = XXHash32.Create();
+        hasher.ComputeHash(Encoding.UTF8.GetBytes($"WeekDungeon_FindGift_Stage{stage.Difficulty:D2}"));
+        var rewards = rewardExcels.Where(x => x.GroupId == hasher.HashUInt32).ToList();
+        var totalWeight = rewards.Sum(x => x.RewardParcelProbability);
+        var result = new List<ParcelResult>();
+        if (totalWeight == 0)
+            return result;
+
+        for (var i = 0; i < Math.Clamp(boxCount, 0, stage.StarGoalAmount.Max()); i++)
+        {
+            var roll = Random.Shared.NextInt64(totalWeight);
+            foreach (var reward in rewards)
+            {
+                roll -= reward.RewardParcelProbability;
+                if (roll >= 0)
+                    continue;
+                result.Add(new ParcelResult(reward.RewardParcelType, reward.RewardParcelId, reward.RewardParcelAmount));
+                break;
+            }
         }
         return result;
     }

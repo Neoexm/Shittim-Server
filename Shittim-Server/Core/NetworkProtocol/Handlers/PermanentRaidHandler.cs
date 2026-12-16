@@ -1,9 +1,15 @@
 using BlueArchiveAPI.Services;
+using Newtonsoft.Json;
 using Schale.Data;
+using Schale.Data.GameModel;
 using Schale.FlatData;
 using Schale.MX.GameLogic.DBModel;
+using Schale.MX.Logic.Battles;
 using Schale.MX.NetworkProtocol;
+using Shittim.Services;
 using Shittim_Server.Core;
+using Shittim_Server.GameClient;
+using Shittim_Server.Services;
 
 namespace Shittim_Server.Core.NetworkProtocol.Handlers;
 
@@ -33,7 +39,11 @@ public class PermanentRaidHandler : ProtocolHandlerBase
         response.BossManageDBs = _excelService.GetTable<PermanentRaidManageExcelT>()
             .Select(x => new PermanentRaidBossManageDB { GroupType = x.Type, LockStartDate = DateTime.MaxValue, LockEndDate = DateTime.MaxValue })
             .ToList();
-        response.BestScoreHistoryDBs = [];
+        response.BestScoreHistoryDBs = account.ContentInfo.PermanentRaidBestScores
+            .Select(x => new PermanentRaidBestScoreHistoryDB { StageId = x.Key, Score = x.Value, ClearDeckDBs = [] }).ToList();
+        var battle = account.ContentInfo.PermanentRaidBattle;
+        if (battle?.Status == RaidStatus.Playing && battle.EndDate > account.GameSettings.ServerDateTime())
+            response.BattleHistoryDB = battle;
 
         return response;
     }
@@ -46,31 +56,62 @@ public class PermanentRaidHandler : ProtocolHandlerBase
     {
         var account = await _sessionService.GetAuthenticatedUser(db, request.SessionKey);
         var now = account.GameSettings.ServerDateTime();
+        var stage = _excelService.GetTable<RaidStageExcelT>().FirstOrDefault(x => x.Id == request.StageId);
+        if (stage == null || stage.BossCharacterId is not { Count: > 0 } || stage.RaidRoomLifeTime <= 0 ||
+            !_excelService.GetTable<PermanentRaidManageExcelT>().Any(x => x.Type == stage.RaidBossGroupType && x.OpenRaidBossGroup?.Contains(stage.RaidBossGroup) == true))
+            throw new WebAPIException(WebAPIErrorCode.PermanentRaidDataNotFound);
 
-        response.BattleHistoryDB = new PermanentRaidBattleHistoryDB
+        var assistId = request.AssistUseInfo?.CharacterDBId ?? 0;
+        if (assistId != 0)
         {
-            StageId = request.StageId,
-            StartDate = now,
-            EndDate = DateTime.MaxValue,
-            Status = RaidStatus.Playing
-        };
+            var assist = SchaleService.GetAssistCharacter(EchelonType.PermanentRaid).FirstOrDefault(x => x.AssistCharacterServerId == assistId);
+            if (assist == null)
+                throw new WebAPIException(WebAPIErrorCode.ClanAssistNotValidUse);
 
-        if (request.AssistUseInfo != null)
-        {
-            response.AssistCharacterDB = new AssistCharacterDB
-            {
-                AccountId = account.ServerId,
-                ServerId = request.AssistUseInfo.CharacterDBId,
-                UniqueId = 10000,
-                SlotNumber = 1,
-                Level = 1,
-                StarGrade = 3,
-                CombatStyleIndex = request.AssistUseInfo.CombatStyleIndex,
-                IsMulligan = request.AssistUseInfo.IsMulligan,
-                IsTSAInteraction = request.AssistUseInfo.IsTSAInteraction
-            };
+            var selected = JsonConvert.DeserializeObject<AssistCharacterDB>(JsonConvert.SerializeObject(assist));
+            response.AssistCharacterDB = RaidService.FinishingAssistCharacterInfo(selected, request.AssistUseInfo!);
+            response.AssistCharacterDB.EchelonType = EchelonType.PermanentRaid;
         }
 
+        var battle = account.ContentInfo.PermanentRaidBattle;
+        if (battle?.Status == RaidStatus.Playing && battle.StageId == stage.Id && battle.AssistCharacterDBId == assistId && battle.EndDate > now)
+        {
+            response.BattleHistoryDB = battle;
+            return response;
+        }
+
+        var stats = _excelService.GetTable<CharacterStatExcelT>();
+        var bosses = stage.BossCharacterId.Select((id, index) => new RaidBossDB
+        {
+            ContentType = ContentType.Raid,
+            BossIndex = index,
+            BossCurrentHP = stats.FirstOrDefault(x => x.CharacterId == id)?.MaxHP100 ?? 0
+        }).ToList();
+        if (bosses.Any(x => x.BossCurrentHP <= 0))
+            throw new WebAPIException(WebAPIErrorCode.PermanentRaidDataNotFound);
+
+        battle = new PermanentRaidBattleHistoryDB
+        {
+            StageId = stage.Id,
+            StartDate = now,
+            EndDate = now.AddMilliseconds(stage.RaidRoomLifeTime),
+            Status = RaidStatus.Playing,
+            AssistCharacterDBId = assistId,
+            RaidBossDBs = bosses,
+            ParticipateCharacterUniqueIds = [],
+            RaidBattleDB = new RaidBattleDB
+            {
+                ContentType = ContentType.Raid,
+                RaidUniqueId = stage.Id,
+                CurrentBossHP = bosses[0].BossCurrentHP,
+                RaidMembers = [new() { AccountId = account.ServerId, AccountName = account.Nickname, CharacterId = account.RepresentCharacterServerId, DamageCollection = [] }]
+            }
+        };
+        account.ContentInfo.PermanentRaidBattle = battle;
+        account.ContentInfo.PermanentRaidLastScore = null;
+        await db.SaveChangesAsync();
+
+        response.BattleHistoryDB = battle;
         return response;
     }
 
@@ -81,17 +122,45 @@ public class PermanentRaidHandler : ProtocolHandlerBase
         PermanentRaidEndBattleResponse response)
     {
         var account = await _sessionService.GetAuthenticatedUser(db, request.SessionKey);
-        var now = account.GameSettings.ServerDateTime();
+        var state = account.ContentInfo;
+        var battle = state.PermanentRaidBattle;
+        var stage = _excelService.GetTable<RaidStageExcelT>().FirstOrDefault(x => x.Id == battle?.StageId);
+        var summary = request.Summary;
+        if (battle == null || stage == null || summary == null ||
+            (summary.StageId != 0 && summary.StageId != stage.Id && summary.StageId != stage.GroundId))
+            throw new WebAPIException(WebAPIErrorCode.PermanentRaidDataNotFound);
 
-        // Nothing permanent-raid-shaped is persisted yet, so no score is banked and the history just closes out the battle the client reported.
-        response.ScoreInfo = new RaidScoreInfo();
-        response.BattleHistoryDB = new PermanentRaidBattleHistoryDB
+        if (battle.Status == RaidStatus.Playing)
         {
-            StartDate = now,
-            EndDate = now,
-            Status = RaidStatus.Close
-        };
+            var cleared = !summary.IsAbort && summary.EndType == BattleEndType.Clear && summary.Winner == GroupTag.Group01;
+            battle.Status = cleared ? RaidStatus.Clear : RaidStatus.Close;
+            battle.EndDate = account.GameSettings.ServerDateTime();
+            var party = summary.Group01Summary;
+            battle.ParticipateCharacterUniqueIds = (party?.Heroes ?? []).Concat(party?.Supporters ?? [])
+                .Select(x => x.CharacterId).Where(x => x != 0).Distinct().ToList();
 
+            var score = new RaidScoreInfo { BestRankingPoint = state.PermanentRaidBestScores.GetValueOrDefault(stage.Id) };
+            if (cleared)
+            {
+                battle.RaidBattleDB!.IsClear = true;
+                battle.RaidBattleDB.CurrentBossHP = 0;
+                foreach (var boss in battle.RaidBossDBs!)
+                    boss.BossCurrentHP = 0;
+
+                score.ClearTimePoint = Math.Max(0, MathService.CalculateTimeScore(Math.Max(0, summary.EndFrame) / 30f, stage.PerSecondMinusScore));
+                score.HPPercentScorePoint = stage.HPPercentScore;
+                score.DefaultClearPoint = stage.DefaultClearScore;
+                score.RankingPoint = score.ClearTimePoint + score.HPPercentScorePoint + score.DefaultClearPoint;
+                score.BestRankingPoint = Math.Max(score.BestRankingPoint, score.RankingPoint);
+                state.PermanentRaidBestScores[stage.Id] = score.BestRankingPoint;
+            }
+
+            state.PermanentRaidLastScore = score;
+            await db.SaveChangesAsync();
+        }
+
+        response.ScoreInfo = state.PermanentRaidLastScore;
+        response.BattleHistoryDB = battle;
         return response;
     }
 
@@ -101,7 +170,10 @@ public class PermanentRaidHandler : ProtocolHandlerBase
         PermanentRaidGiveUpRequest request,
         PermanentRaidGiveUpResponse response)
     {
-        await _sessionService.GetAuthenticatedUser(db, request.SessionKey);
+        var account = await _sessionService.GetAuthenticatedUser(db, request.SessionKey);
+        account.ContentInfo.PermanentRaidBattle = null;
+        account.ContentInfo.PermanentRaidLastScore = null;
+        await db.SaveChangesAsync();
         return response;
     }
 }

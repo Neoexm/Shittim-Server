@@ -44,26 +44,23 @@ namespace BlueArchiveAPI.Services
                 var bytesFileName = $"{excelName.ToLower()}.bytes";
                 var bytesFilePath = Path.Join(excelDir, bytesFileName);
                 
-                if (File.Exists(bytesFilePath) && !isExcelDB)
+                var bytesType = !isExcelDB && File.Exists(bytesFilePath) ? type.Assembly.GetType($"{type.Namespace}.{excelName}") : null;
+                if (bytesType != null)
                 {
                     TableEncryptionService.UseEncryption = true;
-
-                    var fbType = type.Assembly.GetType($"{type.Namespace}.{excelName}");
-                    if (fbType == null)
-                        throw new InvalidOperationException($"FlatBuffer type '{type.Namespace}.{excelName}' not found for {type.FullName}");
 
                     var bytes = File.ReadAllBytes(bytesFilePath);
                     TableEncryptionService.XOR(excelName, bytes);
 
                     var byteBuffer = new ByteBuffer(bytes);
-                    var getRootMethod = fbType.GetMethod($"GetRootAs{excelName}", BindingFlags.Static | BindingFlags.Public, [typeof(ByteBuffer)]);
+                    var getRootMethod = bytesType.GetMethod($"GetRootAs{excelName}", BindingFlags.Static | BindingFlags.Public, [typeof(ByteBuffer)]);
                     if (getRootMethod == null)
-                        throw new MissingMethodException($"Could not find GetRootAs{excelName} on type {fbType.FullName}");
+                        throw new MissingMethodException($"Could not find GetRootAs{excelName} on type {bytesType.FullName}");
 
                     var flatInstance = getRootMethod.Invoke(null, [byteBuffer]);
-                    var unpackMethod = fbType.GetMethod("UnPack", BindingFlags.Instance | BindingFlags.Public);
+                    var unpackMethod = bytesType.GetMethod("UnPack", BindingFlags.Instance | BindingFlags.Public);
                     if (unpackMethod == null)
-                        throw new MissingMethodException($"Could not find UnPack method on type {fbType.FullName}");
+                        throw new MissingMethodException($"Could not find UnPack method on type {bytesType.FullName}");
 
                     var unpackedInstance = unpackMethod.Invoke(flatInstance, null);
                     var dataListProperty = unpackedInstance.GetType().GetProperty("DataList", BindingFlags.Public | BindingFlags.Instance);

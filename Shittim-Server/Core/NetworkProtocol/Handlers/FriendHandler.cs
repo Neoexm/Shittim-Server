@@ -72,14 +72,14 @@ public class FriendHandler : ProtocolHandlerBase
             foreach (var targetAccount in targetAccounts)
             {
                 var attachment = db.GetAccountAttachments(targetAccount.ServerId).FirstOrDefault();
+                var character = db.GetAccountCharacters(targetAccount.ServerId).FirstOrDefault(x => x.ServerId == targetAccount.RepresentCharacterServerId);
 
                 friendDbs.Add(new FriendDB
                 {
                     AccountId = targetAccount.ServerId,
                     Nickname = targetAccount.Nickname ?? "Sensei",
                     Level = targetAccount.Level,
-                    RepresentCharacterUniqueId = targetAccount.RepresentCharacterServerId,
-                    RepresentCharacterCostumeId = targetAccount.RepresentCharacterServerId,
+                    RepresentCharacterUniqueId = character?.UniqueId ?? 0,
                     LastConnectTime = account.GameSettings.ServerDateTime(),
                     ComfortValue = 10000,
                     FriendCount = 0,
@@ -118,7 +118,7 @@ public class FriendHandler : ProtocolHandlerBase
         card.FriendCode = AccountHandler.BuildFriendCode(account.ServerId);
         card.LastConnectTime = account.LastConnectTime;
         if (card.RepresentCharacterUniqueId == 0)
-            card.RepresentCharacterUniqueId = account.RepresentCharacterServerId;
+            card.RepresentCharacterUniqueId = db.GetAccountCharacters(account.ServerId).FirstOrDefault(x => x.ServerId == account.RepresentCharacterServerId)?.UniqueId ?? 0;
 
         response.FriendIdCardDB = card;
 
@@ -171,6 +171,7 @@ public class FriendHandler : ProtocolHandlerBase
         }
 
         var attachment = db.GetAccountAttachments(match.ServerId).FirstOrDefault();
+        var character = db.GetAccountCharacters(match.ServerId).FirstOrDefault(x => x.ServerId == match.RepresentCharacterServerId);
 
         response.SearchResult =
         [
@@ -179,8 +180,7 @@ public class FriendHandler : ProtocolHandlerBase
                 AccountId = match.ServerId,
                 Nickname = match.Nickname ?? "Sensei",
                 Level = match.Level,
-                RepresentCharacterUniqueId = match.RepresentCharacterServerId,
-                RepresentCharacterCostumeId = match.RepresentCharacterServerId,
+                RepresentCharacterUniqueId = character?.UniqueId ?? 0,
                 LastConnectTime = account.GameSettings.ServerDateTime(),
                 ComfortValue = 10000,
                 FriendCount = 0,
@@ -201,6 +201,7 @@ public class FriendHandler : ProtocolHandlerBase
 
         var target = db.GetAccount(request.FriendAccountId);
         var attachment = db.GetAccountAttachments(target.ServerId).FirstOrDefault();
+        var character = db.GetAccountCharacters(target.ServerId).FirstOrDefault(x => x.ServerId == target.RepresentCharacterServerId);
 
         response.Nickname = target.Nickname;
         response.Level = target.Level;
@@ -208,8 +209,7 @@ public class FriendHandler : ProtocolHandlerBase
         response.Comment = target.Comment;
         response.FriendCount = 0;
         response.FriendCode = AccountHandler.BuildFriendCode(target.ServerId);
-        response.RepresentCharacterUniqueId = target.RepresentCharacterServerId;
-        response.RepresentCharacterCostumeId = target.RepresentCharacterServerId;
+        response.RepresentCharacterUniqueId = character?.UniqueId ?? 0;
         response.CharacterCount = db.GetAccountCharacters(target.ServerId).Count();
         response.AttachmentDB = attachment != null ? _mapper.Map<AccountAttachmentDB>(attachment) : null;
         response.AssistCharacterDBs = [];
@@ -222,7 +222,7 @@ public class FriendHandler : ProtocolHandlerBase
             ClanName = "Schale Network",
             Comment = target.Comment,
             FriendCode = response.FriendCode,
-            RepresentCharacterUniqueId = target.RepresentCharacterServerId,
+            RepresentCharacterUniqueId = character?.UniqueId ?? 0,
             CharacterCount = response.CharacterCount,
             AssistCharacterDBs = []
         };

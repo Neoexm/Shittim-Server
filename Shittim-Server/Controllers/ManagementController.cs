@@ -664,16 +664,6 @@ public class ManagementController : ControllerBase
     [HttpGet("events/seasons")]
     public async Task<IActionResult> EventSeasons([FromQuery] long uid = 0)
     {
-        var total = _excel.GetTable<RaidSeasonManageExcelT>().Select(s => new
-        {
-            type = "total",
-            seasonId = s.SeasonId,
-            start = s.SeasonStartData,
-            end = s.SeasonEndData,
-            settlement = s.SettlementEndDate,
-            boss = string.Join(", ", s.OpenRaidBossGroup ?? new List<string>()),
-        });
-
         var grand = _excel.GetTable<EliminateRaidSeasonManageExcelT>().Select(s => new
         {
             type = "grand",
@@ -710,13 +700,11 @@ public class ManagementController : ControllerBase
 
         return Ok(new
         {
-            total = total.OrderBy(x => x.seasonId),
             grand = grand.OrderBy(x => x.seasonId),
             drill = drill.OrderBy(x => x.seasonId),
             final = final.OrderBy(x => x.seasonId),
             current = account == null ? null : new
             {
-                total = account.ContentInfo.RaidDataInfo.SeasonId,
                 grand = account.ContentInfo.EliminateRaidDataInfo.SeasonId,
                 drill = account.ContentInfo.TimeAttackDungeonDataInfo.SeasonId,
                 final = account.ContentInfo.MultiFloorRaidDataInfo.SeasonId,
@@ -733,7 +721,7 @@ public class ManagementController : ControllerBase
             gateError = ServerNoticeService.GateError != null ? (int)ServerNoticeService.GateError : 0,
             gateMessage = ServerNoticeService.GateMessage,
             availableFlags = Enum.GetValues<ServerNotificationFlag>()
-                .Where(f => f != ServerNotificationFlag.None)
+                .Where(f => f != ServerNotificationFlag.None && f != ServerNotificationFlag.CanReceiveRaidReward)
                 .Select(f => new { name = f.ToString(), value = (int)f }),
         });
     }
@@ -778,11 +766,13 @@ public class ManagementController : ControllerBase
 
         var events = _excel.GetTable<EventContentSeasonExcelT>()
             .GroupBy(s => s.EventContentId)
+            .Where(EventScheduleService.CanSchedule)
             .Select(g =>
             {
-                // The Stage row is the one that carries EventDisplay and the banner art; events that never had a stage (world raid entrances, mini events) fall back to whatever row came first.
-                var head = g.FirstOrDefault(s => s.EventContentType == EventContentType.Stage) ?? g.First();
-                var types = g.Select(s => s.EventContentType.ToString()).Distinct().ToList();
+                var seasons = g.Where(s => s.EventContentType is not (EventContentType.Raid or EventContentType.WorldRaid)).ToList();
+                // The Stage row is the one that carries EventDisplay and the banner art; events that never had a stage (mini events) fall back to whatever row came first.
+                var head = seasons.FirstOrDefault(s => s.EventContentType == EventContentType.Stage) ?? seasons[0];
+                var types = seasons.Select(s => s.EventContentType.ToString()).Distinct().ToList();
 
                 using var hasher = XXHash32.Create();
                 hasher.ComputeHash(Encoding.UTF8.GetBytes(head.Name ?? ""));
@@ -817,8 +807,8 @@ public class ManagementController : ControllerBase
                     original = head.OriginalEventContentId,
                     isReturn = g.Any(s => s.IsReturn),
                     // the lobby icon rail draws one entry per season row that is both displayable and not a permanent unlock; the other events are reachable only from a menu
-                    rail = g.Any(s => s.EventDisplay && s.EventContentReleaseType == EventContentReleaseType.None),
-                    iconOrder = g.Max(s => s.IconOrder),
+                    rail = seasons.Any(s => s.EventDisplay && s.EventContentReleaseType == EventContentReleaseType.None),
+                    iconOrder = seasons.Max(s => s.IconOrder),
                     students,
                     currency,
                     stages = stageCounts.GetValueOrDefault(source),

@@ -34,15 +34,6 @@ public class ArenaService
     {
         List<ArenaUserDB> result = [];
 
-        var accountDefense = CreateArenaUser(
-            account.ServerId,
-            account.RepresentCharacterServerId,
-            "Your Defense",
-            2,
-            account.Level,
-            CreateArenaTeamSetting(context, account, mapper, true));
-        result.Add(accountDefense);
-
         var otherAccounts = context.Accounts
             .Where(x => x.ServerId != account.ServerId)
             .ToList();
@@ -54,7 +45,7 @@ public class ArenaService
                 randomAccount.ServerId,
                 randomAccount.RepresentCharacterServerId,
                 randomAccount.Nickname ?? "Sensei",
-                3,
+                2,
                 randomAccount.Level,
                 CreateArenaTeamSetting(context, randomAccount, mapper, true));
             result.Add(randomDefense);

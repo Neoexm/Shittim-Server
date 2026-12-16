@@ -10,7 +10,7 @@ namespace Shittim.Commands
     {
         public SetSeason(IClientConnection connection, string[] args, bool validate = true) : base(connection, args, validate) { }
 
-        [Argument(0, @"^total$|^grand$|^drill$|^final$|^help$|^show$", "Type of content (total, grand, drill, final, help, show)", ArgumentFlags.IgnoreCase | ArgumentFlags.Optional)]
+        [Argument(0, @"^grand$|^drill$|^final$|^help$|^show$", "Type of content (grand, drill, final, help, show)", ArgumentFlags.IgnoreCase | ArgumentFlags.Optional)]
         public string Type { get; set; } = string.Empty;
 
         [Argument(1, @"^(?:[0-9])+$", "Season ID (1, 2, 3...)", ArgumentFlags.IgnoreCase | ArgumentFlags.Optional)]
@@ -47,14 +47,6 @@ namespace Shittim.Commands
 
         private async Task ShowSeasonList()
         {
-            var totalSeasons = connection.ExcelTableService.GetTable<RaidSeasonManageExcelT>()
-                .OrderBy(x => x.SeasonId);
-            await connection.SendChatMessage("Available Total Assault Seasons:");
-            foreach (var season in totalSeasons)
-            {
-                await connection.SendChatMessage($"Season {season.SeasonId} - Boss: {string.Join(", ", season.OpenRaidBossGroup)}");
-            }
-
             var grandSeasons = connection.ExcelTableService.GetTable<EliminateRaidSeasonManageExcelT>()
                 .OrderBy(x => x.SeasonId);
             await connection.SendChatMessage("Available Grand Assault Seasons:");
@@ -94,7 +86,7 @@ namespace Shittim.Commands
         {
             await connection.SendChatMessage("!setseason - Command to set season for raids and challenges");
             await connection.SendChatMessage("Usage: !setseason [type] [seasonId]");
-            await connection.SendChatMessage("Type: total | grand | drill | final");
+            await connection.SendChatMessage("Type: grand | drill | final");
             await connection.SendChatMessage("SeasonID: 1, 2, 3, ...");
             await connection.SendChatMessage("!setseason show - List all available season id");
         }

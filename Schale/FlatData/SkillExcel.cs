@@ -86,6 +86,13 @@ public struct SkillExcel : IFlatbufferObject
   public ArraySegment<byte>? GetSkillCardLabelPathBytes() { return __p.__vector_as_arraysegment(62); }
 #endif
   public byte[] GetSkillCardLabelPathArray() { return __p.__vector_as_array<byte>(62); }
+  public string SkillRemainCountOverride { get { int o = __p.__offset(64); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+#if ENABLE_SPAN_T
+  public Span<byte> GetSkillRemainCountOverrideBytes() { return __p.__vector_as_span<byte>(64, 1); }
+#else
+  public ArraySegment<byte>? GetSkillRemainCountOverrideBytes() { return __p.__vector_as_arraysegment(64); }
+#endif
+  public byte[] GetSkillRemainCountOverrideArray() { return __p.__vector_as_array<byte>(64); }
 
   public static Offset<Schale.FlatData.SkillExcel> CreateSkillExcel(FlatBufferBuilder builder,
       long Id = 0,
@@ -117,12 +124,14 @@ public struct SkillExcel : IFlatbufferObject
       long AdditionalToolTipId = 0,
       long SelectExSkillToolTipId = 0,
       StringOffset TextureSkillCardForFormConversionOffset = default(StringOffset),
-      StringOffset SkillCardLabelPathOffset = default(StringOffset)) {
-    builder.StartTable(30);
+      StringOffset SkillCardLabelPathOffset = default(StringOffset),
+      StringOffset SkillRemainCountOverrideOffset = default(StringOffset)) {
+    builder.StartTable(31);
     SkillExcel.AddSelectExSkillToolTipId(builder, SelectExSkillToolTipId);
     SkillExcel.AddAdditionalToolTipId(builder, AdditionalToolTipId);
     SkillExcel.AddRequireLevelUpMaterial(builder, RequireLevelUpMaterial);
     SkillExcel.AddId(builder, Id);
+    SkillExcel.AddSkillRemainCountOverride(builder, SkillRemainCountOverrideOffset);
     SkillExcel.AddSkillCardLabelPath(builder, SkillCardLabelPathOffset);
     SkillExcel.AddTextureSkillCardForFormConversion(builder, TextureSkillCardForFormConversionOffset);
     SkillExcel.AddPublicSpeechDuration(builder, PublicSpeechDuration);
@@ -152,7 +161,7 @@ public struct SkillExcel : IFlatbufferObject
     return SkillExcel.EndSkillExcel(builder);
   }
 
-  public static void StartSkillExcel(FlatBufferBuilder builder) { builder.StartTable(30); }
+  public static void StartSkillExcel(FlatBufferBuilder builder) { builder.StartTable(31); }
   public static void AddId(FlatBufferBuilder builder, long id) { builder.AddLong(0, id, 0); }
   public static void AddLocalizeSkillId(FlatBufferBuilder builder, uint localizeSkillId) { builder.AddUint(1, localizeSkillId, 0); }
   public static void AddGroupId(FlatBufferBuilder builder, StringOffset groupIdOffset) { builder.AddOffset(2, groupIdOffset.Value, 0); }
@@ -183,6 +192,7 @@ public struct SkillExcel : IFlatbufferObject
   public static void AddSelectExSkillToolTipId(FlatBufferBuilder builder, long selectExSkillToolTipId) { builder.AddLong(27, selectExSkillToolTipId, 0); }
   public static void AddTextureSkillCardForFormConversion(FlatBufferBuilder builder, StringOffset textureSkillCardForFormConversionOffset) { builder.AddOffset(28, textureSkillCardForFormConversionOffset.Value, 0); }
   public static void AddSkillCardLabelPath(FlatBufferBuilder builder, StringOffset skillCardLabelPathOffset) { builder.AddOffset(29, skillCardLabelPathOffset.Value, 0); }
+  public static void AddSkillRemainCountOverride(FlatBufferBuilder builder, StringOffset skillRemainCountOverrideOffset) { builder.AddOffset(30, skillRemainCountOverrideOffset.Value, 0); }
   public static Offset<Schale.FlatData.SkillExcel> EndSkillExcel(FlatBufferBuilder builder) {
     int o = builder.EndTable();
     return new Offset<Schale.FlatData.SkillExcel>(o);
@@ -224,6 +234,7 @@ public struct SkillExcel : IFlatbufferObject
     _o.SelectExSkillToolTipId = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.SelectExSkillToolTipId, key) : this.SelectExSkillToolTipId;
     _o.TextureSkillCardForFormConversion = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.TextureSkillCardForFormConversion, key) : this.TextureSkillCardForFormConversion;
     _o.SkillCardLabelPath = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.SkillCardLabelPath, key) : this.SkillCardLabelPath;
+    _o.SkillRemainCountOverride = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.SkillRemainCountOverride, key) : this.SkillRemainCountOverride;
   }
   public static Offset<Schale.FlatData.SkillExcel> Pack(FlatBufferBuilder builder, SkillExcelT _o) {
     if (_o == null) return default(Offset<Schale.FlatData.SkillExcel>);
@@ -233,6 +244,7 @@ public struct SkillExcel : IFlatbufferObject
     var _IconName = _o.IconName == null ? default(StringOffset) : builder.CreateString(_o.IconName);
     var _TextureSkillCardForFormConversion = _o.TextureSkillCardForFormConversion == null ? default(StringOffset) : builder.CreateString(_o.TextureSkillCardForFormConversion);
     var _SkillCardLabelPath = _o.SkillCardLabelPath == null ? default(StringOffset) : builder.CreateString(_o.SkillCardLabelPath);
+    var _SkillRemainCountOverride = _o.SkillRemainCountOverride == null ? default(StringOffset) : builder.CreateString(_o.SkillRemainCountOverride);
     return CreateSkillExcel(
       builder,
       _o.Id,
@@ -264,7 +276,8 @@ public struct SkillExcel : IFlatbufferObject
       _o.AdditionalToolTipId,
       _o.SelectExSkillToolTipId,
       _TextureSkillCardForFormConversion,
-      _SkillCardLabelPath);
+      _SkillCardLabelPath,
+      _SkillRemainCountOverride);
   }
 }
 
@@ -300,6 +313,7 @@ public class SkillExcelT
   public long SelectExSkillToolTipId { get; set; }
   public string TextureSkillCardForFormConversion { get; set; }
   public string SkillCardLabelPath { get; set; }
+  public string SkillRemainCountOverride { get; set; }
 
   public SkillExcelT() {
     this.Id = 0;
@@ -332,6 +346,7 @@ public class SkillExcelT
     this.SelectExSkillToolTipId = 0;
     this.TextureSkillCardForFormConversion = null;
     this.SkillCardLabelPath = null;
+    this.SkillRemainCountOverride = null;
   }
 }
 
@@ -371,6 +386,7 @@ static public class SkillExcelVerify
       && verifier.VerifyField(tablePos, 58 /*SelectExSkillToolTipId*/, 8 /*long*/, 8, false)
       && verifier.VerifyString(tablePos, 60 /*TextureSkillCardForFormConversion*/, false)
       && verifier.VerifyString(tablePos, 62 /*SkillCardLabelPath*/, false)
+      && verifier.VerifyString(tablePos, 64 /*SkillRemainCountOverride*/, false)
       && verifier.VerifyTableEnd(tablePos);
   }
 }

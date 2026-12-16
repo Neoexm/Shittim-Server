@@ -32,141 +32,165 @@ public struct EventContentSeasonExcel : IFlatbufferObject
   public byte[] GetNameArray() { return __p.__vector_as_array<byte>(10); }
   public Schale.FlatData.EventContentType EventContentType { get { int o = __p.__offset(12); return o != 0 ? (Schale.FlatData.EventContentType)__p.bb.GetInt(o + __p.bb_pos) : Schale.FlatData.EventContentType.Stage; } }
   public Schale.FlatData.OpenConditionContent OpenConditionContent { get { int o = __p.__offset(14); return o != 0 ? (Schale.FlatData.OpenConditionContent)__p.bb.GetInt(o + __p.bb_pos) : Schale.FlatData.OpenConditionContent.Shop; } }
-  public bool EventDisplay { get { int o = __p.__offset(16); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
-  public int IconOrder { get { int o = __p.__offset(18); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public Schale.FlatData.SubEventType SubEventType { get { int o = __p.__offset(20); return o != 0 ? (Schale.FlatData.SubEventType)__p.bb.GetInt(o + __p.bb_pos) : Schale.FlatData.SubEventType.None; } }
-  public bool SubEvent { get { int o = __p.__offset(22); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
-  public long EventItemId { get { int o = __p.__offset(24); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long MainEventId { get { int o = __p.__offset(26); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long EventChangeOpenCondition { get { int o = __p.__offset(28); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public string BeforehandExposedTime { get { int o = __p.__offset(30); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public long EventCampaignStageId(int j) { int o = __p.__offset(16); return o != 0 ? __p.bb.GetLong(__p.__vector(o) + j * 8) : (long)0; }
+  public int EventCampaignStageIdLength { get { int o = __p.__offset(16); return o != 0 ? __p.__vector_len(o) : 0; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetBeforehandExposedTimeBytes() { return __p.__vector_as_span<byte>(30, 1); }
+  public Span<long> GetEventCampaignStageIdBytes() { return __p.__vector_as_span<long>(16, 8); }
 #else
-  public ArraySegment<byte>? GetBeforehandExposedTimeBytes() { return __p.__vector_as_arraysegment(30); }
+  public ArraySegment<byte>? GetEventCampaignStageIdBytes() { return __p.__vector_as_arraysegment(16); }
 #endif
-  public byte[] GetBeforehandExposedTimeArray() { return __p.__vector_as_array<byte>(30); }
-  public string EventContentOpenTime { get { int o = __p.__offset(32); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public long[] GetEventCampaignStageIdArray() { return __p.__vector_as_array<long>(16); }
+  public long ScenarioModeId(int j) { int o = __p.__offset(18); return o != 0 ? __p.bb.GetLong(__p.__vector(o) + j * 8) : (long)0; }
+  public int ScenarioModeIdLength { get { int o = __p.__offset(18); return o != 0 ? __p.__vector_len(o) : 0; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetEventContentOpenTimeBytes() { return __p.__vector_as_span<byte>(32, 1); }
+  public Span<long> GetScenarioModeIdBytes() { return __p.__vector_as_span<long>(18, 8); }
 #else
-  public ArraySegment<byte>? GetEventContentOpenTimeBytes() { return __p.__vector_as_arraysegment(32); }
+  public ArraySegment<byte>? GetScenarioModeIdBytes() { return __p.__vector_as_arraysegment(18); }
 #endif
-  public byte[] GetEventContentOpenTimeArray() { return __p.__vector_as_array<byte>(32); }
-  public string EventContentCloseNoteTime { get { int o = __p.__offset(34); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public long[] GetScenarioModeIdArray() { return __p.__vector_as_array<long>(18); }
+  public long ScenarioGroupId(int j) { int o = __p.__offset(20); return o != 0 ? __p.bb.GetLong(__p.__vector(o) + j * 8) : (long)0; }
+  public int ScenarioGroupIdLength { get { int o = __p.__offset(20); return o != 0 ? __p.__vector_len(o) : 0; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetEventContentCloseNoteTimeBytes() { return __p.__vector_as_span<byte>(34, 1); }
+  public Span<long> GetScenarioGroupIdBytes() { return __p.__vector_as_span<long>(20, 8); }
 #else
-  public ArraySegment<byte>? GetEventContentCloseNoteTimeBytes() { return __p.__vector_as_arraysegment(34); }
+  public ArraySegment<byte>? GetScenarioGroupIdBytes() { return __p.__vector_as_arraysegment(20); }
 #endif
-  public byte[] GetEventContentCloseNoteTimeArray() { return __p.__vector_as_array<byte>(34); }
-  public string EventContentCloseTime { get { int o = __p.__offset(36); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public long[] GetScenarioGroupIdArray() { return __p.__vector_as_array<long>(20); }
+  public bool EventDisplay { get { int o = __p.__offset(22); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
+  public int IconOrder { get { int o = __p.__offset(24); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public Schale.FlatData.SubEventType SubEventType { get { int o = __p.__offset(26); return o != 0 ? (Schale.FlatData.SubEventType)__p.bb.GetInt(o + __p.bb_pos) : Schale.FlatData.SubEventType.None; } }
+  public bool SubEvent { get { int o = __p.__offset(28); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
+  public long EventItemId { get { int o = __p.__offset(30); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long MainEventId { get { int o = __p.__offset(32); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long EventChangeOpenCondition { get { int o = __p.__offset(34); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public string BeforehandExposedTime { get { int o = __p.__offset(36); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetEventContentCloseTimeBytes() { return __p.__vector_as_span<byte>(36, 1); }
+  public Span<byte> GetBeforehandExposedTimeBytes() { return __p.__vector_as_span<byte>(36, 1); }
 #else
-  public ArraySegment<byte>? GetEventContentCloseTimeBytes() { return __p.__vector_as_arraysegment(36); }
+  public ArraySegment<byte>? GetBeforehandExposedTimeBytes() { return __p.__vector_as_arraysegment(36); }
 #endif
-  public byte[] GetEventContentCloseTimeArray() { return __p.__vector_as_array<byte>(36); }
-  public string ExtensionTime { get { int o = __p.__offset(38); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public byte[] GetBeforehandExposedTimeArray() { return __p.__vector_as_array<byte>(36); }
+  public string EventContentOpenTime { get { int o = __p.__offset(38); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetExtensionTimeBytes() { return __p.__vector_as_span<byte>(38, 1); }
+  public Span<byte> GetEventContentOpenTimeBytes() { return __p.__vector_as_span<byte>(38, 1); }
 #else
-  public ArraySegment<byte>? GetExtensionTimeBytes() { return __p.__vector_as_arraysegment(38); }
+  public ArraySegment<byte>? GetEventContentOpenTimeBytes() { return __p.__vector_as_arraysegment(38); }
 #endif
-  public byte[] GetExtensionTimeArray() { return __p.__vector_as_array<byte>(38); }
-  public string MainIconParcelPath { get { int o = __p.__offset(40); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public byte[] GetEventContentOpenTimeArray() { return __p.__vector_as_array<byte>(38); }
+  public string EventContentCloseNoteTime { get { int o = __p.__offset(40); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetMainIconParcelPathBytes() { return __p.__vector_as_span<byte>(40, 1); }
+  public Span<byte> GetEventContentCloseNoteTimeBytes() { return __p.__vector_as_span<byte>(40, 1); }
 #else
-  public ArraySegment<byte>? GetMainIconParcelPathBytes() { return __p.__vector_as_arraysegment(40); }
+  public ArraySegment<byte>? GetEventContentCloseNoteTimeBytes() { return __p.__vector_as_arraysegment(40); }
 #endif
-  public byte[] GetMainIconParcelPathArray() { return __p.__vector_as_array<byte>(40); }
-  public string SubIconParcelPath { get { int o = __p.__offset(42); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public byte[] GetEventContentCloseNoteTimeArray() { return __p.__vector_as_array<byte>(40); }
+  public string EventContentCloseTime { get { int o = __p.__offset(42); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetSubIconParcelPathBytes() { return __p.__vector_as_span<byte>(42, 1); }
+  public Span<byte> GetEventContentCloseTimeBytes() { return __p.__vector_as_span<byte>(42, 1); }
 #else
-  public ArraySegment<byte>? GetSubIconParcelPathBytes() { return __p.__vector_as_arraysegment(42); }
+  public ArraySegment<byte>? GetEventContentCloseTimeBytes() { return __p.__vector_as_arraysegment(42); }
 #endif
-  public byte[] GetSubIconParcelPathArray() { return __p.__vector_as_array<byte>(42); }
-  public string BeforehandBgImagePath { get { int o = __p.__offset(44); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public byte[] GetEventContentCloseTimeArray() { return __p.__vector_as_array<byte>(42); }
+  public string ExtensionTime { get { int o = __p.__offset(44); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetBeforehandBgImagePathBytes() { return __p.__vector_as_span<byte>(44, 1); }
+  public Span<byte> GetExtensionTimeBytes() { return __p.__vector_as_span<byte>(44, 1); }
 #else
-  public ArraySegment<byte>? GetBeforehandBgImagePathBytes() { return __p.__vector_as_arraysegment(44); }
+  public ArraySegment<byte>? GetExtensionTimeBytes() { return __p.__vector_as_arraysegment(44); }
 #endif
-  public byte[] GetBeforehandBgImagePathArray() { return __p.__vector_as_array<byte>(44); }
-  public long MinigamePrologScenarioGroupId { get { int o = __p.__offset(46); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long BeforehandScenarioGroupId(int j) { int o = __p.__offset(48); return o != 0 ? __p.bb.GetLong(__p.__vector(o) + j * 8) : (long)0; }
-  public int BeforehandScenarioGroupIdLength { get { int o = __p.__offset(48); return o != 0 ? __p.__vector_len(o) : 0; } }
+  public byte[] GetExtensionTimeArray() { return __p.__vector_as_array<byte>(44); }
+  public string MainIconParcelPath { get { int o = __p.__offset(46); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
 #if ENABLE_SPAN_T
-  public Span<long> GetBeforehandScenarioGroupIdBytes() { return __p.__vector_as_span<long>(48, 8); }
+  public Span<byte> GetMainIconParcelPathBytes() { return __p.__vector_as_span<byte>(46, 1); }
 #else
-  public ArraySegment<byte>? GetBeforehandScenarioGroupIdBytes() { return __p.__vector_as_arraysegment(48); }
+  public ArraySegment<byte>? GetMainIconParcelPathBytes() { return __p.__vector_as_arraysegment(46); }
 #endif
-  public long[] GetBeforehandScenarioGroupIdArray() { return __p.__vector_as_array<long>(48); }
-  public string MainBannerImagePath { get { int o = __p.__offset(50); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public byte[] GetMainIconParcelPathArray() { return __p.__vector_as_array<byte>(46); }
+  public string SubIconParcelPath { get { int o = __p.__offset(48); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetMainBannerImagePathBytes() { return __p.__vector_as_span<byte>(50, 1); }
+  public Span<byte> GetSubIconParcelPathBytes() { return __p.__vector_as_span<byte>(48, 1); }
 #else
-  public ArraySegment<byte>? GetMainBannerImagePathBytes() { return __p.__vector_as_arraysegment(50); }
+  public ArraySegment<byte>? GetSubIconParcelPathBytes() { return __p.__vector_as_arraysegment(48); }
 #endif
-  public byte[] GetMainBannerImagePathArray() { return __p.__vector_as_array<byte>(50); }
-  public string MainBgImagePath { get { int o = __p.__offset(52); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public byte[] GetSubIconParcelPathArray() { return __p.__vector_as_array<byte>(48); }
+  public string BeforehandBgImagePath { get { int o = __p.__offset(50); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetMainBgImagePathBytes() { return __p.__vector_as_span<byte>(52, 1); }
+  public Span<byte> GetBeforehandBgImagePathBytes() { return __p.__vector_as_span<byte>(50, 1); }
 #else
-  public ArraySegment<byte>? GetMainBgImagePathBytes() { return __p.__vector_as_arraysegment(52); }
+  public ArraySegment<byte>? GetBeforehandBgImagePathBytes() { return __p.__vector_as_arraysegment(50); }
 #endif
-  public byte[] GetMainBgImagePathArray() { return __p.__vector_as_array<byte>(52); }
-  public long ShiftTriggerStageId { get { int o = __p.__offset(54); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public string ShiftMainBgImagePath { get { int o = __p.__offset(56); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public byte[] GetBeforehandBgImagePathArray() { return __p.__vector_as_array<byte>(50); }
+  public long MinigamePrologScenarioGroupId { get { int o = __p.__offset(52); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long BeforehandScenarioGroupId(int j) { int o = __p.__offset(54); return o != 0 ? __p.bb.GetLong(__p.__vector(o) + j * 8) : (long)0; }
+  public int BeforehandScenarioGroupIdLength { get { int o = __p.__offset(54); return o != 0 ? __p.__vector_len(o) : 0; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetShiftMainBgImagePathBytes() { return __p.__vector_as_span<byte>(56, 1); }
+  public Span<long> GetBeforehandScenarioGroupIdBytes() { return __p.__vector_as_span<long>(54, 8); }
 #else
-  public ArraySegment<byte>? GetShiftMainBgImagePathBytes() { return __p.__vector_as_arraysegment(56); }
+  public ArraySegment<byte>? GetBeforehandScenarioGroupIdBytes() { return __p.__vector_as_arraysegment(54); }
 #endif
-  public byte[] GetShiftMainBgImagePathArray() { return __p.__vector_as_array<byte>(56); }
-  public string MinigameLobbyPrefabName { get { int o = __p.__offset(58); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public long[] GetBeforehandScenarioGroupIdArray() { return __p.__vector_as_array<long>(54); }
+  public string MainBannerImagePath { get { int o = __p.__offset(56); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetMinigameLobbyPrefabNameBytes() { return __p.__vector_as_span<byte>(58, 1); }
+  public Span<byte> GetMainBannerImagePathBytes() { return __p.__vector_as_span<byte>(56, 1); }
 #else
-  public ArraySegment<byte>? GetMinigameLobbyPrefabNameBytes() { return __p.__vector_as_arraysegment(58); }
+  public ArraySegment<byte>? GetMainBannerImagePathBytes() { return __p.__vector_as_arraysegment(56); }
 #endif
-  public byte[] GetMinigameLobbyPrefabNameArray() { return __p.__vector_as_array<byte>(58); }
-  public string MinigameVictoryPrefabName { get { int o = __p.__offset(60); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public byte[] GetMainBannerImagePathArray() { return __p.__vector_as_array<byte>(56); }
+  public string MainBgImagePath { get { int o = __p.__offset(58); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetMinigameVictoryPrefabNameBytes() { return __p.__vector_as_span<byte>(60, 1); }
+  public Span<byte> GetMainBgImagePathBytes() { return __p.__vector_as_span<byte>(58, 1); }
 #else
-  public ArraySegment<byte>? GetMinigameVictoryPrefabNameBytes() { return __p.__vector_as_arraysegment(60); }
+  public ArraySegment<byte>? GetMainBgImagePathBytes() { return __p.__vector_as_arraysegment(58); }
 #endif
-  public byte[] GetMinigameVictoryPrefabNameArray() { return __p.__vector_as_array<byte>(60); }
-  public string MinigameMissionBgPrefabName { get { int o = __p.__offset(62); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public byte[] GetMainBgImagePathArray() { return __p.__vector_as_array<byte>(58); }
+  public long ShiftTriggerStageId { get { int o = __p.__offset(60); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public string ShiftMainBgImagePath { get { int o = __p.__offset(62); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetMinigameMissionBgPrefabNameBytes() { return __p.__vector_as_span<byte>(62, 1); }
+  public Span<byte> GetShiftMainBgImagePathBytes() { return __p.__vector_as_span<byte>(62, 1); }
 #else
-  public ArraySegment<byte>? GetMinigameMissionBgPrefabNameBytes() { return __p.__vector_as_arraysegment(62); }
+  public ArraySegment<byte>? GetShiftMainBgImagePathBytes() { return __p.__vector_as_arraysegment(62); }
 #endif
-  public byte[] GetMinigameMissionBgPrefabNameArray() { return __p.__vector_as_array<byte>(62); }
-  public string MinigameMissionBgImagePath { get { int o = __p.__offset(64); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public byte[] GetShiftMainBgImagePathArray() { return __p.__vector_as_array<byte>(62); }
+  public string MinigameLobbyPrefabName { get { int o = __p.__offset(64); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetMinigameMissionBgImagePathBytes() { return __p.__vector_as_span<byte>(64, 1); }
+  public Span<byte> GetMinigameLobbyPrefabNameBytes() { return __p.__vector_as_span<byte>(64, 1); }
 #else
-  public ArraySegment<byte>? GetMinigameMissionBgImagePathBytes() { return __p.__vector_as_arraysegment(64); }
+  public ArraySegment<byte>? GetMinigameLobbyPrefabNameBytes() { return __p.__vector_as_arraysegment(64); }
 #endif
-  public byte[] GetMinigameMissionBgImagePathArray() { return __p.__vector_as_array<byte>(64); }
-  public string CardBgImagePath { get { int o = __p.__offset(66); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public byte[] GetMinigameLobbyPrefabNameArray() { return __p.__vector_as_array<byte>(64); }
+  public string MinigameVictoryPrefabName { get { int o = __p.__offset(66); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetCardBgImagePathBytes() { return __p.__vector_as_span<byte>(66, 1); }
+  public Span<byte> GetMinigameVictoryPrefabNameBytes() { return __p.__vector_as_span<byte>(66, 1); }
 #else
-  public ArraySegment<byte>? GetCardBgImagePathBytes() { return __p.__vector_as_arraysegment(66); }
+  public ArraySegment<byte>? GetMinigameVictoryPrefabNameBytes() { return __p.__vector_as_arraysegment(66); }
 #endif
-  public byte[] GetCardBgImagePathArray() { return __p.__vector_as_array<byte>(66); }
-  public bool EventAssist { get { int o = __p.__offset(68); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
-  public Schale.FlatData.EventContentReleaseType EventContentReleaseType { get { int o = __p.__offset(70); return o != 0 ? (Schale.FlatData.EventContentReleaseType)__p.bb.GetInt(o + __p.bb_pos) : Schale.FlatData.EventContentReleaseType.None; } }
-  public long EventContentStageRewardIdPermanent { get { int o = __p.__offset(72); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public Schale.FlatData.RewardTag RewardTagPermanent { get { int o = __p.__offset(74); return o != 0 ? (Schale.FlatData.RewardTag)__p.bb.GetInt(o + __p.bb_pos) : Schale.FlatData.RewardTag.Default; } }
-  public long MiniEventShortCutScenarioModeId { get { int o = __p.__offset(76); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long ScenarioContentCollectionGroupId { get { int o = __p.__offset(78); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public byte[] GetMinigameVictoryPrefabNameArray() { return __p.__vector_as_array<byte>(66); }
+  public string MinigameMissionBgPrefabName { get { int o = __p.__offset(68); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+#if ENABLE_SPAN_T
+  public Span<byte> GetMinigameMissionBgPrefabNameBytes() { return __p.__vector_as_span<byte>(68, 1); }
+#else
+  public ArraySegment<byte>? GetMinigameMissionBgPrefabNameBytes() { return __p.__vector_as_arraysegment(68); }
+#endif
+  public byte[] GetMinigameMissionBgPrefabNameArray() { return __p.__vector_as_array<byte>(68); }
+  public string MinigameMissionBgImagePath { get { int o = __p.__offset(70); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+#if ENABLE_SPAN_T
+  public Span<byte> GetMinigameMissionBgImagePathBytes() { return __p.__vector_as_span<byte>(70, 1); }
+#else
+  public ArraySegment<byte>? GetMinigameMissionBgImagePathBytes() { return __p.__vector_as_arraysegment(70); }
+#endif
+  public byte[] GetMinigameMissionBgImagePathArray() { return __p.__vector_as_array<byte>(70); }
+  public string CardBgImagePath { get { int o = __p.__offset(72); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+#if ENABLE_SPAN_T
+  public Span<byte> GetCardBgImagePathBytes() { return __p.__vector_as_span<byte>(72, 1); }
+#else
+  public ArraySegment<byte>? GetCardBgImagePathBytes() { return __p.__vector_as_arraysegment(72); }
+#endif
+  public byte[] GetCardBgImagePathArray() { return __p.__vector_as_array<byte>(72); }
+  public bool EventAssist { get { int o = __p.__offset(74); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
+  public Schale.FlatData.EventContentReleaseType EventContentReleaseType { get { int o = __p.__offset(76); return o != 0 ? (Schale.FlatData.EventContentReleaseType)__p.bb.GetInt(o + __p.bb_pos) : Schale.FlatData.EventContentReleaseType.None; } }
+  public long EventContentStageRewardIdPermanent { get { int o = __p.__offset(78); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public Schale.FlatData.RewardTag RewardTagPermanent { get { int o = __p.__offset(80); return o != 0 ? (Schale.FlatData.RewardTag)__p.bb.GetInt(o + __p.bb_pos) : Schale.FlatData.RewardTag.Default; } }
+  public long MiniEventShortCutScenarioModeId { get { int o = __p.__offset(82); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long ScenarioContentCollectionGroupId { get { int o = __p.__offset(84); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
 
   public static Offset<Schale.FlatData.EventContentSeasonExcel> CreateEventContentSeasonExcel(FlatBufferBuilder builder,
       long EventContentId = 0,
@@ -175,6 +199,9 @@ public struct EventContentSeasonExcel : IFlatbufferObject
       StringOffset NameOffset = default(StringOffset),
       Schale.FlatData.EventContentType EventContentType = Schale.FlatData.EventContentType.Stage,
       Schale.FlatData.OpenConditionContent OpenConditionContent = Schale.FlatData.OpenConditionContent.Shop,
+      VectorOffset EventCampaignStageIdOffset = default(VectorOffset),
+      VectorOffset ScenarioModeIdOffset = default(VectorOffset),
+      VectorOffset ScenarioGroupIdOffset = default(VectorOffset),
       bool EventDisplay = false,
       int IconOrder = 0,
       Schale.FlatData.SubEventType SubEventType = Schale.FlatData.SubEventType.None,
@@ -207,7 +234,7 @@ public struct EventContentSeasonExcel : IFlatbufferObject
       Schale.FlatData.RewardTag RewardTagPermanent = Schale.FlatData.RewardTag.Default,
       long MiniEventShortCutScenarioModeId = 0,
       long ScenarioContentCollectionGroupId = 0) {
-    builder.StartTable(38);
+    builder.StartTable(41);
     EventContentSeasonExcel.AddScenarioContentCollectionGroupId(builder, ScenarioContentCollectionGroupId);
     EventContentSeasonExcel.AddMiniEventShortCutScenarioModeId(builder, MiniEventShortCutScenarioModeId);
     EventContentSeasonExcel.AddEventContentStageRewardIdPermanent(builder, EventContentStageRewardIdPermanent);
@@ -239,6 +266,9 @@ public struct EventContentSeasonExcel : IFlatbufferObject
     EventContentSeasonExcel.AddBeforehandExposedTime(builder, BeforehandExposedTimeOffset);
     EventContentSeasonExcel.AddSubEventType(builder, SubEventType);
     EventContentSeasonExcel.AddIconOrder(builder, IconOrder);
+    EventContentSeasonExcel.AddScenarioGroupId(builder, ScenarioGroupIdOffset);
+    EventContentSeasonExcel.AddScenarioModeId(builder, ScenarioModeIdOffset);
+    EventContentSeasonExcel.AddEventCampaignStageId(builder, EventCampaignStageIdOffset);
     EventContentSeasonExcel.AddOpenConditionContent(builder, OpenConditionContent);
     EventContentSeasonExcel.AddEventContentType(builder, EventContentType);
     EventContentSeasonExcel.AddName(builder, NameOffset);
@@ -249,50 +279,68 @@ public struct EventContentSeasonExcel : IFlatbufferObject
     return EventContentSeasonExcel.EndEventContentSeasonExcel(builder);
   }
 
-  public static void StartEventContentSeasonExcel(FlatBufferBuilder builder) { builder.StartTable(38); }
+  public static void StartEventContentSeasonExcel(FlatBufferBuilder builder) { builder.StartTable(41); }
   public static void AddEventContentId(FlatBufferBuilder builder, long eventContentId) { builder.AddLong(0, eventContentId, 0); }
   public static void AddOriginalEventContentId(FlatBufferBuilder builder, long originalEventContentId) { builder.AddLong(1, originalEventContentId, 0); }
   public static void AddIsReturn(FlatBufferBuilder builder, bool isReturn) { builder.AddBool(2, isReturn, false); }
   public static void AddName(FlatBufferBuilder builder, StringOffset nameOffset) { builder.AddOffset(3, nameOffset.Value, 0); }
   public static void AddEventContentType(FlatBufferBuilder builder, Schale.FlatData.EventContentType eventContentType) { builder.AddInt(4, (int)eventContentType, 0); }
   public static void AddOpenConditionContent(FlatBufferBuilder builder, Schale.FlatData.OpenConditionContent openConditionContent) { builder.AddInt(5, (int)openConditionContent, 0); }
-  public static void AddEventDisplay(FlatBufferBuilder builder, bool eventDisplay) { builder.AddBool(6, eventDisplay, false); }
-  public static void AddIconOrder(FlatBufferBuilder builder, int iconOrder) { builder.AddInt(7, iconOrder, 0); }
-  public static void AddSubEventType(FlatBufferBuilder builder, Schale.FlatData.SubEventType subEventType) { builder.AddInt(8, (int)subEventType, 0); }
-  public static void AddSubEvent(FlatBufferBuilder builder, bool subEvent) { builder.AddBool(9, subEvent, false); }
-  public static void AddEventItemId(FlatBufferBuilder builder, long eventItemId) { builder.AddLong(10, eventItemId, 0); }
-  public static void AddMainEventId(FlatBufferBuilder builder, long mainEventId) { builder.AddLong(11, mainEventId, 0); }
-  public static void AddEventChangeOpenCondition(FlatBufferBuilder builder, long eventChangeOpenCondition) { builder.AddLong(12, eventChangeOpenCondition, 0); }
-  public static void AddBeforehandExposedTime(FlatBufferBuilder builder, StringOffset beforehandExposedTimeOffset) { builder.AddOffset(13, beforehandExposedTimeOffset.Value, 0); }
-  public static void AddEventContentOpenTime(FlatBufferBuilder builder, StringOffset eventContentOpenTimeOffset) { builder.AddOffset(14, eventContentOpenTimeOffset.Value, 0); }
-  public static void AddEventContentCloseNoteTime(FlatBufferBuilder builder, StringOffset eventContentCloseNoteTimeOffset) { builder.AddOffset(15, eventContentCloseNoteTimeOffset.Value, 0); }
-  public static void AddEventContentCloseTime(FlatBufferBuilder builder, StringOffset eventContentCloseTimeOffset) { builder.AddOffset(16, eventContentCloseTimeOffset.Value, 0); }
-  public static void AddExtensionTime(FlatBufferBuilder builder, StringOffset extensionTimeOffset) { builder.AddOffset(17, extensionTimeOffset.Value, 0); }
-  public static void AddMainIconParcelPath(FlatBufferBuilder builder, StringOffset mainIconParcelPathOffset) { builder.AddOffset(18, mainIconParcelPathOffset.Value, 0); }
-  public static void AddSubIconParcelPath(FlatBufferBuilder builder, StringOffset subIconParcelPathOffset) { builder.AddOffset(19, subIconParcelPathOffset.Value, 0); }
-  public static void AddBeforehandBgImagePath(FlatBufferBuilder builder, StringOffset beforehandBgImagePathOffset) { builder.AddOffset(20, beforehandBgImagePathOffset.Value, 0); }
-  public static void AddMinigamePrologScenarioGroupId(FlatBufferBuilder builder, long minigamePrologScenarioGroupId) { builder.AddLong(21, minigamePrologScenarioGroupId, 0); }
-  public static void AddBeforehandScenarioGroupId(FlatBufferBuilder builder, VectorOffset beforehandScenarioGroupIdOffset) { builder.AddOffset(22, beforehandScenarioGroupIdOffset.Value, 0); }
+  public static void AddEventCampaignStageId(FlatBufferBuilder builder, VectorOffset eventCampaignStageIdOffset) { builder.AddOffset(6, eventCampaignStageIdOffset.Value, 0); }
+  public static VectorOffset CreateEventCampaignStageIdVector(FlatBufferBuilder builder, long[] data) { builder.StartVector(8, data.Length, 8); for (int i = data.Length - 1; i >= 0; i--) builder.AddLong(data[i]); return builder.EndVector(); }
+  public static VectorOffset CreateEventCampaignStageIdVectorBlock(FlatBufferBuilder builder, long[] data) { builder.StartVector(8, data.Length, 8); builder.Add(data); return builder.EndVector(); }
+  public static VectorOffset CreateEventCampaignStageIdVectorBlock(FlatBufferBuilder builder, ArraySegment<long> data) { builder.StartVector(8, data.Count, 8); builder.Add(data); return builder.EndVector(); }
+  public static VectorOffset CreateEventCampaignStageIdVectorBlock(FlatBufferBuilder builder, IntPtr dataPtr, int sizeInBytes) { builder.StartVector(1, sizeInBytes, 1); builder.Add<long>(dataPtr, sizeInBytes); return builder.EndVector(); }
+  public static void StartEventCampaignStageIdVector(FlatBufferBuilder builder, int numElems) { builder.StartVector(8, numElems, 8); }
+  public static void AddScenarioModeId(FlatBufferBuilder builder, VectorOffset scenarioModeIdOffset) { builder.AddOffset(7, scenarioModeIdOffset.Value, 0); }
+  public static VectorOffset CreateScenarioModeIdVector(FlatBufferBuilder builder, long[] data) { builder.StartVector(8, data.Length, 8); for (int i = data.Length - 1; i >= 0; i--) builder.AddLong(data[i]); return builder.EndVector(); }
+  public static VectorOffset CreateScenarioModeIdVectorBlock(FlatBufferBuilder builder, long[] data) { builder.StartVector(8, data.Length, 8); builder.Add(data); return builder.EndVector(); }
+  public static VectorOffset CreateScenarioModeIdVectorBlock(FlatBufferBuilder builder, ArraySegment<long> data) { builder.StartVector(8, data.Count, 8); builder.Add(data); return builder.EndVector(); }
+  public static VectorOffset CreateScenarioModeIdVectorBlock(FlatBufferBuilder builder, IntPtr dataPtr, int sizeInBytes) { builder.StartVector(1, sizeInBytes, 1); builder.Add<long>(dataPtr, sizeInBytes); return builder.EndVector(); }
+  public static void StartScenarioModeIdVector(FlatBufferBuilder builder, int numElems) { builder.StartVector(8, numElems, 8); }
+  public static void AddScenarioGroupId(FlatBufferBuilder builder, VectorOffset scenarioGroupIdOffset) { builder.AddOffset(8, scenarioGroupIdOffset.Value, 0); }
+  public static VectorOffset CreateScenarioGroupIdVector(FlatBufferBuilder builder, long[] data) { builder.StartVector(8, data.Length, 8); for (int i = data.Length - 1; i >= 0; i--) builder.AddLong(data[i]); return builder.EndVector(); }
+  public static VectorOffset CreateScenarioGroupIdVectorBlock(FlatBufferBuilder builder, long[] data) { builder.StartVector(8, data.Length, 8); builder.Add(data); return builder.EndVector(); }
+  public static VectorOffset CreateScenarioGroupIdVectorBlock(FlatBufferBuilder builder, ArraySegment<long> data) { builder.StartVector(8, data.Count, 8); builder.Add(data); return builder.EndVector(); }
+  public static VectorOffset CreateScenarioGroupIdVectorBlock(FlatBufferBuilder builder, IntPtr dataPtr, int sizeInBytes) { builder.StartVector(1, sizeInBytes, 1); builder.Add<long>(dataPtr, sizeInBytes); return builder.EndVector(); }
+  public static void StartScenarioGroupIdVector(FlatBufferBuilder builder, int numElems) { builder.StartVector(8, numElems, 8); }
+  public static void AddEventDisplay(FlatBufferBuilder builder, bool eventDisplay) { builder.AddBool(9, eventDisplay, false); }
+  public static void AddIconOrder(FlatBufferBuilder builder, int iconOrder) { builder.AddInt(10, iconOrder, 0); }
+  public static void AddSubEventType(FlatBufferBuilder builder, Schale.FlatData.SubEventType subEventType) { builder.AddInt(11, (int)subEventType, 0); }
+  public static void AddSubEvent(FlatBufferBuilder builder, bool subEvent) { builder.AddBool(12, subEvent, false); }
+  public static void AddEventItemId(FlatBufferBuilder builder, long eventItemId) { builder.AddLong(13, eventItemId, 0); }
+  public static void AddMainEventId(FlatBufferBuilder builder, long mainEventId) { builder.AddLong(14, mainEventId, 0); }
+  public static void AddEventChangeOpenCondition(FlatBufferBuilder builder, long eventChangeOpenCondition) { builder.AddLong(15, eventChangeOpenCondition, 0); }
+  public static void AddBeforehandExposedTime(FlatBufferBuilder builder, StringOffset beforehandExposedTimeOffset) { builder.AddOffset(16, beforehandExposedTimeOffset.Value, 0); }
+  public static void AddEventContentOpenTime(FlatBufferBuilder builder, StringOffset eventContentOpenTimeOffset) { builder.AddOffset(17, eventContentOpenTimeOffset.Value, 0); }
+  public static void AddEventContentCloseNoteTime(FlatBufferBuilder builder, StringOffset eventContentCloseNoteTimeOffset) { builder.AddOffset(18, eventContentCloseNoteTimeOffset.Value, 0); }
+  public static void AddEventContentCloseTime(FlatBufferBuilder builder, StringOffset eventContentCloseTimeOffset) { builder.AddOffset(19, eventContentCloseTimeOffset.Value, 0); }
+  public static void AddExtensionTime(FlatBufferBuilder builder, StringOffset extensionTimeOffset) { builder.AddOffset(20, extensionTimeOffset.Value, 0); }
+  public static void AddMainIconParcelPath(FlatBufferBuilder builder, StringOffset mainIconParcelPathOffset) { builder.AddOffset(21, mainIconParcelPathOffset.Value, 0); }
+  public static void AddSubIconParcelPath(FlatBufferBuilder builder, StringOffset subIconParcelPathOffset) { builder.AddOffset(22, subIconParcelPathOffset.Value, 0); }
+  public static void AddBeforehandBgImagePath(FlatBufferBuilder builder, StringOffset beforehandBgImagePathOffset) { builder.AddOffset(23, beforehandBgImagePathOffset.Value, 0); }
+  public static void AddMinigamePrologScenarioGroupId(FlatBufferBuilder builder, long minigamePrologScenarioGroupId) { builder.AddLong(24, minigamePrologScenarioGroupId, 0); }
+  public static void AddBeforehandScenarioGroupId(FlatBufferBuilder builder, VectorOffset beforehandScenarioGroupIdOffset) { builder.AddOffset(25, beforehandScenarioGroupIdOffset.Value, 0); }
   public static VectorOffset CreateBeforehandScenarioGroupIdVector(FlatBufferBuilder builder, long[] data) { builder.StartVector(8, data.Length, 8); for (int i = data.Length - 1; i >= 0; i--) builder.AddLong(data[i]); return builder.EndVector(); }
   public static VectorOffset CreateBeforehandScenarioGroupIdVectorBlock(FlatBufferBuilder builder, long[] data) { builder.StartVector(8, data.Length, 8); builder.Add(data); return builder.EndVector(); }
   public static VectorOffset CreateBeforehandScenarioGroupIdVectorBlock(FlatBufferBuilder builder, ArraySegment<long> data) { builder.StartVector(8, data.Count, 8); builder.Add(data); return builder.EndVector(); }
   public static VectorOffset CreateBeforehandScenarioGroupIdVectorBlock(FlatBufferBuilder builder, IntPtr dataPtr, int sizeInBytes) { builder.StartVector(1, sizeInBytes, 1); builder.Add<long>(dataPtr, sizeInBytes); return builder.EndVector(); }
   public static void StartBeforehandScenarioGroupIdVector(FlatBufferBuilder builder, int numElems) { builder.StartVector(8, numElems, 8); }
-  public static void AddMainBannerImagePath(FlatBufferBuilder builder, StringOffset mainBannerImagePathOffset) { builder.AddOffset(23, mainBannerImagePathOffset.Value, 0); }
-  public static void AddMainBgImagePath(FlatBufferBuilder builder, StringOffset mainBgImagePathOffset) { builder.AddOffset(24, mainBgImagePathOffset.Value, 0); }
-  public static void AddShiftTriggerStageId(FlatBufferBuilder builder, long shiftTriggerStageId) { builder.AddLong(25, shiftTriggerStageId, 0); }
-  public static void AddShiftMainBgImagePath(FlatBufferBuilder builder, StringOffset shiftMainBgImagePathOffset) { builder.AddOffset(26, shiftMainBgImagePathOffset.Value, 0); }
-  public static void AddMinigameLobbyPrefabName(FlatBufferBuilder builder, StringOffset minigameLobbyPrefabNameOffset) { builder.AddOffset(27, minigameLobbyPrefabNameOffset.Value, 0); }
-  public static void AddMinigameVictoryPrefabName(FlatBufferBuilder builder, StringOffset minigameVictoryPrefabNameOffset) { builder.AddOffset(28, minigameVictoryPrefabNameOffset.Value, 0); }
-  public static void AddMinigameMissionBgPrefabName(FlatBufferBuilder builder, StringOffset minigameMissionBgPrefabNameOffset) { builder.AddOffset(29, minigameMissionBgPrefabNameOffset.Value, 0); }
-  public static void AddMinigameMissionBgImagePath(FlatBufferBuilder builder, StringOffset minigameMissionBgImagePathOffset) { builder.AddOffset(30, minigameMissionBgImagePathOffset.Value, 0); }
-  public static void AddCardBgImagePath(FlatBufferBuilder builder, StringOffset cardBgImagePathOffset) { builder.AddOffset(31, cardBgImagePathOffset.Value, 0); }
-  public static void AddEventAssist(FlatBufferBuilder builder, bool eventAssist) { builder.AddBool(32, eventAssist, false); }
-  public static void AddEventContentReleaseType(FlatBufferBuilder builder, Schale.FlatData.EventContentReleaseType eventContentReleaseType) { builder.AddInt(33, (int)eventContentReleaseType, 0); }
-  public static void AddEventContentStageRewardIdPermanent(FlatBufferBuilder builder, long eventContentStageRewardIdPermanent) { builder.AddLong(34, eventContentStageRewardIdPermanent, 0); }
-  public static void AddRewardTagPermanent(FlatBufferBuilder builder, Schale.FlatData.RewardTag rewardTagPermanent) { builder.AddInt(35, (int)rewardTagPermanent, 0); }
-  public static void AddMiniEventShortCutScenarioModeId(FlatBufferBuilder builder, long miniEventShortCutScenarioModeId) { builder.AddLong(36, miniEventShortCutScenarioModeId, 0); }
-  public static void AddScenarioContentCollectionGroupId(FlatBufferBuilder builder, long scenarioContentCollectionGroupId) { builder.AddLong(37, scenarioContentCollectionGroupId, 0); }
+  public static void AddMainBannerImagePath(FlatBufferBuilder builder, StringOffset mainBannerImagePathOffset) { builder.AddOffset(26, mainBannerImagePathOffset.Value, 0); }
+  public static void AddMainBgImagePath(FlatBufferBuilder builder, StringOffset mainBgImagePathOffset) { builder.AddOffset(27, mainBgImagePathOffset.Value, 0); }
+  public static void AddShiftTriggerStageId(FlatBufferBuilder builder, long shiftTriggerStageId) { builder.AddLong(28, shiftTriggerStageId, 0); }
+  public static void AddShiftMainBgImagePath(FlatBufferBuilder builder, StringOffset shiftMainBgImagePathOffset) { builder.AddOffset(29, shiftMainBgImagePathOffset.Value, 0); }
+  public static void AddMinigameLobbyPrefabName(FlatBufferBuilder builder, StringOffset minigameLobbyPrefabNameOffset) { builder.AddOffset(30, minigameLobbyPrefabNameOffset.Value, 0); }
+  public static void AddMinigameVictoryPrefabName(FlatBufferBuilder builder, StringOffset minigameVictoryPrefabNameOffset) { builder.AddOffset(31, minigameVictoryPrefabNameOffset.Value, 0); }
+  public static void AddMinigameMissionBgPrefabName(FlatBufferBuilder builder, StringOffset minigameMissionBgPrefabNameOffset) { builder.AddOffset(32, minigameMissionBgPrefabNameOffset.Value, 0); }
+  public static void AddMinigameMissionBgImagePath(FlatBufferBuilder builder, StringOffset minigameMissionBgImagePathOffset) { builder.AddOffset(33, minigameMissionBgImagePathOffset.Value, 0); }
+  public static void AddCardBgImagePath(FlatBufferBuilder builder, StringOffset cardBgImagePathOffset) { builder.AddOffset(34, cardBgImagePathOffset.Value, 0); }
+  public static void AddEventAssist(FlatBufferBuilder builder, bool eventAssist) { builder.AddBool(35, eventAssist, false); }
+  public static void AddEventContentReleaseType(FlatBufferBuilder builder, Schale.FlatData.EventContentReleaseType eventContentReleaseType) { builder.AddInt(36, (int)eventContentReleaseType, 0); }
+  public static void AddEventContentStageRewardIdPermanent(FlatBufferBuilder builder, long eventContentStageRewardIdPermanent) { builder.AddLong(37, eventContentStageRewardIdPermanent, 0); }
+  public static void AddRewardTagPermanent(FlatBufferBuilder builder, Schale.FlatData.RewardTag rewardTagPermanent) { builder.AddInt(38, (int)rewardTagPermanent, 0); }
+  public static void AddMiniEventShortCutScenarioModeId(FlatBufferBuilder builder, long miniEventShortCutScenarioModeId) { builder.AddLong(39, miniEventShortCutScenarioModeId, 0); }
+  public static void AddScenarioContentCollectionGroupId(FlatBufferBuilder builder, long scenarioContentCollectionGroupId) { builder.AddLong(40, scenarioContentCollectionGroupId, 0); }
   public static Offset<Schale.FlatData.EventContentSeasonExcel> EndEventContentSeasonExcel(FlatBufferBuilder builder) {
     int o = builder.EndTable();
     return new Offset<Schale.FlatData.EventContentSeasonExcel>(o);
@@ -310,6 +358,12 @@ public struct EventContentSeasonExcel : IFlatbufferObject
     _o.Name = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.Name, key) : this.Name;
     _o.EventContentType = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.EventContentType, key) : this.EventContentType;
     _o.OpenConditionContent = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.OpenConditionContent, key) : this.OpenConditionContent;
+    _o.EventCampaignStageId = new List<long>();
+    for (var _j = 0; _j < this.EventCampaignStageIdLength; ++_j) {_o.EventCampaignStageId.Add(TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.EventCampaignStageId(_j), key) : this.EventCampaignStageId(_j));}
+    _o.ScenarioModeId = new List<long>();
+    for (var _j = 0; _j < this.ScenarioModeIdLength; ++_j) {_o.ScenarioModeId.Add(TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.ScenarioModeId(_j), key) : this.ScenarioModeId(_j));}
+    _o.ScenarioGroupId = new List<long>();
+    for (var _j = 0; _j < this.ScenarioGroupIdLength; ++_j) {_o.ScenarioGroupId.Add(TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.ScenarioGroupId(_j), key) : this.ScenarioGroupId(_j));}
     _o.EventDisplay = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.EventDisplay, key) : this.EventDisplay;
     _o.IconOrder = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.IconOrder, key) : this.IconOrder;
     _o.SubEventType = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.SubEventType, key) : this.SubEventType;
@@ -347,6 +401,21 @@ public struct EventContentSeasonExcel : IFlatbufferObject
   public static Offset<Schale.FlatData.EventContentSeasonExcel> Pack(FlatBufferBuilder builder, EventContentSeasonExcelT _o) {
     if (_o == null) return default(Offset<Schale.FlatData.EventContentSeasonExcel>);
     var _Name = _o.Name == null ? default(StringOffset) : builder.CreateString(_o.Name);
+    var _EventCampaignStageId = default(VectorOffset);
+    if (_o.EventCampaignStageId != null) {
+      var __EventCampaignStageId = _o.EventCampaignStageId.ToArray();
+      _EventCampaignStageId = CreateEventCampaignStageIdVector(builder, __EventCampaignStageId);
+    }
+    var _ScenarioModeId = default(VectorOffset);
+    if (_o.ScenarioModeId != null) {
+      var __ScenarioModeId = _o.ScenarioModeId.ToArray();
+      _ScenarioModeId = CreateScenarioModeIdVector(builder, __ScenarioModeId);
+    }
+    var _ScenarioGroupId = default(VectorOffset);
+    if (_o.ScenarioGroupId != null) {
+      var __ScenarioGroupId = _o.ScenarioGroupId.ToArray();
+      _ScenarioGroupId = CreateScenarioGroupIdVector(builder, __ScenarioGroupId);
+    }
     var _BeforehandExposedTime = _o.BeforehandExposedTime == null ? default(StringOffset) : builder.CreateString(_o.BeforehandExposedTime);
     var _EventContentOpenTime = _o.EventContentOpenTime == null ? default(StringOffset) : builder.CreateString(_o.EventContentOpenTime);
     var _EventContentCloseNoteTime = _o.EventContentCloseNoteTime == null ? default(StringOffset) : builder.CreateString(_o.EventContentCloseNoteTime);
@@ -376,6 +445,9 @@ public struct EventContentSeasonExcel : IFlatbufferObject
       _Name,
       _o.EventContentType,
       _o.OpenConditionContent,
+      _EventCampaignStageId,
+      _ScenarioModeId,
+      _ScenarioGroupId,
       _o.EventDisplay,
       _o.IconOrder,
       _o.SubEventType,
@@ -419,6 +491,9 @@ public class EventContentSeasonExcelT
   public string Name { get; set; }
   public Schale.FlatData.EventContentType EventContentType { get; set; }
   public Schale.FlatData.OpenConditionContent OpenConditionContent { get; set; }
+  public List<long> EventCampaignStageId { get; set; }
+  public List<long> ScenarioModeId { get; set; }
+  public List<long> ScenarioGroupId { get; set; }
   public bool EventDisplay { get; set; }
   public int IconOrder { get; set; }
   public Schale.FlatData.SubEventType SubEventType { get; set; }
@@ -459,6 +534,9 @@ public class EventContentSeasonExcelT
     this.Name = null;
     this.EventContentType = Schale.FlatData.EventContentType.Stage;
     this.OpenConditionContent = Schale.FlatData.OpenConditionContent.Shop;
+    this.EventCampaignStageId = null;
+    this.ScenarioModeId = null;
+    this.ScenarioGroupId = null;
     this.EventDisplay = false;
     this.IconOrder = 0;
     this.SubEventType = Schale.FlatData.SubEventType.None;
@@ -506,38 +584,41 @@ static public class EventContentSeasonExcelVerify
       && verifier.VerifyString(tablePos, 10 /*Name*/, false)
       && verifier.VerifyField(tablePos, 12 /*EventContentType*/, 4 /*Schale.FlatData.EventContentType*/, 4, false)
       && verifier.VerifyField(tablePos, 14 /*OpenConditionContent*/, 4 /*Schale.FlatData.OpenConditionContent*/, 4, false)
-      && verifier.VerifyField(tablePos, 16 /*EventDisplay*/, 1 /*bool*/, 1, false)
-      && verifier.VerifyField(tablePos, 18 /*IconOrder*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 20 /*SubEventType*/, 4 /*Schale.FlatData.SubEventType*/, 4, false)
-      && verifier.VerifyField(tablePos, 22 /*SubEvent*/, 1 /*bool*/, 1, false)
-      && verifier.VerifyField(tablePos, 24 /*EventItemId*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 26 /*MainEventId*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 28 /*EventChangeOpenCondition*/, 8 /*long*/, 8, false)
-      && verifier.VerifyString(tablePos, 30 /*BeforehandExposedTime*/, false)
-      && verifier.VerifyString(tablePos, 32 /*EventContentOpenTime*/, false)
-      && verifier.VerifyString(tablePos, 34 /*EventContentCloseNoteTime*/, false)
-      && verifier.VerifyString(tablePos, 36 /*EventContentCloseTime*/, false)
-      && verifier.VerifyString(tablePos, 38 /*ExtensionTime*/, false)
-      && verifier.VerifyString(tablePos, 40 /*MainIconParcelPath*/, false)
-      && verifier.VerifyString(tablePos, 42 /*SubIconParcelPath*/, false)
-      && verifier.VerifyString(tablePos, 44 /*BeforehandBgImagePath*/, false)
-      && verifier.VerifyField(tablePos, 46 /*MinigamePrologScenarioGroupId*/, 8 /*long*/, 8, false)
-      && verifier.VerifyVectorOfData(tablePos, 48 /*BeforehandScenarioGroupId*/, 8 /*long*/, false)
-      && verifier.VerifyString(tablePos, 50 /*MainBannerImagePath*/, false)
-      && verifier.VerifyString(tablePos, 52 /*MainBgImagePath*/, false)
-      && verifier.VerifyField(tablePos, 54 /*ShiftTriggerStageId*/, 8 /*long*/, 8, false)
-      && verifier.VerifyString(tablePos, 56 /*ShiftMainBgImagePath*/, false)
-      && verifier.VerifyString(tablePos, 58 /*MinigameLobbyPrefabName*/, false)
-      && verifier.VerifyString(tablePos, 60 /*MinigameVictoryPrefabName*/, false)
-      && verifier.VerifyString(tablePos, 62 /*MinigameMissionBgPrefabName*/, false)
-      && verifier.VerifyString(tablePos, 64 /*MinigameMissionBgImagePath*/, false)
-      && verifier.VerifyString(tablePos, 66 /*CardBgImagePath*/, false)
-      && verifier.VerifyField(tablePos, 68 /*EventAssist*/, 1 /*bool*/, 1, false)
-      && verifier.VerifyField(tablePos, 70 /*EventContentReleaseType*/, 4 /*Schale.FlatData.EventContentReleaseType*/, 4, false)
-      && verifier.VerifyField(tablePos, 72 /*EventContentStageRewardIdPermanent*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 74 /*RewardTagPermanent*/, 4 /*Schale.FlatData.RewardTag*/, 4, false)
-      && verifier.VerifyField(tablePos, 76 /*MiniEventShortCutScenarioModeId*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 78 /*ScenarioContentCollectionGroupId*/, 8 /*long*/, 8, false)
+      && verifier.VerifyVectorOfData(tablePos, 16 /*EventCampaignStageId*/, 8 /*long*/, false)
+      && verifier.VerifyVectorOfData(tablePos, 18 /*ScenarioModeId*/, 8 /*long*/, false)
+      && verifier.VerifyVectorOfData(tablePos, 20 /*ScenarioGroupId*/, 8 /*long*/, false)
+      && verifier.VerifyField(tablePos, 22 /*EventDisplay*/, 1 /*bool*/, 1, false)
+      && verifier.VerifyField(tablePos, 24 /*IconOrder*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 26 /*SubEventType*/, 4 /*Schale.FlatData.SubEventType*/, 4, false)
+      && verifier.VerifyField(tablePos, 28 /*SubEvent*/, 1 /*bool*/, 1, false)
+      && verifier.VerifyField(tablePos, 30 /*EventItemId*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 32 /*MainEventId*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 34 /*EventChangeOpenCondition*/, 8 /*long*/, 8, false)
+      && verifier.VerifyString(tablePos, 36 /*BeforehandExposedTime*/, false)
+      && verifier.VerifyString(tablePos, 38 /*EventContentOpenTime*/, false)
+      && verifier.VerifyString(tablePos, 40 /*EventContentCloseNoteTime*/, false)
+      && verifier.VerifyString(tablePos, 42 /*EventContentCloseTime*/, false)
+      && verifier.VerifyString(tablePos, 44 /*ExtensionTime*/, false)
+      && verifier.VerifyString(tablePos, 46 /*MainIconParcelPath*/, false)
+      && verifier.VerifyString(tablePos, 48 /*SubIconParcelPath*/, false)
+      && verifier.VerifyString(tablePos, 50 /*BeforehandBgImagePath*/, false)
+      && verifier.VerifyField(tablePos, 52 /*MinigamePrologScenarioGroupId*/, 8 /*long*/, 8, false)
+      && verifier.VerifyVectorOfData(tablePos, 54 /*BeforehandScenarioGroupId*/, 8 /*long*/, false)
+      && verifier.VerifyString(tablePos, 56 /*MainBannerImagePath*/, false)
+      && verifier.VerifyString(tablePos, 58 /*MainBgImagePath*/, false)
+      && verifier.VerifyField(tablePos, 60 /*ShiftTriggerStageId*/, 8 /*long*/, 8, false)
+      && verifier.VerifyString(tablePos, 62 /*ShiftMainBgImagePath*/, false)
+      && verifier.VerifyString(tablePos, 64 /*MinigameLobbyPrefabName*/, false)
+      && verifier.VerifyString(tablePos, 66 /*MinigameVictoryPrefabName*/, false)
+      && verifier.VerifyString(tablePos, 68 /*MinigameMissionBgPrefabName*/, false)
+      && verifier.VerifyString(tablePos, 70 /*MinigameMissionBgImagePath*/, false)
+      && verifier.VerifyString(tablePos, 72 /*CardBgImagePath*/, false)
+      && verifier.VerifyField(tablePos, 74 /*EventAssist*/, 1 /*bool*/, 1, false)
+      && verifier.VerifyField(tablePos, 76 /*EventContentReleaseType*/, 4 /*Schale.FlatData.EventContentReleaseType*/, 4, false)
+      && verifier.VerifyField(tablePos, 78 /*EventContentStageRewardIdPermanent*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 80 /*RewardTagPermanent*/, 4 /*Schale.FlatData.RewardTag*/, 4, false)
+      && verifier.VerifyField(tablePos, 82 /*MiniEventShortCutScenarioModeId*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 84 /*ScenarioContentCollectionGroupId*/, 8 /*long*/, 8, false)
       && verifier.VerifyTableEnd(tablePos);
   }
 }

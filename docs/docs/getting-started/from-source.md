@@ -13,8 +13,6 @@ The Control Center builds the server for you, so this is only worth reading if y
 | `Schale` | game models, FlatBuffers data, crypto, mapping profiles |
 | `Shittim-Server.Tests` | xunit suite |
 | `ShittimControlCenter` | the Electron admin app |
-| `ShittimRaidConsole` | the world raid coordinator's web console |
-| `Shittim-Coordinator` | the shared world raid coordinator service |
 | `Scripts` | the mitmproxy redirect script |
 | `Tools` | packet capture, capture verification and other one-off tooling |
 | `docs` | this documentation |

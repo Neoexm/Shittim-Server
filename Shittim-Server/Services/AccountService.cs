@@ -99,68 +99,8 @@ namespace BlueArchiveAPI.Services
             context.Echelons.Add(echelon);
             await context.SaveChangesAsync();
 
-            for (int echelonPresetGroupIndex = 0; echelonPresetGroupIndex < 4; echelonPresetGroupIndex++)
-            {
-                Dictionary<int, EchelonPresetDBServer> echelonPresets = [];
-                for (int echelonPresetIndex = 0; echelonPresetIndex < 5; echelonPresetIndex++)
-                {
-                    var echelonPreset = new EchelonPresetDBServer()
-                    {
-                        AccountServerId = account.ServerId,
-                        GroupIndex = echelonPresetGroupIndex,
-                        ExtensionType = EchelonExtensionType.Base,
-                        Label = $"Preset {echelonPresetIndex + 1}",
-                        Index = echelonPresetIndex,
-                        StrikerUniqueIds = Enumerable.Repeat(0L, 4).ToArray(),
-                        SpecialUniqueIds = Enumerable.Repeat(0L, 2).ToArray(),
-                        CombatStyleIndex = Enumerable.Repeat(0, 6).ToArray(),
-                        MulliganUniqueIds = [],
-                    };
-                    echelonPresets.Add(echelonPresetIndex, echelonPreset);
-                    context.EchelonPresets.Add(echelonPreset);
-                }
-                var echelonGroup = new EchelonPresetGroupDBServer()
-                {
-                    AccountServerId = account.ServerId,
-                    GroupIndex = echelonPresetGroupIndex,
-                    ExtensionType = EchelonExtensionType.Base,
-                    GroupLabel = $"Group {echelonPresetGroupIndex + 1}",
-                    PresetDBs = echelonPresets
-                };
-                context.EchelonPresetGroups.Add(echelonGroup);
-            }
-            await context.SaveChangesAsync();
-
-            for (int echelonPresetGroupIndex = 0; echelonPresetGroupIndex < 4; echelonPresetGroupIndex++)
-            {
-                Dictionary<int, EchelonPresetDBServer> echelonPresets = [];
-                for (int echelonPresetIndex = 0; echelonPresetIndex < 5; echelonPresetIndex++)
-                {
-                    var echelonPreset = new EchelonPresetDBServer()
-                    {
-                        AccountServerId = account.ServerId,
-                        GroupIndex = echelonPresetGroupIndex,
-                        ExtensionType = EchelonExtensionType.Extension,
-                        Label = $"Preset {echelonPresetIndex + 1}",
-                        Index = echelonPresetIndex,
-                        StrikerUniqueIds = Enumerable.Repeat(0L, 6).ToArray(),
-                        SpecialUniqueIds = Enumerable.Repeat(0L, 4).ToArray(),
-                        CombatStyleIndex = Enumerable.Repeat(0, 10).ToArray(),
-                        MulliganUniqueIds = [],
-                    };
-                    echelonPresets.Add(echelonPresetIndex, echelonPreset);
-                    context.EchelonPresets.Add(echelonPreset);
-                }
-                var echelonGroup = new EchelonPresetGroupDBServer()
-                {
-                    AccountServerId = account.ServerId,
-                    GroupIndex = echelonPresetGroupIndex,
-                    ExtensionType = EchelonExtensionType.Extension,
-                    GroupLabel = $"Group {echelonPresetGroupIndex + 1}",
-                    PresetDBs = echelonPresets
-                };
-                context.EchelonPresetGroups.Add(echelonGroup);
-            }
+            EchelonService.EnsurePresetGroups(context, account.ServerId, EchelonExtensionType.Base);
+            EchelonService.EnsurePresetGroups(context, account.ServerId, EchelonExtensionType.Extension);
             await context.SaveChangesAsync();
 
             context.Cafes.Add(new CafeDBServer(account, 1));

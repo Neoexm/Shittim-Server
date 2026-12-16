@@ -26,6 +26,7 @@ public struct FloaterCommonExcel : IFlatbufferObject
   public int FloaterOffsetPosY { get { int o = __p.__offset(10); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
   public int FloaterRandomPosRangeX { get { int o = __p.__offset(12); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
   public int FloaterRandomPosRangeY { get { int o = __p.__offset(14); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int LimitedFloaterRandomPosRangeY { get { int o = __p.__offset(16); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
 
   public static Offset<Schale.FlatData.FloaterCommonExcel> CreateFloaterCommonExcel(FlatBufferBuilder builder,
       long Id = 0,
@@ -33,9 +34,11 @@ public struct FloaterCommonExcel : IFlatbufferObject
       int FloaterOffsetPosX = 0,
       int FloaterOffsetPosY = 0,
       int FloaterRandomPosRangeX = 0,
-      int FloaterRandomPosRangeY = 0) {
-    builder.StartTable(6);
+      int FloaterRandomPosRangeY = 0,
+      int LimitedFloaterRandomPosRangeY = 0) {
+    builder.StartTable(7);
     FloaterCommonExcel.AddId(builder, Id);
+    FloaterCommonExcel.AddLimitedFloaterRandomPosRangeY(builder, LimitedFloaterRandomPosRangeY);
     FloaterCommonExcel.AddFloaterRandomPosRangeY(builder, FloaterRandomPosRangeY);
     FloaterCommonExcel.AddFloaterRandomPosRangeX(builder, FloaterRandomPosRangeX);
     FloaterCommonExcel.AddFloaterOffsetPosY(builder, FloaterOffsetPosY);
@@ -44,13 +47,14 @@ public struct FloaterCommonExcel : IFlatbufferObject
     return FloaterCommonExcel.EndFloaterCommonExcel(builder);
   }
 
-  public static void StartFloaterCommonExcel(FlatBufferBuilder builder) { builder.StartTable(6); }
+  public static void StartFloaterCommonExcel(FlatBufferBuilder builder) { builder.StartTable(7); }
   public static void AddId(FlatBufferBuilder builder, long id) { builder.AddLong(0, id, 0); }
   public static void AddTacticEntityType(FlatBufferBuilder builder, Schale.FlatData.TacticEntityType tacticEntityType) { builder.AddInt(1, (int)tacticEntityType, 0); }
   public static void AddFloaterOffsetPosX(FlatBufferBuilder builder, int floaterOffsetPosX) { builder.AddInt(2, floaterOffsetPosX, 0); }
   public static void AddFloaterOffsetPosY(FlatBufferBuilder builder, int floaterOffsetPosY) { builder.AddInt(3, floaterOffsetPosY, 0); }
   public static void AddFloaterRandomPosRangeX(FlatBufferBuilder builder, int floaterRandomPosRangeX) { builder.AddInt(4, floaterRandomPosRangeX, 0); }
   public static void AddFloaterRandomPosRangeY(FlatBufferBuilder builder, int floaterRandomPosRangeY) { builder.AddInt(5, floaterRandomPosRangeY, 0); }
+  public static void AddLimitedFloaterRandomPosRangeY(FlatBufferBuilder builder, int limitedFloaterRandomPosRangeY) { builder.AddInt(6, limitedFloaterRandomPosRangeY, 0); }
   public static Offset<Schale.FlatData.FloaterCommonExcel> EndFloaterCommonExcel(FlatBufferBuilder builder) {
     int o = builder.EndTable();
     return new Offset<Schale.FlatData.FloaterCommonExcel>(o);
@@ -68,6 +72,7 @@ public struct FloaterCommonExcel : IFlatbufferObject
     _o.FloaterOffsetPosY = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.FloaterOffsetPosY, key) : this.FloaterOffsetPosY;
     _o.FloaterRandomPosRangeX = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.FloaterRandomPosRangeX, key) : this.FloaterRandomPosRangeX;
     _o.FloaterRandomPosRangeY = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.FloaterRandomPosRangeY, key) : this.FloaterRandomPosRangeY;
+    _o.LimitedFloaterRandomPosRangeY = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.LimitedFloaterRandomPosRangeY, key) : this.LimitedFloaterRandomPosRangeY;
   }
   public static Offset<Schale.FlatData.FloaterCommonExcel> Pack(FlatBufferBuilder builder, FloaterCommonExcelT _o) {
     if (_o == null) return default(Offset<Schale.FlatData.FloaterCommonExcel>);
@@ -78,7 +83,8 @@ public struct FloaterCommonExcel : IFlatbufferObject
       _o.FloaterOffsetPosX,
       _o.FloaterOffsetPosY,
       _o.FloaterRandomPosRangeX,
-      _o.FloaterRandomPosRangeY);
+      _o.FloaterRandomPosRangeY,
+      _o.LimitedFloaterRandomPosRangeY);
   }
 }
 
@@ -90,6 +96,7 @@ public class FloaterCommonExcelT
   public int FloaterOffsetPosY { get; set; }
   public int FloaterRandomPosRangeX { get; set; }
   public int FloaterRandomPosRangeY { get; set; }
+  public int LimitedFloaterRandomPosRangeY { get; set; }
 
   public FloaterCommonExcelT() {
     this.Id = 0;
@@ -98,6 +105,7 @@ public class FloaterCommonExcelT
     this.FloaterOffsetPosY = 0;
     this.FloaterRandomPosRangeX = 0;
     this.FloaterRandomPosRangeY = 0;
+    this.LimitedFloaterRandomPosRangeY = 0;
   }
 }
 
@@ -113,6 +121,7 @@ static public class FloaterCommonExcelVerify
       && verifier.VerifyField(tablePos, 10 /*FloaterOffsetPosY*/, 4 /*int*/, 4, false)
       && verifier.VerifyField(tablePos, 12 /*FloaterRandomPosRangeX*/, 4 /*int*/, 4, false)
       && verifier.VerifyField(tablePos, 14 /*FloaterRandomPosRangeY*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 16 /*LimitedFloaterRandomPosRangeY*/, 4 /*int*/, 4, false)
       && verifier.VerifyTableEnd(tablePos);
   }
 }

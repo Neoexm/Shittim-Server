@@ -5,10 +5,12 @@ using BlueArchiveAPI.Services;
 using Schale.Data;
 using Schale.Data.GameModel;
 using Schale.Data.ModelMapping;
+using Schale.MX.GameLogic.DBModel;
 using Schale.MX.NetworkProtocol;
 using Schale.MX.GameLogic.Parcel;
 using Schale.FlatData;
 using Shittim_Server.Core;
+using Shittim_Server.GameClient;
 using Shittim_Server.Services;
 
 namespace Shittim_Server.Core.NetworkProtocol.Handlers;
@@ -67,10 +69,57 @@ public class CafeHandler : ProtocolHandlerBase
         CafeTravelResponse response)
     {
         var account = await _sessionService.GetAuthenticatedUser(db, request.SessionKey);
+        var target = request.TargetAccountId.GetValueOrDefault();
+        if (target == account.ServerId)
+            throw new WebAPIException(WebAPIErrorCode.CafeCannotTravelToOwnCafe);
 
-        // no friend cafes to walk into here, so any travel target lands the visitor back home
-        response.CafeDBs = db.GetAccountCafes(account.ServerId).ToMapList(_mapper);
+        var owner = await GuestCafeOwner(db, account.ServerId, target);
+        if (owner == null || owner.ServerId == request.CurrentVisitingAccountId)
+            throw new WebAPIException(target == 0 ? WebAPIErrorCode.CafeNoPlaceToTravel : WebAPIErrorCode.CafeCannotTravel);
 
+        var cafes = await db.GetAccountCafes(owner.ServerId).AsNoTracking().OrderBy(x => x.CafeId).ToListAsync();
+        if (cafes.Count == 0)
+            throw new WebAPIException(target == 0 ? WebAPIErrorCode.CafeNoPlaceToTravel : WebAPIErrorCode.CafeCannotTravel_CafeLock);
+
+        var cafeIds = cafes.Select(x => x.CafeDBId).ToArray();
+        var pieces = await db.GetAccountFurnitures(owner.ServerId).AsNoTracking()
+            .Where(x => cafeIds.Contains(x.CafeDBId) && x.Location > FurnitureLocation.Inventory && x.ItemDeploySequence != 0)
+            .OrderBy(x => x.ItemDeploySequence).ToListAsync();
+        var furnitureByCafe = pieces.ToLookup(x => x.CafeDBId);
+        response.CafeDBs = cafes.Select(cafe => new CafeDB
+        {
+            CafeDBId = cafe.CafeDBId,
+            CafeId = cafe.CafeId,
+            AccountId = owner.ServerId,
+            CafeRank = cafe.CafeRank,
+            LastUpdate = cafe.LastUpdate,
+            CafeVisitCharacterDBs = cafe.CafeVisitCharacterDBs.ToDictionary(x => x.Key, x => new CafeDB.CafeCharacterDB
+            {
+                ServerId = x.Value.ServerId,
+                UniqueId = x.Value.UniqueId
+            }),
+            FurnitureDBs = furnitureByCafe[cafe.CafeDBId].ToList().ToMapList(_mapper),
+            ProductionDB = new CafeProductionDB
+            {
+                CafeDBId = cafe.CafeDBId,
+                ComfortValue = cafe.ProductionDB?.ComfortValue ?? 0,
+                ProductionParcelInfos = []
+            }
+        }).ToList();
+
+        var represent = await db.GetAccountCharacters(owner.ServerId).Where(x => x.ServerId == owner.RepresentCharacterServerId)
+            .Select(x => x.UniqueId).FirstOrDefaultAsync();
+        response.FriendDB = new FriendDB
+        {
+            AccountId = owner.ServerId,
+            Nickname = owner.Nickname,
+            Level = owner.Level,
+            LastConnectTime = owner.LastConnectTime,
+            RepresentCharacterUniqueId = represent != 0 ? represent : owner.RepresentCharacterServerId,
+            ComfortValue = response.CafeDBs[0].ProductionDB!.ComfortValue,
+            AttachmentDB = AttachmentHandler.GetAttachment(db, owner)
+        };
+        response.AllowCopy = CanCopyGuestCafe(owner);
         return response;
     }
 
@@ -300,8 +349,36 @@ public class CafeHandler : ProtocolHandlerBase
         CafeListPresetResponse response)
     {
         var account = await _sessionService.GetAuthenticatedUser(db, request.SessionKey);
+        var layouts = await db.CafeLayouts.Where(x => x.AccountServerId == account.ServerId).ToDictionaryAsync(x => x.SlotId);
+        var constants = _excelService.GetTable<ConstCommonExcelT>().First();
+        var ownSlots = Enumerable.Range(0, constants.CafePresetSlotCount);
+        var copySlots = Enumerable.Range(0, constants.CafeCopyPresetSlotCount);
+        foreach (var key in ownSlots.Concat(copySlots.Select(slot => PresetSlotKey(CafePresetType.CopyPreset, slot))))
+        {
+            if (layouts.ContainsKey(key))
+                continue;
 
+            var layout = new CafeLayoutDBServer { AccountServerId = account.ServerId, SlotId = key };
+            db.CafeLayouts.Add(layout);
+            layouts.Add(key, layout);
+        }
+        await db.SaveChangesAsync();
+
+        response.CafePresetDBs = ownSlots.Select(slot => ToPreset(CafePresetType.Preset, slot)).ToList();
+        response.CafeCopyPresetDBs = copySlots.Select(slot => ToPreset(CafePresetType.CopyPreset, slot)).ToList();
         return response;
+
+        CafePresetDB ToPreset(CafePresetType type, int slot)
+        {
+            var layout = layouts[PresetSlotKey(type, slot)];
+            return new CafePresetDB
+            {
+                ServerId = layout.ServerId,
+                SlotId = slot,
+                PresetName = layout.PresetName,
+                IsEmpty = layout.Furniture.Count == 0
+            };
+        }
     }
 
     [ProtocolHandler(Protocol.Cafe_ApplyPreset)]
@@ -311,6 +388,13 @@ public class CafeHandler : ProtocolHandlerBase
         CafeApplyPresetResponse response)
     {
         var account = await _sessionService.GetAuthenticatedUser(db, request.SessionKey);
+        var layout = await OwnLayout(db, account.ServerId, request.PresetType, request.SlotId);
+        if (layout.Furniture.Count == 0)
+            throw new WebAPIException(WebAPIErrorCode.CafePresetIsEmpty);
+
+        var (cafes, furniture) = await _cafeManager.ApplyCafeLayout(db, account, request.CafeDBId, request.UseOtherCafeFurniture, layout.Furniture);
+        response.CafeDBs = cafes.ToMapList(_mapper);
+        response.FurnitureDBs = furniture.ToMapList(_mapper);
 
         return response;
     }
@@ -338,6 +422,13 @@ public class CafeHandler : ProtocolHandlerBase
         CafeRenamePresetResponse response)
     {
         var account = await _sessionService.GetAuthenticatedUser(db, request.SessionKey);
+        var maxLength = _excelService.GetTable<ConstCommonExcelT>().First().CafePresetEditNameLength;
+        if (string.IsNullOrWhiteSpace(request.PresetName) || request.PresetName.Length > maxLength)
+            throw new WebAPIException(WebAPIErrorCode.CafeRenamePresetFail);
+
+        var layout = await OwnLayout(db, account.ServerId, request.PresetType, request.SlotId);
+        layout.PresetName = request.PresetName;
+        await db.SaveChangesAsync();
 
         return response;
     }
@@ -349,6 +440,10 @@ public class CafeHandler : ProtocolHandlerBase
         CafeClearPresetResponse response)
     {
         var account = await _sessionService.GetAuthenticatedUser(db, request.SessionKey);
+        var layout = await OwnLayout(db, account.ServerId, request.PresetType, request.SlotId);
+        layout.PresetName = null;
+        layout.Furniture = [];
+        await db.SaveChangesAsync();
 
         return response;
     }
@@ -371,6 +466,16 @@ public class CafeHandler : ProtocolHandlerBase
         CafeUpdatePresetFurnitureResponse response)
     {
         var account = await _sessionService.GetAuthenticatedUser(db, request.SessionKey);
+        if (!await db.GetAccountCafes(account.ServerId).AnyAsync(x => x.CafeDBId == request.CafeDBId))
+            throw new WebAPIException(WebAPIErrorCode.CafeNotFound);
+
+        var furniture = await ReadLayout(db, account.ServerId, request.CafeDBId);
+        if (furniture.Count == 0)
+            throw new WebAPIException(WebAPIErrorCode.CafeUpdatePresetFurnitureFail);
+
+        var layout = await OwnLayout(db, account.ServerId, CafePresetType.Preset, request.SlotId);
+        layout.Furniture = furniture;
+        await db.SaveChangesAsync();
 
         return response;
     }
@@ -382,8 +487,8 @@ public class CafeHandler : ProtocolHandlerBase
         CafePresetDetailResponse response)
     {
         var account = await _sessionService.GetAuthenticatedUser(db, request.SessionKey);
-
-        response.DeployCountByFurnitureId = new();
+        var layout = await OwnLayout(db, account.ServerId, request.PresetType, request.SlotId);
+        response.DeployCountByFurnitureId = layout.Furniture.GroupBy(x => x.FurnitureId).ToDictionary(x => x.Key, x => x.LongCount());
 
         return response;
     }
@@ -395,7 +500,67 @@ public class CafeHandler : ProtocolHandlerBase
         CafeUpdateCopyPresetFurnitureResponse response)
     {
         var account = await _sessionService.GetAuthenticatedUser(db, request.SessionKey);
+        var owner = await GuestCafeOwner(db, account.ServerId, request.TargetAccountId);
+        if (owner == null || request.TargetAccountId != owner.ServerId || !CanCopyGuestCafe(owner)
+            || !await db.GetAccountCafes(owner.ServerId).AnyAsync(x => x.CafeDBId == request.TargetCafeDBId))
+            throw new WebAPIException(WebAPIErrorCode.CafeUpdatePresetFurnitureFail);
 
+        var furniture = await ReadLayout(db, owner.ServerId, request.TargetCafeDBId);
+        if (furniture.Count == 0)
+            throw new WebAPIException(WebAPIErrorCode.CafeUpdatePresetFurnitureFail);
+
+        var layout = await OwnLayout(db, account.ServerId, CafePresetType.CopyPreset, request.SlotId);
+        layout.Furniture = furniture;
+        await db.SaveChangesAsync();
         return response;
     }
+
+    private async Task<CafeLayoutDBServer> OwnLayout(SchaleDataContext db, long accountId, CafePresetType type, int slotId)
+    {
+        var constants = _excelService.GetTable<ConstCommonExcelT>().First();
+        var count = type switch
+        {
+            CafePresetType.Preset => constants.CafePresetSlotCount,
+            CafePresetType.CopyPreset => constants.CafeCopyPresetSlotCount,
+            _ => 0
+        };
+        if (slotId < 0 || slotId >= count)
+            throw new WebAPIException(WebAPIErrorCode.CafePresetNotFound);
+
+        var key = PresetSlotKey(type, slotId);
+        var layout = await db.CafeLayouts.SingleOrDefaultAsync(x => x.AccountServerId == accountId && x.SlotId == key);
+        if (layout != null)
+            return layout;
+
+        layout = new CafeLayoutDBServer { AccountServerId = accountId, SlotId = key };
+        db.CafeLayouts.Add(layout);
+        return layout;
+    }
+
+    // own slots already occupy the non-negative keys in CafeLayouts.
+    private static int PresetSlotKey(CafePresetType type, int slot) => type == CafePresetType.CopyPreset ? -1 - slot : slot;
+
+    private static Task<List<CafeLayoutPlacement>> ReadLayout(SchaleDataContext db, long ownerId, long cafeId) =>
+        db.Furnitures.GetCafeDeployedFurniture(ownerId, cafeId).Where(x => x.Location > FurnitureLocation.Inventory)
+            .OrderBy(x => x.ItemDeploySequence).Select(x => new CafeLayoutPlacement
+            {
+                FurnitureId = x.UniqueId,
+                Location = x.Location,
+                PositionX = x.PositionX,
+                PositionY = x.PositionY,
+                Rotation = x.Rotation
+            }).ToListAsync();
+
+    private static async Task<AccountDBServer?> GuestCafeOwner(SchaleDataContext db, long requester, long target)
+    {
+        var id = SchaleAI.AccountId;
+        if (id <= 0 || id == requester || (target != 0 && target != id))
+            return null;
+
+        return await db.Accounts.AsNoTracking().SingleOrDefaultAsync(x =>
+            x.ServerId == id && x.DevId == SchaleAI.AccountDevId && x.State == AccountState.Normal);
+    }
+
+    private static bool CanCopyGuestCafe(AccountDBServer owner) =>
+        owner.ContentInfo.Option.CafeAllowCopy is CafeAllowCopyPreset.All or CafeAllowCopyPreset.CircleAndFriend or CafeAllowCopyPreset.CircleOnly;
 }

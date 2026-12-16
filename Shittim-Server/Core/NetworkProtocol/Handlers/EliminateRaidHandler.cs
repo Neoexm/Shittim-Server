@@ -45,7 +45,8 @@ public class EliminateRaidHandler : ProtocolHandlerBase
         EliminateRaidLoginRequest request,
         EliminateRaidLoginResponse response)
     {
-        var account = await _sessionService.GetAuthenticatedUser(db, request.SessionKey);
+        await _sessionService.GetAuthenticatedUser(db, request.SessionKey);
+        response.SeasonType = EliminateRaidManager.GetCalendarSeasonType(_excelService, new DateTime(response.ServerTimeTicks));
 
         return response;
     }
@@ -60,9 +61,9 @@ public class EliminateRaidHandler : ProtocolHandlerBase
 
         var raidLobby = await _raidManager.GetUpdatedLobby(db, account);
 
-        response.SeasonType = RaidSeasonType.Open;
-        response.RaidLobbyInfoDB = raidLobby.ToMap(_mapper);
         response.ServerTimeTicks = _raidManager.GetRaidTimeTicks(account).Ticks;
+        response.SeasonType = EliminateRaidManager.GetCalendarSeasonType(_excelService, new DateTime(response.ServerTimeTicks));
+        response.RaidLobbyInfoDB = raidLobby.ToMap(_mapper);
 
         return response;
     }

@@ -15,14 +15,17 @@ public class AttachmentHandler : ProtocolHandlerBase
 {
     private readonly ISessionKeyService _sessionService;
     private readonly IMapper _mapper;
+    private readonly ExcelTableService _excelService;
 
     public AttachmentHandler(
         IProtocolHandlerRegistry registry,
         ISessionKeyService sessionService,
-        IMapper mapper) : base(registry)
+        IMapper mapper,
+        ExcelTableService excelService) : base(registry)
     {
         _sessionService = sessionService;
         _mapper = mapper;
+        _excelService = excelService;
     }
 
     [ProtocolHandler(Protocol.Attachment_Get)]
@@ -32,7 +35,7 @@ public class AttachmentHandler : ProtocolHandlerBase
         AttachmentGetResponse response)
     {
         var account = await _sessionService.GetAuthenticatedUser(db, request.SessionKey);
-        response.AccountAttachmentDB = db.GetAccountAttachments(account.ServerId).FirstMapTo(_mapper);
+        response.AccountAttachmentDB = GetAttachment(db, account);
         return response;
     }
 
@@ -82,8 +85,75 @@ public class AttachmentHandler : ProtocolHandlerBase
             accountAttachment.EmblemUniqueId = request.UniqueId;
             await db.SaveChangesAsync();
             response.AttachmentDB = accountAttachment.ToMap(_mapper);
+            response.AttachmentDB!.StudentFrameUniqueId = account.ContentInfo.StudentFrameUniqueId;
         }
 
         return response;
     }
+
+    [ProtocolHandler(Protocol.Attachment_StudentFrameList)]
+    public async Task<AttachmentStudentFrameListResponse> StudentFrameList(
+        SchaleDataContext db,
+        AttachmentStudentFrameListRequest request,
+        AttachmentStudentFrameListResponse response)
+    {
+        var account = await _sessionService.GetAuthenticatedUser(db, request.SessionKey);
+        response.StudentFrameDBs = GetStudentFrames(account);
+        return response;
+    }
+
+    [ProtocolHandler(Protocol.Attachment_StudentFrameAcquire)]
+    public async Task<AttachmentStudentFrameAcquireResponse> StudentFrameAcquire(
+        SchaleDataContext db,
+        AttachmentStudentFrameAcquireRequest request,
+        AttachmentStudentFrameAcquireResponse response)
+    {
+        var account = await _sessionService.GetAuthenticatedUser(db, request.SessionKey);
+        var defaults = _excelService.GetTable<StudentFrameExcelT>().Where(x => x.Category == FrameCategory.Default
+            && x.CheckPassType == FrameCheckPassType.Default && x.DisplayType == FrameDisplayType.Always).Select(x => x.Id).ToHashSet();
+        var frames = account.ContentInfo.StudentFrameReceiveDates;
+        var receiveDate = account.GameSettings.ServerDateTime().Date;
+        var changed = false;
+        response.StudentFrameDBs = [];
+
+        foreach (var id in (request.UniqueIds ?? []).Distinct())
+        {
+            if (!defaults.Contains(id))
+                continue;
+
+            changed |= frames.TryAdd(id, receiveDate);
+            response.StudentFrameDBs.Add(new StudentFrameDB { UniqueId = id, ReceiveDate = frames[id] });
+        }
+
+        if (changed)
+            await db.SaveChangesAsync();
+
+        return response;
+    }
+
+    [ProtocolHandler(Protocol.Attachment_StudentFrameAttach)]
+    public async Task<AttachmentStudentFrameAttachResponse> StudentFrameAttach(
+        SchaleDataContext db,
+        AttachmentStudentFrameAttachRequest request,
+        AttachmentStudentFrameAttachResponse response)
+    {
+        var account = await _sessionService.GetAuthenticatedUser(db, request.SessionKey);
+        if (!account.ContentInfo.StudentFrameReceiveDates.ContainsKey(request.UniqueId))
+            throw new WebAPIException(WebAPIErrorCode.DataEntityNotFound, $"Student frame {request.UniqueId} is not owned");
+
+        account.ContentInfo.StudentFrameUniqueId = request.UniqueId;
+        await db.SaveChangesAsync();
+        response.AttachmentDB = GetAttachment(db, account);
+        return response;
+    }
+
+    internal static AccountAttachmentDB GetAttachment(SchaleDataContext db, AccountDBServer account) => new()
+    {
+        AccountId = account.ServerId,
+        EmblemUniqueId = db.GetAccountAttachments(account.ServerId).Select(x => x.EmblemUniqueId).FirstOrDefault(),
+        StudentFrameUniqueId = account.ContentInfo.StudentFrameUniqueId
+    };
+
+    internal static List<StudentFrameDB> GetStudentFrames(AccountDBServer account) =>
+        account.ContentInfo.StudentFrameReceiveDates.Select(x => new StudentFrameDB { UniqueId = x.Key, ReceiveDate = x.Value }).ToList();
 }

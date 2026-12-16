@@ -23,48 +23,44 @@ public struct RaidContentPlayGuideExcel : IFlatbufferObject
   public long Id { get { int o = __p.__offset(4); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
   public Schale.FlatData.RaidBossGroupType RaidBossGroupType { get { int o = __p.__offset(6); return o != 0 ? (Schale.FlatData.RaidBossGroupType)__p.bb.GetInt(o + __p.bb_pos) : Schale.FlatData.RaidBossGroupType.None; } }
   public bool IsPCBuild { get { int o = __p.__offset(8); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
-  public bool IdExport { get { int o = __p.__offset(10); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
-  public int DisplayOrder { get { int o = __p.__offset(12); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public uint GuideTitle { get { int o = __p.__offset(14); return o != 0 ? __p.bb.GetUint(o + __p.bb_pos) : (uint)0; } }
-  public string GuideImagePath { get { int o = __p.__offset(16); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public int DisplayOrder { get { int o = __p.__offset(10); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public uint GuideTitle { get { int o = __p.__offset(12); return o != 0 ? __p.bb.GetUint(o + __p.bb_pos) : (uint)0; } }
+  public string GuideImagePath { get { int o = __p.__offset(14); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetGuideImagePathBytes() { return __p.__vector_as_span<byte>(16, 1); }
+  public Span<byte> GetGuideImagePathBytes() { return __p.__vector_as_span<byte>(14, 1); }
 #else
-  public ArraySegment<byte>? GetGuideImagePathBytes() { return __p.__vector_as_arraysegment(16); }
+  public ArraySegment<byte>? GetGuideImagePathBytes() { return __p.__vector_as_arraysegment(14); }
 #endif
-  public byte[] GetGuideImagePathArray() { return __p.__vector_as_array<byte>(16); }
-  public uint GuideText { get { int o = __p.__offset(18); return o != 0 ? __p.bb.GetUint(o + __p.bb_pos) : (uint)0; } }
+  public byte[] GetGuideImagePathArray() { return __p.__vector_as_array<byte>(14); }
+  public uint GuideText { get { int o = __p.__offset(16); return o != 0 ? __p.bb.GetUint(o + __p.bb_pos) : (uint)0; } }
 
   public static Offset<Schale.FlatData.RaidContentPlayGuideExcel> CreateRaidContentPlayGuideExcel(FlatBufferBuilder builder,
       long Id = 0,
       Schale.FlatData.RaidBossGroupType RaidBossGroupType = Schale.FlatData.RaidBossGroupType.None,
       bool IsPCBuild = false,
-      bool IdExport = false,
       int DisplayOrder = 0,
       uint GuideTitle = 0,
       StringOffset GuideImagePathOffset = default(StringOffset),
       uint GuideText = 0) {
-    builder.StartTable(8);
+    builder.StartTable(7);
     RaidContentPlayGuideExcel.AddId(builder, Id);
     RaidContentPlayGuideExcel.AddGuideText(builder, GuideText);
     RaidContentPlayGuideExcel.AddGuideImagePath(builder, GuideImagePathOffset);
     RaidContentPlayGuideExcel.AddGuideTitle(builder, GuideTitle);
     RaidContentPlayGuideExcel.AddDisplayOrder(builder, DisplayOrder);
     RaidContentPlayGuideExcel.AddRaidBossGroupType(builder, RaidBossGroupType);
-    RaidContentPlayGuideExcel.AddIdExport(builder, IdExport);
     RaidContentPlayGuideExcel.AddIsPCBuild(builder, IsPCBuild);
     return RaidContentPlayGuideExcel.EndRaidContentPlayGuideExcel(builder);
   }
 
-  public static void StartRaidContentPlayGuideExcel(FlatBufferBuilder builder) { builder.StartTable(8); }
+  public static void StartRaidContentPlayGuideExcel(FlatBufferBuilder builder) { builder.StartTable(7); }
   public static void AddId(FlatBufferBuilder builder, long id) { builder.AddLong(0, id, 0); }
   public static void AddRaidBossGroupType(FlatBufferBuilder builder, Schale.FlatData.RaidBossGroupType raidBossGroupType) { builder.AddInt(1, (int)raidBossGroupType, 0); }
   public static void AddIsPCBuild(FlatBufferBuilder builder, bool isPCBuild) { builder.AddBool(2, isPCBuild, false); }
-  public static void AddIdExport(FlatBufferBuilder builder, bool idExport) { builder.AddBool(3, idExport, false); }
-  public static void AddDisplayOrder(FlatBufferBuilder builder, int displayOrder) { builder.AddInt(4, displayOrder, 0); }
-  public static void AddGuideTitle(FlatBufferBuilder builder, uint guideTitle) { builder.AddUint(5, guideTitle, 0); }
-  public static void AddGuideImagePath(FlatBufferBuilder builder, StringOffset guideImagePathOffset) { builder.AddOffset(6, guideImagePathOffset.Value, 0); }
-  public static void AddGuideText(FlatBufferBuilder builder, uint guideText) { builder.AddUint(7, guideText, 0); }
+  public static void AddDisplayOrder(FlatBufferBuilder builder, int displayOrder) { builder.AddInt(3, displayOrder, 0); }
+  public static void AddGuideTitle(FlatBufferBuilder builder, uint guideTitle) { builder.AddUint(4, guideTitle, 0); }
+  public static void AddGuideImagePath(FlatBufferBuilder builder, StringOffset guideImagePathOffset) { builder.AddOffset(5, guideImagePathOffset.Value, 0); }
+  public static void AddGuideText(FlatBufferBuilder builder, uint guideText) { builder.AddUint(6, guideText, 0); }
   public static Offset<Schale.FlatData.RaidContentPlayGuideExcel> EndRaidContentPlayGuideExcel(FlatBufferBuilder builder) {
     int o = builder.EndTable();
     return new Offset<Schale.FlatData.RaidContentPlayGuideExcel>(o);
@@ -79,7 +75,6 @@ public struct RaidContentPlayGuideExcel : IFlatbufferObject
     _o.Id = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.Id, key) : this.Id;
     _o.RaidBossGroupType = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.RaidBossGroupType, key) : this.RaidBossGroupType;
     _o.IsPCBuild = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.IsPCBuild, key) : this.IsPCBuild;
-    _o.IdExport = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.IdExport, key) : this.IdExport;
     _o.DisplayOrder = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.DisplayOrder, key) : this.DisplayOrder;
     _o.GuideTitle = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.GuideTitle, key) : this.GuideTitle;
     _o.GuideImagePath = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.GuideImagePath, key) : this.GuideImagePath;
@@ -93,7 +88,6 @@ public struct RaidContentPlayGuideExcel : IFlatbufferObject
       _o.Id,
       _o.RaidBossGroupType,
       _o.IsPCBuild,
-      _o.IdExport,
       _o.DisplayOrder,
       _o.GuideTitle,
       _GuideImagePath,
@@ -106,7 +100,6 @@ public class RaidContentPlayGuideExcelT
   public long Id { get; set; }
   public Schale.FlatData.RaidBossGroupType RaidBossGroupType { get; set; }
   public bool IsPCBuild { get; set; }
-  public bool IdExport { get; set; }
   public int DisplayOrder { get; set; }
   public uint GuideTitle { get; set; }
   public string GuideImagePath { get; set; }
@@ -116,7 +109,6 @@ public class RaidContentPlayGuideExcelT
     this.Id = 0;
     this.RaidBossGroupType = Schale.FlatData.RaidBossGroupType.None;
     this.IsPCBuild = false;
-    this.IdExport = false;
     this.DisplayOrder = 0;
     this.GuideTitle = 0;
     this.GuideImagePath = null;
@@ -133,11 +125,10 @@ static public class RaidContentPlayGuideExcelVerify
       && verifier.VerifyField(tablePos, 4 /*Id*/, 8 /*long*/, 8, false)
       && verifier.VerifyField(tablePos, 6 /*RaidBossGroupType*/, 4 /*Schale.FlatData.RaidBossGroupType*/, 4, false)
       && verifier.VerifyField(tablePos, 8 /*IsPCBuild*/, 1 /*bool*/, 1, false)
-      && verifier.VerifyField(tablePos, 10 /*IdExport*/, 1 /*bool*/, 1, false)
-      && verifier.VerifyField(tablePos, 12 /*DisplayOrder*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 14 /*GuideTitle*/, 4 /*uint*/, 4, false)
-      && verifier.VerifyString(tablePos, 16 /*GuideImagePath*/, false)
-      && verifier.VerifyField(tablePos, 18 /*GuideText*/, 4 /*uint*/, 4, false)
+      && verifier.VerifyField(tablePos, 10 /*DisplayOrder*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 12 /*GuideTitle*/, 4 /*uint*/, 4, false)
+      && verifier.VerifyString(tablePos, 14 /*GuideImagePath*/, false)
+      && verifier.VerifyField(tablePos, 16 /*GuideText*/, 4 /*uint*/, 4, false)
       && verifier.VerifyTableEnd(tablePos);
   }
 }

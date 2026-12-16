@@ -2,48 +2,48 @@
 @font-face { font-family: 'M PLUS Rounded 1c'; font-style: normal; font-weight: 800; font-display: swap; src: url('../fonts/mplus-800.woff2') format('woff2'); }
 
 :root {
-  --blue:        #2eb2f2;
-  --blue-deep:   #0d8ed8;
-  --blue-ink:    #6fcbf8;
-  --blue-soft:   rgba(46, 178, 242, 0.16);
-  --blue-haze:   rgba(46, 178, 242, 0.08);
+  --blue:        #168db1;
+  --blue-deep:   #087193;
+  --blue-ink:    #086f90;
+  --blue-soft:   #e2f3f7;
+  --blue-haze:   #eff8fa;
 
-  --navy:        #0e1b2b;
-  --navy-3:      #0a1420;
-  --navy-line:   #21374f;
+  --navy:        #152331;
+  --navy-3:      #101b27;
+  --navy-line:   #314353;
 
-  --gold:        #ffd53e;
+  --gold:        #efb842;
 
-  --ink:         #e6f1fb;
-  --ink-2:       #93aac2;
-  --ink-3:       #63798f;
+  --ink:         #172c3b;
+  --ink-2:       #526575;
+  --ink-3:       #677a88;
 
-  --bg:          #0d1826;
-  --surface:     #16273c;
-  --surface-2:   #0f1d2e;
-  --line:        #26405c;
-  --line-2:      #1d3348;
+  --bg:          #eef2f3;
+  --surface:     #ffffff;
+  --surface-2:   #f5f8f9;
+  --line:        #ccd6dc;
+  --line-2:      #e3e9ed;
 
-  --good:        #35d18d;
-  --warn:        #ffbe3d;
-  --bad:         #ff6d84;
+  --good:        #168263;
+  --warn:        #a66e12;
+  --bad:         #b43f52;
 
-  --led-idle:    #52678a;
+  --led-idle:    #778b9a;
 
   --font-round: 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif;
   --font-body:  'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
   --font-mono:  'Cascadia Mono', 'Consolas', monospace;
 
-  --r-sm: 4px;
-  --r:    6px;
+  --r-sm: 5px;
+  --r:    8px;
   --skew: -10deg;
 
-  --sh-1: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --sh-1: 0 16px 48px rgba(17, 39, 53, 0.18);
 
-  --ctrl-hover: rgba(255, 255, 255, 0.06);
-  --knob:       #f2f8fe;
-  --scroll:     #27405c;
-  --scroll-h:   #335172;
+  --ctrl-hover: rgba(255, 255, 255, 0.08);
+  --knob:       #ffffff;
+  --scroll:     #abbcc6;
+  --scroll-h:   #849ba8;
 }
 
 * { box-sizing: border-box; }
@@ -105,8 +105,8 @@ a { color: var(--blue-ink); text-decoration: none; }
   align-items: center;
   justify-content: center;
   gap: 8px;
-  height: 30px;
-  padding: 0 14px;
+  height: 36px;
+  padding: 0 15px;
   font-family: var(--font-round);
   font-weight: 600;
   font-size: 13px;
@@ -131,7 +131,7 @@ a { color: var(--blue-ink); text-decoration: none; }
 .btn-ghost { --bg-c: transparent; border-color: var(--line); }
 .btn-ghost:hover { --bg-c: var(--blue-soft); border-color: var(--blue); --fg-c: var(--blue-ink); }
 
-.btn-sm { height: 26px; padding: 0 10px; font-size: 12px; }
+.btn-sm { height: 30px; padding: 0 11px; font-size: 12px; }
 .btn-block { width: 100%; }
 
 /* the one skewed control - start/stop, the BA parallelogram */
@@ -153,13 +153,14 @@ a { color: var(--blue-ink); text-decoration: none; }
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--r);
+  box-shadow: 0 1px 2px rgba(20, 42, 55, 0.04);
 }
 .card-head {
   display: flex;
   align-items: center;
   gap: 8px 10px;
   flex-wrap: wrap;
-  padding: 12px 14px;
+  padding: 15px 18px;
   border-bottom: 1px solid var(--line-2);
 }
 .card-head .btn, .card-head .select, .card-head .pill { flex: none; }
@@ -169,11 +170,11 @@ a { color: var(--blue-ink); text-decoration: none; }
   background: var(--blue);
   flex: none;
 }
-.card-head h3 { font-size: 15px; font-weight: 600; }
+.card-head h3 { font-size: 15px; font-weight: 650; }
 .card-head .sub { font-size: 12px; color: var(--ink-3); font-weight: 400; font-family: var(--font-body); }
 .card-head .spacer, .spacer { flex: 1; }
-.card-body { padding: 12px 14px; }
-.card-body.tight { padding: 12px; }
+.card-body { padding: 18px; }
+.card-body.tight { padding: 16px; }
 
 .section-tag {
   display: inline-flex; align-items: center; gap: 8px;
@@ -194,7 +195,7 @@ a { color: var(--blue-ink); text-decoration: none; }
 .field > label .hint { font-weight: 400; color: var(--ink-3); font-family: var(--font-body); }
 
 .input, .select, textarea.input {
-  height: 30px;
+  height: 36px;
   width: 100%;
   padding: 0 12px;
   font-family: var(--font-body);
@@ -277,11 +278,11 @@ textarea.input { height: auto; padding: 8px 12px; resize: vertical; line-height:
   text-align: left;
   font-family: var(--font-round); font-weight: 600; font-size: 12px;
   color: var(--ink-3);
-  padding: 6px 14px;
+  padding: 10px 14px;
   border-bottom: 1px solid var(--line);
   position: sticky; top: 0; background: var(--surface); z-index: 1;
 }
-.tbl tbody td { padding: 3px 14px; border-bottom: 1px solid var(--line-2); color: var(--ink); }
+.tbl tbody td { padding: 9px 14px; border-bottom: 1px solid var(--line-2); color: var(--ink); }
 .tbl tbody tr { transition: background-color .1s linear; cursor: pointer; }
 .tbl tbody tr:hover { background: var(--blue-haze); }
 .tbl tbody tr.sel { background: var(--blue-soft); box-shadow: inset 3px 0 0 var(--blue); }

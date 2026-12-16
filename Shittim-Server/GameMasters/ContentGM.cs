@@ -109,64 +109,12 @@ namespace Shittim.GameMasters
             return result;
         }
         
-        public static List<TotalAssaultDataWeb> GenTotalAssaultData(ExcelTableService excelTableService)
-        {
-            var characterList = excelTableService.GetTable<CharacterExcelT>();
-            var raidSeasonData = excelTableService.GetTable<RaidSeasonManageExcelT>();
-            var raidStageList = excelTableService.GetTable<RaidStageExcelT>();
-            var groundList = excelTableService.GetTable<GroundExcelT>();
-            var stage = raidStageList.Where(rs => rs.Difficulty == Difficulty.Normal).ToList();
-
-            var totalAssault = raidSeasonData.Select(raid =>
-            {
-                var bossGroup = raid.OpenRaidBossGroup.First();
-                var raidStage = stage.Find(rs => rs.RaidBossGroup == bossGroup);
-                var raidCharacter = characterList.Find(c => c.Id == raidStage.RaidCharacterId);
-                var ground = groundList.Find(g => g.Id == raidStage.GroundId);
-
-                var raidStageInsane = raidStageList.Find(rs => rs.RaidBossGroup == bossGroup && rs.Difficulty == Difficulty.Insane);
-                var raidCharacterForAttack = characterList.Find(c => c.Id == raidStageInsane.RaidCharacterId);
-
-                return new TotalAssaultDataWeb
-                {
-                    SeasonId = raid.SeasonId,
-                    BossName = raid.OpenRaidBossGroup.First() is var rawName && rawName.Contains('_')
-                                ? rawName[..rawName.LastIndexOf('_')]
-                                : rawName,
-                    Date = raid.SeasonStartData.Split(' ')[0],
-                    PortraitPath = raidStage.PortraitPath.Split('/').Last(),
-                    BGPath = raidStage.BGPath.Split('/').Last(),
-                    GroundType = ground.StageTopography.ToString(),
-                    AttackType = raidCharacterForAttack.BulletType.ToString(),
-                    ArmorType = raidCharacter.ArmorType.ToString(),
-                };
-            }).ToList();
-
-            return totalAssault;
-        }
-
         public static async Task SetContentSeason(
             IClientConnection connection, AccountDBServer account, SchaleDataContext context,
             string type, long seasonId)
         {
             switch (type)
             {
-                case "total":
-                    var raidSeason = connection.ExcelTableService.GetTable<RaidSeasonManageExcelT>().FirstOrDefault(x => x.SeasonId == seasonId);
-                    if (raidSeason == null)
-                    {
-                        await connection.SendChatMessage("Season ID does not exist");
-                        return;
-                    }
-
-                    await SetRaidSeason(context, account, connection.ExcelTableService, seasonId);
-
-                    await connection.SendChatMessage($"Total Assault Boss: {string.Join(", ", raidSeason.OpenRaidBossGroup)}");
-                    await connection.SendChatMessage($"Total Assault ID: {raidSeason.SeasonId}");
-                    await connection.SendChatMessage($"Total Assault StartTime: {raidSeason.SeasonStartData}");
-                    await connection.SendChatMessage($"Total Assault Raid is set to {seasonId}");
-                    break;
-
                 case "drill":
                     var TADSeasonData = connection.ExcelTableService.GetTable<TimeAttackDungeonSeasonManageExcelT>().FirstOrDefault(x => x.Id == seasonId);
                     if (TADSeasonData == null)
@@ -236,17 +184,6 @@ namespace Shittim.GameMasters
         {
             switch (type.ToLower())
             {
-                case "raids":
-                    var raidSeason = excelTableService.GetTable<RaidSeasonManageExcelT>().FirstOrDefault(x => x.SeasonId == seasonId);
-                    if (raidSeason == null)
-                        return BaseAPIResponse.Create(ResponseStatus.Failure, "Season ID does not exist for Total Assault.");
-
-                    await SetRaidSeason(context, account, excelTableService, seasonId);
-
-                    Log.Information("Total Assault with Account Id {UserId} set to season {SeasonId}. Boss: {BossGroup}, StartTime: {StartTime}",
-                        account.ServerId, seasonId, string.Join(", ", raidSeason.OpenRaidBossGroup), raidSeason.SeasonStartData);
-                    break;
-
                 case "timeattackdungeons":
                     var tadSeasonData = excelTableService.GetTable<TimeAttackDungeonSeasonManageExcelT>().FirstOrDefault(x => x.Id == seasonId);
                     if (tadSeasonData == null)
@@ -308,54 +245,6 @@ namespace Shittim.GameMasters
             return BaseAPIResponse.Create(ResponseStatus.Success, $"Successfully set {type} to season {seasonId}");
         }
 
-        public static async Task SetRaidSeason(
-            SchaleDataContext context, AccountDBServer account,
-            ExcelTableService excelTableService, long seasonId)
-        {
-            var targetSeason = excelTableService.GetTable<RaidSeasonManageExcelT>().FirstOrDefault(x => x.SeasonId == seasonId);
-
-            account.ContentInfo.RaidDataInfo.SeasonId = seasonId;
-            account.ContentInfo.RaidDataInfo.TimeBonus = 0;
-            account.ContentInfo.RaidDataInfo.BestRankingPoint = 0;
-            account.ContentInfo.RaidDataInfo.TotalRankingPoint = 0;
-
-            var raidLobby = context.GetAccountSingleRaidLobbyInfos(account.ServerId).FirstOrDefault();
-            var raid = context.GetAccountRaids(account.ServerId).Where(x => x.RaidState == RaidStatus.Playing && x.ContentType == ContentType.Raid).ToList();
-            var raidBattle = context.GetAccountRaidBattles(account.ServerId).Where(x => x.ContentType == ContentType.Raid && x.IsClear == false).ToList();
-            var raidSummary = account.RaidSummaries.Where(x => x.ContentType == ContentTypeSummary.Raid && x.BattleStatus == BattleStatus.Pending).ToList();
-
-            raid.ForEach(x => x.RaidState = RaidStatus.Clear);
-            raidBattle.ForEach(x => x.IsClear = true);
-            raidSummary.ForEach(x => x.BattleStatus = BattleStatus.Lose);
-            if (raidLobby != null)
-            {
-                DateTime serverTime = DateTime.Parse(targetSeason.SeasonStartData);
-                raidLobby.SeasonId = seasonId;
-                raidLobby.ReceiveRewardIds = targetSeason.SeasonRewardId;
-                raidLobby.PlayableHighestDifficulty = new Dictionary<string, Difficulty>()
-                {
-                    { targetSeason.OpenRaidBossGroup.FirstOrDefault(), Difficulty.Lunatic }
-                };
-                raidLobby.SeasonStartDate = serverTime.AddHours(-3);
-                raidLobby.SeasonEndDate = serverTime.AddDays(4);
-                raidLobby.SettlementEndDate = serverTime.AddDays(5);
-                raidLobby.NextSeasonId = account.ContentInfo.RaidDataInfo.SeasonId + 1;
-                raidLobby.NextSeasonStartDate = serverTime.AddMonths(1);
-                raidLobby.NextSeasonEndDate = serverTime.AddMonths(1).AddDays(7);
-                raidLobby.NextSettlementEndDate = serverTime.AddMonths(1).AddDays(8);
-                raidLobby.BestRankingPoint = 0;
-                raidLobby.TotalRankingPoint = 0;
-                raidLobby.PlayingRaidDB = null;
-                raidLobby.ParticipateCharacterServerIds = [];
-                context.SingleRaidLobbyInfos.Update(raidLobby);
-            }
-            context.Raids.UpdateRange(raid);
-            context.RaidBattles.UpdateRange(raidBattle);
-            context.RaidSummaries.UpdateRange(raidSummary);
-
-            await context.SaveChangesAsync();
-        }
-
         public static async Task SetTimeAttackDungeonSeason(SchaleDataContext context, AccountDBServer account, long seasonId)
         {
             account.ContentInfo.TimeAttackDungeonDataInfo.SeasonId = seasonId;
@@ -412,7 +301,7 @@ namespace Shittim.GameMasters
                 eliminateRaidLobby.SeasonStartDate = serverTime.AddHours(-3);
                 eliminateRaidLobby.SeasonEndDate = serverTime.AddDays(4);
                 eliminateRaidLobby.SettlementEndDate = serverTime.AddDays(5);
-                eliminateRaidLobby.NextSeasonId = account.ContentInfo.RaidDataInfo.SeasonId + 1;
+                eliminateRaidLobby.NextSeasonId = seasonId + 1;
                 eliminateRaidLobby.NextSeasonStartDate = serverTime.AddMonths(1);
                 eliminateRaidLobby.NextSeasonEndDate = serverTime.AddMonths(1).AddDays(7);
                 eliminateRaidLobby.NextSettlementEndDate = serverTime.AddMonths(1).AddDays(8);

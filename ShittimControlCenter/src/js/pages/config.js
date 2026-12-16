@@ -10,8 +10,8 @@ const DEFAULT_SERVER_CONFIG = {
   ClientInstallDirectory: '',
   AutoPatchClientMetadata: true, ClientMetadataPath: '',
   AutoPatchClientGamescaleIas: true, ClientGamescaleCorePath: '',
-  AutoPatchClientInfaceConfig: true, ClientInfaceConfigPath: '',
-  AutoManageGrap64: true, ClientGrap64Path: '',
+  AutoManageGrap64: false, ClientGrap64Path: '',
+  AutoPatchClientResourceFiles: false,
   AutoPatchClientBanners: true, ClientExcelDbPath: '',
   RegionDisplayText: '',
   SQLProvider: 'SQLite3',
@@ -25,7 +25,7 @@ const DEFAULT_SERVER_CONFIG = {
   AutoUpdateResources: false,
   OverrideVersionId: null,
   OverrideCdnBaseUrl: null,
-  ExcelDbSqlCipherKey: 'ef0aaca06f34b4a4be3172a75a3ea565e815f9ece35b1fb12b7a166ba0807bc4',
+  ExcelDbSqlCipherKey: '05f508236ff3dc4e5dc7cb6fcea0ede0d90a89753dc5e5d36c30393e9b072f48',
   ExcelDbSqlCipherLicense: 'OmNpZDowMDFWSjAwMDAwY3pzaVlZQVE6cGxhdGZvcm06MjY6ZXhwaXJlOm5ldmVyOnZlcnNpb246MTpsaWJ2ZXI6NC4xMC4wOmhtYWM6ODQ1Y2JkMzQ0MDc3YjIxNmRlYTgyOWI3OTIyMzRkM2UwYmUyMzNhYw==',
   ServerInfoUrl: 'https://d2vaidpni345rp.cloudfront.net/com.nexon.bluearchivesteam/server_config/433063_Live_77acRXMErRIj8461BJ0KXJP3t.json',
   PacketLogging: { RequestPacket: true, ResponsePacket: false, ErrorPacket: false },
@@ -73,9 +73,9 @@ const GROUPS = [
       { key: 'ClientInstallDirectory', label: 'Game install directory', type: 'dir', hint: 'blank = look for the Steam install; the per-patch overrides below are only needed when one file lives somewhere else' },
       { key: 'AutoPatchClientMetadata', label: 'Patch metadata', type: 'bool', path: 'ClientMetadataPath' },
       { key: 'AutoPatchClientGamescaleIas', label: 'Patch gamescale.core IAS', type: 'bool', path: 'ClientGamescaleCorePath' },
-      { key: 'AutoPatchClientInfaceConfig', label: 'Patch inface config', type: 'bool', path: 'ClientInfaceConfigPath' },
       { key: 'AutoManageGrap64', label: 'Manage grap64', type: 'bool', path: 'ClientGrap64Path' },
-      { key: 'AutoPatchClientBanners', label: 'Patch recruitment banners', type: 'bool', path: 'ClientExcelDbPath' },
+      { key: 'AutoPatchClientResourceFiles', label: 'Patch local game data', type: 'bool', desc: 'Edits files checked by the game and can trigger Abnormal client' },
+      { key: 'AutoPatchClientBanners', label: 'Patch recruitment banners when enabled', type: 'bool', path: 'ClientExcelDbPath' },
       { key: 'RegionDisplayText', label: 'Region label', type: 'text', hint: 'shown on the title screen, blank = stock region name' },
     ],
   },
@@ -109,9 +109,14 @@ export default {
     const sc = data.ServerConfiguration = data.ServerConfiguration || {};
     const pl = sc.PacketLogging = sc.PacketLogging || {};
 
-    const restartHint = store.get().online
-      ? frag('<span class="pill warn"><span class="dot"></span>Restart server to apply</span>')
-      : frag('<span class="pill"><span class="dot"></span>Server offline</span>');
+    const restartHint = frag('<span class="pill"><span class="dot"></span><span></span></span>');
+    const paintRestartHint = () => {
+      const online = store.get().online;
+      restartHint.classList.toggle('warn', online);
+      restartHint.lastElementChild.textContent = online ? 'Changes take effect after restart' : 'Server offline';
+    };
+    const stopStatus = store.subscribe(paintRestartHint);
+    paintRestartHint();
 
     const saveBtn = button('Save configuration', { variant: 'primary', iconName: 'save', onClick: save });
     const reloadBtn = button('Reload', { variant: 'ghost', iconName: 'refresh', onClick: rerender });
@@ -224,5 +229,6 @@ export default {
         } catch (e) { toast('Invalid JSON: ' + e.message, 'bad'); }
       });
     }
+    return stopStatus;
   },
 };

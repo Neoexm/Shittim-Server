@@ -35,7 +35,7 @@ public static class ServerNoticeService
             if (state == null)
                 return;
 
-            Flags = (ServerNotificationFlag)state.flags;
+            Flags = (ServerNotificationFlag)state.flags & ~ServerNotificationFlag.CanReceiveRaidReward;
             GateError = state.gate_error == 0 ? null : (WebAPIErrorCode)state.gate_error;
             if (!string.IsNullOrEmpty(state.gate_message))
                 GateMessage = state.gate_message;
@@ -53,11 +53,11 @@ public static class ServerNoticeService
 
     public static void Set(ServerNotificationFlag flags, WebAPIErrorCode? gateError, string message)
     {
-        Flags = flags;
+        Flags = flags & ~ServerNotificationFlag.CanReceiveRaidReward;
         GateError = gateError;
         GateMessage = message;
 
-        var state = new NoticeState { flags = (int)flags, gate_error = (int)(gateError ?? 0), gate_message = message };
+        var state = new NoticeState { flags = (int)Flags, gate_error = (int)(gateError ?? 0), gate_message = message };
         File.WriteAllText(Path.GetFullPath(StatePath), JsonSerializer.Serialize(state, new JsonSerializerOptions { WriteIndented = true }));
     }
 

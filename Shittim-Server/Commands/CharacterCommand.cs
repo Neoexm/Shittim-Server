@@ -61,6 +61,12 @@ namespace Shittim.Commands
                     if (Target == "all")
                     {
                         await InventoryGM.AddAllCharacters(connection, options);
+                        if (options == "max")
+                        {
+                            await InventoryGM.AddAllWeapons(connection, options);
+                            await InventoryGM.AddAllEquipment(connection, options);
+                            await InventoryGM.AddAllGears(connection, options);
+                        }
                         await connection.SendChatMessage("All Characters Added!");
                     }
                     else if (isValidId)

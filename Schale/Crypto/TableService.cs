@@ -38,7 +38,7 @@ namespace Schale.Crypto
         {
             TableEncryptionService.UseEncryption = true;
 
-            foreach (var excelType in Assembly.GetAssembly(typeof(CharacterExcelTable))!.GetTypes().Where(t => t.IsAssignableTo(typeof(IFlatbufferObject)) && t.Name.EndsWith("ExcelTable")))
+            foreach (var excelType in Assembly.GetAssembly(typeof(CharacterExcel))!.GetTypes().Where(t => t.IsAssignableTo(typeof(IFlatbufferObject)) && t.Name.EndsWith("ExcelTable")))
             {
                 string typeName = excelType.Name;
                 try
@@ -107,7 +107,7 @@ namespace Schale.Crypto
                     {
                         string schema = tableReader.GetString(0);
                         string excelName = schema.Replace("DBSchema", "Excel");
-                        var excelType = Assembly.GetAssembly(typeof(CharacterExcelTable))!.GetTypes()
+                        var excelType = Assembly.GetAssembly(typeof(CharacterExcel))!.GetTypes()
                             .Where(t =>
                                 t.IsAssignableTo(typeof(IFlatbufferObject)) &&
                                 t.Name.Equals(excelName, StringComparison.CurrentCultureIgnoreCase

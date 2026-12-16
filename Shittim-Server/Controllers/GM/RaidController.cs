@@ -27,18 +27,10 @@ namespace Shittim.Controllers.GM
         [Route("get_raid")]
         public IResult GetRaid()
         {
-            var raidData = excelTableService.GetTable<RaidSeasonManageExcelT>();
             var timeAttackDungeonData = excelTableService.GetTable<TimeAttackDungeonSeasonManageExcelT>();
             var TADExcel = excelTableService.GetTable<TimeAttackDungeonExcelT>();
             var eliminateRaidData = excelTableService.GetTable<EliminateRaidSeasonManageExcelT>();
             var multiFloorRaidData = excelTableService.GetTable<MultiFloorRaidSeasonManageExcelT>();
-
-            var processedRaids = raidData.Select(raid => new
-            {
-                raid.SeasonId,
-                BossDetail = raid.OpenRaidBossGroup.FirstOrDefault() ?? "N/A",
-                Date = raid.SeasonStartData
-            });
 
             var processedTimeAttackDungeons = timeAttackDungeonData.Select(dungeon => new
             {
@@ -78,7 +70,6 @@ namespace Shittim.Controllers.GM
 
             var responseData = new
             {
-                Raids = processedRaids,
                 TimeAttackDungeons = processedTimeAttackDungeons,
                 EliminateRaids = processedEliminateRaids,
                 MultiFloorRaids = processedMultiFloorRaids
@@ -91,14 +82,12 @@ namespace Shittim.Controllers.GM
         [Route("get_raidinfo")]
         public IResult GetRaidInfo()
         {
-            var totalAssault = ContentGM.GenTotalAssaultData(excelTableService);
             var grandAssault = ContentGM.GenGrandAssaultData(excelTableService);
             var timeAttackDungeon = ContentGM.GenTADData(excelTableService);
             var multiFloor = ContentGM.GenMultiFloorData(excelTableService);
 
             var payload = new GetRaidResponse
             {
-                TotalAssault = totalAssault,
                 GrandAssault = grandAssault,
                 TimeAttackDungeon = timeAttackDungeon,
                 MultiFloor = multiFloor
@@ -115,63 +104,6 @@ namespace Shittim.Controllers.GM
             var account = context.GetAccount(request.UserID);
 
             return await ContentGM.SetContentSeasonWeb(excelTableService, account, context, request.RaidType, request.SeasonId);
-        }
-
-        [HttpPost]
-        [Route("get_raid_records_by_season")]
-        public async Task<IResult> GetTotalAssaultRecords(GetRaidRecordsRequest raidReq)
-        {
-
-            var context = contextFactory.CreateDbContext();
-            var account = context.GetAccount(raidReq.UserID);
-            var battles = account.RaidSummaries
-                .Where(rs => rs.SeasonId == raidReq.SeasonId && rs.ContentType == ContentTypeSummary.Raid)
-                .ToList();
-            var raidStageExcel = excelTableService.GetTable<RaidStageExcelT>();
-
-            var rsp = new RaidRecordsResponse();
-
-            foreach (var raidSummary in battles)
-            {
-                var summaryIds = raidSummary.BattleSummaryIds;
-
-                var battleSummaries = context.BattleSummaries
-                    .Where(bs => summaryIds.Contains(bs.BattleId.ToString()))
-                    .ToList();
-                long totalEndFrame = battleSummaries.Sum(bs => bs.EndFrame);
-                float totalSeconds = totalEndFrame / 30f;
-                var targetStage = raidStageExcel.FirstOrDefault(stage =>
-                    stage.Id == raidSummary.RaidStageId);
-
-                var timeScore = MathService.CalculateTimeScore(totalSeconds, targetStage.PerSecondMinusScore);
-                var hpPercentScorePoint = targetStage.HPPercentScore;
-                var defaultClearPoint = targetStage.DefaultClearScore;
-                var finalScore = (int)(timeScore + hpPercentScorePoint + defaultClearPoint);
-
-                var teams = new Dictionary<int, List<RaidTeamMember>>();
-                for (int i = 0; i < battleSummaries.Count; i++)
-                {
-                    var summary = battleSummaries[i];
-                    var members = summary.Characters.Select(ch => new RaidTeamMember
-                    {
-                        Id = ch.UniqueId,
-                        Level = ch.Level,
-                        StarGrade = ch.StarGrade,
-                        WeaponStarGrade = ch.WeaponDatas.StarGrade
-                    }).ToList();
-
-                    teams[i + 1] = members;
-                }
-
-                rsp.records.Add(new TotalAssaultBattleRecord
-                {
-                    BattleId = raidSummary.ServerId,
-                    Score = finalScore,
-                    Difficulty = (int)targetStage.Difficulty,
-                    Teams = teams,
-                });
-            }
-            return BaseAPIResponse.Create(ResponseStatus.Success, rsp);
         }
 
         [HttpPost]

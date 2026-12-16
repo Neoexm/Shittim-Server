@@ -52,6 +52,7 @@ public struct ConstStrategyExcel : IFlatbufferObject
   public int MultiSweepPresetSelectStageMaxCount { get { int o = __p.__offset(48); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
   public int MultiSweepPresetMaxSweepCount { get { int o = __p.__offset(50); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
   public int MultiSweepPresetSelectParcelMaxCount { get { int o = __p.__offset(52); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int TacticalRelayEchelonCount { get { int o = __p.__offset(54); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
 
   public static Offset<Schale.FlatData.ConstStrategyExcel> CreateConstStrategyExcel(FlatBufferBuilder builder,
       float HexaMapBoundaryOffset = 0.0f,
@@ -78,9 +79,11 @@ public struct ConstStrategyExcel : IFlatbufferObject
       int MultiSweepPresetNameMaxLengthKr = 0,
       int MultiSweepPresetSelectStageMaxCount = 0,
       int MultiSweepPresetMaxSweepCount = 0,
-      int MultiSweepPresetSelectParcelMaxCount = 0) {
-    builder.StartTable(25);
+      int MultiSweepPresetSelectParcelMaxCount = 0,
+      int TacticalRelayEchelonCount = 0) {
+    builder.StartTable(26);
     ConstStrategyExcel.AddPlayTimeLimitInSeconds(builder, PlayTimeLimitInSeconds);
+    ConstStrategyExcel.AddTacticalRelayEchelonCount(builder, TacticalRelayEchelonCount);
     ConstStrategyExcel.AddMultiSweepPresetSelectParcelMaxCount(builder, MultiSweepPresetSelectParcelMaxCount);
     ConstStrategyExcel.AddMultiSweepPresetMaxSweepCount(builder, MultiSweepPresetMaxSweepCount);
     ConstStrategyExcel.AddMultiSweepPresetSelectStageMaxCount(builder, MultiSweepPresetSelectStageMaxCount);
@@ -108,7 +111,7 @@ public struct ConstStrategyExcel : IFlatbufferObject
     return ConstStrategyExcel.EndConstStrategyExcel(builder);
   }
 
-  public static void StartConstStrategyExcel(FlatBufferBuilder builder) { builder.StartTable(25); }
+  public static void StartConstStrategyExcel(FlatBufferBuilder builder) { builder.StartTable(26); }
   public static void AddHexaMapBoundaryOffset(FlatBufferBuilder builder, float hexaMapBoundaryOffset) { builder.AddFloat(0, hexaMapBoundaryOffset, 0.0f); }
   public static void AddHexaMapStartCameraOffset(FlatBufferBuilder builder, float hexaMapStartCameraOffset) { builder.AddFloat(1, hexaMapStartCameraOffset, 0.0f); }
   public static void AddCameraZoomMax(FlatBufferBuilder builder, float cameraZoomMax) { builder.AddFloat(2, cameraZoomMax, 0.0f); }
@@ -139,6 +142,7 @@ public struct ConstStrategyExcel : IFlatbufferObject
   public static void AddMultiSweepPresetSelectStageMaxCount(FlatBufferBuilder builder, int multiSweepPresetSelectStageMaxCount) { builder.AddInt(22, multiSweepPresetSelectStageMaxCount, 0); }
   public static void AddMultiSweepPresetMaxSweepCount(FlatBufferBuilder builder, int multiSweepPresetMaxSweepCount) { builder.AddInt(23, multiSweepPresetMaxSweepCount, 0); }
   public static void AddMultiSweepPresetSelectParcelMaxCount(FlatBufferBuilder builder, int multiSweepPresetSelectParcelMaxCount) { builder.AddInt(24, multiSweepPresetSelectParcelMaxCount, 0); }
+  public static void AddTacticalRelayEchelonCount(FlatBufferBuilder builder, int tacticalRelayEchelonCount) { builder.AddInt(25, tacticalRelayEchelonCount, 0); }
   public static Offset<Schale.FlatData.ConstStrategyExcel> EndConstStrategyExcel(FlatBufferBuilder builder) {
     int o = builder.EndTable();
     return new Offset<Schale.FlatData.ConstStrategyExcel>(o);
@@ -176,6 +180,7 @@ public struct ConstStrategyExcel : IFlatbufferObject
     _o.MultiSweepPresetSelectStageMaxCount = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.MultiSweepPresetSelectStageMaxCount, key) : this.MultiSweepPresetSelectStageMaxCount;
     _o.MultiSweepPresetMaxSweepCount = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.MultiSweepPresetMaxSweepCount, key) : this.MultiSweepPresetMaxSweepCount;
     _o.MultiSweepPresetSelectParcelMaxCount = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.MultiSweepPresetSelectParcelMaxCount, key) : this.MultiSweepPresetSelectParcelMaxCount;
+    _o.TacticalRelayEchelonCount = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.TacticalRelayEchelonCount, key) : this.TacticalRelayEchelonCount;
   }
   public static Offset<Schale.FlatData.ConstStrategyExcel> Pack(FlatBufferBuilder builder, ConstStrategyExcelT _o) {
     if (_o == null) return default(Offset<Schale.FlatData.ConstStrategyExcel>);
@@ -210,7 +215,8 @@ public struct ConstStrategyExcel : IFlatbufferObject
       _o.MultiSweepPresetNameMaxLengthKr,
       _o.MultiSweepPresetSelectStageMaxCount,
       _o.MultiSweepPresetMaxSweepCount,
-      _o.MultiSweepPresetSelectParcelMaxCount);
+      _o.MultiSweepPresetSelectParcelMaxCount,
+      _o.TacticalRelayEchelonCount);
   }
 }
 
@@ -241,6 +247,7 @@ public class ConstStrategyExcelT
   public int MultiSweepPresetSelectStageMaxCount { get; set; }
   public int MultiSweepPresetMaxSweepCount { get; set; }
   public int MultiSweepPresetSelectParcelMaxCount { get; set; }
+  public int TacticalRelayEchelonCount { get; set; }
 
   public ConstStrategyExcelT() {
     this.HexaMapBoundaryOffset = 0.0f;
@@ -268,6 +275,7 @@ public class ConstStrategyExcelT
     this.MultiSweepPresetSelectStageMaxCount = 0;
     this.MultiSweepPresetMaxSweepCount = 0;
     this.MultiSweepPresetSelectParcelMaxCount = 0;
+    this.TacticalRelayEchelonCount = 0;
   }
 }
 
@@ -302,6 +310,7 @@ static public class ConstStrategyExcelVerify
       && verifier.VerifyField(tablePos, 48 /*MultiSweepPresetSelectStageMaxCount*/, 4 /*int*/, 4, false)
       && verifier.VerifyField(tablePos, 50 /*MultiSweepPresetMaxSweepCount*/, 4 /*int*/, 4, false)
       && verifier.VerifyField(tablePos, 52 /*MultiSweepPresetSelectParcelMaxCount*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 54 /*TacticalRelayEchelonCount*/, 4 /*int*/, 4, false)
       && verifier.VerifyTableEnd(tablePos);
   }
 }

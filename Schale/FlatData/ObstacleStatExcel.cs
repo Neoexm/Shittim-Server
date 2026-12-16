@@ -44,10 +44,13 @@ public struct ObstacleStatExcel : IFlatbufferObject
   public long ReduceExDamagedRate { get { int o = __p.__offset(34); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
   public long ReduceBasicsDamagedRate { get { int o = __p.__offset(36); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
   public long ReduceWeakDamagedRate { get { int o = __p.__offset(38); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long WeakDamagedRatio { get { int o = __p.__offset(40); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long EffectiveDamagedRatio { get { int o = __p.__offset(42); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long NormalDamagedRatio { get { int o = __p.__offset(44); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long ResistDamagedRatio { get { int o = __p.__offset(46); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long ReduceResistDamagedRate { get { int o = __p.__offset(40); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long AddSummonedObstacleDamagedRatio { get { int o = __p.__offset(42); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long DamagedRatioObstacle { get { int o = __p.__offset(44); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long WeakDamagedRatio { get { int o = __p.__offset(46); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long EffectiveDamagedRatio { get { int o = __p.__offset(48); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long NormalDamagedRatio { get { int o = __p.__offset(50); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long ResistDamagedRatio { get { int o = __p.__offset(52); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
 
   public static Offset<Schale.FlatData.ObstacleStatExcel> CreateObstacleStatExcel(FlatBufferBuilder builder,
       uint StringID = 0,
@@ -68,15 +71,21 @@ public struct ObstacleStatExcel : IFlatbufferObject
       long ReduceExDamagedRate = 0,
       long ReduceBasicsDamagedRate = 0,
       long ReduceWeakDamagedRate = 0,
+      long ReduceResistDamagedRate = 0,
+      long AddSummonedObstacleDamagedRatio = 0,
+      long DamagedRatio_Obstacle = 0,
       long WeakDamagedRatio = 0,
       long EffectiveDamagedRatio = 0,
       long NormalDamagedRatio = 0,
       long ResistDamagedRatio = 0) {
-    builder.StartTable(22);
+    builder.StartTable(25);
     ObstacleStatExcel.AddResistDamagedRatio(builder, ResistDamagedRatio);
     ObstacleStatExcel.AddNormalDamagedRatio(builder, NormalDamagedRatio);
     ObstacleStatExcel.AddEffectiveDamagedRatio(builder, EffectiveDamagedRatio);
     ObstacleStatExcel.AddWeakDamagedRatio(builder, WeakDamagedRatio);
+    ObstacleStatExcel.AddDamagedRatioObstacle(builder, DamagedRatio_Obstacle);
+    ObstacleStatExcel.AddAddSummonedObstacleDamagedRatio(builder, AddSummonedObstacleDamagedRatio);
+    ObstacleStatExcel.AddReduceResistDamagedRate(builder, ReduceResistDamagedRate);
     ObstacleStatExcel.AddReduceWeakDamagedRate(builder, ReduceWeakDamagedRate);
     ObstacleStatExcel.AddReduceBasicsDamagedRate(builder, ReduceBasicsDamagedRate);
     ObstacleStatExcel.AddReduceExDamagedRate(builder, ReduceExDamagedRate);
@@ -98,7 +107,7 @@ public struct ObstacleStatExcel : IFlatbufferObject
     return ObstacleStatExcel.EndObstacleStatExcel(builder);
   }
 
-  public static void StartObstacleStatExcel(FlatBufferBuilder builder) { builder.StartTable(22); }
+  public static void StartObstacleStatExcel(FlatBufferBuilder builder) { builder.StartTable(25); }
   public static void AddStringID(FlatBufferBuilder builder, uint stringID) { builder.AddUint(0, stringID, 0); }
   public static void AddName(FlatBufferBuilder builder, StringOffset nameOffset) { builder.AddOffset(1, nameOffset.Value, 0); }
   public static void AddMaxHP1(FlatBufferBuilder builder, long maxHP1) { builder.AddLong(2, maxHP1, 0); }
@@ -117,10 +126,13 @@ public struct ObstacleStatExcel : IFlatbufferObject
   public static void AddReduceExDamagedRate(FlatBufferBuilder builder, long reduceExDamagedRate) { builder.AddLong(15, reduceExDamagedRate, 0); }
   public static void AddReduceBasicsDamagedRate(FlatBufferBuilder builder, long reduceBasicsDamagedRate) { builder.AddLong(16, reduceBasicsDamagedRate, 0); }
   public static void AddReduceWeakDamagedRate(FlatBufferBuilder builder, long reduceWeakDamagedRate) { builder.AddLong(17, reduceWeakDamagedRate, 0); }
-  public static void AddWeakDamagedRatio(FlatBufferBuilder builder, long weakDamagedRatio) { builder.AddLong(18, weakDamagedRatio, 0); }
-  public static void AddEffectiveDamagedRatio(FlatBufferBuilder builder, long effectiveDamagedRatio) { builder.AddLong(19, effectiveDamagedRatio, 0); }
-  public static void AddNormalDamagedRatio(FlatBufferBuilder builder, long normalDamagedRatio) { builder.AddLong(20, normalDamagedRatio, 0); }
-  public static void AddResistDamagedRatio(FlatBufferBuilder builder, long resistDamagedRatio) { builder.AddLong(21, resistDamagedRatio, 0); }
+  public static void AddReduceResistDamagedRate(FlatBufferBuilder builder, long reduceResistDamagedRate) { builder.AddLong(18, reduceResistDamagedRate, 0); }
+  public static void AddAddSummonedObstacleDamagedRatio(FlatBufferBuilder builder, long addSummonedObstacleDamagedRatio) { builder.AddLong(19, addSummonedObstacleDamagedRatio, 0); }
+  public static void AddDamagedRatioObstacle(FlatBufferBuilder builder, long damagedRatioObstacle) { builder.AddLong(20, damagedRatioObstacle, 0); }
+  public static void AddWeakDamagedRatio(FlatBufferBuilder builder, long weakDamagedRatio) { builder.AddLong(21, weakDamagedRatio, 0); }
+  public static void AddEffectiveDamagedRatio(FlatBufferBuilder builder, long effectiveDamagedRatio) { builder.AddLong(22, effectiveDamagedRatio, 0); }
+  public static void AddNormalDamagedRatio(FlatBufferBuilder builder, long normalDamagedRatio) { builder.AddLong(23, normalDamagedRatio, 0); }
+  public static void AddResistDamagedRatio(FlatBufferBuilder builder, long resistDamagedRatio) { builder.AddLong(24, resistDamagedRatio, 0); }
   public static Offset<Schale.FlatData.ObstacleStatExcel> EndObstacleStatExcel(FlatBufferBuilder builder) {
     int o = builder.EndTable();
     return new Offset<Schale.FlatData.ObstacleStatExcel>(o);
@@ -150,6 +162,9 @@ public struct ObstacleStatExcel : IFlatbufferObject
     _o.ReduceExDamagedRate = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.ReduceExDamagedRate, key) : this.ReduceExDamagedRate;
     _o.ReduceBasicsDamagedRate = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.ReduceBasicsDamagedRate, key) : this.ReduceBasicsDamagedRate;
     _o.ReduceWeakDamagedRate = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.ReduceWeakDamagedRate, key) : this.ReduceWeakDamagedRate;
+    _o.ReduceResistDamagedRate = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.ReduceResistDamagedRate, key) : this.ReduceResistDamagedRate;
+    _o.AddSummonedObstacleDamagedRatio = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.AddSummonedObstacleDamagedRatio, key) : this.AddSummonedObstacleDamagedRatio;
+    _o.DamagedRatioObstacle = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.DamagedRatioObstacle, key) : this.DamagedRatioObstacle;
     _o.WeakDamagedRatio = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.WeakDamagedRatio, key) : this.WeakDamagedRatio;
     _o.EffectiveDamagedRatio = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.EffectiveDamagedRatio, key) : this.EffectiveDamagedRatio;
     _o.NormalDamagedRatio = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.NormalDamagedRatio, key) : this.NormalDamagedRatio;
@@ -178,6 +193,9 @@ public struct ObstacleStatExcel : IFlatbufferObject
       _o.ReduceExDamagedRate,
       _o.ReduceBasicsDamagedRate,
       _o.ReduceWeakDamagedRate,
+      _o.ReduceResistDamagedRate,
+      _o.AddSummonedObstacleDamagedRatio,
+      _o.DamagedRatioObstacle,
       _o.WeakDamagedRatio,
       _o.EffectiveDamagedRatio,
       _o.NormalDamagedRatio,
@@ -205,6 +223,9 @@ public class ObstacleStatExcelT
   public long ReduceExDamagedRate { get; set; }
   public long ReduceBasicsDamagedRate { get; set; }
   public long ReduceWeakDamagedRate { get; set; }
+  public long ReduceResistDamagedRate { get; set; }
+  public long AddSummonedObstacleDamagedRatio { get; set; }
+  public long DamagedRatioObstacle { get; set; }
   public long WeakDamagedRatio { get; set; }
   public long EffectiveDamagedRatio { get; set; }
   public long NormalDamagedRatio { get; set; }
@@ -229,6 +250,9 @@ public class ObstacleStatExcelT
     this.ReduceExDamagedRate = 0;
     this.ReduceBasicsDamagedRate = 0;
     this.ReduceWeakDamagedRate = 0;
+    this.ReduceResistDamagedRate = 0;
+    this.AddSummonedObstacleDamagedRatio = 0;
+    this.DamagedRatioObstacle = 0;
     this.WeakDamagedRatio = 0;
     this.EffectiveDamagedRatio = 0;
     this.NormalDamagedRatio = 0;
@@ -260,10 +284,13 @@ static public class ObstacleStatExcelVerify
       && verifier.VerifyField(tablePos, 34 /*ReduceExDamagedRate*/, 8 /*long*/, 8, false)
       && verifier.VerifyField(tablePos, 36 /*ReduceBasicsDamagedRate*/, 8 /*long*/, 8, false)
       && verifier.VerifyField(tablePos, 38 /*ReduceWeakDamagedRate*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 40 /*WeakDamagedRatio*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 42 /*EffectiveDamagedRatio*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 44 /*NormalDamagedRatio*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 46 /*ResistDamagedRatio*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 40 /*ReduceResistDamagedRate*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 42 /*AddSummonedObstacleDamagedRatio*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 44 /*DamagedRatioObstacle*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 46 /*WeakDamagedRatio*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 48 /*EffectiveDamagedRatio*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 50 /*NormalDamagedRatio*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 52 /*ResistDamagedRatio*/, 8 /*long*/, 8, false)
       && verifier.VerifyTableEnd(tablePos);
   }
 }

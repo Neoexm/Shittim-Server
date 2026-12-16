@@ -1,9 +1,10 @@
 using AutoMapper;
-using Microsoft.EntityFrameworkCore;
 using Shittim_Server.Services;
 using Schale.Data;
 using Schale.Data.GameModel;
+using Schale.FlatData;
 using Schale.MX.GameLogic.DBModel;
+using Schale.MX.NetworkProtocol;
 
 namespace Shittim_Server.Managers
 {
@@ -13,6 +14,7 @@ namespace Shittim_Server.Managers
 
         public async Task SaveEchelon(SchaleDataContext context, AccountDBServer account, EchelonDB echelonData)
         {
+            echelonData.AccountServerId = account.ServerId;
             var echelon = mapper.Map<EchelonDBServer>(echelonData);
             var existing = EchelonService.GetEchelon(context, echelon);
             if (existing != null)
@@ -22,26 +24,32 @@ namespace Shittim_Server.Managers
             await context.SaveChangesAsync();
         }
 
-        public async Task SaveEchelonPreset(SchaleDataContext context, AccountDBServer account, EchelonPresetDB presetData)
+        public async Task<EchelonPresetDB> SaveEchelonPreset(SchaleDataContext context, AccountDBServer account, EchelonPresetDB? presetData)
         {
-            var presetGroup = mapper.Map<EchelonPresetDBServer>(presetData);
-            var existing = EchelonService.GetEchelonPreset(context, account.ServerId, presetGroup);
-            existing.LeaderUniqueId = presetGroup.LeaderUniqueId;
-            existing.TSSInteractionUniqueId = 0;
-            existing.StrikerUniqueIds = presetGroup.StrikerUniqueIds;
-            existing.SpecialUniqueIds = presetGroup.SpecialUniqueIds;
-            existing.CombatStyleIndex = presetGroup.CombatStyleIndex;
-            existing.MulliganUniqueIds = presetGroup.MulliganUniqueIds;
+            if (presetData == null || presetData.GroupIndex < 0 || presetData.GroupIndex >= EchelonService.PresetGroupCount || presetData.Index < 0 || presetData.Index >= EchelonService.PresetSlotCount)
+                throw new WebAPIException(WebAPIErrorCode.EchelonPresetInvalidSave);
+
+            var strikerSlots = presetData.ExtensionType == EchelonExtensionType.Base ? 4 : 6;
+            var specialSlots = presetData.ExtensionType == EchelonExtensionType.Base ? 2 : 4;
+            if ((presetData.StrikerUniqueIds != null && presetData.StrikerUniqueIds.Length != strikerSlots) || (presetData.SpecialUniqueIds != null && presetData.SpecialUniqueIds.Length != specialSlots)
+                || (presetData.CombatStyleIndex != null && presetData.CombatStyleIndex.Length != strikerSlots + specialSlots))
+                throw new WebAPIException(WebAPIErrorCode.EchelonPresetInvalidSave);
+
+            var groups = EchelonService.EnsurePresetGroups(context, account.ServerId, presetData.ExtensionType);
+            var existing = groups[presetData.GroupIndex].PresetDBs![presetData.Index];
+            existing.Label = presetData.Label ?? existing.Label;
+            existing.StrikerUniqueIds = presetData.StrikerUniqueIds ?? existing.StrikerUniqueIds;
+            existing.SpecialUniqueIds = presetData.SpecialUniqueIds ?? existing.SpecialUniqueIds;
+            existing.CombatStyleIndex = presetData.CombatStyleIndex ?? existing.CombatStyleIndex;
+            if (presetData.StrikerUniqueIds != null || presetData.SpecialUniqueIds != null)
+            {
+                existing.LeaderUniqueId = presetData.LeaderUniqueId;
+                existing.TSSInteractionUniqueId = presetData.TSSInteractionUniqueId;
+                existing.MulliganUniqueIds = presetData.MulliganUniqueIds ?? [];
+            }
 
             await context.SaveChangesAsync();
-
-            var echelonPresetGroup = EchelonService.GetEchelonPresetGroup(context, account.ServerId, presetGroup);
-            echelonPresetGroup.PresetDBs = await context.GetAccountEchelonPresets(account.ServerId)
-                .Where(x => x.GroupIndex == presetGroup.GroupIndex && x.ExtensionType == presetGroup.ExtensionType)
-                .GroupBy(x => x.Index).Select(g => g.First())
-                .ToDictionaryAsync(x => x.Index, x => x);
-
-            await context.SaveChangesAsync();
+            return mapper.Map<EchelonPresetDB>(existing);
         }
     }
 }

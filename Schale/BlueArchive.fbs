@@ -50,6 +50,15 @@ enum Anniversary: int{
     StudentBDay = 2
 }
 
+enum ApcSynergyTriggerType: int{
+    CharacterId = 0,
+    WeaponType = 1,
+    School = 2,
+    Club = 3,
+    PersonalityId = 4,
+    Tags = 5
+}
+
 enum ArenaRewardType: int{
     None = 0,
     Time = 1,
@@ -108,6 +117,12 @@ enum AttendanceType: int{
     Newbie = 2,
     EventCountDown = 3,
     Event20Days = 4
+}
+
+enum AutoSelectPopupType: int{
+    None = 0,
+    FavorItem = 1,
+    GrowthItem = 2
 }
 
 enum BattleCalculationStat: int{
@@ -310,7 +325,9 @@ enum Club: int{
     FreeTradeCartel = 54,
     NicomediasTroop = 55,
     PublishingDepartment = 56,
-    FoxSquad = 57
+    FoxSquad = 57,
+    DivingClub = 58,
+    Class183 = 59
 }
 
 enum CollectionUnlockType: int{
@@ -444,7 +461,8 @@ enum ContentType: int{
     MultiFloorRaid = 21,
     MinigameDefense = 22,
     InteractiveWorldRaid = 23,
-    PermanentRaid = 24
+    PermanentRaid = 24,
+    TacticalRelay = 25
 }
 
 enum CoverMotionType: int{
@@ -606,7 +624,9 @@ enum DialogCategory: int{
     UIAttendanceEvent21 = 76,
     UIEventClueSearch = 77,
     UIWorkAronaWatering = 78,
-    UIWorkCoexist_PlanaWatchPot = 79
+    UIWorkCoexist_PlanaWatchPot = 79,
+    UIAttendanceEvent22 = 80,
+    UITacticalRelay = 81
 }
 
 enum DialogCondition: int{
@@ -671,6 +691,13 @@ enum Difficulty: int{
     Lunatic = 7
 }
 
+enum DirectingCharacter: int{
+    None = 0,
+    Arona = 1,
+    Plana = 2,
+    Both = 3
+}
+
 enum DisplayGroupType: int{
     None = 0,
     Default = 1,
@@ -683,7 +710,8 @@ enum DisplayGroupType: int{
     MinigameUndercover = 8,
     MinigameShooting = 9,
     MinigameRoad = 10,
-    MinigameCCG = 11
+    MinigameCCG = 11,
+    MinigameJanken = 12
 }
 
 enum DreamMakerEndingCondition: int{
@@ -778,7 +806,15 @@ enum EchelonType: int{
     Field = 23,
     MultiFloorRaid = 24,
     MinigameDefense = 25,
-    PermanentRaid = 26
+    PermanentRaid = 26,
+    TacticalRelay = 27,
+    TacticalRelayExplosion = 28,
+    TacticalRelayPierce = 29,
+    TacticalRelayMystic = 30,
+    TacticalRelaySonic = 31,
+    TacticalRelayChemical = 32,
+    WeekDungeonChaserD = 33,
+    WeekDungeonChaserE = 34
 }
 
 enum EffectBone: int{
@@ -1011,7 +1047,15 @@ enum EquipmentOptionType: int{
     EnhanceChemicalRate_Base = 91,
     EnhanceChemicalRate_Coefficient = 92,
     EnhanceCompositeArmorRate_Base = 93,
-    EnhanceCompositeArmorRate_Coefficient = 94
+    EnhanceCompositeArmorRate_Coefficient = 94,
+    AddStreetTerrainFactor_Base = 95,
+    AddOutdoorTerrainFactor_Base = 96,
+    AddIndoorTerrainFactor_Base = 97,
+    ReduceResistDamagedRate_Base = 98,
+    AddSummonedObstacleDamagedRatio_Base = 99,
+    EnhanceExDamageRate_Base = 100,
+    EnhanceBasicsDamageRate_Base = 101,
+    AddDamageRatioSynergyBulletType_Base = 102
 }
 
 enum EventChangeType: int{
@@ -1127,7 +1171,8 @@ enum EventContentType: int{
     MiniGameCCG = 40,
     Concentration = 41,
     InteractiveWorldRaid = 42,
-    ClueSearch = 43
+    ClueSearch = 43,
+    MinigameJanken = 44
 }
 
 enum EventNotifyType: int{
@@ -1136,7 +1181,8 @@ enum EventNotifyType: int{
     RaidSeasonManager = 2,
     TimeAttackDungeonSeasonManage = 3,
     EliminateRaidSeasonManage = 4,
-    MultiFloorRaidSeasonManage = 5
+    MultiFloorRaidSeasonManage = 5,
+    TacticalRelaySeasonManage = 6
 }
 
 enum EventTargetType: int{
@@ -1150,7 +1196,8 @@ enum EventTargetType: int{
     AccountLevelExpIncrease = 7,
     Raid = 8,
     EliminateRaid = 9,
-    MultiFloorRaid = 10
+    MultiFloorRaid = 10,
+    TacticalRelay = 11
 }
 
 enum ExternalBTNodeType: int{
@@ -1233,6 +1280,11 @@ enum FieldConditionType: int{
     Timeline = 11
 }
 
+enum FieldContentType: int{
+    Event = 0,
+    Narrative = 1
+}
+
 enum FieldDialogType: int{
     None = 0,
     Talk = 1,
@@ -1284,6 +1336,17 @@ enum FieldInteractionType: int{
     SNSOpen = 12
 }
 
+enum FieldSNSPostType: int{
+    None = 0,
+    Normal = 1,
+    Bookmark = 2
+}
+
+enum FieldSNSStateType: int{
+    Open = 0,
+    Close = 1
+}
+
 enum FieldTutorialType: int{
     None = 0,
     MasteryHUD = 1,
@@ -1302,6 +1365,37 @@ enum FieldWorldMapButtonType: int{
 enum FormationLine: int{
     Students = 0,
     TSS = 1
+}
+
+enum FrameCategory: int{
+    None = 0,
+    Default = 1,
+    Mission = 2,
+    GroupStory = 3,
+    Event = 4,
+    MainStory = 5,
+    Favor = 6,
+    Boss = 7,
+    Etc = 8,
+    Etc_Anniversary = 9,
+    MultiFloorRaid = 10,
+    Potential = 11,
+    BattlePass = 12
+}
+
+enum FrameCheckPassType: int{
+    None = 0,
+    Default = 1,
+    Favor = 2,
+    Story = 3,
+    Potential = 4
+}
+
+enum FrameDisplayType: int{
+    Always = 0,
+    Time = 1,
+    Favor = 2,
+    Potential = 3
 }
 
 enum FurnitureCategory: int{
@@ -1359,7 +1453,9 @@ enum GachaDisplayTag: int{
     LimitedThreeStar = 8,
     Revival = 9,
     SelectLimited = 10,
-    NewbieDateLimited = 11
+    NewbieDateLimited = 11,
+    Unowned = 12,
+    SelectRecruitNotForSale = 13
 }
 
 enum GachaGroupType: int{
@@ -1367,6 +1463,15 @@ enum GachaGroupType: int{
     Reward_General = 1,
     System_Craft = 2,
     Reward_Pack = 3
+}
+
+enum GachaPhase: int{
+    GachaIntro = 0,
+    CharacterAppearance = 1,
+    SignatureIntro = 2,
+    SignatureWait = 3,
+    SignatureConfirm = 4,
+    Result = 5
 }
 
 enum GachaTicketType: int{
@@ -1516,6 +1621,14 @@ enum GrowthFactor: int{
     Max = 18
 }
 
+enum GrowthReturnType: int{
+    None = 0,
+    ExpItemReturn = 1,
+    ExpCreditReturn = 2,
+    EquipmentExpItemReturn = 3,
+    EquipmentCreditReturn = 4
+}
+
 enum GuideMissionTabType: int{
     None = 0,
     Daily = 1,
@@ -1549,7 +1662,26 @@ enum ItemCategory: int{
     InvisibleToken = 9,
     BattlePass = 10,
     ProductSelect = 11,
-    ProductDailyRecord = 12
+    ProductDailyRecord = 12,
+    ProductStreakRecord = 13
+}
+
+enum JankenStageType: int{
+    None = 0,
+    Story = 1,
+    Normal = 2,
+    Challenge = 3
+}
+
+enum JankenVoiceCondition: int{
+    None = 0,
+    WinTurn = 1,
+    LoseTurn = 2,
+    DrawTurn = 3,
+    WinTurnSpecial = 4,
+    LoseTurnSpecial = 5,
+    WinBattle = 6,
+    LoseBattle = 7
 }
 
 enum KnockbackDirection: int{
@@ -1599,7 +1731,11 @@ enum MailType: int{
     PaymentCenterMonthly = 32,
     PaymentCenterBattlePass = 33,
     PaymentCenterDailyRecord = 34,
-    ExpiryProductDailyRecordItem = 35
+    ExpiryProductDailyRecordItem = 35,
+    ExpiryStreakRecordItem = 36,
+    ExpirySeasonRecordItem = 37,
+    PaymentCenterStreakRecord = 38,
+    ExpiryGlobalAttendanceItem = 39
 }
 
 enum MeetupConditionPrintType: int{
@@ -1657,7 +1793,8 @@ enum MissionCategory: int{
     DailySudden = 9,
     DailyFixed = 10,
     EventFixed = 11,
-    WelcomeMission = 12
+    WelcomeMission = 12,
+    CharacterAdaptationMission = 13
 }
 
 enum MissionCompleteConditionType: int{
@@ -1850,7 +1987,31 @@ enum MissionCompleteConditionType: int{
     Reset_WorldRaidSpecificBossClear = 186,
     Reset_WorldRaidActivateCoreCount = 187,
     Reset_WorldRaidActivateUSBCount = 188,
-    Reset_EnterUICount = 189
+    Reset_EnterUICount = 189,
+    Reset_JankenClearCount = 190,
+    Reset_JankenEquipmentTierCheckCount = 191,
+    Reset_JankenGetSpecificScore = 192,
+    Reset_SpecificTacticalRelayWaveClear = 193,
+    Achieve_ClearTacticalRelayCount = 194,
+    Achieve_EngraveLevelUpCount = 195
+}
+
+enum MissionCompleteUIPrefabType: int{
+    None = 0,
+    UIStageSelect = 1,
+    UIAcademyLobby = 2,
+    UIArena = 3,
+    UIRaidLobby = 4,
+    UICafe = 5,
+    UIShop = 6,
+    UIGacha = 7,
+    UIScenarioMode = 8,
+    UICharacterCollection = 9,
+    UIWeekDungeonLobby = 10,
+    UISchoolDungeonLobby = 11,
+    UIMultiFloorRaid_Lobby = 12,
+    UIWeekDungeonLobby_Chaser = 13,
+    UIEliminateRaidLobby = 14
 }
 
 enum MissionResetType: int{
@@ -1878,6 +2039,14 @@ enum Nation: int{
     JP = 2,
     GL = 3,
     KR = 4
+}
+
+enum NodeGrade: int{
+    Start = 0,
+    Normal = 1,
+    Rare = 2,
+    Unique = 3,
+    KeyStone = 4
 }
 
 enum ObstacleClass: int{
@@ -1957,7 +2126,10 @@ enum OpenConditionContent: int{
     MiniGameCCG = 57,
     Main_L_1_5 = 58,
     Main_SNS = 59,
-    PermanentRaid = 60
+    PermanentRaid = 60,
+    MinigameJanken = 61,
+    TacticalRelay = 62,
+    Engrave = 63
 }
 
 enum OperatorCondition: int{
@@ -2023,7 +2195,9 @@ enum ParcelType: int{
     ProductBattlePass = 28,
     ProductSelect = 29,
     SNSPost = 30,
-    ProductDailyRecord = 31
+    ProductDailyRecord = 31,
+    StudentFrame = 32,
+    ProductStreakRecord = 33
 }
 
 enum PeriodType: int{
@@ -2054,7 +2228,20 @@ enum ProductCategory: int{
     TimeLimit = 5,
     BattlePass = 6,
     GooglePoint = 7,
-    DailyRecord = 8
+    DailyRecord = 8,
+    StreakRecord = 9,
+    PackagePickup = 10,
+    PackageDaily = 11,
+    PackageWeekly = 12,
+    PackageMonthly = 13,
+    GemLimited = 14,
+    TimeLimit2 = 15,
+    TimeLimit3 = 16,
+    TimeLimit4 = 17,
+    Stepup1 = 18,
+    Stepup2 = 19,
+    SpecialSupport = 20,
+    Stepup3 = 21
 }
 
 enum ProductDisplayTag: int{
@@ -2063,7 +2250,19 @@ enum ProductDisplayTag: int{
     Hot = 2,
     Sale = 3,
     Limited = 4,
-    Free = 5
+    Free = 5,
+    Recommend = 6
+}
+
+enum ProductGroupType: int{
+    None = 0,
+    Recommend = 1,
+    TimeLimit = 2,
+    Package = 3,
+    Monthly = 4,
+    Gem = 5,
+    Stepup = 6,
+    SpecialSupport = 7
 }
 
 enum ProductSaleType: int{
@@ -2118,7 +2317,9 @@ enum PurchaseSourceType: int{
     ProductBattlePass = 3,
     ProductSelect = 4,
     ProductGooglePoint = 5,
-    ProductDailyRecord = 6
+    ProductDailyRecord = 6,
+    ProductStreakRecord = 7,
+    ProductPickupPackage_UseGlobal = 8
 }
 
 enum RaidBossGroupType: int{
@@ -2136,7 +2337,8 @@ enum RaidBossGroupType: int{
     EN0006 = 11,
     EN0010 = 12,
     EN0013 = 13,
-    EN0022 = 14
+    EN0022 = 14,
+    EN0023 = 15
 }
 
 enum Rarity: int{
@@ -2169,7 +2371,15 @@ enum RecipeType: int{
     SelectionItem = 6,
     WeaponTranscendence = 7,
     SelectRecruit = 8,
-    CharacterPotential = 9
+    CharacterPotential = 9,
+    EngraveOpen = 10
+}
+
+enum RecommendPageType: int{
+    Package = 0,
+    Gem = 1,
+    Monthly = 2,
+    SelectSecretStone = 3
 }
 
 enum RewardTag: int{
@@ -2195,7 +2405,9 @@ enum RewardTag: int{
     ConquestErosionPenalty = 19,
     GemBonus = 20,
     GemPaid = 21,
-    ConquestTileConquer = 22
+    ConquestTileConquer = 22,
+    Mileage = 23,
+    TacticalRelayWave = 24
 }
 
 enum RoadPuzzleMapTileType: int{
@@ -2243,7 +2455,9 @@ enum ScenarioCharacterAction: int{
     FalldownRight = 4,
     Stiff = 5,
     Hophop = 6,
-    Jump = 7
+    Jump = 7,
+    FalldownLeftAuto = 8,
+    FalldownRightAuto = 9
 }
 
 enum ScenarioCharacterShapes: int{
@@ -2332,7 +2546,8 @@ enum School: int{
     ETC = 13,
     Tokiwadai = 14,
     Sakugawa = 15,
-    Highlander = 16
+    Highlander = 16,
+    Odyssey = 17
 }
 
 enum SchoolDungeonType: int{
@@ -2422,7 +2637,7 @@ enum ShopFilterType: int{
     SchoolTotalTicket = 27,
     SRT = 28,
     Highlander = 29,
-    ShopFilterDUMMY_3 = 30,
+    Odyssey = 30,
     ShopFilterDUMMY_4 = 31,
     ShopFilterDUMMY_5 = 32,
     ShopFilterDUMMY_6 = 33,
@@ -2485,7 +2700,8 @@ enum ShortcutContentType: int{
     SchoolDungeon = 10,
     Academy = 11,
     Mission = 12,
-    MultiFloorRaid = 13
+    MultiFloorRaid = 13,
+    TacticalRelay = 14
 }
 
 enum ShowSkillCutIn: int{
@@ -2553,7 +2769,9 @@ enum StarGoalType: int{
     Clear = 2,
     GetBoxes = 3,
     ClearTimeInSec = 4,
-    AllyBaseDamage = 5
+    AllyBaseDamage = 5,
+    UsedTurn = 6,
+    LeftHitPoint = 7
 }
 
 enum StatLevelUpType: int{
@@ -2566,7 +2784,8 @@ enum StatLevelUpType: int{
 
 enum StatTransType: int{
     SpecialTransStat = 0,
-    TSATransStat = 1
+    TSATransStat = 1,
+    SumSynergyBulletType = 2
 }
 
 enum StatType: int{
@@ -2663,7 +2882,15 @@ enum StatType: int{
     EffectiveDamagedRatio = 90,
     NormalDamagedRatio = 91,
     ResistDamagedRatio = 92,
-    Max = 93
+    AddDamageRatioSynergyBulletType = 93,
+    AddStreetTerrainFactor = 94,
+    AddOutdoorTerrainFactor = 95,
+    AddIndoorTerrainFactor = 96,
+    EnhanceResistDamageRate = 97,
+    ReduceResistDamagedRate = 98,
+    AddSummonedObstacleDamagedRatio = 99,
+    DamagedRatio_Obstacle = 100,
+    Max = 101
 }
 
 enum StickerCheckPassType: int{
@@ -2866,6 +3093,15 @@ enum TacticSpeed: int{
     Slow = 1,
     Normal = 2,
     Fast = 3
+}
+
+enum TacticalRelayStageType: int{
+    None = 0,
+    Explosion = 1,
+    Pierce = 2,
+    Mystic = 3,
+    Sonic = 4,
+    Chemical = 5
 }
 
 enum Tag: int{
@@ -5935,7 +6171,8 @@ enum TutorialFailureContentType: int{
     Conquest = 6,
     EliminateRaid = 7,
     MultiFloorRaid = 8,
-    InteractiveWorldRaid = 9
+    InteractiveWorldRaid = 9,
+    TacticalRelay = 10
 }
 
 enum UIEnemyCountType: int{
@@ -6043,7 +6280,20 @@ enum WeekDungeonType: int{
     ChaserB = 2,
     ChaserC = 3,
     FindGift = 4,
-    Blood = 5
+    Blood = 5,
+    ChaserD = 6,
+    ChaserE = 7
+}
+
+enum WelcomeCampaignAttendanceType: int{
+    Normal = 0,
+    Continuous = 1
+}
+
+enum WishListConfig: int{
+    NotUse = 0,
+    UseToggle = 1,
+    UseFixed = 2
 }
 
 enum WorldRaidConditionType: int{
@@ -6070,67 +6320,6 @@ enum WorldRaidMapType: int{
     None = 0,
     Carrier = 1,
     WorldMap = 2
-}
-
-enum AutoSelectPopupType: int{
-    None = 0,
-    FavorItem = 1,
-    GrowthItem = 2
-}
-
-enum DirectingCharacter: int{
-    None = 0,
-    Arona = 1,
-    Plana = 2,
-    Both = 3
-}
-
-enum FieldContentType: int{
-    Event = 0,
-    Narrative = 1
-}
-
-enum FieldSNSPostType: int{
-    None = 0,
-    Normal = 1,
-    Bookmark = 2
-}
-
-enum FieldSNSStateType: int{
-    Open = 0,
-    Close = 1
-}
-
-enum GachaPhase: int{
-    GachaIntro = 0,
-    CharacterAppearance = 1,
-    SignatureIntro = 2,
-    SignatureWait = 3,
-    SignatureConfirm = 4,
-    Result = 5
-}
-
-enum MissionCompleteUIPrefabType: int{
-    None = 0,
-    UIStageSelect = 1,
-    UIAcademyLobby = 2,
-    UIArena = 3,
-    UIRaidLobby = 4,
-    UICafe = 5,
-    UIShop = 6,
-    UIGacha = 7,
-    UIScenarioMode = 8,
-    UICharacterCollection = 9,
-    UIWeekDungeonLobby = 10,
-    UISchoolDungeonLobby = 11,
-    UIMultiFloorRaid_Lobby = 12,
-    UIWeekDungeonLobby_Chaser = 13,
-    UIEliminateRaidLobby = 14
-}
-
-enum WelcomeCampaignAttendanceType: int{
-    Normal = 0,
-    Continuous = 1
 }
 
 table AcademyFavorScheduleExcel{
@@ -6232,6 +6421,13 @@ table AccountLevelExcel{
     CloseInterval: int;
     APAutoChargeMax: long;
     NeedReportEvent: bool;
+    PlusExpProductMonthlyId1: [long];
+    PlusExpRatio1: long;
+    PlusExpIconName1: string;
+    PlusExpProductMonthlyId2: [long];
+    PlusExpRatio2: long;
+    PlusExpIconName2: string;
+    PlusExpIconName3: string;
 }
 
 table AccountLevelRewardExcel{
@@ -6307,6 +6503,55 @@ table AnimatorData{
     DefaultStateName: string;
     Name: string;
     DataList: [AniStateData];
+}
+
+table ApcSlotDefineExcel{
+    ApcSlotDefineId: long;
+    ApcSlotAmount: int;
+    ApcSlotSquadType01: [SquadType];
+    ApcSlotStartCooltime01: int;
+    ApcSlotCooltime01: int;
+    ApcSlotSquadType02: [SquadType];
+    ApcSlotStartCooltime02: int;
+    ApcSlotCooltime02: int;
+    ApcSlotSquadType03: [SquadType];
+    ApcSlotStartCooltime03: int;
+    ApcSlotCooltime03: int;
+    ApcSlotSquadType04: [SquadType];
+    ApcSlotStartCooltime04: int;
+    ApcSlotCooltime04: int;
+    ApcSynergyId: long;
+    AddCostRule: string;
+    StatType01: StatType = None;
+    StatAdd01: long;
+    StatMultiply01: long;
+    StatType02: StatType = None;
+    StatAdd02: long;
+    StatMultiply02: long;
+    StatType03: StatType = None;
+    StatAdd03: long;
+    StatMultiply03: long;
+}
+
+table ApcSynergySettingExcel{
+    Id: long;
+    ApcSynergyGroupId: long;
+    TriggerType: ApcSynergyTriggerType = CharacterId;
+    TriggerValue: [string];
+    TriggerValueCount: [long];
+    PassiveSkillGroupId: [string];
+    PassiveSkillLevel: [long];
+}
+
+table AppIconExcelTable{
+    DataList: [AppIconExcel];
+}
+
+table AppIconExcel{
+    AppIconID: int;
+    StartDate: string;
+    EndDate: string;
+    AppIconName: string;
 }
 
 table ArenaLevelSectionExcel{
@@ -6519,10 +6764,6 @@ table BattleExcel{
     Talk: BattleDialogType = Talk;
 }
 
-table BattleLevelFactorExcelTable{
-    DataList: [BattleLevelFactorExcel];
-}
-
 table BattleLevelFactorExcel{
     LevelDiff: int;
     DamageRate: long;
@@ -6611,10 +6852,6 @@ table BlendInfo{
     Blend: float;
 }
 
-table BossExternalBTExcelTable{
-    DataList: [BossExternalBTExcel];
-}
-
 table BossExternalBTExcel{
     ExternalBTId: long;
     AIPhase: long;
@@ -6647,10 +6884,6 @@ table BuffParticleExcel{
     BuffType: string;
     BuffName: string;
     ResourcePath: string;
-}
-
-table BulletArmorDamageFactorExcelTable{
-    DataList: [BulletArmorDamageFactorExcel];
 }
 
 table BulletArmorDamageFactorExcel{
@@ -6835,10 +7068,6 @@ table CampaignUnitExcel{
     IsTacticSkip: bool;
 }
 
-table CharacterAIExcelTable{
-    DataList: [CharacterAIExcel];
-}
-
 table CharacterAIExcel{
     Id: long;
     EngageType: EngageType = SearchAndMove;
@@ -6863,8 +7092,69 @@ table CharacterAcademyTagsExcel{
     ZoneWhiteListTags: [Tag];
 }
 
-table CharacterCalculationLimitExcelTable{
-    DataList: [CharacterCalculationLimitExcel];
+table CharacterAdaptationExcel{
+    SeasonId: long;
+    AdaptationCharacterId: long;
+    ChooseBtnPath: string;
+    ProgressOrder: long;
+    AdaptationMissionStepCount: long;
+    CharacterStepGrowthGroupId: long;
+}
+
+table CharacterAdaptationGrowthReturnExcel{
+    Id: long;
+    GrowthReturnType: GrowthReturnType = None;
+    ReturnStep: long;
+    ReturnDivideUnit: long;
+    ReturnParcelType: ParcelType = None;
+    ReturnParcelId: long;
+    ReturnParcelAmount: int;
+}
+
+table CharacterAdaptationMissionExcel{
+    SeasonId: long;
+    CharacterId: long;
+    Id: long;
+    Category: MissionCategory = Challenge;
+    IsLegacy: bool;
+    Step: int;
+    Description: uint;
+    ToastDisplayType: MissionToastDisplayConditionType = Always;
+    ToastImagePath: string;
+    ShortcutUI: [string];
+    CompleteConditionType: MissionCompleteConditionType = None;
+    CompleteConditionCount: long;
+    CompleteConditionParameter: [long];
+    CompleteConditionParameterTag: [Tag];
+    MissionRewardParcelType: [ParcelType];
+    MissionRewardParcelId: [long];
+    MissionRewardAmount: [int];
+}
+
+table CharacterAdaptationSeasonExcel{
+    Id: long;
+    Enabled: bool;
+    StartDate: string;
+    EndDate: string;
+    IconOrder: long;
+    LobbyBannerImage: string;
+}
+
+table CharacterAdaptationStepGrowthExcel{
+    Id: long;
+    GroupId: long;
+    MissionStep: long;
+    CharacterLevel: long;
+    EquipSlot1Tier: long;
+    EquipSlot1Level: long;
+    EquipSlot2Tier: long;
+    EquipSlot2Level: long;
+    EquipSlot3Tier: long;
+    EquipSlot3Level: long;
+    ExSkillLevel: long;
+    PublicSkillLevel: long;
+    PassiveSkillLevel: long;
+    ExtraPassiveSkillLevel: long;
 }
 
 table CharacterCalculationLimitExcel{
@@ -6875,10 +7165,6 @@ table CharacterCalculationLimitExcel{
     MaxValue: long;
     LimitStartValue: [long];
     DecreaseRate: [long];
-}
-
-table CharacterCombatSkinExcelTable{
-    DataList: [CharacterCombatSkinExcel];
 }
 
 table CharacterCombatSkinExcel{
@@ -7038,8 +7324,12 @@ table CharacterDialogSubtitleExcel{
     Localize_EN: string;
 }
 
-table CharacterExcelTable{
-    DataList: [CharacterExcel];
+table CharacterEngraveExcel{
+    Id: long;
+    UnlockAllNode: bool;
+    NodeTreeEgo: long;
+    NodeTreeConsciousness: long;
+    NodeTreeUnconscious: long;
 }
 
 table CharacterExcel{
@@ -7136,10 +7426,6 @@ table CharacterGearLevelExcel{
     TotalExp: [long];
 }
 
-table CharacterIllustCoordinateExcelTable{
-    DataList: [CharacterIllustCoordinateExcel];
-}
-
 table CharacterIllustCoordinateExcel{
     Id: long;
     CharacterBodyCenterX: float;
@@ -7149,18 +7435,10 @@ table CharacterIllustCoordinateExcel{
     MaxScale: float;
 }
 
-table CharacterLevelExcelTable{
-    DataList: [CharacterLevelExcel];
-}
-
 table CharacterLevelExcel{
     Level: int;
     Exp: long;
     TotalExp: long;
-}
-
-table CharacterLevelStatFactorExcelTable{
-    DataList: [CharacterLevelStatFactorExcel];
 }
 
 table CharacterLevelStatFactorExcel{
@@ -7169,6 +7447,22 @@ table CharacterLevelStatFactorExcel{
     StabilityFactor: long;
     DefenceFactor: long;
     AccuracyFactor: long;
+}
+
+table CharacterLeveladjustmentExcel{
+    ContentType: ContentType = None;
+    Difficulty: Difficulty = Normal;
+    Level: int;
+    ExSkillLevel: int;
+    PublicSkillLevel: int;
+    PassiveSkillLevel: int;
+    ExtraPassiveSkillLevel: int;
+    EquipSlotTier01: int;
+    EquipSlotLevel01: int;
+    EquipSlotTier02: int;
+    EquipSlotLevel02: int;
+    EquipSlotTier03: int;
+    EquipSlotLevel03: int;
 }
 
 table CharacterPotentialExcel{
@@ -7194,8 +7488,33 @@ table CharacterPotentialStatExcel{
     StatBonusRate: long;
 }
 
-table CharacterSkillListExcelTable{
-    DataList: [CharacterSkillListExcel];
+table CharacterSettingExcel{
+    CharacterSettingId: long;
+    Level: int;
+    FavorRank: int;
+    StarGrade: int;
+    ExSkillLevel: int;
+    PublicSkillLevel: int;
+    PassiveSkillLevel: int;
+    ExtraPassiveSkillLevel: int;
+    EquipSlotTier01: int;
+    EquipSlotLevel01: int;
+    EquipSlotTier02: int;
+    EquipSlotLevel02: int;
+    EquipSlotTier03: int;
+    EquipSlotLevel03: int;
+    EquipCharacterWeapon: bool;
+    EquipCharacterWeaponTier: int;
+    EquipCharacterWeaponLevel: int;
+    EquipCharacterGear: bool;
+    EquipCharacterGearTier: int;
+    EquipCharacterGearLevel: int;
+    PotentialType01: PotentialStatBonusRateType = None;
+    PotentialLevel01: int;
+    PotentialType02: PotentialStatBonusRateType = None;
+    PotentialLevel02: int;
+    PotentialType03: PotentialStatBonusRateType = None;
+    PotentialLevel03: int;
 }
 
 table CharacterSkillListExcel{
@@ -7219,10 +7538,6 @@ table CharacterSkillListExcel{
     LeaderSkillGroupId: [string];
     ExtraPassiveSkillGroupId: [string];
     HiddenPassiveSkillGroupId: [string];
-}
-
-table CharacterStatExcelTable{
-    DataList: [CharacterStatExcel];
 }
 
 table CharacterStatExcel{
@@ -7296,10 +7611,15 @@ table CharacterStatExcel{
     ReduceBasicsDamagedRate: long;
     EnhanceWeakDamageRate: long;
     ReduceWeakDamagedRate: long;
+    EnhanceResistDamageRate: long;
+    ReduceResistDamagedRate: long;
     WeakDamagedRatio: long;
     EffectiveDamagedRatio: long;
     NormalDamagedRatio: long;
     ResistDamagedRatio: long;
+    AddDamageRatioSynergyBulletType: long;
+    AddSummonedObstacleDamagedRatio: long;
+    DamagedRatio_Obstacle: long;
     HealRate: long;
     HealLightArmorRate: long;
     HealHeavyArmorRate: long;
@@ -7311,14 +7631,13 @@ table CharacterStatExcel{
     HealedMysticRate: long;
     HealedSonicRate: long;
     HealedNormalRate: long;
+    AddStreetTerrainFactor: long;
+    AddOutdoorTerrainFactor: long;
+    AddIndoorTerrainFactor: long;
     StreetBattleAdaptation: TerrainAdaptationStat = D;
     OutdoorBattleAdaptation: TerrainAdaptationStat = D;
     IndoorBattleAdaptation: TerrainAdaptationStat = D;
     RegenCost: long;
-}
-
-table CharacterStatLimitExcelTable{
-    DataList: [CharacterStatLimitExcel];
 }
 
 table CharacterStatLimitExcel{
@@ -7331,18 +7650,10 @@ table CharacterStatLimitExcel{
     StatRatioMaxValue: long;
 }
 
-table CharacterStatsDetailExcelTable{
-    DataList: [CharacterStatsDetailExcel];
-}
-
 table CharacterStatsDetailExcel{
     Id: long;
     DetailShowStats: [StatType];
     IsStatsPercent: [bool];
-}
-
-table CharacterStatsTransExcelTable{
-    DataList: [CharacterStatsTransExcel];
 }
 
 table CharacterStatsTransExcel{
@@ -7350,10 +7661,6 @@ table CharacterStatsTransExcel{
     EchelonExtensionType: EchelonExtensionType = Base;
     TransSupportStatsFactor: int;
     StatTransType: StatTransType = SpecialTransStat;
-}
-
-table CharacterTranscendenceExcelTable{
-    DataList: [CharacterTranscendenceExcel];
 }
 
 table CharacterTranscendenceExcel{
@@ -7369,12 +7676,9 @@ table CharacterTranscendenceExcel{
     MaxlevelStar: [int];
 }
 
-table CharacterVictoryInteractionExcelTable{
-    DataList: [CharacterVictoryInteractionExcel];
-}
-
 table CharacterVictoryInteractionExcel{
     InteractionId: long;
+    OverrideIfEchelonExtension: bool;
     CostumeId01: long;
     PositionIndex01: int;
     VictoryStartAnimationPath01: string;
@@ -7481,17 +7785,6 @@ table CheatCodeListExcel{
     CheatCode: [string];
     InputTitle: [string];
     Desc: string;
-}
-
-table ClanAssistSlotExcel{
-    SlotId: long;
-    EchelonType: EchelonType;
-    SlotNumber: long;
-    AssistTermRewardPeriodFromSec: long;
-    AssistRewardLimit: long;
-    AssistRentRewardDailyMaxCount: long;
-    AssistRentalFeeAmount: long;
-    AssistRentalFeeAmountStranger: long;
 }
 
 table ClanChattingEmojiExcel{
@@ -7845,6 +8138,7 @@ table ConstCombatExcel{
     ShowBufficon_ExtraPassiveSkill: bool;
     ShowBufficon_LeaderSkill: bool;
     ShowBufficon_GroundPassiveSkill: bool;
+    ShowBufficon_ApcSynergyPassiveSkill: bool;
     SuppliesConditionStringId: string;
     PublicSpeechBubbleOffset_X: float;
     PublicSpeechBubbleOffset_Y: float;
@@ -7862,6 +8156,7 @@ table ConstCombatExcel{
     EnemyRegenCost: long;
     ChampionRegenCost: long;
     PlayerRegenCostDelay: long;
+    PlayerAutoUseStartDelay: long;
     CrowdControlFactor: long;
     RaidOpenScenarioId: string;
     EliminateRaidOpenScenarioId: string;
@@ -7942,6 +8237,7 @@ table ConstCombatExcel{
     MoveCorrectionSkipRatio: int;
     ObstacleColliderHeightJumpable: float;
     ObstacleColliderHeightNotJumpable: float;
+    CheckCheaterMaxUseCostTacticalRelay: int;
 }
 
 table ConstCommonExcelTable{
@@ -8001,6 +8297,7 @@ table ConstCommonExcel{
     ClanMaxMember: long;
     ClanSearchResultCount: long;
     ClanMaxApplicant: long;
+    ClanKickHistoryMax: int;
     ClanRejoinCoolTimeFromSecond: long;
     ClanWordBalloonMaxCharacter: int;
     CallNameRenameCoolTimeFromHour: long;
@@ -8023,7 +8320,6 @@ table ConstCommonExcel{
     PostExpiredDayInventoryOverflow: int;
     PostExpiredDayGameManager: int;
     UILabelCharacterWrap: string;
-    RequestTimeOut: float;
     MailStorageSoftCap: int;
     MailStorageHardCap: int;
     ClearDeckStorageSize: int;
@@ -8059,6 +8355,10 @@ table ConstCommonExcel{
     MonthlyProductRepurchasePopupLimit: int;
     CommonFavorItemTags: [Tag];
     MaxApMasterCoinPerWeek: long;
+    PlusMaxApMasterCoinPerWeekProductMonthlyId1: [long];
+    PlusMaxApMasterCoinPerWeek1: long;
+    PlusMaxApMasterCoinPerWeekProductMonthlyId2: [long];
+    PlusMaxApMasterCoinPerWeek2: long;
     CraftOpenExpTier1: long;
     CraftOpenExpTier2: long;
     CraftOpenExpTier3: long;
@@ -8097,6 +8397,7 @@ table ConstCommonExcel{
     BeforehandGachaGroupId: int;
     RenewalDisplayOrderDay: int;
     EmblemDefaultId: long;
+    StudentFrameDefaultId: long;
     BirthdayMailStartDate: string;
     BirthdayMailRemainDate: int;
     BirthdayMailParcelType: ParcelType = None;
@@ -8158,6 +8459,13 @@ table ConstCommonExcel{
     QRIconUrlLive: string;
     ProbablityInfoBtnLinkKR: string;
     ClearDeckEchelonShowMaxCount: int;
+    ExpiryStreakRecordItemReceiveDay: int;
+    ExpirySeasonRecordItemReceiveDay: int;
+    EngraveContentsIsOpen: bool;
+    TacticalRelayContentsIsOpen: bool;
+    ExSkillLevelMaxByEngrave: int;
+    ExSkillUpgradeLevelMax: int;
+    RaidResetCount: int;
 }
 
 table ConstConquestExcelTable{
@@ -8291,6 +8599,28 @@ table ConstMinigameCCGExcel{
     AlternativeCardImagePath: string;
 }
 
+table ConstMinigameJankenExcelTable{
+    DataList: [ConstMinigameJankenExcel];
+}
+
+table ConstMinigameJankenExcel{
+    TimeLimitPerTurn: int;
+    MaxDamageRate: int;
+    DamageCurveCoefficient: float;
+    DrawConstantAttack: int;
+    DrawConstantBlock: int;
+    WinSceneRate: int;
+    LoseSceneRate: int;
+    EnemyAppearRate: int;
+    PlayerSpAtkConditionRate: int;
+    EnemySpAtkConditionRate: int;
+    ATGGroggyFixedDamage: int;
+    MaxSkillCost: int;
+    TimeLimitQTE: int;
+    StageOutroTimeOffset: int;
+    UIBossHpBarCount: int;
+}
+
 table ConstMinigameRoadPuzzleExcelTable{
     DataList: [ConstMinigameRoadPuzzleExcel];
 }
@@ -8383,6 +8713,7 @@ table ConstStrategyExcel{
     MultiSweepPresetSelectStageMaxCount: int;
     MultiSweepPresetMaxSweepCount: int;
     MultiSweepPresetSelectParcelMaxCount: int;
+    TacticalRelayEchelonCount: int;
 }
 
 table ContentEnterCostReduceExcel{
@@ -8441,10 +8772,6 @@ table ContentsShortcutExcel{
     Localize: string;
 }
 
-table CostumeExcelTable{
-    DataList: [CostumeExcel];
-}
-
 table CostumeExcel{
     CostumeGroupId: long;
     CostumeUniqueId: long;
@@ -8458,6 +8785,8 @@ table CostumeExcel{
     Rarity: Rarity = N;
     CharacterSkillListGroupId: long;
     SpineResourceName: string;
+    CampaignCompleteAnimationName: string;
+    CampaignFailAnimationName: string;
     SpineResourceNameDiorama: string;
     SpineResourceNameDioramaForFormConversion: [string];
     EntityMaterialType: EntityMaterialType = Wood;
@@ -8473,6 +8802,7 @@ table CostumeExcel{
     UseObjectHPBAR: bool;
     TextureBoss: string;
     TextureSkillCard: [string];
+    TextureGachaCard: string;
     InformationPacel: string;
     AnimationSSR: string;
     EnterStrategyAnimationName: string;
@@ -8610,10 +8940,6 @@ table DuplicateBonusExcel{
     RewardParcelType: ParcelType = None;
     RewardParcelId: long;
     RewardParcelAmount: long;
-}
-
-table EchelonConstraintExcelTable{
-    DataList: [EchelonConstraintExcel];
 }
 
 table EchelonConstraintExcel{
@@ -8777,6 +9103,26 @@ table EmoticonSpecialExcel{
     Random: string;
 }
 
+table EngraveTreeExcel{
+    Id: long;
+    NodeIndex: int;
+    IsUnlock: bool;
+    PreNodeIndex: [int];
+    GradeType: NodeGrade = Start;
+    LocalizeEtcId: string;
+    Recipe: long;
+    MaxLevel: long;
+    LearnSkillSlot: string;
+    StatType: [EquipmentOptionType];
+    StatValue: [long];
+}
+
+table EquipmentChangePieceExcel{
+    EquipmentId: long;
+    ChangeEquipmentId: long;
+    ChangeAmount: long;
+}
+
 table EquipmentExcel{
     Id: long;
     EquipmentCategory: EquipmentCategory = Unable;
@@ -8823,8 +9169,9 @@ table EquipmentStatExcel{
     DamageFactorGroupId: string;
 }
 
-table EventContentArchiveBannerOffsetExcelTable{
-    DataList: [EventContentArchiveBannerOffsetExcel];
+table EquipmentStatsDetailExcel{
+    DetailShowStats: EquipmentOptionType = None;
+    IsStatsPercent: bool;
 }
 
 table EventContentArchiveBannerOffsetExcel{
@@ -8846,19 +9193,11 @@ table EventContentBoxGachaElementExcel{
     GroupId: long;
 }
 
-table EventContentBoxGachaManageExcelTable{
-    DataList: [EventContentBoxGachaManageExcel];
-}
-
 table EventContentBoxGachaManageExcel{
     EventContentId: long;
     Round: long;
     GoodsId: long;
     IsLoop: bool;
-}
-
-table EventContentBoxGachaShopExcelTable{
-    DataList: [EventContentBoxGachaShopExcel];
 }
 
 table EventContentBoxGachaShopExcel{
@@ -8872,10 +9211,6 @@ table EventContentBoxGachaShopExcel{
     DisplayOrder: long;
 }
 
-table EventContentBuffExcelTable{
-    DataList: [EventContentBuffExcel];
-}
-
 table EventContentBuffExcel{
     EventContentBuffId: long;
     IsBuff: bool;
@@ -8886,10 +9221,6 @@ table EventContentBuffExcel{
     IconPath: string;
     SpriteName: string;
     BuffDescriptionLocalizeCodeId: string;
-}
-
-table EventContentBuffGroupExcelTable{
-    DataList: [EventContentBuffGroupExcel];
 }
 
 table EventContentBuffGroupExcel{
@@ -8909,10 +9240,6 @@ table EventContentBuffGroupExcel{
     BuffGroupProb: long;
 }
 
-table EventContentCardExcelTable{
-    DataList: [EventContentCardExcel];
-}
-
 table EventContentCardExcel{
     CardGroupId: int;
     EventContentId: long;
@@ -8921,10 +9248,6 @@ table EventContentCardExcel{
     BackIconPath: string;
     RewardParcelType: [ParcelType];
     RewardParcelId: [long];
-}
-
-table EventContentCardShopExcelTable{
-    DataList: [EventContentCardShopExcel];
 }
 
 table EventContentCardShopExcel{
@@ -8947,10 +9270,6 @@ table EventContentCardShopModifyExcel{
     UsePrefabName: string;
 }
 
-table EventContentChangeExcelTable{
-    DataList: [EventContentChangeExcel];
-}
-
 table EventContentChangeExcel{
     EventContentId: long;
     ChangeCount: long;
@@ -8963,19 +9282,11 @@ table EventContentChangeExcel{
     ChangeCostAmount: int;
 }
 
-table EventContentChangeScenarioExcelTable{
-    DataList: [EventContentChangeScenarioExcel];
-}
-
 table EventContentChangeScenarioExcel{
     EventContentId: long;
     ChangeType: EventChangeType = MainSub;
     ChangeCount: long;
     ScenarioGroupId: long;
-}
-
-table EventContentCharacterBonusExcelTable{
-    DataList: [EventContentCharacterBonusExcel];
 }
 
 table EventContentCharacterBonusExcel{
@@ -9001,6 +9312,10 @@ table EventContentClueExcel{
 table EventContentClueSearchExcel{
     EventContentId: long;
     TitleLocalize: uint;
+    SearchCostGoodsId: long;
+    DeductionPointItemId: long;
+    InspirationConvertCount: long;
+    MaxSearchCount: long;
     UsePrefabName: string;
     ClueBGImagePath: string;
 }
@@ -9025,10 +9340,6 @@ table EventContentClueSearchRoundExcel{
     HintlocalizeId: uint;
     ClearlocalizeId: uint;
     ClearPageImagePath: string;
-}
-
-table EventContentCollectionExcelTable{
-    DataList: [EventContentCollectionExcel];
 }
 
 table EventContentCollectionExcel{
@@ -9086,19 +9397,11 @@ table EventContentConcentrationVoiceExcel{
     VoiceClip: uint;
 }
 
-table EventContentCurrencyItemExcelTable{
-    DataList: [EventContentCurrencyItemExcel];
-}
-
 table EventContentCurrencyItemExcel{
     EventContentId: long;
     EventContentItemType: EventContentItemType = EventPoint;
     ItemUniqueId: long;
     UseShortCutContentType: string;
-}
-
-table EventContentDebuffRewardExcelTable{
-    DataList: [EventContentDebuffRewardExcel];
 }
 
 table EventContentDebuffRewardExcel{
@@ -9108,20 +9411,12 @@ table EventContentDebuffRewardExcel{
     RewardPercentage: long;
 }
 
-table EventContentDiceRaceEffectExcelTable{
-    DataList: [EventContentDiceRaceEffectExcel];
-}
-
 table EventContentDiceRaceEffectExcel{
     EventContentId: long;
     EventContentDiceRaceResultType: EventContentDiceRaceResultType = DiceResult1;
     IsDiceResult: bool;
     AniClip: string;
     VoiceId: [uint];
-}
-
-table EventContentDiceRaceExcelTable{
-    DataList: [EventContentDiceRaceExcel];
 }
 
 table EventContentDiceRaceExcel{
@@ -9134,10 +9429,6 @@ table EventContentDiceRaceExcel{
     DiceRaceEventType: [string];
 }
 
-table EventContentDiceRaceNodeExcelTable{
-    DataList: [EventContentDiceRaceNodeExcel];
-}
-
 table EventContentDiceRaceNodeExcel{
     EventContentId: long;
     NodeId: long;
@@ -9148,10 +9439,6 @@ table EventContentDiceRaceNodeExcel{
     RewardAmount: [long];
 }
 
-table EventContentDiceRaceProbExcelTable{
-    DataList: [EventContentDiceRaceProbExcel];
-}
-
 table EventContentDiceRaceProbExcel{
     EventContentId: long;
     EventContentDiceRaceResultType: EventContentDiceRaceResultType = DiceResult1;
@@ -9159,10 +9446,6 @@ table EventContentDiceRaceProbExcel{
     CostItemAmount: int;
     DiceResult: int;
     Prob: int;
-}
-
-table EventContentDiceRaceTotalRewardExcelTable{
-    DataList: [EventContentDiceRaceTotalRewardExcel];
 }
 
 table EventContentDiceRaceTotalRewardExcel{
@@ -9186,19 +9469,11 @@ table EventContentExcel{
     BgImagePath: string;
 }
 
-table EventContentFortuneGachaExcelTable{
-    DataList: [EventContentFortuneGachaExcel];
-}
-
 table EventContentFortuneGachaExcel{
     FortuneGachaGroupId: int;
     LocalizeEtcId: uint;
     NameImagePath: string;
     IconPath: string;
-}
-
-table EventContentFortuneGachaModifyExcelTable{
-    DataList: [EventContentFortuneGachaModifyExcel];
 }
 
 table EventContentFortuneGachaModifyExcel{
@@ -9209,10 +9484,6 @@ table EventContentFortuneGachaModifyExcel{
     BucketImagePath: string;
     ShopBgImagePath: string;
     TitleLocalizeKey: string;
-}
-
-table EventContentFortuneGachaShopExcelTable{
-    DataList: [EventContentFortuneGachaShopExcel];
 }
 
 table EventContentFortuneGachaShopExcel{
@@ -9230,10 +9501,6 @@ table EventContentFortuneGachaShopExcel{
     RewardParcelAmount: [long];
 }
 
-table EventContentLobbyMenuExcelTable{
-    DataList: [EventContentLobbyMenuExcel];
-}
-
 table EventContentLobbyMenuExcel{
     EventContentId: long;
     EventContentType: EventContentType = Stage;
@@ -9245,15 +9512,12 @@ table EventContentLobbyMenuExcel{
     ReddotSpriteName: string;
 }
 
-table EventContentLocationExcelTable{
-    DataList: [EventContentLocationExcel];
-}
-
 table EventContentLocationExcel{
     EventContentId: long;
     Id: long;
     LocalizeEtcId: uint;
     PrefabPath: string;
+    BGPath: string;
     LocationResetScheduleCount: int;
     ScheduleEventPointCostParcelType: ParcelType = None;
     ScheduleEventPointCostParcelId: long;
@@ -9261,10 +9525,6 @@ table EventContentLocationExcel{
     RewardParcelType: ParcelType = None;
     RewardParcelId: long;
     InformationGroupId: long;
-}
-
-table EventContentLocationRewardExcelTable{
-    DataList: [EventContentLocationRewardExcel];
 }
 
 table EventContentLocationRewardExcel{
@@ -9291,10 +9551,6 @@ table EventContentLocationRewardExcel{
     RewardAmount: [long];
 }
 
-table EventContentMeetupExcelTable{
-    DataList: [EventContentMeetupExcel];
-}
-
 table EventContentMeetupExcel{
     Id: long;
     EventContentId: long;
@@ -9305,19 +9561,11 @@ table EventContentMeetupExcel{
     ConditionPrintType: MeetupConditionPrintType = None;
 }
 
-table EventContentMeetupInfoExcelTable{
-    DataList: [EventContentMeetupInfoExcel];
-}
-
 table EventContentMeetupInfoExcel{
     EventContentId: long;
     CostParcelType: ParcelType = None;
     CostId: long;
     CostAmount: int;
-}
-
-table EventContentMiniEventShortCutExcelTable{
-    DataList: [EventContentMiniEventShortCutExcel];
 }
 
 table EventContentMiniEventShortCutExcel{
@@ -9327,18 +9575,10 @@ table EventContentMiniEventShortCutExcel{
     ShortcutUI: string;
 }
 
-table EventContentMiniEventTokenExcelTable{
-    DataList: [EventContentMiniEventTokenExcel];
-}
-
 table EventContentMiniEventTokenExcel{
     EventContentId: long;
     ItemUniqueId: long;
     MaximumAmount: long;
-}
-
-table EventContentMissionExcelTable{
-    DataList: [EventContentMissionExcel];
 }
 
 table EventContentMissionExcel{
@@ -9384,10 +9624,6 @@ table EventContentNotifyExcel{
     IsShortcutEnable: bool;
 }
 
-table EventContentPlayGuideExcelTable{
-    DataList: [EventContentPlayGuideExcel];
-}
-
 table EventContentPlayGuideExcel{
     Id: long;
     EventContentId: long;
@@ -9396,10 +9632,6 @@ table EventContentPlayGuideExcel{
     GuideTitle: string;
     GuideImagePath: string;
     GuideText: string;
-}
-
-table EventContentScenarioExcelTable{
-    DataList: [EventContentScenarioExcel];
 }
 
 table EventContentScenarioExcel{
@@ -9425,10 +9657,6 @@ table EventContentScenarioExcel{
     RewardAmount: [int];
 }
 
-table EventContentSeasonExcelTable{
-    DataList: [EventContentSeasonExcel];
-}
-
 table EventContentSeasonExcel{
     EventContentId: long;
     OriginalEventContentId: long;
@@ -9436,6 +9664,9 @@ table EventContentSeasonExcel{
     Name: string;
     EventContentType: EventContentType = Stage;
     OpenConditionContent: OpenConditionContent = Shop;
+    EventCampaignStageId: [long];
+    ScenarioModeId: [long];
+    ScenarioGroupId: [long];
     EventDisplay: bool;
     IconOrder: int;
     SubEventType: SubEventType = None;
@@ -9470,10 +9701,6 @@ table EventContentSeasonExcel{
     ScenarioContentCollectionGroupId: long;
 }
 
-table EventContentShopExcelTable{
-    DataList: [EventContentShopExcel];
-}
-
 table EventContentShopExcel{
     EventContentId: long;
     Id: long;
@@ -9489,10 +9716,6 @@ table EventContentShopExcel{
     PurchaseCountResetType: PurchaseCountResetType = None;
     BuyReportEventName: string;
     RestrictBuyWhenInventoryFull: bool;
-}
-
-table EventContentShopInfoExcelTable{
-    DataList: [EventContentShopInfoExcel];
 }
 
 table EventContentShopInfoExcel{
@@ -9511,10 +9734,6 @@ table EventContentShopInfoExcel{
     ShopProductUpdateDate: string;
 }
 
-table EventContentShopRefreshExcelTable{
-    DataList: [EventContentShopRefreshExcel];
-}
-
 table EventContentShopRefreshExcel{
     EventContentId: long;
     Id: long;
@@ -9529,17 +9748,9 @@ table EventContentShopRefreshExcel{
     ProductUpdateTime: string;
 }
 
-table EventContentSpecialOperationsExcelTable{
-    DataList: [EventContentSpecialOperationsExcel];
-}
-
 table EventContentSpecialOperationsExcel{
     EventContentId: long;
     PointItemId: long;
-}
-
-table EventContentSpineDialogOffsetExcelTable{
-    DataList: [EventContentSpineDialogOffsetExcel];
 }
 
 table EventContentSpineDialogOffsetExcel{
@@ -9568,10 +9779,6 @@ table EventContentSpoilerPopupExcel{
     SpoilerPopupDescription: uint;
     PopupType: SpoilerPopupType = None;
     ConditionScenarioModeId: long;
-}
-
-table EventContentStageExcelTable{
-    DataList: [EventContentStageExcel];
 }
 
 table EventContentStageExcel{
@@ -9620,10 +9827,6 @@ table EventContentStageExcel{
     EchelonExtensionType: EchelonExtensionType = Base;
 }
 
-table EventContentStageRewardExcelTable{
-    DataList: [EventContentStageRewardExcel];
-}
-
 table EventContentStageRewardExcel{
     GroupId: long;
     RewardTag: RewardTag = Default;
@@ -9632,10 +9835,6 @@ table EventContentStageRewardExcel{
     RewardId: long;
     RewardAmount: int;
     IsDisplayed: bool;
-}
-
-table EventContentStageTotalRewardExcelTable{
-    DataList: [EventContentStageTotalRewardExcel];
 }
 
 table EventContentStageTotalRewardExcel{
@@ -9689,10 +9888,6 @@ table EventContentTreasureRoundExcel{
     TreasureCellImagePath: string;
 }
 
-table EventContentZoneExcelTable{
-    DataList: [EventContentZoneExcel];
-}
-
 table EventContentZoneExcel{
     Id: long;
     OriginalZoneId: long;
@@ -9704,10 +9899,6 @@ table EventContentZoneExcel{
     RewardGroupId: long;
     Tags: [Tag];
     WhiteListTags: [Tag];
-}
-
-table EventContentZoneVisitRewardExcelTable{
-    DataList: [EventContentZoneVisitRewardExcel];
 }
 
 table EventContentZoneVisitRewardExcel{
@@ -9733,6 +9924,56 @@ table FarmingDungeonLocationManageExcel{
     LocationButtonImagePath: string;
     LocalizeCodeTitle: uint;
     LocalizeCodeInfo: uint;
+}
+
+table FavorCollectionScoreBonusExcel{
+    Id: long;
+    ScorePerOwnedStudent: long;
+    ScorePerFavorRank: long;
+    ScoreForRank20: long;
+    ScoreForRank50: long;
+    ScoreForRank75: long;
+    ScoreForRank100: long;
+    RequiredScore01: long;
+    AppliedSkillGroupId01: string;
+    RequiredScore02: long;
+    AppliedSkillGroupId02: string;
+    RequiredScore03: long;
+    AppliedSkillGroupId03: string;
+    RequiredScore04: long;
+    AppliedSkillGroupId04: string;
+    RequiredScore05: long;
+    AppliedSkillGroupId05: string;
+    RequiredScore06: long;
+    AppliedSkillGroupId06: string;
+    RequiredScore07: long;
+    AppliedSkillGroupId07: string;
+    RequiredScore08: long;
+    AppliedSkillGroupId08: string;
+    RequiredScore09: long;
+    AppliedSkillGroupId09: string;
+    RequiredScore10: long;
+    AppliedSkillGroupId10: string;
+    RequiredScore11: long;
+    AppliedSkillGroupId11: string;
+    RequiredScore12: long;
+    AppliedSkillGroupId12: string;
+    RequiredScore13: long;
+    AppliedSkillGroupId13: string;
+    RequiredScore14: long;
+    AppliedSkillGroupId14: string;
+    RequiredScore15: long;
+    AppliedSkillGroupId15: string;
+    RequiredScore16: long;
+    AppliedSkillGroupId16: string;
+    RequiredScore17: long;
+    AppliedSkillGroupId17: string;
+    RequiredScore18: long;
+    AppliedSkillGroupId18: string;
+    RequiredScore19: long;
+    AppliedSkillGroupId19: string;
+    RequiredScore20: long;
+    AppliedSkillGroupId20: string;
 }
 
 table FavorLevelExcel{
@@ -9926,6 +10167,14 @@ table FieldQuestExcel{
     QuestDescKey: uint;
 }
 
+table FieldQuestGroupExcel{
+    Id: long;
+    SkipFromInteractionId: long;
+    SkipToInteractionId: long;
+    NextSceneId: long;
+    SkipResultUI: bool;
+}
+
 table FieldRewardExcelTable{
     DataList: [FieldRewardExcel];
 }
@@ -9936,6 +10185,28 @@ table FieldRewardExcel{
     RewardParcelType: ParcelType = None;
     RewardId: long;
     RewardAmount: int;
+}
+
+table FieldSNSInfoExcel{
+    Id: long;
+    InteractionGroupId: long;
+    SNSStateType: FieldSNSStateType = Open;
+    StateLocalizeKey: uint;
+    DescLocalizeKey: uint;
+}
+
+table FieldSNSPostExcel{
+    Id: long;
+    GroupInteractionId: long;
+    PostType: FieldSNSPostType = None;
+    SNSPostId: long;
+    IsSequence: bool;
+    Order: long;
+    DelayTime: long;
+    RepostMinNum: long;
+    RepostMaxNum: long;
+    FavorMinNum: long;
+    FavorMaxNum: long;
 }
 
 table FieldSceneExcelTable{
@@ -10003,6 +10274,14 @@ table FieldTutorialExcel{
     TutorialType: [FieldTutorialType];
     ConditionType: [FieldConditionType];
     ConditionId: [long];
+}
+
+table FieldWarpExcel{
+    UniqueId: long;
+    CurrentSceneId: long;
+    ResultSceneId: long;
+    ResultSceneNameKey: uint;
+    ResultSceneImagePath: string;
 }
 
 table FieldWorldMapZoneExcelTable{
@@ -10073,10 +10352,6 @@ table FixedStrategyExcel{
     StageEnterEchelon04_Starttile: long;
 }
 
-table FloaterCommonExcelTable{
-    DataList: [FloaterCommonExcel];
-}
-
 table FloaterCommonExcel{
     Id: long;
     TacticEntityType: TacticEntityType = None;
@@ -10084,6 +10359,7 @@ table FloaterCommonExcel{
     FloaterOffsetPosY: int;
     FloaterRandomPosRangeX: int;
     FloaterRandomPosRangeY: int;
+    LimitedFloaterRandomPosRangeY: int;
 }
 
 table Form{
@@ -10439,10 +10715,6 @@ table GuideMissionSeasonExcel{
     PreSeasonId: long;
 }
 
-table HpBarAbbreviationExcelTable{
-    DataList: [HpBarAbbreviationExcel];
-}
-
 table HpBarAbbreviationExcel{
     MonsterLv: int;
     StandardHpBar: int;
@@ -10722,6 +10994,7 @@ table ItemExcel{
     GachaTicket: GachaTicketType = None;
     AlertPopupId: long;
     ShiftingCraftRecipe: long;
+    ShowContents: bool;
 }
 
 table KatakanaConvertExcelTable{
@@ -10743,10 +11016,6 @@ table KeyControllerImageExcel{
 table KeyMappingDisplayInfoExcel{
     KeyMappingKeyCode: string;
     KeyMappingDisplayName: string;
-}
-
-table KeyMappingExcelTable{
-    DataList: [KeyMappingExcel];
 }
 
 table KeyMappingExcel{
@@ -10779,10 +11048,6 @@ table KeyMappingExcel{
 table KeyMappingGroupInfoExcel{
     DisplayGroupType: DisplayGroupType = None;
     LocalizeKeyMappingDisplayGroupId: uint;
-}
-
-table KeyMappingPopupExcelTable{
-    DataList: [KeyMappingPopupExcel];
 }
 
 table KeyMappingPopupExcel{
@@ -10825,6 +11090,13 @@ table LevelExpMasterCoinExcel{
     MinLevel: int;
     MaxLevel: int;
     Ratio: int;
+    ProductMonthlyId1: [long];
+    PlusMasterCoinRatio1: long;
+    PlusMasterCoinIconName1: string;
+    ProductMonthlyId2: [long];
+    PlusMasterCoinRatio2: long;
+    PlusMasterCoinIconName2: string;
+    PlusMasterCoinIconName3: string;
 }
 
 table LimitedStageExcelTable{
@@ -10908,10 +11180,6 @@ table LocalizeCharProfileChangeExcel{
     ScenarioModeId: long;
     ChangeCharacterID: long;
     OverrideClub: bool;
-}
-
-table LocalizeCharProfileExcelTable{
-    DataList: [LocalizeCharProfileExcel];
 }
 
 table LocalizeCharProfileExcel{
@@ -11085,7 +11353,49 @@ table LocalizeGachaShopExcel{
     GachaDescriptionEn: string;
 }
 
+table LocalizeSkillEffectExcel{
+    Key: uint;
+    IconSpriteName: string;
+    SkillEffectNameKR: string;
+    SkillEffectNameJP: string;
+    SkillEffectNameTH: string;
+    SkillEffectNameTW: string;
+    SkillEffectNameEN: string;
+    SkillEffectDescriptionKR: string;
+    SkillEffectDescriptionJP: string;
+    SkillEffectDescriptionTH: string;
+    SkillEffectDescriptionTW: string;
+    SkillEffectDescriptionEN: string;
+    SuffixTextKR: string;
+    SuffixTextJP: string;
+    SuffixTextTH: string;
+    SuffixTextTW: string;
+    SuffixTextEN: string;
+    SuffixLabel: string;
+    SharedCharacterParcels: [long];
+    TextFontSizeOverride: float;
+}
+
 table LocalizeSkillExcel{
+    Key: uint;
+    NameKr: string;
+    DescriptionKr: string;
+    SkillInvokeLocalizeKr: string;
+    NameJp: string;
+    DescriptionJp: string;
+    SkillInvokeLocalizeJp: string;
+    NameTh: string;
+    DescriptionTh: string;
+    SkillInvokeLocalizeTh: string;
+    NameTw: string;
+    DescriptionTw: string;
+    SkillInvokeLocalizeTw: string;
+    NameEn: string;
+    DescriptionEn: string;
+    SkillInvokeLocalizeEn: string;
+}
+
+table LocalizeSkillNewExcel{
     Key: uint;
     NameKr: string;
     DescriptionKr: string;
@@ -11721,6 +12031,152 @@ table MinigameDreamVoiceExcel{
     VoiceClip: uint;
 }
 
+table MinigameJankenCharacterAiExcel{
+    Id: long;
+    GroupId: long;
+    Rock: long;
+    Scissor: long;
+    Paper: long;
+    GroupChance: long;
+}
+
+table MinigameJankenCharacterExcel{
+    Id: long;
+    IsPlayable: bool;
+    DisplayOrder: long;
+    IconResourceName: string;
+    IconDecoResourceName: string;
+    NameTagResourceName: string;
+    BattlePortraitResource: string;
+    SkillIconResourceName: string;
+    SkillCardResourceName: string;
+    LocalizeId: uint;
+    CharacterNameLocalizeId: uint;
+    AttackPower: long;
+    HitPoint: long;
+    BlockPower: long;
+    JankenSkill: long;
+    IsBoss: bool;
+    IsBossUnit: bool;
+    ATGGauge: long;
+    ATGDmgBlock: float;
+    ATGDmgHit: float;
+    ATGLogicEffect: long;
+    ModelPrefabName: string;
+    AiProfile: long;
+}
+
+table MinigameJankenCharacterSkillExcel{
+    Id: long;
+    LocalizeId: uint;
+    DataLoadPath: string;
+    JankenLogicEffect: long;
+    SkillCost: long;
+    OncePerMatch: bool;
+}
+
+table MinigameJankenEquipmentExcel{
+    Id: long;
+    EventContentId: long;
+    EquipmentGroup: long;
+    Tier: int;
+    LocalizeId: uint;
+    UnlockConditionStage: long;
+    AttackPower: long;
+    HitPoint: long;
+    ModelPrefabName: string;
+    IconResourceName: string;
+}
+
+table MinigameJankenFixedEchelonSetExcel{
+    FixedEchelonID: long;
+    EchelonSceneSkip: bool;
+    CharacterID: long;
+    EquipMentID: long;
+}
+
+table MinigameJankenInfoExcel{
+    EventContentId: long;
+    CostParcelType: ParcelType = None;
+    CostParcelId: long;
+    MultipleMax: long;
+    CostParcelEquipUpgradeType: ParcelType = None;
+    CostParcelEquipUpgradeId: long;
+    ChallengeMultipleUnlockScore: long;
+    NeedItemAmountT2: long;
+    NeedItemAmountT3: long;
+    NeedItemAmountT4: long;
+    NeedItemAmountT5: long;
+    EquipmentMaxTier: int;
+    BGMId: long;
+    ScoreMaxStack: long;
+}
+
+table MinigameJankenLogicEffectExcel{
+    Id: long;
+    Target: uint;
+    Path: string;
+}
+
+table MinigameJankenRewardScoreExcel{
+    Id: long;
+    EventContentId: long;
+    StackedScore: [long];
+    ScoreRewardId: [long];
+}
+
+table MinigameJankenRewardScoreItemExcel{
+    Id: long;
+    EventContentId: long;
+    ParcelType: [ParcelType];
+    ParcelUniqueId: [long];
+    Amount: [long];
+}
+
+table MinigameJankenStageExcel{
+    Id: long;
+    Name: string;
+    EventContentId: long;
+    JankenStageType: JankenStageType = None;
+    StageTypeLocalize: uint;
+    StageNumber: int;
+    StageDisplay: int;
+    PrevStageId: long;
+    EnemyId: long;
+    StageDiscription: uint;
+    SKillCostEventChance: long;
+    StageEnterCostType: ParcelType = None;
+    StageEnterCostId: long;
+    StageEnterCostAmount: long;
+    EventContentStageRewardId: long;
+    EnterScenarioGroupId: long;
+    ClearScenarioGroupId: long;
+    StarGoal: [StarGoalType];
+    StarGoalAmount: [int];
+    EnemyInfoImage: string;
+    EnemyInfoDifficulty: uint;
+    StageIconName: string;
+    FixedEchelon: long;
+    Bgm: long;
+    BgmClimax: long;
+}
+
+table MinigameJankenVoiceExcel{
+    Id: long;
+    CharacterId: long;
+    CostumeUniqueId: long;
+    EventContentId: long;
+    VoiceCondition: JankenVoiceCondition = None;
+    AnimationName: string;
+    Duration: long;
+    Localize_KR: string;
+    Localize_JP: string;
+    Localize_TH: string;
+    Localize_TW: string;
+    Localize_EN: string;
+    VoiceId: uint;
+}
+
 table MinigameRoadExcelTable{
     DataList: [MinigameRoadExcel];
 }
@@ -12064,10 +12520,6 @@ table ObstacleExcel{
     SubObstacleID: [long];
 }
 
-table ObstacleFireLineCheckExcelTable{
-    DataList: [ObstacleFireLineCheckExcel];
-}
-
 table ObstacleFireLineCheckExcel{
     MyObstacleFireLineCheck: bool;
     AllyObstacleFireLineCheck: bool;
@@ -12094,6 +12546,9 @@ table ObstacleStatExcel{
     ReduceExDamagedRate: long;
     ReduceBasicsDamagedRate: long;
     ReduceWeakDamagedRate: long;
+    ReduceResistDamagedRate: long;
+    AddSummonedObstacleDamagedRatio: long;
+    DamagedRatio_Obstacle: long;
     WeakDamagedRatio: long;
     EffectiveDamagedRatio: long;
     NormalDamagedRatio: long;
@@ -12158,10 +12613,6 @@ table PermanentRaidManageExcel{
     OpenDate: string;
 }
 
-table PersonalityExcelTable{
-    DataList: [PersonalityExcel];
-}
-
 table PersonalityExcel{
     Id: long;
     Name: string;
@@ -12185,6 +12636,7 @@ table PickupFirstGetBonus2Excel{
     RewardParcelType: ParcelType = None;
     RewardParcelId: long;
     RewardParcelAmount: long;
+    ShopCashIds: [long];
 }
 
 table PickupFirstGetBonusExcel{
@@ -12194,6 +12646,7 @@ table PickupFirstGetBonusExcel{
     RewardParcelType: ParcelType = None;
     RewardParcelId: long;
     RewardParcelAmount: long;
+    ShopCashIds: [long];
 }
 
 table Position{
@@ -12245,6 +12698,9 @@ table PresetCharacterGroupExcel{
     PotentialLevel02: int;
     PotentialType03: PotentialStatBonusRateType = None;
     PotentialLevel03: int;
+    EngraveLevelEgo: int;
+    EngraveLevelConscious: int;
+    EngraveLevelUnconscious: int;
 }
 
 table PresetCharacterGroupSettingExcel{
@@ -12373,6 +12829,16 @@ table ProductSelectionGroupExcel{
     ConditionParcelId: long;
 }
 
+table ProductStreakRecordExcel{
+    Id: long;
+    ProductId: string;
+    TeenProductId: string;
+    StoreType: StoreType = None;
+    Price: long;
+    PurchaseCountLimit: long;
+    StreakRecordId: long;
+}
+
 table PropMotion{
     Name: string;
     Positions: [PropVector3];
@@ -12405,7 +12871,6 @@ table RaidContentPlayGuideExcel{
     Id: long;
     RaidBossGroupType: RaidBossGroupType = None;
     IsPCBuild: bool;
-    IdExport: bool;
     DisplayOrder: int;
     GuideTitle: uint;
     GuideImagePath: string;
@@ -12445,6 +12910,16 @@ table RaidSeasonManageExcel{
     MaxSeasonRewardGauage: int;
     StackedSeasonRewardGauge: [long];
     SeasonRewardId: [long];
+}
+
+table RaidSkillDescriptionListExcel{
+    BossGroup: string;
+    Difficulty: string;
+    PhaseNameOverrideKey: string;
+    SkillGroupId: [string];
+    SkillUsePhase: [long];
+    ShowSkillSlot: [SkillSlotShowType];
+    HighlightResource: [SkillSlotHighLightType];
 }
 
 table RaidStageExcel{
@@ -12564,6 +13039,39 @@ table RootMotionFlat{
     MoveRight: Motion;
 }
 
+table SNSInfoExcel{
+    Id: long;
+    OpenScenarioModeId: long;
+    CloseScenarioModeId: long;
+    OpenTitleLocalizeKey: uint;
+    CloseTitleLocalizeKey: uint;
+    OpenDescLocalizeKey: uint;
+    CloseDescLocalizeKey: uint;
+}
+
+table SNSPostExcel{
+    Id: long;
+    SNSInfoId: long;
+    MasterPostId: long;
+    RepostSNSProfileId: long;
+    SNSProfileId: long;
+    PostTextLocalizeKey: uint;
+    PostImagePath: [string];
+    RepostMinNum: long;
+    RepostMaxNum: long;
+    FavorMinNum: long;
+    FavorMaxNum: long;
+}
+
+table SNSProfileExcel{
+    Id: long;
+    DevName: string;
+    ProfileImagePath: string;
+    NameLocalizeKey: uint;
+    IdLocalizeKey: uint;
+    MarkIconVisible: bool;
+}
+
 table ScenarioBGEffectExcel{
     Name: uint;
     Effect: string;
@@ -12641,6 +13149,9 @@ table ScenarioContentCollectionExcel{
     EmblemResource: string;
     ThumbResource: string;
     FullResource: string;
+    FullResourcePosX: float;
+    FullResourcePosY: float;
+    FullResourceScale: float;
     LocalizeEtcId: uint;
     SubNameLocalizeCodeId: string;
 }
@@ -12664,6 +13175,15 @@ table ScenarioExcel{
     Center: ScenarioZoomAnchors = Center;
     Instant: ScenarioZoomType = Instant;
     Prologue: ScenarioContentType = Prologue;
+}
+
+table ScenarioModeDigestExcel{
+    Id: long;
+    Series: long;
+    Order: long;
+    ImagePath: string;
+    VideoId: long;
+    LocalizeEtcId: uint;
 }
 
 table ScenarioModeExcel{
@@ -12835,6 +13355,27 @@ table SchoolDungeonStageExcel{
     EchelonExtensionType: EchelonExtensionType = Base;
 }
 
+table SeasonRecordInfoExcel{
+    Id: long;
+    TargetGroup: TargetGroup = WaitingSignIn;
+    AccountLevelLimit: long;
+    Title: string;
+    StartDate: string;
+    EndDate: string;
+    BasicRewardId: long;
+    AccumulatedRewardId: long;
+    SupplementCost: long;
+    TitleImagePath: string;
+}
+
+table SeasonRecordRewardExcel{
+    GroupId: long;
+    Day: int;
+    RewardParcelType: [ParcelType];
+    RewardParcelId: [long];
+    RewardAmount: [long];
+}
+
 table ServiceActionExcel{
     ServiceActionType: ServiceActionType = ClanCreate;
     IsLegacy: bool;
@@ -12868,14 +13409,17 @@ table ShopCashExcel{
     InMailPurchaseLock: bool;
     UseMailParcel: bool;
     IconPath: string;
+    SubIconPath: string;
     DisplayOrder: long;
     RenewalDisplayOrder: long;
+    ShopCashStepupId: long;
     CategoryType: ProductCategory = None;
     DisplayTag: ProductDisplayTag = None;
     ProductSaleType: ProductSaleType = Limited;
     SalePeriodFrom: string;
     SalePeriodTo: string;
     ProductSaleDay: long;
+    ProductSaleMilliSeconds: long;
     PeriodTag: bool;
     AccountLevelLimit: long;
     AccountLevelHide: bool;
@@ -12885,12 +13429,69 @@ table ShopCashExcel{
     PackageClientType: PurchaseSourceType = None;
     IsStartDash: bool;
     ViewFlag: bool;
+    RecommendIconPath: string;
+    RecommendPrefabPath: string;
+}
+
+table ShopCashPromotionPopupExcel{
+    Id: long;
+    DevName: string;
+    CharacterId: long;
+    IllustOffsetX: float;
+    IllustOffsetY: float;
+    IllustScale: float;
+    TitleImagePath: string;
+    LocalizeEtcId: uint;
+    ShopCashIds: [long];
+}
+
+table ShopCashRecommendExcel{
+    Id: long;
+    RecommendPageType: RecommendPageType = Package;
+    ShopCashId: long;
+    DisplayOrder: int;
+    VisiblePeriodFrom: string;
+    VisiblePeriodTo: string;
+    VideoId: [long];
+    ImagePath: string;
+    InfoLocalizeCodeId: uint;
 }
 
 table ShopCashScenarioResourceInfoExcel{
     ScenarioResrouceInfoId: long;
     ShopCashId: long;
     IconPath: string;
+    RecommendIconPath: string;
+    RecommendPrefabPath: string;
+}
+
+table ShopCashStepupExcel{
+    Id: long;
+    Step: int;
+    IsFreeProduct: bool;
+    ShopCashIds: [long];
+    TargetGroup: TargetGroup = WaitingSignIn;
+    TitlePath: string;
+    Colors: [string];
+    LocalizeCodeId: uint;
+    BottomBoxPrefabName: string;
+    CategoryType: ProductCategory = None;
+    StepupDisplayTag: ProductDisplayTag = None;
+    ProductSaleType: ProductSaleType = Limited;
+    SalePeriodFrom: string;
+    SalePeriodTo: string;
+    ProductSaleDay: long;
+    PeriodTag: bool;
+}
+
+table ShopCashTabGroupExcel{
+    Id: long;
+    ProductGroupType: ProductGroupType = None;
+    DisplayOrder: int;
+    DisplayTag: ProductDisplayTag = None;
+    ProductCategoryType: [ProductCategory];
+    CategoryOrder: [int];
+    CategoryLocalizeCodeId: [uint];
 }
 
 table ShopExcel{
@@ -12972,12 +13573,22 @@ table ShopInfoExcel{
     ShopUpdateGroupId_12: int;
 }
 
+table ShopRecruitDirectingExcel{
+    Path: string;
+    Phase: GachaPhase = GachaIntro;
+    GachaAmount: int;
+    IsSSR: bool;
+    Character: DirectingCharacter = None;
+}
+
 table ShopRecruitExcel{
     Id: long;
     CategoryType: ShopCategoryType = General;
     IsLegacy: bool;
     OneGachaGoodsId: long;
     TenGachaGoodsId: long;
+    WishListOneGachaGoodsId: long;
+    WishListTenGachaGoodsId: long;
     GoodsDevName: string;
     DisplayTag: GachaDisplayTag = None;
     DisplayOrder: long;
@@ -12990,6 +13601,9 @@ table ShopRecruitExcel{
     SalePeriodTo: string;
     RecruitCoinId: long;
     RecruitSellectionShopId: long;
+    RecruitStackItemId: long;
+    RecruitMileageGroupId: long;
+    MileageCountFreeRecruit: bool;
     PurchaseCooltimeMin: long;
     PurchaseCountLimit: long;
     PurchaseCountResetType: PurchaseCountResetType = None;
@@ -13006,6 +13620,44 @@ table ShopRecruitExcel{
     DirectPayOneStoreShopCashId: long;
     ProbabilityUrlDev: string;
     ProbabilityUrlLive: string;
+    RecruitStackId: long;
+    HalfStackDisplayItemId: long;
+    HalfStackGachaGroupId: long;
+    FullStackGachaGroupId: long;
+    WishListConfig: WishListConfig = NotUse;
+    WishListHalfStackGachaGroupId: long;
+    WishListFullStackGachaGroupId: long;
+    RecruitSeason: long;
+}
+
+table ShopRecruitMileageExcel{
+    Id: long;
+    MileageGroupId: long;
+    MileageRewardGroupId: long;
+    IsLoop: bool;
+    RequiredRecruitAmount: long;
+    RewardParcelType: [ParcelType];
+    RewardParcelId: [long];
+    RewardParcelAmount: [long];
+}
+
+table ShopRecruitSettingExcel{
+    Id: long;
+    RecruitChangeScenarioModeID: long;
+    PriorityOrder: long;
+    TogetherPercentage: int;
+    AnotherPercentage: int;
+    TwistPercentage: int;
+    RecruitChangeIcon: string;
+    SeriesForceEnter: ScenarioModeSubTypes = None;
+}
+
+table ShopRecruitStackExcel{
+    Id: long;
+    RecruitStackItemId: long;
+    HalfStack: long;
+    FullStack: long;
+    StackColor: [string];
 }
 
 table ShopRefreshExcel{
@@ -13077,6 +13729,7 @@ table SkillExcel{
     SelectExSkillToolTipId: long;
     TextureSkillCardForFormConversion: string;
     SkillCardLabelPath: string;
+    SkillRemainCountOverride: string;
 }
 
 table SkillSelectExTooltipExcel{
@@ -13176,6 +13829,30 @@ table StrategyObjectBuffDefineExcel{
     IconPath: string;
 }
 
+table StreakRecordInfoExcel{
+    Id: long;
+    DaySize: long;
+    StartDate: string;
+    EndDate: string;
+    FreeRewardGroupId: long;
+    PurchaseRewardGroupId: long;
+    TitleImagePath: string;
+    DecorationImagePath: string;
+    RestoreCostParcelType: ParcelType = None;
+    RestoreCostParcelId: long;
+    RestoreCostParcelAmount: long;
+    CostIncreaseDayMax: long;
+}
+
+table StreakRecordRewardExcel{
+    GroupId: long;
+    Step: int;
+    StreakDay: int;
+    RewardParcelType: [ParcelType];
+    RewardParcelId: [long];
+    RewardParcelAmount: [long];
+}
+
 table StringTestExcelTable{
     DataList: [StringTestExcel];
 }
@@ -13184,6 +13861,31 @@ table StringTestExcel{
     String: [string];
     Sentence1: string;
     Script: string;
+}
+
+table StudentFrameExcel{
+    Id: long;
+    Category: FrameCategory = None;
+    DisplayOrder: long;
+    LocalizeEtcId: uint;
+    IconPath: string;
+    FrameImagePath: string;
+    BigFrameImagePath: string;
+    EmblemEffectPath: string;
+    DisplayType: FrameDisplayType = Always;
+    DisplayStartDate: string;
+    DisplayEndDate: string;
+    DislpayLevel: int;
+    CheckPassType: FrameCheckPassType = None;
+    FrameParameter: long;
+    CheckPassCount: long;
+}
+
+table SystemAssistSettingExcel{
+    BattleType: ContentType = None;
+    StageId: long;
+    CharacterSettingId: long;
+    CharacterId: [long];
 }
 
 table SystemMailExcelTable{
@@ -13260,10 +13962,6 @@ table TacticSimulatorSettingExcel{
     FixedEchelonId: long;
 }
 
-table TacticSkipExcelTable{
-    DataList: [TacticSkipExcel];
-}
-
 table TacticSkipExcel{
     LevelDiff: int;
     HPResult: long;
@@ -13282,8 +13980,68 @@ table TacticTimeAttackSimulatorConfigExcel{
     GeasId: long;
 }
 
-table TacticalSupportSystemExcelTable{
-    DataList: [TacticalSupportSystemExcel];
+table TacticalRelayCharacterBanExcel{
+    SeasonGroupId: long;
+    CharacterId: long;
+}
+
+table TacticalRelaySeasonManageExcel{
+    SeasonId: long;
+    SeasonName: string;
+    SeasonStartDate: string;
+    EndNoteLabelStartDate: string;
+    SeasonEndDate: string;
+    PrevSeasonId: long;
+    SeasonRankStillCounting: int;
+}
+
+table TacticalRelayStageExcel{
+    Id: long;
+    Name: string;
+    SeasonId: long;
+    StageType: TacticalRelayStageType = None;
+    StageNumber: string;
+    StageDifficulty: Difficulty = Normal;
+    WavesPerSections: [int];
+    BattleDuration: long;
+    RecommandLevel: int;
+    RecommandLevelGapForGuide: int;
+    MinEquipmentTierForGuide: [long];
+    MinSkillLevelForGuide: [long];
+    PrevStageId: long;
+    GroundID: long;
+    StageTopography: StageTopography = Street;
+    EnemyArmorType: ArmorType = LightArmor;
+    EnemySubArmorType: ArmorType = LightArmor;
+    StageEnterCostType: ParcelType = None;
+    StageEnterCostId: long;
+    StageEnterCostAmount: int;
+    TacticRewardExp: long;
+    StageRewardIdEgo: long;
+    StageRewardIdConscious: long;
+    StageRewardIdUnconscious: long;
+    StageRewardLocalizePrefabId01: uint;
+    StageRewardLocalizePrefabId02: uint;
+    StageRewardLocalizePrefabId03: uint;
+    EchelonCount: int;
+    ApcSlotDefineId: long;
+    FavorCollectionScoreBonusId: long;
+    EchelonExtensionType: EchelonExtensionType = Base;
+    AssistSlot: int;
+    StageHint: uint;
+    WaveInfoTipIconPath: [string];
+    WaveInfoTipLocalizeEtcId: [uint];
+}
+
+table TacticalRelayStageRewardExcel{
+    GroupId: long;
+    RewardTag: RewardTag = Default;
+    ClearWave: int;
+    RewardProb: int;
+    RewardParcelType: ParcelType = None;
+    RewardId: long;
+    RewardAmount: int;
+    IsDisplayed: bool;
 }
 
 table TacticalSupportSystemExcel{
@@ -13325,10 +14083,6 @@ table TagExcel{
     None: Club = None;
 }
 
-table TerrainAdaptationFactorExcelTable{
-    DataList: [TerrainAdaptationFactorExcel];
-}
-
 table TerrainAdaptationFactorExcel{
     TerrainAdaptation: StageTopography = Street;
     TerrainAdaptationStat: TerrainAdaptationStat = D;
@@ -13337,7 +14091,9 @@ table TerrainAdaptationFactorExcel{
     AccuracyFactor: long;
     DodgeFactor: long;
     AttackPowerFactor: long;
-    TerrainFactorDescription: string;
+    TerrainFactorDescription01: string;
+    TerrainFactorDescription02: string;
+    TerrainFactorDescription03: string;
 }
 
 table TimeAttackDungeonExcel{
@@ -13471,7 +14227,19 @@ table VideoExcel{
     SoundVolume: [float];
 }
 
-table Video_GlobalExcel{
+table Video_Global_JPExcel{
+    VideoId: long;
+    VideoPath_kr: string;
+    VideoTeenPath_kr: string;
+    VideoPath_th: string;
+    VideoTeenPath_th: string;
+    VideoPath_tw: string;
+    VideoTeenPath_tw: string;
+    VideoPath_en: string;
+    VideoTeenPath_en: string;
+}
+
+table Video_Global_KRExcel{
     VideoId: long;
     VideoPath_kr: string;
     VideoTeenPath_kr: string;
@@ -13534,10 +14302,6 @@ table VoiceTimelineExcel{
     Nation: [Nation];
     Path: [string];
     SoundVolume: [float];
-}
-
-table WebEventSeasonExcelTable{
-    DataList: [WebEventSeasonExcel];
 }
 
 table WebEventSeasonExcel{
@@ -13613,6 +14377,73 @@ table WeekDungeonRewardExcel{
     RewardParcelProbability: long;
     IsDisplayed: bool;
     DropItemModelPrefabPath: string;
+}
+
+table WelcomeCampaignAttendanceRewardExcel{
+    Id: long;
+    SeasonId: long;
+    CountCheckType: WelcomeCampaignAttendanceType = Normal;
+    Day: long;
+    RewardParcelType: ParcelType = None;
+    RewardId: long;
+    RewardAmount: long;
+}
+
+table WelcomeCampaignEnterRewardExcel{
+    GroupId: long;
+    RewardParcelType: ParcelType = None;
+    RewardParcelUniqueID: long;
+    RewardAmount: long;
+}
+
+table WelcomeCampaignMissionExcel{
+    SeasonId: long;
+    Id: long;
+    Category: MissionCategory = Challenge;
+    IsLegacy: bool;
+    Day: int;
+    PreMissionId: [long];
+    Description: uint;
+    ToastDisplayType: MissionToastDisplayConditionType = Always;
+    ToastImagePath: string;
+    ShortcutUI: [string];
+    CompleteConditionDayBlock: bool;
+    CompleteConditionType: MissionCompleteConditionType = None;
+    CompleteConditionCount: long;
+    CompleteConditionParameter: [long];
+    CompleteConditionParameterTag: [Tag];
+    CompleteConditionParameterUIPrefabType: MissionCompleteUIPrefabType = None;
+    MissionRewardParcelType: [ParcelType];
+    MissionRewardParcelId: [long];
+    MissionRewardAmount: [int];
+}
+
+table WelcomeCampaignRewardIncreaseExcel{
+    Id: int;
+    GroupId: long;
+    LocalizeCodeId: uint;
+    IconPath: string;
+    EventTargetType: EventTargetType = WeekDungeon;
+    IncreaseRatio: int;
+    ShortcutEventTargetType: EventTargetType = WeekDungeon;
+}
+
+table WelcomeCampaignSeasonExcel{
+    Id: long;
+    TitleLocalizeCode: uint;
+    TargetGroup: TargetGroup = WaitingSignIn;
+    ActiveOrder: int;
+    StartDate: string;
+    EndDate: string;
+    ExpiryDate: long;
+    EnterIconImage: string;
+    BackgroundImage: string;
+    TitleImage: string;
+    EnterRewardGroupId: long;
+    RewardIncreaseId: long;
+    MaximumLoginCount: long;
+    AttendanceBookSize: long;
+    ContinuousAttendance: bool;
 }
 
 table WorldRaidBossGroupExcel{
@@ -13728,177 +14559,4 @@ table WorldRaidStageRewardExcel{
     ClearStageRewardParcelType: ParcelType = None;
     ClearStageRewardParcelUniqueID: long;
     ClearStageRewardAmount: long;
-}
-
-table EquipmentChangePieceExcel{
-    EquipmentId: long;
-    ChangeEquipmentId: long;
-    ChangeAmount: long;
-}
-
-table FieldQuestGroupExcel{
-    Id: long;
-    SkipFromInteractionId: long;
-    SkipToInteractionId: long;
-    NextSceneId: long;
-    SkipResultUI: bool;
-}
-
-table FieldSNSInfoExcel{
-    Id: long;
-    InteractionGroupId: long;
-    SNSStateType: FieldSNSStateType = Open;
-    StateLocalizeKey: uint;
-    DescLocalizeKey: uint;
-}
-
-table FieldSNSPostExcel{
-    Id: long;
-    GroupInteractionId: long;
-    PostType: FieldSNSPostType = None;
-    SNSPostId: long;
-    IsSequence: bool;
-    Order: long;
-    DelayTime: long;
-    RepostMinNum: long;
-    RepostMaxNum: long;
-    FavorMinNum: long;
-    FavorMaxNum: long;
-}
-
-table FieldWarpExcel{
-    UniqueId: long;
-    CurrentSceneId: long;
-    ResultSceneId: long;
-    ResultSceneNameKey: uint;
-    ResultSceneImagePath: string;
-}
-
-table RaidSkillDescriptionListExcel{
-    BossGroup: string;
-    Difficulty: string;
-    PhaseNameOverrideKey: string;
-    SkillGroupId: [string];
-    SkillUsePhase: [long];
-    ShowSkillSlot: [SkillSlotShowType];
-    HighlightResource: [SkillSlotHighLightType];
-}
-
-table SNSInfoExcel{
-    Id: long;
-    OpenScenarioModeId: long;
-    CloseScenarioModeId: long;
-    OpenTitleLocalizeKey: uint;
-    CloseTitleLocalizeKey: uint;
-    OpenDescLocalizeKey: uint;
-    CloseDescLocalizeKey: uint;
-}
-
-table SNSPostExcel{
-    Id: long;
-    SNSInfoId: long;
-    MasterPostId: long;
-    RepostSNSProfileId: long;
-    SNSProfileId: long;
-    PostTextLocalizeKey: uint;
-    PostImagePath: [string];
-    RepostMinNum: long;
-    RepostMaxNum: long;
-    FavorMinNum: long;
-    FavorMaxNum: long;
-}
-
-table SNSProfileExcel{
-    Id: long;
-    DevName: string;
-    ProfileImagePath: string;
-    NameLocalizeKey: uint;
-    IdLocalizeKey: uint;
-    MarkIconVisible: bool;
-}
-
-table ShopRecruitDirectingExcel{
-    Path: string;
-    Phase: GachaPhase = GachaIntro;
-    GachaAmount: int;
-    IsSSR: bool;
-    Character: DirectingCharacter = None;
-}
-
-table ShopRecruitSettingExcel{
-    Id: long;
-    RecruitChangeScenarioModeID: long;
-    PriorityOrder: long;
-    TogetherPercentage: int;
-    AnotherPercentage: int;
-    TwistPercentage: int;
-    RecruitChangeIcon: string;
-    SeriesForceEnter: ScenarioModeSubTypes = None;
-}
-
-table WelcomeCampaignAttendanceRewardExcel{
-    Id: long;
-    SeasonId: long;
-    CountCheckType: WelcomeCampaignAttendanceType = Normal;
-    Day: long;
-    RewardParcelType: ParcelType = None;
-    RewardId: long;
-    RewardAmount: long;
-}
-
-table WelcomeCampaignEnterRewardExcel{
-    GroupId: long;
-    RewardParcelType: ParcelType = None;
-    RewardParcelUniqueID: long;
-    RewardAmount: long;
-}
-
-table WelcomeCampaignMissionExcel{
-    SeasonId: long;
-    Id: long;
-    Category: MissionCategory = Challenge;
-    IsLegacy: bool;
-    Day: int;
-    PreMissionId: [long];
-    Description: uint;
-    ToastDisplayType: MissionToastDisplayConditionType = Always;
-    ToastImagePath: string;
-    ShortcutUI: [string];
-    CompleteConditionDayBlock: bool;
-    CompleteConditionType: MissionCompleteConditionType = None;
-    CompleteConditionCount: long;
-    CompleteConditionParameter: [long];
-    CompleteConditionParameterTag: [Tag];
-    CompleteConditionParameterUIPrefabType: MissionCompleteUIPrefabType = None;
-    MissionRewardParcelType: [ParcelType];
-    MissionRewardParcelId: [long];
-    MissionRewardAmount: [int];
-}
-
-table WelcomeCampaignRewardIncreaseExcel{
-    Id: int;
-    GroupId: long;
-    LocalizeCodeId: uint;
-    IconPath: string;
-    EventTargetType: EventTargetType = WeekDungeon;
-    IncreaseRatio: int;
-    ShortcutEventTargetType: EventTargetType = WeekDungeon;
-}
-
-table WelcomeCampaignSeasonExcel{
-    Id: long;
-    TitleLocalizeCode: uint;
-    TargetGroup: TargetGroup = WaitingSignIn;
-    ActiveOrder: int;
-    StartDate: string;
-    EndDate: string;
-    ExpiryDate: long;
-    EnterIconImage: string;
-    BackgroundImage: string;
-    TitleImage: string;
-    EnterRewardGroupId: long;
-    RewardIncreaseId: long;
-    MaximumLoginCount: long;
-    AttendanceBookSize: long;
-    ContinuousAttendance: bool;
 }

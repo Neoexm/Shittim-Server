@@ -14,8 +14,7 @@ The retail client talks to Nexon. Getting it to talk to loopback instead means e
 | Patcher | File | What it changes |
 | --- | --- | --- |
 | Metadata | `global-metadata.dat` | the server's RSA public key, in three 150-byte chunks, and the region label |
-| Gamescale IAS | `gamescale.core.dll` | the login endpoint |
-| Inface config | the inface config file | endpoint configuration |
+| Gamescale IAS | `gamescale.core.dll` | the live IAS and Stamp endpoints |
 | Steam offline | `GameAssembly.dll` | off by default; lets the client hand out an external ticket with Steam offline |
 | grap64 | the plugin directory | plugin management |
 | Banners | the client's `ExcelDB.db` | recruitment banner rows |
@@ -32,20 +31,20 @@ The same mechanism covers every other client-local string: rows in the client's 
 
 ## Signature matching and client updates
 
-The native patches are anchored on byte signatures, not fixed offsets. A Steam auto-update replaces the DLL and silently un-applies every one of them. The symptom in `logs/log.txt` is:
+The server locates the supported endpoints in the installed DLL when it starts. Steam updates replace the DLL and the server discards restore state from the old build. If the new DLL lacks a supported endpoint, `logs/log.txt` reports:
 
 ```
-IAS binary patch target was not found: <name>
+gamescale.core.dll IAS patch target was not found: <name>
 ```
 
-When that happens the signature has to be re-anchored against the new binary. A soft "cannot be processed" popup at the payment step, specifically, is the stamp and payment precondition patch having come unstuck.
+The log names the missing endpoint so the client build can be checked against the patch.
 
 ## Banners and event dates
 
 Two of the patchers write into the client's own `ExcelDB.db` rather than into a binary:
 
 - the **banner patcher** writes recruitment banner rows
-- the **event schedule** rewrites event date ranges so a chosen event reads as permanently open
+- the **event schedule** rewrites dates to replay chosen events and close raid seasons
 
 Both are re-applied on every server start, because a client update replaces `ExcelDB.db` and takes them with it.
 

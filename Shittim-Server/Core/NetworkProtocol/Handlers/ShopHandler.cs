@@ -422,7 +422,7 @@ public class ShopHandler : ProtocolHandlerBase
         var account = await _sessionService.GetAuthenticatedUser(db, request.SessionKey);
 
         var shopExcels = _excelService.GetTable<ShopExcelT>();
-        response.ShopInfos = await _shopManager.GetShopList(db, account, shopExcels, request.CategoryList);
+        response.ShopInfos = await _shopManager.GetShopList(db, account, shopExcels, request.CategoryList ?? []);
         response.ShopEligmaHistoryDBs = [];
 
         return response;
@@ -510,6 +510,10 @@ public class ShopHandler : ProtocolHandlerBase
             // No Price - official omits it (see ShopManager.GetShopList).
         };
 
+        var missions = _missionService.UpdateMissionProgress(db, account, MissionCompleteConditionType.Reset_BuyShopGoods, request.PurchaseCount);
+        if (missions.Count > 0)
+            response.MissionProgressDBs = missions;
+
         await db.SaveChangesAsync();
 
         return response;
@@ -540,12 +544,35 @@ public class ShopHandler : ProtocolHandlerBase
         var consumeParcels = new List<ParcelInfo>();
         var rewardParcels = new List<ParcelInfo>();
         var purchasedProducts = new List<ShopProductDB>();
+        var seen = new HashSet<long>();
+        var gemStock = new Dictionary<ShopCategoryType, HashSet<long>>();
 
         foreach (var shopUniqueId in request.ShopUniqueIds ?? [])
         {
+            if (!seen.Add(shopUniqueId))
+                throw new WebAPIException(WebAPIErrorCode.ShopInvalidCostOrReward, $"Shop {shopUniqueId} requested twice");
+
             var refreshExcel = refreshExcels.FirstOrDefault(x => x.Id == shopUniqueId);
             if (refreshExcel == null)
                 continue;
+
+            ShopPurchaseHistoryDBServer? purchaseHistory = null;
+            if (refreshExcel.CategoryType == ShopCategoryType.GemDaily || refreshExcel.CategoryType == ShopCategoryType.GemWeekly)
+            {
+                if (!gemStock.TryGetValue(refreshExcel.CategoryType, out var current))
+                {
+                    current = _shopManager.GetRefreshShopInfo(db, account, refreshExcel.CategoryType).ShopProductList!.Select(x => x.ShopExcelId).ToHashSet();
+                    gemStock[refreshExcel.CategoryType] = current;
+                }
+                if (!current.Contains(shopUniqueId))
+                    throw new WebAPIException(WebAPIErrorCode.ShopExcelNotFound, $"Shop {shopUniqueId} is not in the current stock");
+
+                purchaseHistory = await ShopManager.EnsurePurchasable(db, account, shopUniqueId, new ShopExcelT
+                {
+                    PurchaseCountLimit = refreshExcel.PurchaseCountLimit,
+                    PurchaseCountResetType = refreshExcel.CategoryType == ShopCategoryType.GemWeekly ? PurchaseCountResetType.Week : PurchaseCountResetType.Day
+                }, 1);
+            }
 
             var goodsExcel = goodsExcels.FirstOrDefault(x => x.Id == refreshExcel.GoodsId);
             if (goodsExcel == null)
@@ -585,15 +612,19 @@ public class ShopHandler : ProtocolHandlerBase
                 });
             }
 
+            if (purchaseHistory != null)
+                purchaseHistory.PurchaseCount++;
+
             purchasedProducts.Add(new ShopProductDB
             {
                 ShopExcelId = refreshExcel.Id,
                 Category = refreshExcel.CategoryType,
                 DisplayOrder = refreshExcel.DisplayOrder,
-                PurchaseCount = 0,
-                SoldOut = false,
+                PurchaseCount = purchaseHistory?.PurchaseCount ?? 0,
+                SoldOut = refreshExcel.PurchaseCountLimit > 0 && purchaseHistory?.PurchaseCount >= refreshExcel.PurchaseCountLimit,
                 PurchaseCountLimit = refreshExcel.PurchaseCountLimit,
-                Price = consumeParcelAmounts.FirstOrDefault()
+                Price = consumeParcelAmounts.FirstOrDefault(),
+                ProductType = ShopProductType.Refresh
             });
         }
 
@@ -709,6 +740,9 @@ public class ShopHandler : ProtocolHandlerBase
         ShopRefreshResponse response)
     {
         var account = await _sessionService.GetAuthenticatedUser(db, request.SessionKey);
+
+        if (request.ShopCategoryType == ShopCategoryType.GemDaily || request.ShopCategoryType == ShopCategoryType.GemWeekly)
+            response.ShopInfoDB = _shopManager.GetRefreshShopInfo(db, account, request.ShopCategoryType);
 
         return response;
     }

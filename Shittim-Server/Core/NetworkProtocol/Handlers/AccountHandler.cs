@@ -25,6 +25,8 @@ public class AccountHandler : ProtocolHandlerBase
     private readonly ILogger<AccountHandler> _logger;
     private readonly MissionService _missionService;
     private readonly AttendanceService _attendanceService;
+    private readonly SeasonRecordService _seasonRecords;
+    private readonly StreakRecordService _streakRecords;
     private readonly ParcelHandler _parcelHandler;
     private readonly CafeManager _cafeManager;
 
@@ -37,7 +39,9 @@ public class AccountHandler : ProtocolHandlerBase
         MissionService missionService,
         AttendanceService attendanceService,
         ParcelHandler parcelHandler,
-        CafeManager cafeManager) : base(registry)
+        CafeManager cafeManager,
+        SeasonRecordService seasonRecords,
+        StreakRecordService streakRecords) : base(registry)
     {
         _sessionService = sessionService;
         _excelService = excelService;
@@ -45,6 +49,8 @@ public class AccountHandler : ProtocolHandlerBase
         _logger = logger;
         _missionService = missionService;
         _attendanceService = attendanceService;
+        _seasonRecords = seasonRecords;
+        _streakRecords = streakRecords;
         _parcelHandler = parcelHandler;
         _cafeManager = cafeManager;
     }
@@ -127,8 +133,11 @@ public class AccountHandler : ProtocolHandlerBase
         response.TTSCdnUri = "https://ba.dn.nexoncdn.co.kr/tts/version2/";
         response.IssueAlertInfos = [];
         // Official's Auth carries the full definitions of books with an unclaimed day today, and [] once everything is claimed (off1 04:12 pre-claim: 2 books; off2/off3 later the same game day: []). Histories are always the account's complete record.
-        response.AttendanceBookRewards = _attendanceService.BuildClaimableBooks(db, account);
-        response.AttendanceHistoryDBs = _attendanceService.BuildHistories(db, account);
+        var (books, histories) = await _attendanceService.Login(db, account);
+        response.AttendanceBookRewards = books;
+        response.AttendanceHistoryDBs = histories;
+        response.SeasonRecordDBs = await _seasonRecords.Login(db, account);
+        response.StreakRecordDBs = await _streakRecords.Login(db, account);
         response.RepurchasableMonthlyProductCountDBs = [];
         response.MonthlyProductParcel = [];
         response.MonthlyProductMail = [];
@@ -143,7 +152,7 @@ public class AccountHandler : ProtocolHandlerBase
         response.OptionDB = new();
         // accountBanByNexonDBs / DailyRecordDBs stay null: official omits them. A false IsArenaAnonymous drops off the wire the same way, so serving the stored flag matches both captures.
         response.IsArenaAnonymous = account.ContentInfo.Option.ArenaIsAnonymous;
-        response.StaticOpenConditions = BuildOfficialStaticOpenConditions();
+        response.StaticOpenConditions = BuildStaticOpenConditions();
 
         response.AccountDB = _mapper.Map<AccountDB>(account);
         // Official omits the envelope MissionProgressDBs unless the login created/changed progress (first-login-of-day packs); an empty [] is never sent.
@@ -181,8 +190,8 @@ public class AccountHandler : ProtocolHandlerBase
         OpenConditionContent.Main_L_1_5,
     };
 
-    internal static Dictionary<OpenConditionContent, OpenConditionLockReason> BuildOfficialStaticOpenConditions()
-        => OfficialStaticOpenConditionKeys.ToDictionary(c => c, _ => OpenConditionLockReason.None);
+    internal static Dictionary<OpenConditionContent, OpenConditionLockReason> BuildStaticOpenConditions()
+        => OfficialStaticOpenConditionKeys.ToDictionary(c => c, c => c == OpenConditionContent.Raid ? OpenConditionLockReason.Time : OpenConditionLockReason.None);
 
     private async Task EnsureOpenConditionScenariosCleared(SchaleDataContext db, AccountDBServer account)
     {
@@ -297,6 +306,7 @@ public class AccountHandler : ProtocolHandlerBase
         _logger.LogInformation("GetAuthenticatedUser took {Ms}ms", sw.ElapsedMilliseconds);
 
         _missionService.UpdateMissionProgress(db, account, MissionCompleteConditionType.Reset_DailyLogin, 1);
+        account.LastConnectTime = DateTime.Now;
         await db.SaveChangesAsync();
 
         sw.Restart();
@@ -339,33 +349,6 @@ public class AccountHandler : ProtocolHandlerBase
             });
             await db.SaveChangesAsync();
             MailNotificationService.MarkNewMail(account.ServerId);
-        }
-
-        // World raid entry tickets have no refill of their own (ChargeLimit 40, no regen row), so with a raid live each login just tops the season's ticket back to its cap - a monthly event should not be lost to an empty ticket counter. Interactive seasons (854) bring a different ticket per phase, so every currency the phase rows name gets the same treatment.
-        var raidManifest = WorldRaidService.Manifest;
-        if (raidManifest != null && currencyDb != null)
-        {
-            var raidSeason = _excelService.GetTable<WorldRaidSeasonManageExcelT>().FirstOrDefault(x => x.SeasonId == raidManifest.seasonId);
-            var raidTicketTypes = raidSeason != null
-                ? new List<CurrencyTypes> { raidSeason.EnterTicket }
-                : _excelService.GetTable<InteractiveWorldRaidSeasonManageExcelT>().Where(x => x.SeasonId == raidManifest.seasonId).Select(x => x.EnterTicket).Distinct().ToList();
-
-            var topped = false;
-            foreach (var ticketExcel in _excelService.GetTable<CurrencyExcelT>().Where(x => raidTicketTypes.Contains(x.CurrencyType)))
-            {
-                currencyDb.CurrencyDict.TryGetValue(ticketExcel.CurrencyType, out var raidTickets);
-                if (raidTickets < ticketExcel.ChargeLimit)
-                {
-                    currencyDb.CurrencyDict[ticketExcel.CurrencyType] = ticketExcel.ChargeLimit;
-                    currencyDb.UpdateTimeDict[ticketExcel.CurrencyType] = account.GameSettings.ServerDateTime();
-                    topped = true;
-                }
-            }
-            if (topped)
-            {
-                db.Currencies.Update(currencyDb);
-                await db.SaveChangesAsync();
-            }
         }
 
         sw.Restart();
@@ -488,13 +471,13 @@ public class AccountHandler : ProtocolHandlerBase
 
         response.RaidLoginResponse = new RaidLoginResponse
         {
-            SeasonType = RaidSeasonType.Open
+            SeasonType = RaidSeasonType.Close
         };
 
         // Official EliminateRaidLoginResponse carries only Protocol + SeasonType.
         response.EliminateRaidLoginResponse = new EliminateRaidLoginResponse
         {
-            SeasonType = RaidSeasonType.Open
+            SeasonType = EliminateRaidManager.GetCalendarSeasonType(_excelService, new DateTime(response.ServerTimeTicks))
         };
 
         response.CraftInfoListResponse = new CraftInfoListResponse();
@@ -541,41 +524,7 @@ public class AccountHandler : ProtocolHandlerBase
             DailyRecordIdInMailList = []
         };
 
-        var battlePasses = db.BattlePasses.Where(x => x.AccountServerId == account.ServerId && x.PurchaseGroupId != 0).ToList();
-        var battlePassProductList = new List<BattlePassProductPurchaseDB>();
-
-        if (battlePasses.Any())
-        {
-            var productExcels = _excelService.GetTable<ProductExcelT>();
-            var shopCashExcels = _excelService.GetTable<ShopCashExcelT>();
-
-            foreach (var bp in battlePasses)
-            {
-                // A battle pass is sold through a ProductExcel row carrying a ProductBattlePass (28) parcel; the parcel id at that slot is the BattlePassId.
-                var battlePassProducts = productExcels.Where(x => x.ParcelType.Contains(ParcelType.ProductBattlePass)).ToList();
-
-                ProductExcelT product = battlePassProducts.FirstOrDefault(x => {
-                    var idx = x.ParcelType.IndexOf(ParcelType.ProductBattlePass);
-                    return idx >= 0 && idx < x.ParcelId.Count && x.ParcelId[idx] == bp.BattlePassId;
-                });
-
-                if (product != null)
-                {
-                    var shopCash = shopCashExcels.FirstOrDefault(x => x.CashProductId == product.Id);
-                    if (shopCash != null)
-                    {
-                        battlePassProductList.Add(new BattlePassProductPurchaseDB
-                        {
-                            ProductId = shopCash.Id, 
-                            BattlePassId = bp.BattlePassId,
-                            PurchaseBattlePassGroupId = bp.PurchaseGroupId
-                        });
-                        _logger.LogDebug("[AccountHandler] Mapped BP {BattlePassId} -> ShopCash {ShopCashId}", bp.BattlePassId, shopCash.Id);
-                    }
-                }
-            }
-        }
-        billingResponse.BattlePassProductList = battlePassProductList;
+        billingResponse.BattlePassProductList = BillingHandler.GetBattlePassProducts(db, account.ServerId, _excelService, StoreType.STEAM);
         response.BillingPurchaseListByNexonResponse = billingResponse;
 
         response.EventContentPermanentListResponse = new EventContentPermanentListResponse
@@ -585,12 +534,17 @@ public class AccountHandler : ProtocolHandlerBase
 
         response.AttachmentGetResponse = new AttachmentGetResponse
         {
-            AccountAttachmentDB = db.GetAccountAttachments(account.ServerId).FirstMapTo(_mapper)
+            AccountAttachmentDB = AttachmentHandler.GetAttachment(db, account)
         };
 
         response.AttachmentEmblemListResponse = new AttachmentEmblemListResponse
         {
             EmblemDBs = db.GetAccountEmblems(account.ServerId).ToMapList(_mapper)
+        };
+
+        response.AttachmentStudentFrameListResponse = new AttachmentStudentFrameListResponse
+        {
+            StudentFrameDBs = AttachmentHandler.GetStudentFrames(account)
         };
 
         response.ContentSweepMultiSweepPresetListResponse = new ContentSweepMultiSweepPresetListResponse
@@ -606,7 +560,7 @@ public class AccountHandler : ProtocolHandlerBase
         response.MultiFloorRaidSyncResponse = new MultiFloorRaidSyncResponse
         {
             MultiFloorRaidDBs = db.GetAccountMultiFloorRaids(account.ServerId).ToMapList(_mapper),
-            ServerTimeTicks = account.GameSettings.EnableMultiFloorRaid 
+            ServerTimeTicks = account.GameSettings.EnableMultiFloorRaid && MultiFloorRaidHandler.MultiFloorRaidDateTime != default
                 ? MultiFloorRaidHandler.MultiFloorRaidDateTime.Ticks 
                 : account.GameSettings.ServerDateTimeTicks()
         };
@@ -622,7 +576,7 @@ public class AccountHandler : ProtocolHandlerBase
         // Official friend codes are 8 uppercase letters, e.g. "ALAQJBVL".
         response.FriendCode = BuildFriendCode(account.ServerId);
 
-        response.StaticOpenConditions = BuildOfficialStaticOpenConditions();
+        response.StaticOpenConditions = BuildStaticOpenConditions();
 
         // Official LoginSync children carry only their own payload + Protocol - no per-child ServerTimeTicks/SessionKey/notification fields. Zero the tick so the serializer drops it.
         foreach (var property in typeof(AccountLoginSyncResponse).GetProperties())
@@ -636,7 +590,7 @@ public class AccountHandler : ProtocolHandlerBase
         }
 
         // Exception: the MultiFloorRaid time-travel feature pins a custom tick.
-        if (account.GameSettings.EnableMultiFloorRaid && response.MultiFloorRaidSyncResponse != null)
+        if (account.GameSettings.EnableMultiFloorRaid && MultiFloorRaidHandler.MultiFloorRaidDateTime != default && response.MultiFloorRaidSyncResponse != null)
             response.MultiFloorRaidSyncResponse.ServerTimeTicks = MultiFloorRaidHandler.MultiFloorRaidDateTime.Ticks;
 
         return response;

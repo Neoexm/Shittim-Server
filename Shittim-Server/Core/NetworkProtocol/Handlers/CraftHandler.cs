@@ -70,10 +70,8 @@ namespace Shittim_Server.Core.NetworkProtocol.Handlers
                 craftInfos = craftInfos.Except(corrupted).ToList();
             }
 
-            // Official omits both keys when there is nothing to list (the first captured sample is bare Protocol + ServerTimeTicks) and never sends
-            // ShiftingCraftInfos at all.
             response.CraftInfos = craftInfos.Count > 0 ? _mapper.Map<List<CraftInfoDB>>(craftInfos) : null;
-            response.ShiftingCraftInfos = null;
+            response.ShiftingCraftInfos = account.ContentInfo.ShiftingCrafts.Count > 0 ? account.ContentInfo.ShiftingCrafts : null;
             response.PresetSlotDBs = account.ContentInfo.CraftPresets.Count > 0 ? account.ContentInfo.CraftPresets : null;
 
             return response;

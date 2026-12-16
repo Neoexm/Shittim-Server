@@ -26,8 +26,11 @@ namespace Schale.Data.GameModel
         [JsonIgnore]
         public DateTime VisitUpdateTime { get; set; }
 
+        [JsonIgnore]
+        public DateTime? VisitAcknowledgedTime { get; set; }
+
         [NotMapped]
-        public bool IsNew { get; set; }
+        public bool IsNew => VisitUpdateTime > (VisitAcknowledgedTime ?? DateTime.MinValue);
 
         public Dictionary<long, CafeCharacterDBServer> CafeVisitCharacterDBs { get; set; } = [];
         public List<FurnitureDBServer> FurnitureDBs { get; set; } = [];

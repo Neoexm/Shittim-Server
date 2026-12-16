@@ -24,25 +24,95 @@ public struct LevelExpMasterCoinExcel : IFlatbufferObject
   public int MinLevel { get { int o = __p.__offset(6); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
   public int MaxLevel { get { int o = __p.__offset(8); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
   public int Ratio { get { int o = __p.__offset(10); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public long ProductMonthlyId1(int j) { int o = __p.__offset(12); return o != 0 ? __p.bb.GetLong(__p.__vector(o) + j * 8) : (long)0; }
+  public int ProductMonthlyId1Length { get { int o = __p.__offset(12); return o != 0 ? __p.__vector_len(o) : 0; } }
+#if ENABLE_SPAN_T
+  public Span<long> GetProductMonthlyId1Bytes() { return __p.__vector_as_span<long>(12, 8); }
+#else
+  public ArraySegment<byte>? GetProductMonthlyId1Bytes() { return __p.__vector_as_arraysegment(12); }
+#endif
+  public long[] GetProductMonthlyId1Array() { return __p.__vector_as_array<long>(12); }
+  public long PlusMasterCoinRatio1 { get { int o = __p.__offset(14); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public string PlusMasterCoinIconName1 { get { int o = __p.__offset(16); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+#if ENABLE_SPAN_T
+  public Span<byte> GetPlusMasterCoinIconName1Bytes() { return __p.__vector_as_span<byte>(16, 1); }
+#else
+  public ArraySegment<byte>? GetPlusMasterCoinIconName1Bytes() { return __p.__vector_as_arraysegment(16); }
+#endif
+  public byte[] GetPlusMasterCoinIconName1Array() { return __p.__vector_as_array<byte>(16); }
+  public long ProductMonthlyId2(int j) { int o = __p.__offset(18); return o != 0 ? __p.bb.GetLong(__p.__vector(o) + j * 8) : (long)0; }
+  public int ProductMonthlyId2Length { get { int o = __p.__offset(18); return o != 0 ? __p.__vector_len(o) : 0; } }
+#if ENABLE_SPAN_T
+  public Span<long> GetProductMonthlyId2Bytes() { return __p.__vector_as_span<long>(18, 8); }
+#else
+  public ArraySegment<byte>? GetProductMonthlyId2Bytes() { return __p.__vector_as_arraysegment(18); }
+#endif
+  public long[] GetProductMonthlyId2Array() { return __p.__vector_as_array<long>(18); }
+  public long PlusMasterCoinRatio2 { get { int o = __p.__offset(20); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public string PlusMasterCoinIconName2 { get { int o = __p.__offset(22); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+#if ENABLE_SPAN_T
+  public Span<byte> GetPlusMasterCoinIconName2Bytes() { return __p.__vector_as_span<byte>(22, 1); }
+#else
+  public ArraySegment<byte>? GetPlusMasterCoinIconName2Bytes() { return __p.__vector_as_arraysegment(22); }
+#endif
+  public byte[] GetPlusMasterCoinIconName2Array() { return __p.__vector_as_array<byte>(22); }
+  public string PlusMasterCoinIconName3 { get { int o = __p.__offset(24); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+#if ENABLE_SPAN_T
+  public Span<byte> GetPlusMasterCoinIconName3Bytes() { return __p.__vector_as_span<byte>(24, 1); }
+#else
+  public ArraySegment<byte>? GetPlusMasterCoinIconName3Bytes() { return __p.__vector_as_arraysegment(24); }
+#endif
+  public byte[] GetPlusMasterCoinIconName3Array() { return __p.__vector_as_array<byte>(24); }
 
   public static Offset<Schale.FlatData.LevelExpMasterCoinExcel> CreateLevelExpMasterCoinExcel(FlatBufferBuilder builder,
       long Id = 0,
       int MinLevel = 0,
       int MaxLevel = 0,
-      int Ratio = 0) {
-    builder.StartTable(4);
+      int Ratio = 0,
+      VectorOffset ProductMonthlyId1Offset = default(VectorOffset),
+      long PlusMasterCoinRatio1 = 0,
+      StringOffset PlusMasterCoinIconName1Offset = default(StringOffset),
+      VectorOffset ProductMonthlyId2Offset = default(VectorOffset),
+      long PlusMasterCoinRatio2 = 0,
+      StringOffset PlusMasterCoinIconName2Offset = default(StringOffset),
+      StringOffset PlusMasterCoinIconName3Offset = default(StringOffset)) {
+    builder.StartTable(11);
+    LevelExpMasterCoinExcel.AddPlusMasterCoinRatio2(builder, PlusMasterCoinRatio2);
+    LevelExpMasterCoinExcel.AddPlusMasterCoinRatio1(builder, PlusMasterCoinRatio1);
     LevelExpMasterCoinExcel.AddId(builder, Id);
+    LevelExpMasterCoinExcel.AddPlusMasterCoinIconName3(builder, PlusMasterCoinIconName3Offset);
+    LevelExpMasterCoinExcel.AddPlusMasterCoinIconName2(builder, PlusMasterCoinIconName2Offset);
+    LevelExpMasterCoinExcel.AddProductMonthlyId2(builder, ProductMonthlyId2Offset);
+    LevelExpMasterCoinExcel.AddPlusMasterCoinIconName1(builder, PlusMasterCoinIconName1Offset);
+    LevelExpMasterCoinExcel.AddProductMonthlyId1(builder, ProductMonthlyId1Offset);
     LevelExpMasterCoinExcel.AddRatio(builder, Ratio);
     LevelExpMasterCoinExcel.AddMaxLevel(builder, MaxLevel);
     LevelExpMasterCoinExcel.AddMinLevel(builder, MinLevel);
     return LevelExpMasterCoinExcel.EndLevelExpMasterCoinExcel(builder);
   }
 
-  public static void StartLevelExpMasterCoinExcel(FlatBufferBuilder builder) { builder.StartTable(4); }
+  public static void StartLevelExpMasterCoinExcel(FlatBufferBuilder builder) { builder.StartTable(11); }
   public static void AddId(FlatBufferBuilder builder, long id) { builder.AddLong(0, id, 0); }
   public static void AddMinLevel(FlatBufferBuilder builder, int minLevel) { builder.AddInt(1, minLevel, 0); }
   public static void AddMaxLevel(FlatBufferBuilder builder, int maxLevel) { builder.AddInt(2, maxLevel, 0); }
   public static void AddRatio(FlatBufferBuilder builder, int ratio) { builder.AddInt(3, ratio, 0); }
+  public static void AddProductMonthlyId1(FlatBufferBuilder builder, VectorOffset productMonthlyId1Offset) { builder.AddOffset(4, productMonthlyId1Offset.Value, 0); }
+  public static VectorOffset CreateProductMonthlyId1Vector(FlatBufferBuilder builder, long[] data) { builder.StartVector(8, data.Length, 8); for (int i = data.Length - 1; i >= 0; i--) builder.AddLong(data[i]); return builder.EndVector(); }
+  public static VectorOffset CreateProductMonthlyId1VectorBlock(FlatBufferBuilder builder, long[] data) { builder.StartVector(8, data.Length, 8); builder.Add(data); return builder.EndVector(); }
+  public static VectorOffset CreateProductMonthlyId1VectorBlock(FlatBufferBuilder builder, ArraySegment<long> data) { builder.StartVector(8, data.Count, 8); builder.Add(data); return builder.EndVector(); }
+  public static VectorOffset CreateProductMonthlyId1VectorBlock(FlatBufferBuilder builder, IntPtr dataPtr, int sizeInBytes) { builder.StartVector(1, sizeInBytes, 1); builder.Add<long>(dataPtr, sizeInBytes); return builder.EndVector(); }
+  public static void StartProductMonthlyId1Vector(FlatBufferBuilder builder, int numElems) { builder.StartVector(8, numElems, 8); }
+  public static void AddPlusMasterCoinRatio1(FlatBufferBuilder builder, long plusMasterCoinRatio1) { builder.AddLong(5, plusMasterCoinRatio1, 0); }
+  public static void AddPlusMasterCoinIconName1(FlatBufferBuilder builder, StringOffset plusMasterCoinIconName1Offset) { builder.AddOffset(6, plusMasterCoinIconName1Offset.Value, 0); }
+  public static void AddProductMonthlyId2(FlatBufferBuilder builder, VectorOffset productMonthlyId2Offset) { builder.AddOffset(7, productMonthlyId2Offset.Value, 0); }
+  public static VectorOffset CreateProductMonthlyId2Vector(FlatBufferBuilder builder, long[] data) { builder.StartVector(8, data.Length, 8); for (int i = data.Length - 1; i >= 0; i--) builder.AddLong(data[i]); return builder.EndVector(); }
+  public static VectorOffset CreateProductMonthlyId2VectorBlock(FlatBufferBuilder builder, long[] data) { builder.StartVector(8, data.Length, 8); builder.Add(data); return builder.EndVector(); }
+  public static VectorOffset CreateProductMonthlyId2VectorBlock(FlatBufferBuilder builder, ArraySegment<long> data) { builder.StartVector(8, data.Count, 8); builder.Add(data); return builder.EndVector(); }
+  public static VectorOffset CreateProductMonthlyId2VectorBlock(FlatBufferBuilder builder, IntPtr dataPtr, int sizeInBytes) { builder.StartVector(1, sizeInBytes, 1); builder.Add<long>(dataPtr, sizeInBytes); return builder.EndVector(); }
+  public static void StartProductMonthlyId2Vector(FlatBufferBuilder builder, int numElems) { builder.StartVector(8, numElems, 8); }
+  public static void AddPlusMasterCoinRatio2(FlatBufferBuilder builder, long plusMasterCoinRatio2) { builder.AddLong(8, plusMasterCoinRatio2, 0); }
+  public static void AddPlusMasterCoinIconName2(FlatBufferBuilder builder, StringOffset plusMasterCoinIconName2Offset) { builder.AddOffset(9, plusMasterCoinIconName2Offset.Value, 0); }
+  public static void AddPlusMasterCoinIconName3(FlatBufferBuilder builder, StringOffset plusMasterCoinIconName3Offset) { builder.AddOffset(10, plusMasterCoinIconName3Offset.Value, 0); }
   public static Offset<Schale.FlatData.LevelExpMasterCoinExcel> EndLevelExpMasterCoinExcel(FlatBufferBuilder builder) {
     int o = builder.EndTable();
     return new Offset<Schale.FlatData.LevelExpMasterCoinExcel>(o);
@@ -58,15 +128,44 @@ public struct LevelExpMasterCoinExcel : IFlatbufferObject
     _o.MinLevel = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.MinLevel, key) : this.MinLevel;
     _o.MaxLevel = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.MaxLevel, key) : this.MaxLevel;
     _o.Ratio = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.Ratio, key) : this.Ratio;
+    _o.ProductMonthlyId1 = new List<long>();
+    for (var _j = 0; _j < this.ProductMonthlyId1Length; ++_j) {_o.ProductMonthlyId1.Add(TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.ProductMonthlyId1(_j), key) : this.ProductMonthlyId1(_j));}
+    _o.PlusMasterCoinRatio1 = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.PlusMasterCoinRatio1, key) : this.PlusMasterCoinRatio1;
+    _o.PlusMasterCoinIconName1 = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.PlusMasterCoinIconName1, key) : this.PlusMasterCoinIconName1;
+    _o.ProductMonthlyId2 = new List<long>();
+    for (var _j = 0; _j < this.ProductMonthlyId2Length; ++_j) {_o.ProductMonthlyId2.Add(TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.ProductMonthlyId2(_j), key) : this.ProductMonthlyId2(_j));}
+    _o.PlusMasterCoinRatio2 = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.PlusMasterCoinRatio2, key) : this.PlusMasterCoinRatio2;
+    _o.PlusMasterCoinIconName2 = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.PlusMasterCoinIconName2, key) : this.PlusMasterCoinIconName2;
+    _o.PlusMasterCoinIconName3 = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.PlusMasterCoinIconName3, key) : this.PlusMasterCoinIconName3;
   }
   public static Offset<Schale.FlatData.LevelExpMasterCoinExcel> Pack(FlatBufferBuilder builder, LevelExpMasterCoinExcelT _o) {
     if (_o == null) return default(Offset<Schale.FlatData.LevelExpMasterCoinExcel>);
+    var _ProductMonthlyId1 = default(VectorOffset);
+    if (_o.ProductMonthlyId1 != null) {
+      var __ProductMonthlyId1 = _o.ProductMonthlyId1.ToArray();
+      _ProductMonthlyId1 = CreateProductMonthlyId1Vector(builder, __ProductMonthlyId1);
+    }
+    var _PlusMasterCoinIconName1 = _o.PlusMasterCoinIconName1 == null ? default(StringOffset) : builder.CreateString(_o.PlusMasterCoinIconName1);
+    var _ProductMonthlyId2 = default(VectorOffset);
+    if (_o.ProductMonthlyId2 != null) {
+      var __ProductMonthlyId2 = _o.ProductMonthlyId2.ToArray();
+      _ProductMonthlyId2 = CreateProductMonthlyId2Vector(builder, __ProductMonthlyId2);
+    }
+    var _PlusMasterCoinIconName2 = _o.PlusMasterCoinIconName2 == null ? default(StringOffset) : builder.CreateString(_o.PlusMasterCoinIconName2);
+    var _PlusMasterCoinIconName3 = _o.PlusMasterCoinIconName3 == null ? default(StringOffset) : builder.CreateString(_o.PlusMasterCoinIconName3);
     return CreateLevelExpMasterCoinExcel(
       builder,
       _o.Id,
       _o.MinLevel,
       _o.MaxLevel,
-      _o.Ratio);
+      _o.Ratio,
+      _ProductMonthlyId1,
+      _o.PlusMasterCoinRatio1,
+      _PlusMasterCoinIconName1,
+      _ProductMonthlyId2,
+      _o.PlusMasterCoinRatio2,
+      _PlusMasterCoinIconName2,
+      _PlusMasterCoinIconName3);
   }
 }
 
@@ -76,12 +175,26 @@ public class LevelExpMasterCoinExcelT
   public int MinLevel { get; set; }
   public int MaxLevel { get; set; }
   public int Ratio { get; set; }
+  public List<long> ProductMonthlyId1 { get; set; }
+  public long PlusMasterCoinRatio1 { get; set; }
+  public string PlusMasterCoinIconName1 { get; set; }
+  public List<long> ProductMonthlyId2 { get; set; }
+  public long PlusMasterCoinRatio2 { get; set; }
+  public string PlusMasterCoinIconName2 { get; set; }
+  public string PlusMasterCoinIconName3 { get; set; }
 
   public LevelExpMasterCoinExcelT() {
     this.Id = 0;
     this.MinLevel = 0;
     this.MaxLevel = 0;
     this.Ratio = 0;
+    this.ProductMonthlyId1 = null;
+    this.PlusMasterCoinRatio1 = 0;
+    this.PlusMasterCoinIconName1 = null;
+    this.ProductMonthlyId2 = null;
+    this.PlusMasterCoinRatio2 = 0;
+    this.PlusMasterCoinIconName2 = null;
+    this.PlusMasterCoinIconName3 = null;
   }
 }
 
@@ -95,6 +208,13 @@ static public class LevelExpMasterCoinExcelVerify
       && verifier.VerifyField(tablePos, 6 /*MinLevel*/, 4 /*int*/, 4, false)
       && verifier.VerifyField(tablePos, 8 /*MaxLevel*/, 4 /*int*/, 4, false)
       && verifier.VerifyField(tablePos, 10 /*Ratio*/, 4 /*int*/, 4, false)
+      && verifier.VerifyVectorOfData(tablePos, 12 /*ProductMonthlyId1*/, 8 /*long*/, false)
+      && verifier.VerifyField(tablePos, 14 /*PlusMasterCoinRatio1*/, 8 /*long*/, 8, false)
+      && verifier.VerifyString(tablePos, 16 /*PlusMasterCoinIconName1*/, false)
+      && verifier.VerifyVectorOfData(tablePos, 18 /*ProductMonthlyId2*/, 8 /*long*/, false)
+      && verifier.VerifyField(tablePos, 20 /*PlusMasterCoinRatio2*/, 8 /*long*/, 8, false)
+      && verifier.VerifyString(tablePos, 22 /*PlusMasterCoinIconName2*/, false)
+      && verifier.VerifyString(tablePos, 24 /*PlusMasterCoinIconName3*/, false)
       && verifier.VerifyTableEnd(tablePos);
   }
 }

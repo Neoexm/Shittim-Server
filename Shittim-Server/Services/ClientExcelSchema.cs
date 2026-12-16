@@ -370,6 +370,24 @@ namespace BlueArchiveAPI.Services
             return patched;
         }
 
+        internal static byte[] WithUInt32(byte[] row, int slot, uint oldValue, uint value)
+        {
+            var table = Follow(row, 0);
+            var vtable = table - BinaryPrimitives.ReadInt32LittleEndian(row.AsSpan(table));
+            var vtableBytes = BinaryPrimitives.ReadUInt16LittleEndian(row.AsSpan(vtable));
+            var slotPos = 4 + slot * 2;
+            if (slotPos + 2 > vtableBytes)
+                return null;
+
+            var offset = BinaryPrimitives.ReadUInt16LittleEndian(row.AsSpan(vtable + slotPos));
+            if (offset == 0 || BinaryPrimitives.ReadUInt32LittleEndian(row.AsSpan(table + offset)) != oldValue)
+                return null;
+
+            var patched = (byte[])row.Clone();
+            BinaryPrimitives.WriteUInt32LittleEndian(patched.AsSpan(table + offset), value);
+            return patched;
+        }
+
         private static int Follow(byte[] row, int pos) => pos + BinaryPrimitives.ReadInt32LittleEndian(row.AsSpan(pos));
     }
 }

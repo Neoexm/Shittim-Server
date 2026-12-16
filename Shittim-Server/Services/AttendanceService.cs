@@ -12,7 +12,7 @@ namespace Shittim_Server.Services;
 
 // Attendance books ("stamp cards"), built to the wire model reconstructed from the captures. Account_Auth carries AttendanceBookRewards as the full definitions of every open book with a claimable day left today, and [] once everything is claimed - the pre-claim login at 04:12 shows both books, later logins the same game day show none - while AttendanceHistoryDBs is always the account's full history.
 // Attendance_Reward repeats just the claimed book's definition plus its updated history row and carries no ParcelResultDB, because the reward arrives as mail (Type 1, UniqueId = book id, sender UI_MAILBOX_POST_SENDER_ARONA, comment UI_MAILBOX_ATTENDANCE_REWARD_MESSAGE_NORMAL, expiry send+7d); hence ServerNotification 12 on the response and bit 4 consumed by the next Mail_Check.
-// History rows on the wire carry only ServerId, AttendanceBookUniqueId and AttendedDay.
+// History rows on the wire carry only ServerId, AttendanceBookUniqueId and AttendedDay, plus Expired once a book is finished.
 public class AttendanceService
 {
     // From the recovered post-claim Mail_List of the truncating official capture.
@@ -30,53 +30,95 @@ public class AttendanceService
     private List<AttendanceExcelT> OpenBooks(AccountDBServer account, DateTime now)
     {
         return _excelService.GetTable<AttendanceExcelT>()
-            .Where(x => TryParse(x.StartDate) is { } start && start <= now
+            .Where(x => x.BookSize > 0 && TryParse(x.StartDate) is { } start && start <= now
                 && TryParse(x.EndDate) is { } end && now < end
                 && account.Level >= x.AccountLevelLimit
                 && (x.TargetGroup == TargetGroup.WaitingSignIn || (int)x.TargetGroup == (int)account.State))
             .ToList();
     }
 
-    // the books Account_Auth should carry: open books with an unclaimed day today.
-    public List<AttendanceBookReward> BuildClaimableBooks(SchaleDataContext db, AccountDBServer account)
+    public async Task<(List<AttendanceBookReward> Books, List<AttendanceHistoryDB> Histories)> Login(SchaleDataContext db, AccountDBServer account)
     {
         var now = account.GameSettings.ServerDateTime();
+        var openBooks = OpenBooks(account, now);
+        var books = _excelService.GetTable<AttendanceExcelT>();
         var histories = db.GetAccountAttendanceHistories(account.ServerId).ToList();
+        var changed = false;
 
-        return OpenBooks(account, now)
+        foreach (var history in histories)
+        {
+            var excel = books.FirstOrDefault(x => x.Id == history.AttendanceBookUniqueId);
+            if (excel != null && RollOver(excel, history, now, openBooks.Contains(excel)))
+                changed = true;
+        }
+
+        if (changed)
+            await db.SaveChangesAsync();
+
+        var current = histories.GroupBy(x => x.AttendanceBookUniqueId)
+            .ToDictionary(g => g.Key, g => LatestHistory(g)!);
+        var claimable = openBooks
             .Where(x =>
             {
-                var history = histories.FirstOrDefault(h => h.AttendanceBookUniqueId == x.Id);
+                var history = current.GetValueOrDefault(x.Id);
                 return !ClaimedToday(history, now) && NextDay(x, history) > 0;
             })
             .Select(BuildBook)
             .ToList();
+        return (claimable, current.Values.Select(ToWire).ToList());
     }
 
-    public List<AttendanceHistoryDB> BuildHistories(SchaleDataContext db, AccountDBServer account)
+    private static AttendanceHistoryDBServer? LatestHistory(IEnumerable<AttendanceHistoryDBServer> histories)
     {
-        return db.GetAccountAttendanceHistories(account.ServerId)
-            .ToList()
-            .Select(ToWire)
-            .ToList();
+        return histories.OrderByDescending(x => x.AttendedDay is { Count: > 0 } days ? days.Values.Max() : x.LastAttendedDate)
+            .ThenByDescending(x => x.ServerId)
+            .FirstOrDefault();
+    }
+
+    private static bool RollOver(AttendanceExcelT excel, AttendanceHistoryDBServer history, DateTime now, bool open)
+    {
+        if (excel.BookSize <= 0 || LastDay(history) < excel.BookSize)
+            return false;
+
+        if (open && excel.Type == AttendanceType.Basic && !ClaimedToday(history, now))
+        {
+            history.LastAttendedDate = history.AttendedDay!.Values.Max();
+            history.AttendedDay = new Dictionary<long, DateTime>();
+            history.LastAttendedDay = 0;
+            history.Expired = false;
+            return true;
+        }
+
+        if (history.Expired)
+            return false;
+
+        history.Expired = true;
+        return true;
     }
 
     // returns the claimed book's definition plus the updated history row - exactly what the official response carries.
-    public async Task<(AttendanceBookReward Book, AttendanceHistoryDB History)> Claim(
-        SchaleDataContext db, AccountDBServer account, long bookUniqueId)
+    public async Task<(AttendanceBookReward Book, AttendanceHistoryDB History, bool Delivered)> Claim(
+        SchaleDataContext db, AccountDBServer account, long bookUniqueId, long requestedDay)
     {
         var now = account.GameSettings.ServerDateTime();
         var excel = OpenBooks(account, now).FirstOrDefault(x => x.Id == bookUniqueId)
             ?? throw new WebAPIException(WebAPIErrorCode.AttendanceInvalid, $"Attendance book {bookUniqueId} is not open");
 
-        var history = db.GetAccountAttendanceHistories(account.ServerId)
-            .FirstOrDefault(x => x.AttendanceBookUniqueId == bookUniqueId);
-
-        // Idempotent: a client that re-submits an already-claimed (or completed) book gets the current state back instead of an error popup - the claim loop can desync after menu backouts and re-logins.
-        if (ClaimedToday(history, now) || NextDay(excel, history) <= 0)
-            return (BuildBook(excel), ToWire(history!));
-
+        var history = LatestHistory(db.GetAccountAttendanceHistories(account.ServerId)
+            .Where(x => x.AttendanceBookUniqueId == bookUniqueId).ToList());
+        var changed = history != null && RollOver(excel, history, now, true);
         var day = NextDay(excel, history);
+
+        var stale = excel.Type == AttendanceType.Basic && requestedDay != day;
+        if (history != null && (ClaimedToday(history, now) || day == 0 || stale))
+        {
+            if (changed)
+                await db.SaveChangesAsync();
+            return (BuildBook(excel), ToWire(history), false);
+        }
+
+        if (stale)
+            throw new WebAPIException(WebAPIErrorCode.AttendanceInvalid, $"Day {requestedDay} is not claimable for attendance book {bookUniqueId}");
 
         if (history == null)
         {
@@ -84,18 +126,15 @@ public class AttendanceService
             {
                 AccountServerId = account.ServerId,
                 AttendanceBookUniqueId = bookUniqueId,
-                AttendedDay = new Dictionary<long, DateTime>(),
             };
             db.AttendanceHistories.Add(history);
         }
 
-        // A completed cyclical book starts a fresh pass. The official veteran's basic book (BookSize 10) shows only the current pass's days, so the dict resets rather than grows.
-        if (day == 1 && history.AttendedDay is { Count: > 0 })
-            history.AttendedDay = new Dictionary<long, DateTime>();
-
-        history.AttendedDay![day] = now;
+        history.AttendedDay ??= new Dictionary<long, DateTime>();
+        history.AttendedDay[day] = now;
         history.LastAttendedDay = day;
         history.LastAttendedDate = now;
+        history.Expired = day == excel.BookSize;
 
         var rewards = DayRewards(excel).GetValueOrDefault(day) ?? [];
 
@@ -120,26 +159,25 @@ public class AttendanceService
         // Attendance mail (unlike clan mail) leaves the NewMailArrived bit pending for the next Mail_Check - off1's first Mail_Check after the claims reports 12, the second 8.
         MailNotificationService.MarkNewMail(account.ServerId);
 
-        return (BuildBook(excel), ToWire(history));
+        return (BuildBook(excel), ToWire(history), true);
     }
 
-    // The wire history carries only these three members - LastAttendedDay/LastAttendedDate stay server-side (official never emits them).
+    // LastAttendedDay/LastAttendedDate stay server-side (official never emits them). Expired drops off the wire while false, like every other default.
     private static AttendanceHistoryDB ToWire(AttendanceHistoryDBServer history) => new()
     {
         ServerId = history.ServerId,
         AttendanceBookUniqueId = history.AttendanceBookUniqueId,
-        AttendedDay = history.AttendedDay,
+        AttendedDay = history.AttendedDay ?? [],
+        Expired = history.Expired,
     };
 
-    // 0 when nothing is claimable; completed books cycle back to day 1.
     private static long NextDay(AttendanceExcelT excel, AttendanceHistoryDBServer? history)
     {
-        var attended = history?.AttendedDay?.Count ?? 0;
-        if (attended < excel.BookSize)
-            return attended + 1;
-        // Book full: the basic book cycles forever (the official veteran's BookSize-10 history holds only the current pass's days); event books are one pass.
-        return excel.Type == AttendanceType.Basic ? 1 : 0;
+        var lastDay = LastDay(history);
+        return history?.Expired == true || lastDay >= excel.BookSize ? 0 : lastDay + 1;
     }
+
+    private static long LastDay(AttendanceHistoryDBServer? history) => history?.AttendedDay is { Count: > 0 } days ? days.Keys.Max() : 0;
 
     private static bool ClaimedToday(AttendanceHistoryDBServer? history, DateTime now)
     {
@@ -175,8 +213,7 @@ public class AttendanceService
             TitleImagePath = excel.TitleImagePath ?? "",
             CountRule = excel.CountRule,
             CountReset = excel.CountReset,
-            // Not present in the generated AttendanceExcel model; official sends 1 on the basic book and 3 on the Event20Days book, so it is inferred from the book type.
-            TargetGroup = excel.Type == AttendanceType.Basic ? 1 : 3,
+            TargetGroup = (long)excel.TargetGroup,
             BookSize = excel.BookSize,
             StartDate = TryParse(excel.StartDate) ?? DateTime.MinValue,
             StartableEndDate = TryParse(excel.StartableEndDate) ?? DateTime.MaxValue,

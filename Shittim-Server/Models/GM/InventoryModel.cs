@@ -36,22 +36,9 @@ namespace Shittim.Models.GM
 
     public class GetRaidResponse
     {
-        public List<TotalAssaultDataWeb> TotalAssault { get; set; }
         public List<GrandAssaultDataWeb> GrandAssault { get; set; }
         public List<TADDataWeb> TimeAttackDungeon { get; set; }
         public List<MultiFloorDataWeb> MultiFloor { get; set; }
-    }
-
-    public class TotalAssaultDataWeb
-    {
-        public long SeasonId { get; set; }
-        public string BossName { get; set; }
-        public string Date { get; set; }
-        public string PortraitPath { get; set; }
-        public string BGPath { get; set; }
-        public string GroundType { get; set; }
-        public string AttackType { get; set; }
-        public string ArmorType { get; set; }
     }
 
     public class GrandAssaultDataWeb
@@ -103,22 +90,9 @@ namespace Shittim.Models.GM
     {
         public long SeasonId { get; set; }
     }
-    public class RaidRecordsResponse
-    {
-        public List<TotalAssaultBattleRecord> records { get; set; } = new();
-    }
-
     public class GrandAssaultRecordsResponse
     {
         public List<GrandAssaultBattleRecord> records { get; set; } = new();
-    }
-
-    public class TotalAssaultBattleRecord
-    {
-        public long BattleId { get; set; }
-        public int Score { get; set; }
-        public int Difficulty { get; set; }
-        public Dictionary<int, List<RaidTeamMember>> Teams { get; set; }
     }
 
     public class GrandAssaultBattleRecord

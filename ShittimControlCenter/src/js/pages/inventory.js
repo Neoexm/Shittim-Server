@@ -61,7 +61,7 @@ export default {
       async function reloadItems() { await loadInto(itemsBody, () => api.items(uid), (_b, rows) => { itemRows = rows; paintItems(); }); }
 
       function giveItem() {
-        openPicker({ title: 'Pick an item', loader: (q) => api.staticItems(q).then((r) => r.map((x) => ({ id: x.id, name: x.name, sub: x.icon }))),
+        openPicker({ title: 'Pick an item', loader: (q) => api.staticItems(q).then((r) => r.map((x) => ({ id: x.id, name: x.name }))),
           onPick: (it) => promptAmount({ title: `Give ${it.name}`, confirmLabel: 'Grant', onConfirm: async (amount) => {
             await api.giveItem({ accountServerId: uid, uniqueId: it.id, amount });
             toast(`Gave ${num(amount)}× ${it.name}`, 'good'); notifyRestart(); reloadItems();

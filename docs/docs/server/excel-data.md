@@ -50,7 +50,7 @@ The generated files are excluded from the repo's style rules; do not hand-edit t
 
 The FlatData models are rebuildable from any installed client: dump the IL2CPP metadata, derive the `.fbs`, run flatc, and post-process the crypto attributes. That reproduces the checked-in files essentially byte for byte.
 
-`BlueArchive.fbs` in the tree is stale and must not be used as the source for a regeneration.
+`BlueArchive.fbs` is the schema recovered from the client's il2cpp dump, and the files in `Schale/FlatData` are generated from it with `flatc --csharp --gen-object-api` plus that post-process.
 
 ## Schema drift
 

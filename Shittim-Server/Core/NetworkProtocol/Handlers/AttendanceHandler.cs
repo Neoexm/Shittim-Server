@@ -37,11 +37,13 @@ public class AttendanceHandler : ProtocolHandlerBase
         var histories = new List<AttendanceHistoryDB>();
 
         // Officially one book per request; accept several defensively.
-        foreach (var bookUniqueId in (request.DayByBookUniqueId?.Keys.ToList() ?? []))
+        foreach (var (bookUniqueId, day) in request.DayByBookUniqueId ?? [])
         {
-            var (book, history) = await _attendanceService.Claim(db, account, bookUniqueId);
+            var (book, history, delivered) = await _attendanceService.Claim(db, account, bookUniqueId, day);
             books.Add(book);
             histories.Add(history);
+            if (delivered)
+                response.ServerNotification |= ServerNotificationFlag.NewMailArrived;
         }
 
         if (books.Count == 0)
@@ -49,8 +51,6 @@ public class AttendanceHandler : ProtocolHandlerBase
 
         response.AttendanceBookRewards = books;
         response.AttendanceHistoryDBs = histories;
-        response.ServerNotification |= ServerNotificationFlag.NewMailArrived;
-
         return response;
     }
 

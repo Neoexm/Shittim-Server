@@ -19,6 +19,10 @@ The schedule is re-applied every time the server starts, so a game update that r
 
 One row per event, with reruns grouped under the run they repeat rather than sorted by id. A rerun and its original are the same event to a player and differ only in which dates they carry.
 
+Events built around a world raid (821, 823 and 854) stay closed and are left out of the list. Any of those IDs in a saved schedule are ignored.
+
+814 and its reruns stay in the list. Their story, shop and missions open as normal, but the world raid inside them is kept shut on every start whether the event is switched on or not, so their lobby never shows the raid button. That includes 900814, which ships permanently open.
+
 Columns: the event name, the featured students, what content it has, when it ran, whether it shows a lobby icon, and the open switch.
 
 **Find** searches the id, the name, the internal key, the featured students, the event currency and the content types. **Show** filters to events with a minigame, events currently forced open, reruns, events with a lobby icon, or events with no name in the data. **Sort** reorders the list.

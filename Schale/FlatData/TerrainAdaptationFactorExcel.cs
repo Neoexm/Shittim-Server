@@ -27,13 +27,27 @@ public struct TerrainAdaptationFactorExcel : IFlatbufferObject
   public long AccuracyFactor { get { int o = __p.__offset(12); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
   public long DodgeFactor { get { int o = __p.__offset(14); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
   public long AttackPowerFactor { get { int o = __p.__offset(16); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public string TerrainFactorDescription { get { int o = __p.__offset(18); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public string TerrainFactorDescription01 { get { int o = __p.__offset(18); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetTerrainFactorDescriptionBytes() { return __p.__vector_as_span<byte>(18, 1); }
+  public Span<byte> GetTerrainFactorDescription01Bytes() { return __p.__vector_as_span<byte>(18, 1); }
 #else
-  public ArraySegment<byte>? GetTerrainFactorDescriptionBytes() { return __p.__vector_as_arraysegment(18); }
+  public ArraySegment<byte>? GetTerrainFactorDescription01Bytes() { return __p.__vector_as_arraysegment(18); }
 #endif
-  public byte[] GetTerrainFactorDescriptionArray() { return __p.__vector_as_array<byte>(18); }
+  public byte[] GetTerrainFactorDescription01Array() { return __p.__vector_as_array<byte>(18); }
+  public string TerrainFactorDescription02 { get { int o = __p.__offset(20); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+#if ENABLE_SPAN_T
+  public Span<byte> GetTerrainFactorDescription02Bytes() { return __p.__vector_as_span<byte>(20, 1); }
+#else
+  public ArraySegment<byte>? GetTerrainFactorDescription02Bytes() { return __p.__vector_as_arraysegment(20); }
+#endif
+  public byte[] GetTerrainFactorDescription02Array() { return __p.__vector_as_array<byte>(20); }
+  public string TerrainFactorDescription03 { get { int o = __p.__offset(22); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+#if ENABLE_SPAN_T
+  public Span<byte> GetTerrainFactorDescription03Bytes() { return __p.__vector_as_span<byte>(22, 1); }
+#else
+  public ArraySegment<byte>? GetTerrainFactorDescription03Bytes() { return __p.__vector_as_arraysegment(22); }
+#endif
+  public byte[] GetTerrainFactorDescription03Array() { return __p.__vector_as_array<byte>(22); }
 
   public static Offset<Schale.FlatData.TerrainAdaptationFactorExcel> CreateTerrainAdaptationFactorExcel(FlatBufferBuilder builder,
       Schale.FlatData.StageTopography TerrainAdaptation = Schale.FlatData.StageTopography.Street,
@@ -43,20 +57,24 @@ public struct TerrainAdaptationFactorExcel : IFlatbufferObject
       long AccuracyFactor = 0,
       long DodgeFactor = 0,
       long AttackPowerFactor = 0,
-      StringOffset TerrainFactorDescriptionOffset = default(StringOffset)) {
-    builder.StartTable(8);
+      StringOffset TerrainFactorDescription01Offset = default(StringOffset),
+      StringOffset TerrainFactorDescription02Offset = default(StringOffset),
+      StringOffset TerrainFactorDescription03Offset = default(StringOffset)) {
+    builder.StartTable(10);
     TerrainAdaptationFactorExcel.AddAttackPowerFactor(builder, AttackPowerFactor);
     TerrainAdaptationFactorExcel.AddDodgeFactor(builder, DodgeFactor);
     TerrainAdaptationFactorExcel.AddAccuracyFactor(builder, AccuracyFactor);
     TerrainAdaptationFactorExcel.AddBlockFactor(builder, BlockFactor);
     TerrainAdaptationFactorExcel.AddShotFactor(builder, ShotFactor);
-    TerrainAdaptationFactorExcel.AddTerrainFactorDescription(builder, TerrainFactorDescriptionOffset);
+    TerrainAdaptationFactorExcel.AddTerrainFactorDescription03(builder, TerrainFactorDescription03Offset);
+    TerrainAdaptationFactorExcel.AddTerrainFactorDescription02(builder, TerrainFactorDescription02Offset);
+    TerrainAdaptationFactorExcel.AddTerrainFactorDescription01(builder, TerrainFactorDescription01Offset);
     TerrainAdaptationFactorExcel.AddTerrainAdaptationStat(builder, TerrainAdaptationStat);
     TerrainAdaptationFactorExcel.AddTerrainAdaptation(builder, TerrainAdaptation);
     return TerrainAdaptationFactorExcel.EndTerrainAdaptationFactorExcel(builder);
   }
 
-  public static void StartTerrainAdaptationFactorExcel(FlatBufferBuilder builder) { builder.StartTable(8); }
+  public static void StartTerrainAdaptationFactorExcel(FlatBufferBuilder builder) { builder.StartTable(10); }
   public static void AddTerrainAdaptation(FlatBufferBuilder builder, Schale.FlatData.StageTopography terrainAdaptation) { builder.AddInt(0, (int)terrainAdaptation, 0); }
   public static void AddTerrainAdaptationStat(FlatBufferBuilder builder, Schale.FlatData.TerrainAdaptationStat terrainAdaptationStat) { builder.AddInt(1, (int)terrainAdaptationStat, 0); }
   public static void AddShotFactor(FlatBufferBuilder builder, long shotFactor) { builder.AddLong(2, shotFactor, 0); }
@@ -64,7 +82,9 @@ public struct TerrainAdaptationFactorExcel : IFlatbufferObject
   public static void AddAccuracyFactor(FlatBufferBuilder builder, long accuracyFactor) { builder.AddLong(4, accuracyFactor, 0); }
   public static void AddDodgeFactor(FlatBufferBuilder builder, long dodgeFactor) { builder.AddLong(5, dodgeFactor, 0); }
   public static void AddAttackPowerFactor(FlatBufferBuilder builder, long attackPowerFactor) { builder.AddLong(6, attackPowerFactor, 0); }
-  public static void AddTerrainFactorDescription(FlatBufferBuilder builder, StringOffset terrainFactorDescriptionOffset) { builder.AddOffset(7, terrainFactorDescriptionOffset.Value, 0); }
+  public static void AddTerrainFactorDescription01(FlatBufferBuilder builder, StringOffset terrainFactorDescription01Offset) { builder.AddOffset(7, terrainFactorDescription01Offset.Value, 0); }
+  public static void AddTerrainFactorDescription02(FlatBufferBuilder builder, StringOffset terrainFactorDescription02Offset) { builder.AddOffset(8, terrainFactorDescription02Offset.Value, 0); }
+  public static void AddTerrainFactorDescription03(FlatBufferBuilder builder, StringOffset terrainFactorDescription03Offset) { builder.AddOffset(9, terrainFactorDescription03Offset.Value, 0); }
   public static Offset<Schale.FlatData.TerrainAdaptationFactorExcel> EndTerrainAdaptationFactorExcel(FlatBufferBuilder builder) {
     int o = builder.EndTable();
     return new Offset<Schale.FlatData.TerrainAdaptationFactorExcel>(o);
@@ -83,11 +103,15 @@ public struct TerrainAdaptationFactorExcel : IFlatbufferObject
     _o.AccuracyFactor = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.AccuracyFactor, key) : this.AccuracyFactor;
     _o.DodgeFactor = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.DodgeFactor, key) : this.DodgeFactor;
     _o.AttackPowerFactor = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.AttackPowerFactor, key) : this.AttackPowerFactor;
-    _o.TerrainFactorDescription = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.TerrainFactorDescription, key) : this.TerrainFactorDescription;
+    _o.TerrainFactorDescription01 = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.TerrainFactorDescription01, key) : this.TerrainFactorDescription01;
+    _o.TerrainFactorDescription02 = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.TerrainFactorDescription02, key) : this.TerrainFactorDescription02;
+    _o.TerrainFactorDescription03 = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.TerrainFactorDescription03, key) : this.TerrainFactorDescription03;
   }
   public static Offset<Schale.FlatData.TerrainAdaptationFactorExcel> Pack(FlatBufferBuilder builder, TerrainAdaptationFactorExcelT _o) {
     if (_o == null) return default(Offset<Schale.FlatData.TerrainAdaptationFactorExcel>);
-    var _TerrainFactorDescription = _o.TerrainFactorDescription == null ? default(StringOffset) : builder.CreateString(_o.TerrainFactorDescription);
+    var _TerrainFactorDescription01 = _o.TerrainFactorDescription01 == null ? default(StringOffset) : builder.CreateString(_o.TerrainFactorDescription01);
+    var _TerrainFactorDescription02 = _o.TerrainFactorDescription02 == null ? default(StringOffset) : builder.CreateString(_o.TerrainFactorDescription02);
+    var _TerrainFactorDescription03 = _o.TerrainFactorDescription03 == null ? default(StringOffset) : builder.CreateString(_o.TerrainFactorDescription03);
     return CreateTerrainAdaptationFactorExcel(
       builder,
       _o.TerrainAdaptation,
@@ -97,7 +121,9 @@ public struct TerrainAdaptationFactorExcel : IFlatbufferObject
       _o.AccuracyFactor,
       _o.DodgeFactor,
       _o.AttackPowerFactor,
-      _TerrainFactorDescription);
+      _TerrainFactorDescription01,
+      _TerrainFactorDescription02,
+      _TerrainFactorDescription03);
   }
 }
 
@@ -110,7 +136,9 @@ public class TerrainAdaptationFactorExcelT
   public long AccuracyFactor { get; set; }
   public long DodgeFactor { get; set; }
   public long AttackPowerFactor { get; set; }
-  public string TerrainFactorDescription { get; set; }
+  public string TerrainFactorDescription01 { get; set; }
+  public string TerrainFactorDescription02 { get; set; }
+  public string TerrainFactorDescription03 { get; set; }
 
   public TerrainAdaptationFactorExcelT() {
     this.TerrainAdaptation = Schale.FlatData.StageTopography.Street;
@@ -120,7 +148,9 @@ public class TerrainAdaptationFactorExcelT
     this.AccuracyFactor = 0;
     this.DodgeFactor = 0;
     this.AttackPowerFactor = 0;
-    this.TerrainFactorDescription = null;
+    this.TerrainFactorDescription01 = null;
+    this.TerrainFactorDescription02 = null;
+    this.TerrainFactorDescription03 = null;
   }
 }
 
@@ -137,7 +167,9 @@ static public class TerrainAdaptationFactorExcelVerify
       && verifier.VerifyField(tablePos, 12 /*AccuracyFactor*/, 8 /*long*/, 8, false)
       && verifier.VerifyField(tablePos, 14 /*DodgeFactor*/, 8 /*long*/, 8, false)
       && verifier.VerifyField(tablePos, 16 /*AttackPowerFactor*/, 8 /*long*/, 8, false)
-      && verifier.VerifyString(tablePos, 18 /*TerrainFactorDescription*/, false)
+      && verifier.VerifyString(tablePos, 18 /*TerrainFactorDescription01*/, false)
+      && verifier.VerifyString(tablePos, 20 /*TerrainFactorDescription02*/, false)
+      && verifier.VerifyString(tablePos, 22 /*TerrainFactorDescription03*/, false)
       && verifier.VerifyTableEnd(tablePos);
   }
 }

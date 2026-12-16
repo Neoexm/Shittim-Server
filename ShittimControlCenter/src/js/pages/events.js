@@ -3,7 +3,6 @@ import { api, targetAccount } from '../api.js';
 import { gate, loadInto } from './_util.js';
 
 const TYPES = [
-  { key: 'total', title: 'Total Assault', icon: 'shield' },
   { key: 'grand', title: 'Grand Assault', icon: 'bolt' },
   { key: 'drill', title: 'Joint Firing Drill', icon: 'clock' },
   { key: 'final', title: 'Final Restriction', icon: 'flask' },
@@ -22,7 +21,6 @@ export default {
       root.appendChild(frag(`<div class="row wrap" style="margin:-2px 0 16px;gap:8px">
         <span class="pill blue"><span class="dot"></span>Applying to ${escapeHtml(acc.nickname)} - #${uid}</span></div>`));
 
-      // 199 seasons across four scrollers, so the boss name is the only way anyone finds the one they want.
       const search = input({ placeholder: 'Season number or boss' });
       root.appendChild(el('div', { style: { maxWidth: '320px', margin: '0 0 14px' } }, field('Find', search)));
 

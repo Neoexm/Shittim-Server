@@ -4,7 +4,6 @@ using Schale.MX.GameLogic.DBModel;
 using Schale.MX.GameLogic.Parcel;
 using Schale.MX.NetworkProtocol;
 using Schale.FlatData;
-using Serilog;
 using Shittim_Server.Core;
 using Shittim_Server.Services;
 
@@ -44,60 +43,7 @@ public class BillingHandler : ProtocolHandlerBase
         // Official's standalone response carries this (as [] when empty) and has no IsTeenage key - that's a request-side field.
         response.DailyRecordIdInMailList = [];
         
-        var battlePasses = db.BattlePasses.Where(x => x.AccountServerId == account.ServerId && x.PurchaseGroupId != 0).ToList();
-        var battlePassProductList = new List<BattlePassProductPurchaseDB>();
-
-        if (battlePasses.Any())
-        {
-            var productExcels = _excelTableService.GetTable<ProductExcelT>();
-            var shopCashExcels = _excelTableService.GetTable<ShopCashExcelT>();
-
-            foreach (var bp in battlePasses)
-            {
-                Log.Debug("[BillingHandler] BattlePassId: {BattlePassId}. Total Products: {ProductCount}", bp.BattlePassId, productExcels.Count);
-
-                var battlePassProducts = productExcels.Where(x => x.ParcelType.Contains(ParcelType.ProductBattlePass)).ToList();
-                Log.Debug("[BillingHandler] Found {MatchCount} products containing ProductBattlePass type.", battlePassProducts.Count);
-
-                ProductExcelT product = null;
-                
-                product = battlePassProducts.FirstOrDefault(x => {
-                    var idx = x.ParcelType.IndexOf(ParcelType.ProductBattlePass);
-                    return idx >= 0 && idx < x.ParcelId.Count && x.ParcelId[idx] == bp.BattlePassId;
-                });
-
-                if (product != null)
-                {
-                    var shopCash = shopCashExcels.FirstOrDefault(x => x.CashProductId == product.Id);
-                    
-                    if (shopCash != null)
-                    {
-                        battlePassProductList.Add(new BattlePassProductPurchaseDB
-                        {
-                            ProductId = shopCash.Id, // Billing response expects ShopCashId as ProductId
-                            BattlePassId = bp.BattlePassId,
-                            PurchaseBattlePassGroupId = bp.PurchaseGroupId
-                        });
-                        Log.Debug("[BillingHandler] Mapped BattlePassId {BattlePassId} to ShopCashId {ShopCashId} via ProductId {ProductId}",
-                            bp.BattlePassId, shopCash.Id, product.Id);
-                    }
-                    else
-                    {
-                        Log.Warning("[BillingHandler] ShopCash not found for ProductId: {ProductId} (BattlePassId: {BattlePassId})", product.Id, bp.BattlePassId);
-                    }
-                }
-                else
-                {
-                    Log.Warning("[BillingHandler] No product found for BattlePassId: {BattlePassId} among {CandidateCount} candidates.", bp.BattlePassId, battlePassProducts.Count);
-                }
-            }
-        }
-        else
-        {
-            Log.Debug("[BillingHandler] No BattlePasses found for Account: {AccountServerId} with PurchaseGroupId != 0", account.ServerId);
-        }
-
-        response.BattlePassProductList = battlePassProductList;
+        response.BattlePassProductList = GetBattlePassProducts(db, account.ServerId, _excelTableService, StoreType.STEAM);
         response.BattlePassIdInMailList = [];
 
         return response;
@@ -116,32 +62,52 @@ public class BillingHandler : ProtocolHandlerBase
         response.MonthlyProductList = [];
         response.BlockedProductDBs = [];
 
-        var battlePasses = db.BattlePasses.Where(x => x.AccountServerId == account.ServerId && x.PurchaseGroupId != 0).ToList();
-        var battlePassProductList = new List<BattlePassProductPurchaseDB>();
-        if (battlePasses.Any())
-        {
-            var productExcels = _excelTableService.GetTable<ProductExcelT>();
-            var shopCashExcels = _excelTableService.GetTable<ShopCashExcelT>();
-            foreach (var bp in battlePasses)
-            {
-                var product = productExcels.FirstOrDefault(x => {
-                    var idx = x.ParcelType.IndexOf(ParcelType.ProductBattlePass);
-                    return idx >= 0 && idx < x.ParcelId.Count && x.ParcelId[idx] == bp.BattlePassId;
-                });
-                var shopCash = product == null ? null : shopCashExcels.FirstOrDefault(x => x.CashProductId == product.Id);
-                if (shopCash == null) continue;
-
-                battlePassProductList.Add(new BattlePassProductPurchaseDB
-                {
-                    ProductId = shopCash.Id, // Billing response expects ShopCashId as ProductId
-                    BattlePassId = bp.BattlePassId,
-                    PurchaseBattlePassGroupId = bp.PurchaseGroupId
-                });
-            }
-        }
-        response.BattlePassProductList = battlePassProductList;
+        response.BattlePassProductList = GetBattlePassProducts(db, account.ServerId, _excelTableService, StoreType.None);
 
         return response;
+    }
+
+    internal static List<BattlePassProductPurchaseDB> GetBattlePassProducts(SchaleDataContext db, long accountId, ExcelTableService excel, StoreType store)
+    {
+        var battlePasses = db.BattlePasses.Where(x => x.AccountServerId == accountId && x.PurchaseGroupId != 0).ToList();
+        var purchases = new List<BattlePassProductPurchaseDB>();
+        if (battlePasses.Count == 0) return purchases;
+
+        var seasons = excel.GetTable<BattlePassInfoExcelT>();
+        var products = excel.GetTable<ProductBattlePassExcelT>();
+        var shopCash = excel.GetTable<ShopCashExcelT>().ToLookup(x => x.CashProductId);
+        foreach (var battlePass in battlePasses)
+        {
+            var season = seasons.FirstOrDefault(x => x.Id == battlePass.BattlePassId);
+            var group = battlePass.PurchaseGroupId;
+            if (group == 1 && season != null)
+                group = season.NormalProductGroupID;
+
+            var listing = season != null && group != 0 && (group == season.NormalProductGroupID || group == season.PremiumProductGroupID || group == season.DiscountPremiumProductGroupID)
+                ? products.Where(x => x.BattlePassProductGroupId == group && (store == StoreType.None || x.StoreType == store)).SelectMany(x => shopCash[x.Id]).FirstOrDefault()
+                : null;
+            if (listing == null)
+            {
+                var legacyProduct = excel.GetTable<ProductExcelT>().FirstOrDefault(x =>
+                {
+                    var idx = x.ParcelType.IndexOf(ParcelType.ProductBattlePass);
+                    return idx >= 0 && idx < x.ParcelId.Count && x.ParcelId[idx] == battlePass.BattlePassId;
+                });
+                if (legacyProduct == null) continue;
+                listing = shopCash[legacyProduct.Id].FirstOrDefault();
+                if (listing == null) continue;
+                group = battlePass.PurchaseGroupId;
+            }
+
+            purchases.Add(new BattlePassProductPurchaseDB
+            {
+                ProductId = listing.Id,
+                BattlePassId = battlePass.BattlePassId,
+                PurchaseBattlePassGroupId = group
+            });
+        }
+
+        return purchases;
     }
 
     // there is no billing backend to hand the order to, so the ShopCashId doubles as the order id and TransactionEnd grants straight off it

@@ -39,8 +39,6 @@ namespace Shittim_Server.Controllers.SDK
             if (!string.IsNullOrWhiteSpace(payload))
                 logger.LogDebug("[IAS LoginLink] {Payload}", payload);
 
-            // Fresh login clears the static session dicts first. They otherwise gain an entry per login and are never evicted, so the inface SDK's persisted web_token re-matches a stale session and reuses its dead ticket, which stalls the primary-link auth.
-            // Dropping prior sessions is safe on a single-account offline server.
             if (!string.IsNullOrWhiteSpace(ReadString(payload, "link_platform_token")))
             {
                 if (SessionsByWebToken.Count > 0)
@@ -147,9 +145,14 @@ namespace Shittim_Server.Controllers.SDK
                 logger.LogDebug("[IAS IssueGameTokenByTicket] {Payload}", payload);
 
             var ticket = Request.Headers["x-ias-ticket"].FirstOrDefault();
-            var session = SessionsByWebToken.Values.FirstOrDefault(x => x.Ticket == ticket)
-                ?? FindSession(payload, ReadRequestWebToken(payload))
+            var ticketSession = SessionsByWebToken.Values.FirstOrDefault(x => x.Ticket == ticket);
+            var payloadSession = ticketSession == null ? FindSession(payload, ReadRequestWebToken(payload)) : null;
+            var session = ticketSession
+                ?? payloadSession
                 ?? RememberSession(payload, CreateWebToken(), ResolveIdentity(payload, ""));
+            logger.LogInformation("[IAS IssueGameTokenByTicket] session_source={Source} ticket_present={TicketPresent}",
+                ticketSession != null ? "ticket" : payloadSession != null ? "payload" : "fallback",
+                !string.IsNullOrWhiteSpace(ticket));
             var gameToken = CreateGameToken(session);
 
             // Shape consumed by the inface JS SDK, whose issue() does: const n = await reqIAS(...); return n.error_code===ERROR_SUCCESS ? n.game_token : ...
@@ -450,7 +453,10 @@ namespace Shittim_Server.Controllers.SDK
                 ? "IMS"
                 : "IAS";
             logger.LogInformation("[{Prefix} LinkAccountPrimary]", prefix);
-            var response = BuildPrimaryLinkResponse(CreateDefaultSession());
+            var session = FindSession("", ReadRequestWebToken(""))
+                ?? SessionsByWebToken.Values.FirstOrDefault()
+                ?? CreateDefaultSession();
+            var response = BuildPrimaryLinkResponse(session);
             // Guarded so the body is not serialized at all unless Debug is on.
             if (logger.IsEnabled(LogLevel.Debug))
                 logger.LogDebug("[{Prefix} LinkAccountPrimary Response] {Response}", prefix, JsonSerializer.Serialize(response));
@@ -685,7 +691,9 @@ namespace Shittim_Server.Controllers.SDK
             var isIms = Request.Path.Value?.StartsWith("/ims", StringComparison.OrdinalIgnoreCase) == true;
             if (isIms)
             {
-                var imsSession = CreateDefaultSession();
+                var imsSession = FindSession("", ReadRequestWebToken(""))
+                    ?? SessionsByWebToken.Values.FirstOrDefault()
+                    ?? CreateDefaultSession();
                 // isPrimary makes no difference on this path - it was toggled both ways and neither value affects the stall.
                 var imsResponse = BuildPrimaryLinkResponse(imsSession);
                 logger.LogInformation("[IMS get_primary_link fallback] {Path} -> primary-link shape", Request.Path.Value);
@@ -941,7 +949,6 @@ namespace Shittim_Server.Controllers.SDK
             return session;
         }
 
-        // Clears all accumulated IAS session state so a new login starts from a clean slate, equivalent to a server restart. Called at the start of each genuine LoginLink to prevent the stale-session reuse that hangs the inface IAS auth -> "Abnormal client".
         private static void ResetSessionState()
         {
             SessionsByWebToken.Clear();

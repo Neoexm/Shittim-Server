@@ -21,6 +21,20 @@ import updates from './pages/updates.js';
 const PAGES = [overview, accounts, inventory, mail, schedule, events, rates, notices, mods, config, updates];
 const NAV = PAGES.map((p) => p.id);
 const byId = Object.fromEntries(PAGES.map((p) => [p.id, p]));
+const PAGE_SUBTITLES = {
+  overview: 'Server readiness, quick actions and diagnostics',
+  accounts: 'Player accounts and access',
+  inventory: 'Items and equipment for the selected account',
+  mail: 'Send rewards and review deliveries',
+  schedule: 'Active and upcoming events',
+  events: 'Raid seasons and account progress',
+  rates: 'Recruitment banners and rates',
+  notices: 'Messages shown in game',
+  mods: 'Client and character changes',
+  config: 'Server and proxy settings',
+  updates: 'Version and update controls',
+};
+const NAV_GROUPS = { overview: 'Workspace', accounts: 'Players', schedule: 'Content', config: 'System' };
 
 let currentId = null;
 let cleanup = null;
@@ -71,7 +85,8 @@ function buildShell() {
 
   const nav = el('div.nav', {});
   for (const id of NAV) {
-    const item = frag(`<div class="nav-item" data-id="${id}"><span>${byId[id].title}</span></div>`);
+    if (NAV_GROUPS[id]) nav.appendChild(el('div.nav-group', { text: NAV_GROUPS[id] }));
+    const item = frag(`<button class="nav-item" type="button" data-id="${id}">${icon(byId[id].icon)}<span>${byId[id].title}</span></button>`);
     item.addEventListener('click', () => navigate(id));
     nav.appendChild(item);
   }
@@ -90,16 +105,19 @@ function buildShell() {
 }
 
 function setActiveNav(id) {
-  document.querySelectorAll('.nav-item').forEach((n) =>
-    n.classList.toggle('active', n.dataset.id === id));
+  document.querySelectorAll('.nav-item').forEach((n) => {
+    n.classList.toggle('active', n.dataset.id === id);
+    if (n.dataset.id === id) n.setAttribute('aria-current', 'page');
+    else n.removeAttribute('aria-current');
+  });
 }
 
 // account picker - shown in the page bar only on pages scoped to one account
 function renderPageBar(page) {
   const bar = document.getElementById('pageBar');
   clear(bar);
-  if (page.needsTarget) { bar.style.display = ''; bar.appendChild(buildTargetPicker()); }
-  else bar.style.display = 'none';
+  bar.appendChild(frag(`<div class="page-context"><span class="page-kicker">Shittim Control Center</span><h2>${page.title}</h2><p>${PAGE_SUBTITLES[page.id]}</p></div>`));
+  if (page.needsTarget) bar.appendChild(buildTargetPicker());
 }
 
 function buildTargetPicker() {
@@ -123,8 +141,8 @@ function refreshTargetPicker() {
   if (currentId && byId[currentId].needsTarget) renderPageBar(byId[currentId]);
 }
 
-let dockHeight = 200;      // body height in px; persisted
-let dockCollapsed = false; // header-only when true
+let dockHeight = 160;      // body height in px; persisted
+let dockCollapsed = true; // header-only when true
 let following = true;
 let logFilter = 'all';
 let consoleEl = null;

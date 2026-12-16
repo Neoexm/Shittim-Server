@@ -116,6 +116,12 @@ public class ContentSweepHandler : ProtocolHandlerBase
             db.CampaignStageHistories.Update(historyDb);
         }
 
+        if (request.Count > 0 && campaignChapterExcels.IsHardCampaignStage(stageExcel.Id))
+        {
+            var progress = _missionService.UpdateMissionProgress(db, account, MissionCompleteConditionType.Reset_ClearCampaignStageDifficultyHard, request.Count);
+            if (progress.Count > 0)
+                response.MissionProgressDBs = progress;
+        }
         await db.SaveChangesAsync();
 
         response.ClearParcels = clearParcels;
@@ -148,6 +154,8 @@ public class ContentSweepHandler : ProtocolHandlerBase
         {
             var rewardDatas = rewardExcels.GetAllRewardsByGroupId(stageExcel.StageRewardId);
             var sweepRewards = GetCalcWeekDungeonProbability(rewardDatas);
+            if (stageExcel.WeekDungeonType == WeekDungeonType.FindGift)
+                sweepRewards.AddRange(WeekDungeonManager.GetFindGiftRewards(stageExcel, stageExcel.StarGoalAmount.Max(), _excelService.GetTable<GroundModuleRewardExcelT>()));
 
             clearParcels.Add(ToParcelInfos(sweepRewards));
             allRewardParcels.AddRange(sweepRewards);
@@ -189,7 +197,7 @@ public class ContentSweepHandler : ProtocolHandlerBase
 
         for (int i = 0; i < request.Count; i++)
         {
-            var rewardDatas = rewardExcels.GetAllRewardsByGroupId(stageExcel.StageRewardId);
+            var rewardDatas = rewardExcels.GetAllRewardsByGroupId(stageExcel.StageRewardId).Where(x => x.RewardTag == RewardTag.Default);
             var sweepRewards = GetCalcSchoolDungeonProbability(rewardDatas);
 
             clearParcels.Add(ToParcelInfos(sweepRewards));
@@ -204,6 +212,12 @@ public class ContentSweepHandler : ProtocolHandlerBase
         allRewardParcels.Add(expParcels.ConvertToAccountExp());
 
         var parcelResult = await _parcelHandler.BuildParcel(db, account, allRewardParcels);
+        if (request.Count > 0)
+        {
+            var progress = _missionService.UpdateMissionProgress(db, account, MissionCompleteConditionType.Achieve_ClearSchoolDungeonCount, request.Count);
+            if (progress.Count > 0)
+                response.MissionProgressDBs = progress;
+        }
         await db.SaveChangesAsync();
 
         response.ClearParcels = clearParcels;
@@ -263,6 +277,9 @@ public class ContentSweepHandler : ProtocolHandlerBase
         var campaignStageHistoryDbs = new List<CampaignStageHistoryDB>();
         var aggregatedParcelForDisplay = new List<ParcelInfo>();
         var aggregatedParcelForMission = new List<ParcelInfo>();
+        var missionProgresses = new List<MissionProgressDB>();
+        var equipmentDbs = new Dictionary<long, EquipmentDB>();
+        var itemDbs = new Dictionary<long, ItemDB>();
 
         var parameters = request.MultiSweepParameters?.ToList() ?? [];
         long totalSweepCount = 0;
@@ -272,7 +289,8 @@ public class ContentSweepHandler : ProtocolHandlerBase
             if (parameter.SweepCount <= 0)
                 continue;
 
-            totalSweepCount += parameter.SweepCount;
+            if (parameter.ContentType is ContentType.CampaignMainStage or ContentType.CampaignSubStage or ContentType.CampaignExtraStage)
+                totalSweepCount += parameter.SweepCount;
 
             var singleRequest = new ContentSweepRequest
             {
@@ -284,6 +302,9 @@ public class ContentSweepHandler : ProtocolHandlerBase
             };
 
             var singleResponse = await Request(db, singleRequest, new ContentSweepResponse());
+
+            if (singleResponse.MissionProgressDBs != null)
+                missionProgresses.AddRange(singleResponse.MissionProgressDBs);
 
             if (singleResponse.ClearParcels != null)
                 clearParcels.AddRange(singleResponse.ClearParcels);
@@ -299,6 +320,14 @@ public class ContentSweepHandler : ProtocolHandlerBase
 
             if (singleResponse.ParcelResult?.ParcelForMission != null)
                 aggregatedParcelForMission.AddRange(singleResponse.ParcelResult.ParcelForMission);
+
+            if (singleResponse.ParcelResult?.EquipmentDBs != null)
+                foreach (var (id, equipment) in singleResponse.ParcelResult.EquipmentDBs)
+                    equipmentDbs[id] = equipment;
+
+            if (singleResponse.ParcelResult?.ItemDBs != null)
+                foreach (var (id, item) in singleResponse.ParcelResult.ItemDBs)
+                    itemDbs[id] = item;
         }
 
         var currency = db.GetAccountCurrencies(account.ServerId).FirstOrDefaultMapTo(_mapper);
@@ -310,19 +339,20 @@ public class ContentSweepHandler : ProtocolHandlerBase
             AccountDB = account.ToMap(_mapper),
             AccountCurrencyDB = currency,
             DisplaySequence = aggregatedParcelForDisplay,
-            ParcelForMission = aggregatedParcelForMission
+            ParcelForMission = aggregatedParcelForMission,
+            EquipmentDBs = equipmentDbs,
+            ItemDBs = itemDbs
         };
 
-        var missionProgresses = totalSweepCount > 0
-            ? _missionService.UpdateMissionProgress(
+        if (totalSweepCount > 0)
+            missionProgresses.AddRange(_missionService.UpdateMissionProgress(
                 db,
                 account,
                 MissionCompleteConditionType.Achieve_ClearCampaignStageCount,
-                totalSweepCount)
-            : [];
+                totalSweepCount));
 
         if (missionProgresses.Count > 0)
-            response.MissionProgressDBs = missionProgresses;
+            response.MissionProgressDBs = missionProgresses.GroupBy(x => x.MissionUniqueId).Select(g => g.Last()).ToList();
 
         response.ServerNotification = (account.UnReadMailCount.GetValueOrDefault() > 0)
             ? ServerNotificationFlag.HasUnreadMail

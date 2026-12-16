@@ -22,27 +22,39 @@ public struct EventContentClueSearchExcel : IFlatbufferObject
 
   public long EventContentId { get { int o = __p.__offset(4); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
   public uint TitleLocalize { get { int o = __p.__offset(6); return o != 0 ? __p.bb.GetUint(o + __p.bb_pos) : (uint)0; } }
-  public string UsePrefabName { get { int o = __p.__offset(8); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public long SearchCostGoodsId { get { int o = __p.__offset(8); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long DeductionPointItemId { get { int o = __p.__offset(10); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long InspirationConvertCount { get { int o = __p.__offset(12); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long MaxSearchCount { get { int o = __p.__offset(14); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public string UsePrefabName { get { int o = __p.__offset(16); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetUsePrefabNameBytes() { return __p.__vector_as_span<byte>(8, 1); }
+  public Span<byte> GetUsePrefabNameBytes() { return __p.__vector_as_span<byte>(16, 1); }
 #else
-  public ArraySegment<byte>? GetUsePrefabNameBytes() { return __p.__vector_as_arraysegment(8); }
+  public ArraySegment<byte>? GetUsePrefabNameBytes() { return __p.__vector_as_arraysegment(16); }
 #endif
-  public byte[] GetUsePrefabNameArray() { return __p.__vector_as_array<byte>(8); }
-  public string ClueBGImagePath { get { int o = __p.__offset(10); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public byte[] GetUsePrefabNameArray() { return __p.__vector_as_array<byte>(16); }
+  public string ClueBGImagePath { get { int o = __p.__offset(18); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetClueBGImagePathBytes() { return __p.__vector_as_span<byte>(10, 1); }
+  public Span<byte> GetClueBGImagePathBytes() { return __p.__vector_as_span<byte>(18, 1); }
 #else
-  public ArraySegment<byte>? GetClueBGImagePathBytes() { return __p.__vector_as_arraysegment(10); }
+  public ArraySegment<byte>? GetClueBGImagePathBytes() { return __p.__vector_as_arraysegment(18); }
 #endif
-  public byte[] GetClueBGImagePathArray() { return __p.__vector_as_array<byte>(10); }
+  public byte[] GetClueBGImagePathArray() { return __p.__vector_as_array<byte>(18); }
 
   public static Offset<Schale.FlatData.EventContentClueSearchExcel> CreateEventContentClueSearchExcel(FlatBufferBuilder builder,
       long EventContentId = 0,
       uint TitleLocalize = 0,
+      long SearchCostGoodsId = 0,
+      long DeductionPointItemId = 0,
+      long InspirationConvertCount = 0,
+      long MaxSearchCount = 0,
       StringOffset UsePrefabNameOffset = default(StringOffset),
       StringOffset ClueBGImagePathOffset = default(StringOffset)) {
-    builder.StartTable(4);
+    builder.StartTable(8);
+    EventContentClueSearchExcel.AddMaxSearchCount(builder, MaxSearchCount);
+    EventContentClueSearchExcel.AddInspirationConvertCount(builder, InspirationConvertCount);
+    EventContentClueSearchExcel.AddDeductionPointItemId(builder, DeductionPointItemId);
+    EventContentClueSearchExcel.AddSearchCostGoodsId(builder, SearchCostGoodsId);
     EventContentClueSearchExcel.AddEventContentId(builder, EventContentId);
     EventContentClueSearchExcel.AddClueBGImagePath(builder, ClueBGImagePathOffset);
     EventContentClueSearchExcel.AddUsePrefabName(builder, UsePrefabNameOffset);
@@ -50,11 +62,15 @@ public struct EventContentClueSearchExcel : IFlatbufferObject
     return EventContentClueSearchExcel.EndEventContentClueSearchExcel(builder);
   }
 
-  public static void StartEventContentClueSearchExcel(FlatBufferBuilder builder) { builder.StartTable(4); }
+  public static void StartEventContentClueSearchExcel(FlatBufferBuilder builder) { builder.StartTable(8); }
   public static void AddEventContentId(FlatBufferBuilder builder, long eventContentId) { builder.AddLong(0, eventContentId, 0); }
   public static void AddTitleLocalize(FlatBufferBuilder builder, uint titleLocalize) { builder.AddUint(1, titleLocalize, 0); }
-  public static void AddUsePrefabName(FlatBufferBuilder builder, StringOffset usePrefabNameOffset) { builder.AddOffset(2, usePrefabNameOffset.Value, 0); }
-  public static void AddClueBGImagePath(FlatBufferBuilder builder, StringOffset clueBGImagePathOffset) { builder.AddOffset(3, clueBGImagePathOffset.Value, 0); }
+  public static void AddSearchCostGoodsId(FlatBufferBuilder builder, long searchCostGoodsId) { builder.AddLong(2, searchCostGoodsId, 0); }
+  public static void AddDeductionPointItemId(FlatBufferBuilder builder, long deductionPointItemId) { builder.AddLong(3, deductionPointItemId, 0); }
+  public static void AddInspirationConvertCount(FlatBufferBuilder builder, long inspirationConvertCount) { builder.AddLong(4, inspirationConvertCount, 0); }
+  public static void AddMaxSearchCount(FlatBufferBuilder builder, long maxSearchCount) { builder.AddLong(5, maxSearchCount, 0); }
+  public static void AddUsePrefabName(FlatBufferBuilder builder, StringOffset usePrefabNameOffset) { builder.AddOffset(6, usePrefabNameOffset.Value, 0); }
+  public static void AddClueBGImagePath(FlatBufferBuilder builder, StringOffset clueBGImagePathOffset) { builder.AddOffset(7, clueBGImagePathOffset.Value, 0); }
   public static Offset<Schale.FlatData.EventContentClueSearchExcel> EndEventContentClueSearchExcel(FlatBufferBuilder builder) {
     int o = builder.EndTable();
     return new Offset<Schale.FlatData.EventContentClueSearchExcel>(o);
@@ -68,6 +84,10 @@ public struct EventContentClueSearchExcel : IFlatbufferObject
 		byte[] key = TableEncryptionService.CreateKey("EventContentClueSearch");
     _o.EventContentId = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.EventContentId, key) : this.EventContentId;
     _o.TitleLocalize = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.TitleLocalize, key) : this.TitleLocalize;
+    _o.SearchCostGoodsId = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.SearchCostGoodsId, key) : this.SearchCostGoodsId;
+    _o.DeductionPointItemId = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.DeductionPointItemId, key) : this.DeductionPointItemId;
+    _o.InspirationConvertCount = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.InspirationConvertCount, key) : this.InspirationConvertCount;
+    _o.MaxSearchCount = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.MaxSearchCount, key) : this.MaxSearchCount;
     _o.UsePrefabName = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.UsePrefabName, key) : this.UsePrefabName;
     _o.ClueBGImagePath = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.ClueBGImagePath, key) : this.ClueBGImagePath;
   }
@@ -79,6 +99,10 @@ public struct EventContentClueSearchExcel : IFlatbufferObject
       builder,
       _o.EventContentId,
       _o.TitleLocalize,
+      _o.SearchCostGoodsId,
+      _o.DeductionPointItemId,
+      _o.InspirationConvertCount,
+      _o.MaxSearchCount,
       _UsePrefabName,
       _ClueBGImagePath);
   }
@@ -88,12 +112,20 @@ public class EventContentClueSearchExcelT
 {
   public long EventContentId { get; set; }
   public uint TitleLocalize { get; set; }
+  public long SearchCostGoodsId { get; set; }
+  public long DeductionPointItemId { get; set; }
+  public long InspirationConvertCount { get; set; }
+  public long MaxSearchCount { get; set; }
   public string UsePrefabName { get; set; }
   public string ClueBGImagePath { get; set; }
 
   public EventContentClueSearchExcelT() {
     this.EventContentId = 0;
     this.TitleLocalize = 0;
+    this.SearchCostGoodsId = 0;
+    this.DeductionPointItemId = 0;
+    this.InspirationConvertCount = 0;
+    this.MaxSearchCount = 0;
     this.UsePrefabName = null;
     this.ClueBGImagePath = null;
   }
@@ -107,8 +139,12 @@ static public class EventContentClueSearchExcelVerify
     return verifier.VerifyTableStart(tablePos)
       && verifier.VerifyField(tablePos, 4 /*EventContentId*/, 8 /*long*/, 8, false)
       && verifier.VerifyField(tablePos, 6 /*TitleLocalize*/, 4 /*uint*/, 4, false)
-      && verifier.VerifyString(tablePos, 8 /*UsePrefabName*/, false)
-      && verifier.VerifyString(tablePos, 10 /*ClueBGImagePath*/, false)
+      && verifier.VerifyField(tablePos, 8 /*SearchCostGoodsId*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 10 /*DeductionPointItemId*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 12 /*InspirationConvertCount*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 14 /*MaxSearchCount*/, 8 /*long*/, 8, false)
+      && verifier.VerifyString(tablePos, 16 /*UsePrefabName*/, false)
+      && verifier.VerifyString(tablePos, 18 /*ClueBGImagePath*/, false)
       && verifier.VerifyTableEnd(tablePos);
   }
 }

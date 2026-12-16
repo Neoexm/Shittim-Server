@@ -34,41 +34,64 @@ public struct ShopCashExcel : IFlatbufferObject
   public ArraySegment<byte>? GetIconPathBytes() { return __p.__vector_as_arraysegment(18); }
 #endif
   public byte[] GetIconPathArray() { return __p.__vector_as_array<byte>(18); }
-  public long DisplayOrder { get { int o = __p.__offset(20); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long RenewalDisplayOrder { get { int o = __p.__offset(22); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public Schale.FlatData.ProductCategory CategoryType { get { int o = __p.__offset(24); return o != 0 ? (Schale.FlatData.ProductCategory)__p.bb.GetInt(o + __p.bb_pos) : Schale.FlatData.ProductCategory.None; } }
-  public Schale.FlatData.ProductDisplayTag DisplayTag { get { int o = __p.__offset(26); return o != 0 ? (Schale.FlatData.ProductDisplayTag)__p.bb.GetInt(o + __p.bb_pos) : Schale.FlatData.ProductDisplayTag.None; } }
-  public Schale.FlatData.ProductSaleType ProductSaleType { get { int o = __p.__offset(28); return o != 0 ? (Schale.FlatData.ProductSaleType)__p.bb.GetInt(o + __p.bb_pos) : Schale.FlatData.ProductSaleType.Limited; } }
-  public string SalePeriodFrom { get { int o = __p.__offset(30); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public string SubIconPath { get { int o = __p.__offset(20); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetSalePeriodFromBytes() { return __p.__vector_as_span<byte>(30, 1); }
+  public Span<byte> GetSubIconPathBytes() { return __p.__vector_as_span<byte>(20, 1); }
 #else
-  public ArraySegment<byte>? GetSalePeriodFromBytes() { return __p.__vector_as_arraysegment(30); }
+  public ArraySegment<byte>? GetSubIconPathBytes() { return __p.__vector_as_arraysegment(20); }
 #endif
-  public byte[] GetSalePeriodFromArray() { return __p.__vector_as_array<byte>(30); }
-  public string SalePeriodTo { get { int o = __p.__offset(32); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public byte[] GetSubIconPathArray() { return __p.__vector_as_array<byte>(20); }
+  public long DisplayOrder { get { int o = __p.__offset(22); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long RenewalDisplayOrder { get { int o = __p.__offset(24); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long ShopCashStepupId { get { int o = __p.__offset(26); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public Schale.FlatData.ProductCategory CategoryType { get { int o = __p.__offset(28); return o != 0 ? (Schale.FlatData.ProductCategory)__p.bb.GetInt(o + __p.bb_pos) : Schale.FlatData.ProductCategory.None; } }
+  public Schale.FlatData.ProductDisplayTag DisplayTag { get { int o = __p.__offset(30); return o != 0 ? (Schale.FlatData.ProductDisplayTag)__p.bb.GetInt(o + __p.bb_pos) : Schale.FlatData.ProductDisplayTag.None; } }
+  public Schale.FlatData.ProductSaleType ProductSaleType { get { int o = __p.__offset(32); return o != 0 ? (Schale.FlatData.ProductSaleType)__p.bb.GetInt(o + __p.bb_pos) : Schale.FlatData.ProductSaleType.Limited; } }
+  public string SalePeriodFrom { get { int o = __p.__offset(34); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetSalePeriodToBytes() { return __p.__vector_as_span<byte>(32, 1); }
+  public Span<byte> GetSalePeriodFromBytes() { return __p.__vector_as_span<byte>(34, 1); }
 #else
-  public ArraySegment<byte>? GetSalePeriodToBytes() { return __p.__vector_as_arraysegment(32); }
+  public ArraySegment<byte>? GetSalePeriodFromBytes() { return __p.__vector_as_arraysegment(34); }
 #endif
-  public byte[] GetSalePeriodToArray() { return __p.__vector_as_array<byte>(32); }
-  public long ProductSaleDay { get { int o = __p.__offset(34); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public bool PeriodTag { get { int o = __p.__offset(36); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
-  public long AccountLevelLimit { get { int o = __p.__offset(38); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public bool AccountLevelHide { get { int o = __p.__offset(40); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
-  public long ClearMissionLimit { get { int o = __p.__offset(42); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public bool ClearMissionHide { get { int o = __p.__offset(44); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
-  public string PurchaseReportEventName { get { int o = __p.__offset(46); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public byte[] GetSalePeriodFromArray() { return __p.__vector_as_array<byte>(34); }
+  public string SalePeriodTo { get { int o = __p.__offset(36); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetPurchaseReportEventNameBytes() { return __p.__vector_as_span<byte>(46, 1); }
+  public Span<byte> GetSalePeriodToBytes() { return __p.__vector_as_span<byte>(36, 1); }
 #else
-  public ArraySegment<byte>? GetPurchaseReportEventNameBytes() { return __p.__vector_as_arraysegment(46); }
+  public ArraySegment<byte>? GetSalePeriodToBytes() { return __p.__vector_as_arraysegment(36); }
 #endif
-  public byte[] GetPurchaseReportEventNameArray() { return __p.__vector_as_array<byte>(46); }
-  public Schale.FlatData.PurchaseSourceType PackageClientType { get { int o = __p.__offset(48); return o != 0 ? (Schale.FlatData.PurchaseSourceType)__p.bb.GetInt(o + __p.bb_pos) : Schale.FlatData.PurchaseSourceType.None; } }
-  public bool IsStartDash { get { int o = __p.__offset(50); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
-  public bool ViewFlag { get { int o = __p.__offset(52); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
+  public byte[] GetSalePeriodToArray() { return __p.__vector_as_array<byte>(36); }
+  public long ProductSaleDay { get { int o = __p.__offset(38); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long ProductSaleMilliSeconds { get { int o = __p.__offset(40); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public bool PeriodTag { get { int o = __p.__offset(42); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
+  public long AccountLevelLimit { get { int o = __p.__offset(44); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public bool AccountLevelHide { get { int o = __p.__offset(46); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
+  public long ClearMissionLimit { get { int o = __p.__offset(48); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public bool ClearMissionHide { get { int o = __p.__offset(50); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
+  public string PurchaseReportEventName { get { int o = __p.__offset(52); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+#if ENABLE_SPAN_T
+  public Span<byte> GetPurchaseReportEventNameBytes() { return __p.__vector_as_span<byte>(52, 1); }
+#else
+  public ArraySegment<byte>? GetPurchaseReportEventNameBytes() { return __p.__vector_as_arraysegment(52); }
+#endif
+  public byte[] GetPurchaseReportEventNameArray() { return __p.__vector_as_array<byte>(52); }
+  public Schale.FlatData.PurchaseSourceType PackageClientType { get { int o = __p.__offset(54); return o != 0 ? (Schale.FlatData.PurchaseSourceType)__p.bb.GetInt(o + __p.bb_pos) : Schale.FlatData.PurchaseSourceType.None; } }
+  public bool IsStartDash { get { int o = __p.__offset(56); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
+  public bool ViewFlag { get { int o = __p.__offset(58); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
+  public string RecommendIconPath { get { int o = __p.__offset(60); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+#if ENABLE_SPAN_T
+  public Span<byte> GetRecommendIconPathBytes() { return __p.__vector_as_span<byte>(60, 1); }
+#else
+  public ArraySegment<byte>? GetRecommendIconPathBytes() { return __p.__vector_as_arraysegment(60); }
+#endif
+  public byte[] GetRecommendIconPathArray() { return __p.__vector_as_array<byte>(60); }
+  public string RecommendPrefabPath { get { int o = __p.__offset(62); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+#if ENABLE_SPAN_T
+  public Span<byte> GetRecommendPrefabPathBytes() { return __p.__vector_as_span<byte>(62, 1); }
+#else
+  public ArraySegment<byte>? GetRecommendPrefabPathBytes() { return __p.__vector_as_arraysegment(62); }
+#endif
+  public byte[] GetRecommendPrefabPathArray() { return __p.__vector_as_array<byte>(62); }
 
   public static Offset<Schale.FlatData.ShopCashExcel> CreateShopCashExcel(FlatBufferBuilder builder,
       long Id = 0,
@@ -79,14 +102,17 @@ public struct ShopCashExcel : IFlatbufferObject
       bool InMailPurchaseLock = false,
       bool UseMailParcel = false,
       StringOffset IconPathOffset = default(StringOffset),
+      StringOffset SubIconPathOffset = default(StringOffset),
       long DisplayOrder = 0,
       long RenewalDisplayOrder = 0,
+      long ShopCashStepupId = 0,
       Schale.FlatData.ProductCategory CategoryType = Schale.FlatData.ProductCategory.None,
       Schale.FlatData.ProductDisplayTag DisplayTag = Schale.FlatData.ProductDisplayTag.None,
       Schale.FlatData.ProductSaleType ProductSaleType = Schale.FlatData.ProductSaleType.Limited,
       StringOffset SalePeriodFromOffset = default(StringOffset),
       StringOffset SalePeriodToOffset = default(StringOffset),
       long ProductSaleDay = 0,
+      long ProductSaleMilliSeconds = 0,
       bool PeriodTag = false,
       long AccountLevelLimit = 0,
       bool AccountLevelHide = false,
@@ -95,15 +121,21 @@ public struct ShopCashExcel : IFlatbufferObject
       StringOffset PurchaseReportEventNameOffset = default(StringOffset),
       Schale.FlatData.PurchaseSourceType PackageClientType = Schale.FlatData.PurchaseSourceType.None,
       bool IsStartDash = false,
-      bool ViewFlag = false) {
-    builder.StartTable(25);
+      bool ViewFlag = false,
+      StringOffset RecommendIconPathOffset = default(StringOffset),
+      StringOffset RecommendPrefabPathOffset = default(StringOffset)) {
+    builder.StartTable(30);
     ShopCashExcel.AddClearMissionLimit(builder, ClearMissionLimit);
     ShopCashExcel.AddAccountLevelLimit(builder, AccountLevelLimit);
+    ShopCashExcel.AddProductSaleMilliSeconds(builder, ProductSaleMilliSeconds);
     ShopCashExcel.AddProductSaleDay(builder, ProductSaleDay);
+    ShopCashExcel.AddShopCashStepupId(builder, ShopCashStepupId);
     ShopCashExcel.AddRenewalDisplayOrder(builder, RenewalDisplayOrder);
     ShopCashExcel.AddDisplayOrder(builder, DisplayOrder);
     ShopCashExcel.AddCashProductId(builder, CashProductId);
     ShopCashExcel.AddId(builder, Id);
+    ShopCashExcel.AddRecommendPrefabPath(builder, RecommendPrefabPathOffset);
+    ShopCashExcel.AddRecommendIconPath(builder, RecommendIconPathOffset);
     ShopCashExcel.AddPackageClientType(builder, PackageClientType);
     ShopCashExcel.AddPurchaseReportEventName(builder, PurchaseReportEventNameOffset);
     ShopCashExcel.AddSalePeriodTo(builder, SalePeriodToOffset);
@@ -111,6 +143,7 @@ public struct ShopCashExcel : IFlatbufferObject
     ShopCashExcel.AddProductSaleType(builder, ProductSaleType);
     ShopCashExcel.AddDisplayTag(builder, DisplayTag);
     ShopCashExcel.AddCategoryType(builder, CategoryType);
+    ShopCashExcel.AddSubIconPath(builder, SubIconPathOffset);
     ShopCashExcel.AddIconPath(builder, IconPathOffset);
     ShopCashExcel.AddLocalizeEtcId(builder, LocalizeEtcId);
     ShopCashExcel.AddTargetGroup(builder, TargetGroup);
@@ -125,7 +158,7 @@ public struct ShopCashExcel : IFlatbufferObject
     return ShopCashExcel.EndShopCashExcel(builder);
   }
 
-  public static void StartShopCashExcel(FlatBufferBuilder builder) { builder.StartTable(25); }
+  public static void StartShopCashExcel(FlatBufferBuilder builder) { builder.StartTable(30); }
   public static void AddId(FlatBufferBuilder builder, long id) { builder.AddLong(0, id, 0); }
   public static void AddCashProductId(FlatBufferBuilder builder, long cashProductId) { builder.AddLong(1, cashProductId, 0); }
   public static void AddPackageType(FlatBufferBuilder builder, Schale.FlatData.PurchaseSourceType packageType) { builder.AddInt(2, (int)packageType, 0); }
@@ -134,23 +167,28 @@ public struct ShopCashExcel : IFlatbufferObject
   public static void AddInMailPurchaseLock(FlatBufferBuilder builder, bool inMailPurchaseLock) { builder.AddBool(5, inMailPurchaseLock, false); }
   public static void AddUseMailParcel(FlatBufferBuilder builder, bool useMailParcel) { builder.AddBool(6, useMailParcel, false); }
   public static void AddIconPath(FlatBufferBuilder builder, StringOffset iconPathOffset) { builder.AddOffset(7, iconPathOffset.Value, 0); }
-  public static void AddDisplayOrder(FlatBufferBuilder builder, long displayOrder) { builder.AddLong(8, displayOrder, 0); }
-  public static void AddRenewalDisplayOrder(FlatBufferBuilder builder, long renewalDisplayOrder) { builder.AddLong(9, renewalDisplayOrder, 0); }
-  public static void AddCategoryType(FlatBufferBuilder builder, Schale.FlatData.ProductCategory categoryType) { builder.AddInt(10, (int)categoryType, 0); }
-  public static void AddDisplayTag(FlatBufferBuilder builder, Schale.FlatData.ProductDisplayTag displayTag) { builder.AddInt(11, (int)displayTag, 0); }
-  public static void AddProductSaleType(FlatBufferBuilder builder, Schale.FlatData.ProductSaleType productSaleType) { builder.AddInt(12, (int)productSaleType, 0); }
-  public static void AddSalePeriodFrom(FlatBufferBuilder builder, StringOffset salePeriodFromOffset) { builder.AddOffset(13, salePeriodFromOffset.Value, 0); }
-  public static void AddSalePeriodTo(FlatBufferBuilder builder, StringOffset salePeriodToOffset) { builder.AddOffset(14, salePeriodToOffset.Value, 0); }
-  public static void AddProductSaleDay(FlatBufferBuilder builder, long productSaleDay) { builder.AddLong(15, productSaleDay, 0); }
-  public static void AddPeriodTag(FlatBufferBuilder builder, bool periodTag) { builder.AddBool(16, periodTag, false); }
-  public static void AddAccountLevelLimit(FlatBufferBuilder builder, long accountLevelLimit) { builder.AddLong(17, accountLevelLimit, 0); }
-  public static void AddAccountLevelHide(FlatBufferBuilder builder, bool accountLevelHide) { builder.AddBool(18, accountLevelHide, false); }
-  public static void AddClearMissionLimit(FlatBufferBuilder builder, long clearMissionLimit) { builder.AddLong(19, clearMissionLimit, 0); }
-  public static void AddClearMissionHide(FlatBufferBuilder builder, bool clearMissionHide) { builder.AddBool(20, clearMissionHide, false); }
-  public static void AddPurchaseReportEventName(FlatBufferBuilder builder, StringOffset purchaseReportEventNameOffset) { builder.AddOffset(21, purchaseReportEventNameOffset.Value, 0); }
-  public static void AddPackageClientType(FlatBufferBuilder builder, Schale.FlatData.PurchaseSourceType packageClientType) { builder.AddInt(22, (int)packageClientType, 0); }
-  public static void AddIsStartDash(FlatBufferBuilder builder, bool isStartDash) { builder.AddBool(23, isStartDash, false); }
-  public static void AddViewFlag(FlatBufferBuilder builder, bool viewFlag) { builder.AddBool(24, viewFlag, false); }
+  public static void AddSubIconPath(FlatBufferBuilder builder, StringOffset subIconPathOffset) { builder.AddOffset(8, subIconPathOffset.Value, 0); }
+  public static void AddDisplayOrder(FlatBufferBuilder builder, long displayOrder) { builder.AddLong(9, displayOrder, 0); }
+  public static void AddRenewalDisplayOrder(FlatBufferBuilder builder, long renewalDisplayOrder) { builder.AddLong(10, renewalDisplayOrder, 0); }
+  public static void AddShopCashStepupId(FlatBufferBuilder builder, long shopCashStepupId) { builder.AddLong(11, shopCashStepupId, 0); }
+  public static void AddCategoryType(FlatBufferBuilder builder, Schale.FlatData.ProductCategory categoryType) { builder.AddInt(12, (int)categoryType, 0); }
+  public static void AddDisplayTag(FlatBufferBuilder builder, Schale.FlatData.ProductDisplayTag displayTag) { builder.AddInt(13, (int)displayTag, 0); }
+  public static void AddProductSaleType(FlatBufferBuilder builder, Schale.FlatData.ProductSaleType productSaleType) { builder.AddInt(14, (int)productSaleType, 0); }
+  public static void AddSalePeriodFrom(FlatBufferBuilder builder, StringOffset salePeriodFromOffset) { builder.AddOffset(15, salePeriodFromOffset.Value, 0); }
+  public static void AddSalePeriodTo(FlatBufferBuilder builder, StringOffset salePeriodToOffset) { builder.AddOffset(16, salePeriodToOffset.Value, 0); }
+  public static void AddProductSaleDay(FlatBufferBuilder builder, long productSaleDay) { builder.AddLong(17, productSaleDay, 0); }
+  public static void AddProductSaleMilliSeconds(FlatBufferBuilder builder, long productSaleMilliSeconds) { builder.AddLong(18, productSaleMilliSeconds, 0); }
+  public static void AddPeriodTag(FlatBufferBuilder builder, bool periodTag) { builder.AddBool(19, periodTag, false); }
+  public static void AddAccountLevelLimit(FlatBufferBuilder builder, long accountLevelLimit) { builder.AddLong(20, accountLevelLimit, 0); }
+  public static void AddAccountLevelHide(FlatBufferBuilder builder, bool accountLevelHide) { builder.AddBool(21, accountLevelHide, false); }
+  public static void AddClearMissionLimit(FlatBufferBuilder builder, long clearMissionLimit) { builder.AddLong(22, clearMissionLimit, 0); }
+  public static void AddClearMissionHide(FlatBufferBuilder builder, bool clearMissionHide) { builder.AddBool(23, clearMissionHide, false); }
+  public static void AddPurchaseReportEventName(FlatBufferBuilder builder, StringOffset purchaseReportEventNameOffset) { builder.AddOffset(24, purchaseReportEventNameOffset.Value, 0); }
+  public static void AddPackageClientType(FlatBufferBuilder builder, Schale.FlatData.PurchaseSourceType packageClientType) { builder.AddInt(25, (int)packageClientType, 0); }
+  public static void AddIsStartDash(FlatBufferBuilder builder, bool isStartDash) { builder.AddBool(26, isStartDash, false); }
+  public static void AddViewFlag(FlatBufferBuilder builder, bool viewFlag) { builder.AddBool(27, viewFlag, false); }
+  public static void AddRecommendIconPath(FlatBufferBuilder builder, StringOffset recommendIconPathOffset) { builder.AddOffset(28, recommendIconPathOffset.Value, 0); }
+  public static void AddRecommendPrefabPath(FlatBufferBuilder builder, StringOffset recommendPrefabPathOffset) { builder.AddOffset(29, recommendPrefabPathOffset.Value, 0); }
   public static Offset<Schale.FlatData.ShopCashExcel> EndShopCashExcel(FlatBufferBuilder builder) {
     int o = builder.EndTable();
     return new Offset<Schale.FlatData.ShopCashExcel>(o);
@@ -170,14 +208,17 @@ public struct ShopCashExcel : IFlatbufferObject
     _o.InMailPurchaseLock = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.InMailPurchaseLock, key) : this.InMailPurchaseLock;
     _o.UseMailParcel = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.UseMailParcel, key) : this.UseMailParcel;
     _o.IconPath = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.IconPath, key) : this.IconPath;
+    _o.SubIconPath = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.SubIconPath, key) : this.SubIconPath;
     _o.DisplayOrder = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.DisplayOrder, key) : this.DisplayOrder;
     _o.RenewalDisplayOrder = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.RenewalDisplayOrder, key) : this.RenewalDisplayOrder;
+    _o.ShopCashStepupId = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.ShopCashStepupId, key) : this.ShopCashStepupId;
     _o.CategoryType = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.CategoryType, key) : this.CategoryType;
     _o.DisplayTag = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.DisplayTag, key) : this.DisplayTag;
     _o.ProductSaleType = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.ProductSaleType, key) : this.ProductSaleType;
     _o.SalePeriodFrom = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.SalePeriodFrom, key) : this.SalePeriodFrom;
     _o.SalePeriodTo = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.SalePeriodTo, key) : this.SalePeriodTo;
     _o.ProductSaleDay = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.ProductSaleDay, key) : this.ProductSaleDay;
+    _o.ProductSaleMilliSeconds = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.ProductSaleMilliSeconds, key) : this.ProductSaleMilliSeconds;
     _o.PeriodTag = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.PeriodTag, key) : this.PeriodTag;
     _o.AccountLevelLimit = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.AccountLevelLimit, key) : this.AccountLevelLimit;
     _o.AccountLevelHide = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.AccountLevelHide, key) : this.AccountLevelHide;
@@ -187,13 +228,18 @@ public struct ShopCashExcel : IFlatbufferObject
     _o.PackageClientType = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.PackageClientType, key) : this.PackageClientType;
     _o.IsStartDash = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.IsStartDash, key) : this.IsStartDash;
     _o.ViewFlag = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.ViewFlag, key) : this.ViewFlag;
+    _o.RecommendIconPath = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.RecommendIconPath, key) : this.RecommendIconPath;
+    _o.RecommendPrefabPath = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.RecommendPrefabPath, key) : this.RecommendPrefabPath;
   }
   public static Offset<Schale.FlatData.ShopCashExcel> Pack(FlatBufferBuilder builder, ShopCashExcelT _o) {
     if (_o == null) return default(Offset<Schale.FlatData.ShopCashExcel>);
     var _IconPath = _o.IconPath == null ? default(StringOffset) : builder.CreateString(_o.IconPath);
+    var _SubIconPath = _o.SubIconPath == null ? default(StringOffset) : builder.CreateString(_o.SubIconPath);
     var _SalePeriodFrom = _o.SalePeriodFrom == null ? default(StringOffset) : builder.CreateString(_o.SalePeriodFrom);
     var _SalePeriodTo = _o.SalePeriodTo == null ? default(StringOffset) : builder.CreateString(_o.SalePeriodTo);
     var _PurchaseReportEventName = _o.PurchaseReportEventName == null ? default(StringOffset) : builder.CreateString(_o.PurchaseReportEventName);
+    var _RecommendIconPath = _o.RecommendIconPath == null ? default(StringOffset) : builder.CreateString(_o.RecommendIconPath);
+    var _RecommendPrefabPath = _o.RecommendPrefabPath == null ? default(StringOffset) : builder.CreateString(_o.RecommendPrefabPath);
     return CreateShopCashExcel(
       builder,
       _o.Id,
@@ -204,14 +250,17 @@ public struct ShopCashExcel : IFlatbufferObject
       _o.InMailPurchaseLock,
       _o.UseMailParcel,
       _IconPath,
+      _SubIconPath,
       _o.DisplayOrder,
       _o.RenewalDisplayOrder,
+      _o.ShopCashStepupId,
       _o.CategoryType,
       _o.DisplayTag,
       _o.ProductSaleType,
       _SalePeriodFrom,
       _SalePeriodTo,
       _o.ProductSaleDay,
+      _o.ProductSaleMilliSeconds,
       _o.PeriodTag,
       _o.AccountLevelLimit,
       _o.AccountLevelHide,
@@ -220,7 +269,9 @@ public struct ShopCashExcel : IFlatbufferObject
       _PurchaseReportEventName,
       _o.PackageClientType,
       _o.IsStartDash,
-      _o.ViewFlag);
+      _o.ViewFlag,
+      _RecommendIconPath,
+      _RecommendPrefabPath);
   }
 }
 
@@ -234,14 +285,17 @@ public class ShopCashExcelT
   public bool InMailPurchaseLock { get; set; }
   public bool UseMailParcel { get; set; }
   public string IconPath { get; set; }
+  public string SubIconPath { get; set; }
   public long DisplayOrder { get; set; }
   public long RenewalDisplayOrder { get; set; }
+  public long ShopCashStepupId { get; set; }
   public Schale.FlatData.ProductCategory CategoryType { get; set; }
   public Schale.FlatData.ProductDisplayTag DisplayTag { get; set; }
   public Schale.FlatData.ProductSaleType ProductSaleType { get; set; }
   public string SalePeriodFrom { get; set; }
   public string SalePeriodTo { get; set; }
   public long ProductSaleDay { get; set; }
+  public long ProductSaleMilliSeconds { get; set; }
   public bool PeriodTag { get; set; }
   public long AccountLevelLimit { get; set; }
   public bool AccountLevelHide { get; set; }
@@ -251,6 +305,8 @@ public class ShopCashExcelT
   public Schale.FlatData.PurchaseSourceType PackageClientType { get; set; }
   public bool IsStartDash { get; set; }
   public bool ViewFlag { get; set; }
+  public string RecommendIconPath { get; set; }
+  public string RecommendPrefabPath { get; set; }
 
   public ShopCashExcelT() {
     this.Id = 0;
@@ -261,14 +317,17 @@ public class ShopCashExcelT
     this.InMailPurchaseLock = false;
     this.UseMailParcel = false;
     this.IconPath = null;
+    this.SubIconPath = null;
     this.DisplayOrder = 0;
     this.RenewalDisplayOrder = 0;
+    this.ShopCashStepupId = 0;
     this.CategoryType = Schale.FlatData.ProductCategory.None;
     this.DisplayTag = Schale.FlatData.ProductDisplayTag.None;
     this.ProductSaleType = Schale.FlatData.ProductSaleType.Limited;
     this.SalePeriodFrom = null;
     this.SalePeriodTo = null;
     this.ProductSaleDay = 0;
+    this.ProductSaleMilliSeconds = 0;
     this.PeriodTag = false;
     this.AccountLevelLimit = 0;
     this.AccountLevelHide = false;
@@ -278,6 +337,8 @@ public class ShopCashExcelT
     this.PackageClientType = Schale.FlatData.PurchaseSourceType.None;
     this.IsStartDash = false;
     this.ViewFlag = false;
+    this.RecommendIconPath = null;
+    this.RecommendPrefabPath = null;
   }
 }
 
@@ -295,23 +356,28 @@ static public class ShopCashExcelVerify
       && verifier.VerifyField(tablePos, 14 /*InMailPurchaseLock*/, 1 /*bool*/, 1, false)
       && verifier.VerifyField(tablePos, 16 /*UseMailParcel*/, 1 /*bool*/, 1, false)
       && verifier.VerifyString(tablePos, 18 /*IconPath*/, false)
-      && verifier.VerifyField(tablePos, 20 /*DisplayOrder*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 22 /*RenewalDisplayOrder*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 24 /*CategoryType*/, 4 /*Schale.FlatData.ProductCategory*/, 4, false)
-      && verifier.VerifyField(tablePos, 26 /*DisplayTag*/, 4 /*Schale.FlatData.ProductDisplayTag*/, 4, false)
-      && verifier.VerifyField(tablePos, 28 /*ProductSaleType*/, 4 /*Schale.FlatData.ProductSaleType*/, 4, false)
-      && verifier.VerifyString(tablePos, 30 /*SalePeriodFrom*/, false)
-      && verifier.VerifyString(tablePos, 32 /*SalePeriodTo*/, false)
-      && verifier.VerifyField(tablePos, 34 /*ProductSaleDay*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 36 /*PeriodTag*/, 1 /*bool*/, 1, false)
-      && verifier.VerifyField(tablePos, 38 /*AccountLevelLimit*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 40 /*AccountLevelHide*/, 1 /*bool*/, 1, false)
-      && verifier.VerifyField(tablePos, 42 /*ClearMissionLimit*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 44 /*ClearMissionHide*/, 1 /*bool*/, 1, false)
-      && verifier.VerifyString(tablePos, 46 /*PurchaseReportEventName*/, false)
-      && verifier.VerifyField(tablePos, 48 /*PackageClientType*/, 4 /*Schale.FlatData.PurchaseSourceType*/, 4, false)
-      && verifier.VerifyField(tablePos, 50 /*IsStartDash*/, 1 /*bool*/, 1, false)
-      && verifier.VerifyField(tablePos, 52 /*ViewFlag*/, 1 /*bool*/, 1, false)
+      && verifier.VerifyString(tablePos, 20 /*SubIconPath*/, false)
+      && verifier.VerifyField(tablePos, 22 /*DisplayOrder*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 24 /*RenewalDisplayOrder*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 26 /*ShopCashStepupId*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 28 /*CategoryType*/, 4 /*Schale.FlatData.ProductCategory*/, 4, false)
+      && verifier.VerifyField(tablePos, 30 /*DisplayTag*/, 4 /*Schale.FlatData.ProductDisplayTag*/, 4, false)
+      && verifier.VerifyField(tablePos, 32 /*ProductSaleType*/, 4 /*Schale.FlatData.ProductSaleType*/, 4, false)
+      && verifier.VerifyString(tablePos, 34 /*SalePeriodFrom*/, false)
+      && verifier.VerifyString(tablePos, 36 /*SalePeriodTo*/, false)
+      && verifier.VerifyField(tablePos, 38 /*ProductSaleDay*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 40 /*ProductSaleMilliSeconds*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 42 /*PeriodTag*/, 1 /*bool*/, 1, false)
+      && verifier.VerifyField(tablePos, 44 /*AccountLevelLimit*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 46 /*AccountLevelHide*/, 1 /*bool*/, 1, false)
+      && verifier.VerifyField(tablePos, 48 /*ClearMissionLimit*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 50 /*ClearMissionHide*/, 1 /*bool*/, 1, false)
+      && verifier.VerifyString(tablePos, 52 /*PurchaseReportEventName*/, false)
+      && verifier.VerifyField(tablePos, 54 /*PackageClientType*/, 4 /*Schale.FlatData.PurchaseSourceType*/, 4, false)
+      && verifier.VerifyField(tablePos, 56 /*IsStartDash*/, 1 /*bool*/, 1, false)
+      && verifier.VerifyField(tablePos, 58 /*ViewFlag*/, 1 /*bool*/, 1, false)
+      && verifier.VerifyString(tablePos, 60 /*RecommendIconPath*/, false)
+      && verifier.VerifyString(tablePos, 62 /*RecommendPrefabPath*/, false)
       && verifier.VerifyTableEnd(tablePos);
   }
 }

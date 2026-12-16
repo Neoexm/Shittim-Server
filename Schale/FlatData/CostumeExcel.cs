@@ -62,113 +62,134 @@ public struct CostumeExcel : IFlatbufferObject
   public ArraySegment<byte>? GetSpineResourceNameBytes() { return __p.__vector_as_arraysegment(26); }
 #endif
   public byte[] GetSpineResourceNameArray() { return __p.__vector_as_array<byte>(26); }
-  public string SpineResourceNameDiorama { get { int o = __p.__offset(28); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public string CampaignCompleteAnimationName { get { int o = __p.__offset(28); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetSpineResourceNameDioramaBytes() { return __p.__vector_as_span<byte>(28, 1); }
+  public Span<byte> GetCampaignCompleteAnimationNameBytes() { return __p.__vector_as_span<byte>(28, 1); }
 #else
-  public ArraySegment<byte>? GetSpineResourceNameDioramaBytes() { return __p.__vector_as_arraysegment(28); }
+  public ArraySegment<byte>? GetCampaignCompleteAnimationNameBytes() { return __p.__vector_as_arraysegment(28); }
 #endif
-  public byte[] GetSpineResourceNameDioramaArray() { return __p.__vector_as_array<byte>(28); }
-  public string SpineResourceNameDioramaForFormConversion(int j) { int o = __p.__offset(30); return o != 0 ? __p.__string(__p.__vector(o) + j * 4) : null; }
-  public int SpineResourceNameDioramaForFormConversionLength { get { int o = __p.__offset(30); return o != 0 ? __p.__vector_len(o) : 0; } }
-  public Schale.FlatData.EntityMaterialType EntityMaterialType { get { int o = __p.__offset(32); return o != 0 ? (Schale.FlatData.EntityMaterialType)__p.bb.GetInt(o + __p.bb_pos) : Schale.FlatData.EntityMaterialType.Wood; } }
-  public string ModelPrefabName { get { int o = __p.__offset(34); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public byte[] GetCampaignCompleteAnimationNameArray() { return __p.__vector_as_array<byte>(28); }
+  public string CampaignFailAnimationName { get { int o = __p.__offset(30); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetModelPrefabNameBytes() { return __p.__vector_as_span<byte>(34, 1); }
+  public Span<byte> GetCampaignFailAnimationNameBytes() { return __p.__vector_as_span<byte>(30, 1); }
 #else
-  public ArraySegment<byte>? GetModelPrefabNameBytes() { return __p.__vector_as_arraysegment(34); }
+  public ArraySegment<byte>? GetCampaignFailAnimationNameBytes() { return __p.__vector_as_arraysegment(30); }
 #endif
-  public byte[] GetModelPrefabNameArray() { return __p.__vector_as_array<byte>(34); }
-  public string AnimatorName { get { int o = __p.__offset(36); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public byte[] GetCampaignFailAnimationNameArray() { return __p.__vector_as_array<byte>(30); }
+  public string SpineResourceNameDiorama { get { int o = __p.__offset(32); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetAnimatorNameBytes() { return __p.__vector_as_span<byte>(36, 1); }
+  public Span<byte> GetSpineResourceNameDioramaBytes() { return __p.__vector_as_span<byte>(32, 1); }
 #else
-  public ArraySegment<byte>? GetAnimatorNameBytes() { return __p.__vector_as_arraysegment(36); }
+  public ArraySegment<byte>? GetSpineResourceNameDioramaBytes() { return __p.__vector_as_arraysegment(32); }
 #endif
-  public byte[] GetAnimatorNameArray() { return __p.__vector_as_array<byte>(36); }
-  public string CafeModelPrefabName { get { int o = __p.__offset(38); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public byte[] GetSpineResourceNameDioramaArray() { return __p.__vector_as_array<byte>(32); }
+  public string SpineResourceNameDioramaForFormConversion(int j) { int o = __p.__offset(34); return o != 0 ? __p.__string(__p.__vector(o) + j * 4) : null; }
+  public int SpineResourceNameDioramaForFormConversionLength { get { int o = __p.__offset(34); return o != 0 ? __p.__vector_len(o) : 0; } }
+  public Schale.FlatData.EntityMaterialType EntityMaterialType { get { int o = __p.__offset(36); return o != 0 ? (Schale.FlatData.EntityMaterialType)__p.bb.GetInt(o + __p.bb_pos) : Schale.FlatData.EntityMaterialType.Wood; } }
+  public string ModelPrefabName { get { int o = __p.__offset(38); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetCafeModelPrefabNameBytes() { return __p.__vector_as_span<byte>(38, 1); }
+  public Span<byte> GetModelPrefabNameBytes() { return __p.__vector_as_span<byte>(38, 1); }
 #else
-  public ArraySegment<byte>? GetCafeModelPrefabNameBytes() { return __p.__vector_as_arraysegment(38); }
+  public ArraySegment<byte>? GetModelPrefabNameBytes() { return __p.__vector_as_arraysegment(38); }
 #endif
-  public byte[] GetCafeModelPrefabNameArray() { return __p.__vector_as_array<byte>(38); }
-  public string EchelonModelPrefabName { get { int o = __p.__offset(40); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public byte[] GetModelPrefabNameArray() { return __p.__vector_as_array<byte>(38); }
+  public string AnimatorName { get { int o = __p.__offset(40); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetEchelonModelPrefabNameBytes() { return __p.__vector_as_span<byte>(40, 1); }
+  public Span<byte> GetAnimatorNameBytes() { return __p.__vector_as_span<byte>(40, 1); }
 #else
-  public ArraySegment<byte>? GetEchelonModelPrefabNameBytes() { return __p.__vector_as_arraysegment(40); }
+  public ArraySegment<byte>? GetAnimatorNameBytes() { return __p.__vector_as_arraysegment(40); }
 #endif
-  public byte[] GetEchelonModelPrefabNameArray() { return __p.__vector_as_array<byte>(40); }
-  public string StrategyModelPrefabName { get { int o = __p.__offset(42); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public byte[] GetAnimatorNameArray() { return __p.__vector_as_array<byte>(40); }
+  public string CafeModelPrefabName { get { int o = __p.__offset(42); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetStrategyModelPrefabNameBytes() { return __p.__vector_as_span<byte>(42, 1); }
+  public Span<byte> GetCafeModelPrefabNameBytes() { return __p.__vector_as_span<byte>(42, 1); }
 #else
-  public ArraySegment<byte>? GetStrategyModelPrefabNameBytes() { return __p.__vector_as_arraysegment(42); }
+  public ArraySegment<byte>? GetCafeModelPrefabNameBytes() { return __p.__vector_as_arraysegment(42); }
 #endif
-  public byte[] GetStrategyModelPrefabNameArray() { return __p.__vector_as_array<byte>(42); }
-  public string TextureDir { get { int o = __p.__offset(44); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public byte[] GetCafeModelPrefabNameArray() { return __p.__vector_as_array<byte>(42); }
+  public string EchelonModelPrefabName { get { int o = __p.__offset(44); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetTextureDirBytes() { return __p.__vector_as_span<byte>(44, 1); }
+  public Span<byte> GetEchelonModelPrefabNameBytes() { return __p.__vector_as_span<byte>(44, 1); }
 #else
-  public ArraySegment<byte>? GetTextureDirBytes() { return __p.__vector_as_arraysegment(44); }
+  public ArraySegment<byte>? GetEchelonModelPrefabNameBytes() { return __p.__vector_as_arraysegment(44); }
 #endif
-  public byte[] GetTextureDirArray() { return __p.__vector_as_array<byte>(44); }
-  public string CollectionTexturePath { get { int o = __p.__offset(46); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public byte[] GetEchelonModelPrefabNameArray() { return __p.__vector_as_array<byte>(44); }
+  public string StrategyModelPrefabName { get { int o = __p.__offset(46); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetCollectionTexturePathBytes() { return __p.__vector_as_span<byte>(46, 1); }
+  public Span<byte> GetStrategyModelPrefabNameBytes() { return __p.__vector_as_span<byte>(46, 1); }
 #else
-  public ArraySegment<byte>? GetCollectionTexturePathBytes() { return __p.__vector_as_arraysegment(46); }
+  public ArraySegment<byte>? GetStrategyModelPrefabNameBytes() { return __p.__vector_as_arraysegment(46); }
 #endif
-  public byte[] GetCollectionTexturePathArray() { return __p.__vector_as_array<byte>(46); }
-  public string CollectionBGTexturePath { get { int o = __p.__offset(48); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public byte[] GetStrategyModelPrefabNameArray() { return __p.__vector_as_array<byte>(46); }
+  public string TextureDir { get { int o = __p.__offset(48); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetCollectionBGTexturePathBytes() { return __p.__vector_as_span<byte>(48, 1); }
+  public Span<byte> GetTextureDirBytes() { return __p.__vector_as_span<byte>(48, 1); }
 #else
-  public ArraySegment<byte>? GetCollectionBGTexturePathBytes() { return __p.__vector_as_arraysegment(48); }
+  public ArraySegment<byte>? GetTextureDirBytes() { return __p.__vector_as_arraysegment(48); }
 #endif
-  public byte[] GetCollectionBGTexturePathArray() { return __p.__vector_as_array<byte>(48); }
-  public string CombatStyleTexturePath { get { int o = __p.__offset(50); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public byte[] GetTextureDirArray() { return __p.__vector_as_array<byte>(48); }
+  public string CollectionTexturePath { get { int o = __p.__offset(50); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetCombatStyleTexturePathBytes() { return __p.__vector_as_span<byte>(50, 1); }
+  public Span<byte> GetCollectionTexturePathBytes() { return __p.__vector_as_span<byte>(50, 1); }
 #else
-  public ArraySegment<byte>? GetCombatStyleTexturePathBytes() { return __p.__vector_as_arraysegment(50); }
+  public ArraySegment<byte>? GetCollectionTexturePathBytes() { return __p.__vector_as_arraysegment(50); }
 #endif
-  public byte[] GetCombatStyleTexturePathArray() { return __p.__vector_as_array<byte>(50); }
-  public bool UseObjectHPBAR { get { int o = __p.__offset(52); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
-  public string TextureBoss { get { int o = __p.__offset(54); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public byte[] GetCollectionTexturePathArray() { return __p.__vector_as_array<byte>(50); }
+  public string CollectionBGTexturePath { get { int o = __p.__offset(52); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetTextureBossBytes() { return __p.__vector_as_span<byte>(54, 1); }
+  public Span<byte> GetCollectionBGTexturePathBytes() { return __p.__vector_as_span<byte>(52, 1); }
 #else
-  public ArraySegment<byte>? GetTextureBossBytes() { return __p.__vector_as_arraysegment(54); }
+  public ArraySegment<byte>? GetCollectionBGTexturePathBytes() { return __p.__vector_as_arraysegment(52); }
 #endif
-  public byte[] GetTextureBossArray() { return __p.__vector_as_array<byte>(54); }
-  public string TextureSkillCard(int j) { int o = __p.__offset(56); return o != 0 ? __p.__string(__p.__vector(o) + j * 4) : null; }
-  public int TextureSkillCardLength { get { int o = __p.__offset(56); return o != 0 ? __p.__vector_len(o) : 0; } }
-  public string InformationPacel { get { int o = __p.__offset(58); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public byte[] GetCollectionBGTexturePathArray() { return __p.__vector_as_array<byte>(52); }
+  public string CombatStyleTexturePath { get { int o = __p.__offset(54); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetInformationPacelBytes() { return __p.__vector_as_span<byte>(58, 1); }
+  public Span<byte> GetCombatStyleTexturePathBytes() { return __p.__vector_as_span<byte>(54, 1); }
 #else
-  public ArraySegment<byte>? GetInformationPacelBytes() { return __p.__vector_as_arraysegment(58); }
+  public ArraySegment<byte>? GetCombatStyleTexturePathBytes() { return __p.__vector_as_arraysegment(54); }
 #endif
-  public byte[] GetInformationPacelArray() { return __p.__vector_as_array<byte>(58); }
-  public string AnimationSSR { get { int o = __p.__offset(60); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public byte[] GetCombatStyleTexturePathArray() { return __p.__vector_as_array<byte>(54); }
+  public bool UseObjectHPBAR { get { int o = __p.__offset(56); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
+  public string TextureBoss { get { int o = __p.__offset(58); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetAnimationSSRBytes() { return __p.__vector_as_span<byte>(60, 1); }
+  public Span<byte> GetTextureBossBytes() { return __p.__vector_as_span<byte>(58, 1); }
 #else
-  public ArraySegment<byte>? GetAnimationSSRBytes() { return __p.__vector_as_arraysegment(60); }
+  public ArraySegment<byte>? GetTextureBossBytes() { return __p.__vector_as_arraysegment(58); }
 #endif
-  public byte[] GetAnimationSSRArray() { return __p.__vector_as_array<byte>(60); }
-  public string EnterStrategyAnimationName { get { int o = __p.__offset(62); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public byte[] GetTextureBossArray() { return __p.__vector_as_array<byte>(58); }
+  public string TextureSkillCard(int j) { int o = __p.__offset(60); return o != 0 ? __p.__string(__p.__vector(o) + j * 4) : null; }
+  public int TextureSkillCardLength { get { int o = __p.__offset(60); return o != 0 ? __p.__vector_len(o) : 0; } }
+  public string TextureGachaCard { get { int o = __p.__offset(62); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetEnterStrategyAnimationNameBytes() { return __p.__vector_as_span<byte>(62, 1); }
+  public Span<byte> GetTextureGachaCardBytes() { return __p.__vector_as_span<byte>(62, 1); }
 #else
-  public ArraySegment<byte>? GetEnterStrategyAnimationNameBytes() { return __p.__vector_as_arraysegment(62); }
+  public ArraySegment<byte>? GetTextureGachaCardBytes() { return __p.__vector_as_arraysegment(62); }
 #endif
-  public byte[] GetEnterStrategyAnimationNameArray() { return __p.__vector_as_array<byte>(62); }
-  public bool AnimationValidator { get { int o = __p.__offset(64); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
-  public long CharacterVoiceGroupId { get { int o = __p.__offset(66); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public bool ShowObjectHpStatus { get { int o = __p.__offset(68); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
+  public byte[] GetTextureGachaCardArray() { return __p.__vector_as_array<byte>(62); }
+  public string InformationPacel { get { int o = __p.__offset(64); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+#if ENABLE_SPAN_T
+  public Span<byte> GetInformationPacelBytes() { return __p.__vector_as_span<byte>(64, 1); }
+#else
+  public ArraySegment<byte>? GetInformationPacelBytes() { return __p.__vector_as_arraysegment(64); }
+#endif
+  public byte[] GetInformationPacelArray() { return __p.__vector_as_array<byte>(64); }
+  public string AnimationSSR { get { int o = __p.__offset(66); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+#if ENABLE_SPAN_T
+  public Span<byte> GetAnimationSSRBytes() { return __p.__vector_as_span<byte>(66, 1); }
+#else
+  public ArraySegment<byte>? GetAnimationSSRBytes() { return __p.__vector_as_arraysegment(66); }
+#endif
+  public byte[] GetAnimationSSRArray() { return __p.__vector_as_array<byte>(66); }
+  public string EnterStrategyAnimationName { get { int o = __p.__offset(68); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+#if ENABLE_SPAN_T
+  public Span<byte> GetEnterStrategyAnimationNameBytes() { return __p.__vector_as_span<byte>(68, 1); }
+#else
+  public ArraySegment<byte>? GetEnterStrategyAnimationNameBytes() { return __p.__vector_as_arraysegment(68); }
+#endif
+  public byte[] GetEnterStrategyAnimationNameArray() { return __p.__vector_as_array<byte>(68); }
+  public bool AnimationValidator { get { int o = __p.__offset(70); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
+  public long CharacterVoiceGroupId { get { int o = __p.__offset(72); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public bool ShowObjectHpStatus { get { int o = __p.__offset(74); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
 
   public static Offset<Schale.FlatData.CostumeExcel> CreateCostumeExcel(FlatBufferBuilder builder,
       long CostumeGroupId = 0,
@@ -183,6 +204,8 @@ public struct CostumeExcel : IFlatbufferObject
       Schale.FlatData.Rarity Rarity = Schale.FlatData.Rarity.N,
       long CharacterSkillListGroupId = 0,
       StringOffset SpineResourceNameOffset = default(StringOffset),
+      StringOffset CampaignCompleteAnimationNameOffset = default(StringOffset),
+      StringOffset CampaignFailAnimationNameOffset = default(StringOffset),
       StringOffset SpineResourceNameDioramaOffset = default(StringOffset),
       VectorOffset SpineResourceNameDioramaForFormConversionOffset = default(VectorOffset),
       Schale.FlatData.EntityMaterialType EntityMaterialType = Schale.FlatData.EntityMaterialType.Wood,
@@ -198,13 +221,14 @@ public struct CostumeExcel : IFlatbufferObject
       bool UseObjectHPBAR = false,
       StringOffset TextureBossOffset = default(StringOffset),
       VectorOffset TextureSkillCardOffset = default(VectorOffset),
+      StringOffset TextureGachaCardOffset = default(StringOffset),
       StringOffset InformationPacelOffset = default(StringOffset),
       StringOffset AnimationSSROffset = default(StringOffset),
       StringOffset EnterStrategyAnimationNameOffset = default(StringOffset),
       bool AnimationValidator = false,
       long CharacterVoiceGroupId = 0,
       bool ShowObjectHpStatus = false) {
-    builder.StartTable(33);
+    builder.StartTable(36);
     CostumeExcel.AddCharacterVoiceGroupId(builder, CharacterVoiceGroupId);
     CostumeExcel.AddCharacterSkillListGroupId(builder, CharacterSkillListGroupId);
     CostumeExcel.AddCostumeUniqueId(builder, CostumeUniqueId);
@@ -212,6 +236,7 @@ public struct CostumeExcel : IFlatbufferObject
     CostumeExcel.AddEnterStrategyAnimationName(builder, EnterStrategyAnimationNameOffset);
     CostumeExcel.AddAnimationSSR(builder, AnimationSSROffset);
     CostumeExcel.AddInformationPacel(builder, InformationPacelOffset);
+    CostumeExcel.AddTextureGachaCard(builder, TextureGachaCardOffset);
     CostumeExcel.AddTextureSkillCard(builder, TextureSkillCardOffset);
     CostumeExcel.AddTextureBoss(builder, TextureBossOffset);
     CostumeExcel.AddCombatStyleTexturePath(builder, CombatStyleTexturePathOffset);
@@ -226,6 +251,8 @@ public struct CostumeExcel : IFlatbufferObject
     CostumeExcel.AddEntityMaterialType(builder, EntityMaterialType);
     CostumeExcel.AddSpineResourceNameDioramaForFormConversion(builder, SpineResourceNameDioramaForFormConversionOffset);
     CostumeExcel.AddSpineResourceNameDiorama(builder, SpineResourceNameDioramaOffset);
+    CostumeExcel.AddCampaignFailAnimationName(builder, CampaignFailAnimationNameOffset);
+    CostumeExcel.AddCampaignCompleteAnimationName(builder, CampaignCompleteAnimationNameOffset);
     CostumeExcel.AddSpineResourceName(builder, SpineResourceNameOffset);
     CostumeExcel.AddRarity(builder, Rarity);
     CostumeExcel.AddCollectionVisibleEndDate(builder, CollectionVisibleEndDateOffset);
@@ -241,7 +268,7 @@ public struct CostumeExcel : IFlatbufferObject
     return CostumeExcel.EndCostumeExcel(builder);
   }
 
-  public static void StartCostumeExcel(FlatBufferBuilder builder) { builder.StartTable(33); }
+  public static void StartCostumeExcel(FlatBufferBuilder builder) { builder.StartTable(36); }
   public static void AddCostumeGroupId(FlatBufferBuilder builder, long costumeGroupId) { builder.AddLong(0, costumeGroupId, 0); }
   public static void AddCostumeUniqueId(FlatBufferBuilder builder, long costumeUniqueId) { builder.AddLong(1, costumeUniqueId, 0); }
   public static void AddDevName(FlatBufferBuilder builder, StringOffset devNameOffset) { builder.AddOffset(2, devNameOffset.Value, 0); }
@@ -254,37 +281,40 @@ public struct CostumeExcel : IFlatbufferObject
   public static void AddRarity(FlatBufferBuilder builder, Schale.FlatData.Rarity rarity) { builder.AddInt(9, (int)rarity, 0); }
   public static void AddCharacterSkillListGroupId(FlatBufferBuilder builder, long characterSkillListGroupId) { builder.AddLong(10, characterSkillListGroupId, 0); }
   public static void AddSpineResourceName(FlatBufferBuilder builder, StringOffset spineResourceNameOffset) { builder.AddOffset(11, spineResourceNameOffset.Value, 0); }
-  public static void AddSpineResourceNameDiorama(FlatBufferBuilder builder, StringOffset spineResourceNameDioramaOffset) { builder.AddOffset(12, spineResourceNameDioramaOffset.Value, 0); }
-  public static void AddSpineResourceNameDioramaForFormConversion(FlatBufferBuilder builder, VectorOffset spineResourceNameDioramaForFormConversionOffset) { builder.AddOffset(13, spineResourceNameDioramaForFormConversionOffset.Value, 0); }
+  public static void AddCampaignCompleteAnimationName(FlatBufferBuilder builder, StringOffset campaignCompleteAnimationNameOffset) { builder.AddOffset(12, campaignCompleteAnimationNameOffset.Value, 0); }
+  public static void AddCampaignFailAnimationName(FlatBufferBuilder builder, StringOffset campaignFailAnimationNameOffset) { builder.AddOffset(13, campaignFailAnimationNameOffset.Value, 0); }
+  public static void AddSpineResourceNameDiorama(FlatBufferBuilder builder, StringOffset spineResourceNameDioramaOffset) { builder.AddOffset(14, spineResourceNameDioramaOffset.Value, 0); }
+  public static void AddSpineResourceNameDioramaForFormConversion(FlatBufferBuilder builder, VectorOffset spineResourceNameDioramaForFormConversionOffset) { builder.AddOffset(15, spineResourceNameDioramaForFormConversionOffset.Value, 0); }
   public static VectorOffset CreateSpineResourceNameDioramaForFormConversionVector(FlatBufferBuilder builder, StringOffset[] data) { builder.StartVector(4, data.Length, 4); for (int i = data.Length - 1; i >= 0; i--) builder.AddOffset(data[i].Value); return builder.EndVector(); }
   public static VectorOffset CreateSpineResourceNameDioramaForFormConversionVectorBlock(FlatBufferBuilder builder, StringOffset[] data) { builder.StartVector(4, data.Length, 4); builder.Add(data); return builder.EndVector(); }
   public static VectorOffset CreateSpineResourceNameDioramaForFormConversionVectorBlock(FlatBufferBuilder builder, ArraySegment<StringOffset> data) { builder.StartVector(4, data.Count, 4); builder.Add(data); return builder.EndVector(); }
   public static VectorOffset CreateSpineResourceNameDioramaForFormConversionVectorBlock(FlatBufferBuilder builder, IntPtr dataPtr, int sizeInBytes) { builder.StartVector(1, sizeInBytes, 1); builder.Add<StringOffset>(dataPtr, sizeInBytes); return builder.EndVector(); }
   public static void StartSpineResourceNameDioramaForFormConversionVector(FlatBufferBuilder builder, int numElems) { builder.StartVector(4, numElems, 4); }
-  public static void AddEntityMaterialType(FlatBufferBuilder builder, Schale.FlatData.EntityMaterialType entityMaterialType) { builder.AddInt(14, (int)entityMaterialType, 0); }
-  public static void AddModelPrefabName(FlatBufferBuilder builder, StringOffset modelPrefabNameOffset) { builder.AddOffset(15, modelPrefabNameOffset.Value, 0); }
-  public static void AddAnimatorName(FlatBufferBuilder builder, StringOffset animatorNameOffset) { builder.AddOffset(16, animatorNameOffset.Value, 0); }
-  public static void AddCafeModelPrefabName(FlatBufferBuilder builder, StringOffset cafeModelPrefabNameOffset) { builder.AddOffset(17, cafeModelPrefabNameOffset.Value, 0); }
-  public static void AddEchelonModelPrefabName(FlatBufferBuilder builder, StringOffset echelonModelPrefabNameOffset) { builder.AddOffset(18, echelonModelPrefabNameOffset.Value, 0); }
-  public static void AddStrategyModelPrefabName(FlatBufferBuilder builder, StringOffset strategyModelPrefabNameOffset) { builder.AddOffset(19, strategyModelPrefabNameOffset.Value, 0); }
-  public static void AddTextureDir(FlatBufferBuilder builder, StringOffset textureDirOffset) { builder.AddOffset(20, textureDirOffset.Value, 0); }
-  public static void AddCollectionTexturePath(FlatBufferBuilder builder, StringOffset collectionTexturePathOffset) { builder.AddOffset(21, collectionTexturePathOffset.Value, 0); }
-  public static void AddCollectionBGTexturePath(FlatBufferBuilder builder, StringOffset collectionBGTexturePathOffset) { builder.AddOffset(22, collectionBGTexturePathOffset.Value, 0); }
-  public static void AddCombatStyleTexturePath(FlatBufferBuilder builder, StringOffset combatStyleTexturePathOffset) { builder.AddOffset(23, combatStyleTexturePathOffset.Value, 0); }
-  public static void AddUseObjectHPBAR(FlatBufferBuilder builder, bool useObjectHPBAR) { builder.AddBool(24, useObjectHPBAR, false); }
-  public static void AddTextureBoss(FlatBufferBuilder builder, StringOffset textureBossOffset) { builder.AddOffset(25, textureBossOffset.Value, 0); }
-  public static void AddTextureSkillCard(FlatBufferBuilder builder, VectorOffset textureSkillCardOffset) { builder.AddOffset(26, textureSkillCardOffset.Value, 0); }
+  public static void AddEntityMaterialType(FlatBufferBuilder builder, Schale.FlatData.EntityMaterialType entityMaterialType) { builder.AddInt(16, (int)entityMaterialType, 0); }
+  public static void AddModelPrefabName(FlatBufferBuilder builder, StringOffset modelPrefabNameOffset) { builder.AddOffset(17, modelPrefabNameOffset.Value, 0); }
+  public static void AddAnimatorName(FlatBufferBuilder builder, StringOffset animatorNameOffset) { builder.AddOffset(18, animatorNameOffset.Value, 0); }
+  public static void AddCafeModelPrefabName(FlatBufferBuilder builder, StringOffset cafeModelPrefabNameOffset) { builder.AddOffset(19, cafeModelPrefabNameOffset.Value, 0); }
+  public static void AddEchelonModelPrefabName(FlatBufferBuilder builder, StringOffset echelonModelPrefabNameOffset) { builder.AddOffset(20, echelonModelPrefabNameOffset.Value, 0); }
+  public static void AddStrategyModelPrefabName(FlatBufferBuilder builder, StringOffset strategyModelPrefabNameOffset) { builder.AddOffset(21, strategyModelPrefabNameOffset.Value, 0); }
+  public static void AddTextureDir(FlatBufferBuilder builder, StringOffset textureDirOffset) { builder.AddOffset(22, textureDirOffset.Value, 0); }
+  public static void AddCollectionTexturePath(FlatBufferBuilder builder, StringOffset collectionTexturePathOffset) { builder.AddOffset(23, collectionTexturePathOffset.Value, 0); }
+  public static void AddCollectionBGTexturePath(FlatBufferBuilder builder, StringOffset collectionBGTexturePathOffset) { builder.AddOffset(24, collectionBGTexturePathOffset.Value, 0); }
+  public static void AddCombatStyleTexturePath(FlatBufferBuilder builder, StringOffset combatStyleTexturePathOffset) { builder.AddOffset(25, combatStyleTexturePathOffset.Value, 0); }
+  public static void AddUseObjectHPBAR(FlatBufferBuilder builder, bool useObjectHPBAR) { builder.AddBool(26, useObjectHPBAR, false); }
+  public static void AddTextureBoss(FlatBufferBuilder builder, StringOffset textureBossOffset) { builder.AddOffset(27, textureBossOffset.Value, 0); }
+  public static void AddTextureSkillCard(FlatBufferBuilder builder, VectorOffset textureSkillCardOffset) { builder.AddOffset(28, textureSkillCardOffset.Value, 0); }
   public static VectorOffset CreateTextureSkillCardVector(FlatBufferBuilder builder, StringOffset[] data) { builder.StartVector(4, data.Length, 4); for (int i = data.Length - 1; i >= 0; i--) builder.AddOffset(data[i].Value); return builder.EndVector(); }
   public static VectorOffset CreateTextureSkillCardVectorBlock(FlatBufferBuilder builder, StringOffset[] data) { builder.StartVector(4, data.Length, 4); builder.Add(data); return builder.EndVector(); }
   public static VectorOffset CreateTextureSkillCardVectorBlock(FlatBufferBuilder builder, ArraySegment<StringOffset> data) { builder.StartVector(4, data.Count, 4); builder.Add(data); return builder.EndVector(); }
   public static VectorOffset CreateTextureSkillCardVectorBlock(FlatBufferBuilder builder, IntPtr dataPtr, int sizeInBytes) { builder.StartVector(1, sizeInBytes, 1); builder.Add<StringOffset>(dataPtr, sizeInBytes); return builder.EndVector(); }
   public static void StartTextureSkillCardVector(FlatBufferBuilder builder, int numElems) { builder.StartVector(4, numElems, 4); }
-  public static void AddInformationPacel(FlatBufferBuilder builder, StringOffset informationPacelOffset) { builder.AddOffset(27, informationPacelOffset.Value, 0); }
-  public static void AddAnimationSSR(FlatBufferBuilder builder, StringOffset animationSSROffset) { builder.AddOffset(28, animationSSROffset.Value, 0); }
-  public static void AddEnterStrategyAnimationName(FlatBufferBuilder builder, StringOffset enterStrategyAnimationNameOffset) { builder.AddOffset(29, enterStrategyAnimationNameOffset.Value, 0); }
-  public static void AddAnimationValidator(FlatBufferBuilder builder, bool animationValidator) { builder.AddBool(30, animationValidator, false); }
-  public static void AddCharacterVoiceGroupId(FlatBufferBuilder builder, long characterVoiceGroupId) { builder.AddLong(31, characterVoiceGroupId, 0); }
-  public static void AddShowObjectHpStatus(FlatBufferBuilder builder, bool showObjectHpStatus) { builder.AddBool(32, showObjectHpStatus, false); }
+  public static void AddTextureGachaCard(FlatBufferBuilder builder, StringOffset textureGachaCardOffset) { builder.AddOffset(29, textureGachaCardOffset.Value, 0); }
+  public static void AddInformationPacel(FlatBufferBuilder builder, StringOffset informationPacelOffset) { builder.AddOffset(30, informationPacelOffset.Value, 0); }
+  public static void AddAnimationSSR(FlatBufferBuilder builder, StringOffset animationSSROffset) { builder.AddOffset(31, animationSSROffset.Value, 0); }
+  public static void AddEnterStrategyAnimationName(FlatBufferBuilder builder, StringOffset enterStrategyAnimationNameOffset) { builder.AddOffset(32, enterStrategyAnimationNameOffset.Value, 0); }
+  public static void AddAnimationValidator(FlatBufferBuilder builder, bool animationValidator) { builder.AddBool(33, animationValidator, false); }
+  public static void AddCharacterVoiceGroupId(FlatBufferBuilder builder, long characterVoiceGroupId) { builder.AddLong(34, characterVoiceGroupId, 0); }
+  public static void AddShowObjectHpStatus(FlatBufferBuilder builder, bool showObjectHpStatus) { builder.AddBool(35, showObjectHpStatus, false); }
   public static Offset<Schale.FlatData.CostumeExcel> EndCostumeExcel(FlatBufferBuilder builder) {
     int o = builder.EndTable();
     return new Offset<Schale.FlatData.CostumeExcel>(o);
@@ -308,6 +338,8 @@ public struct CostumeExcel : IFlatbufferObject
     _o.Rarity = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.Rarity, key) : this.Rarity;
     _o.CharacterSkillListGroupId = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.CharacterSkillListGroupId, key) : this.CharacterSkillListGroupId;
     _o.SpineResourceName = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.SpineResourceName, key) : this.SpineResourceName;
+    _o.CampaignCompleteAnimationName = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.CampaignCompleteAnimationName, key) : this.CampaignCompleteAnimationName;
+    _o.CampaignFailAnimationName = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.CampaignFailAnimationName, key) : this.CampaignFailAnimationName;
     _o.SpineResourceNameDiorama = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.SpineResourceNameDiorama, key) : this.SpineResourceNameDiorama;
     _o.SpineResourceNameDioramaForFormConversion = new List<string>();
     for (var _j = 0; _j < this.SpineResourceNameDioramaForFormConversionLength; ++_j) {_o.SpineResourceNameDioramaForFormConversion.Add(TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.SpineResourceNameDioramaForFormConversion(_j), key) : this.SpineResourceNameDioramaForFormConversion(_j));}
@@ -325,6 +357,7 @@ public struct CostumeExcel : IFlatbufferObject
     _o.TextureBoss = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.TextureBoss, key) : this.TextureBoss;
     _o.TextureSkillCard = new List<string>();
     for (var _j = 0; _j < this.TextureSkillCardLength; ++_j) {_o.TextureSkillCard.Add(TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.TextureSkillCard(_j), key) : this.TextureSkillCard(_j));}
+    _o.TextureGachaCard = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.TextureGachaCard, key) : this.TextureGachaCard;
     _o.InformationPacel = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.InformationPacel, key) : this.InformationPacel;
     _o.AnimationSSR = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.AnimationSSR, key) : this.AnimationSSR;
     _o.EnterStrategyAnimationName = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.EnterStrategyAnimationName, key) : this.EnterStrategyAnimationName;
@@ -339,6 +372,8 @@ public struct CostumeExcel : IFlatbufferObject
     var _CollectionVisibleStartDate = _o.CollectionVisibleStartDate == null ? default(StringOffset) : builder.CreateString(_o.CollectionVisibleStartDate);
     var _CollectionVisibleEndDate = _o.CollectionVisibleEndDate == null ? default(StringOffset) : builder.CreateString(_o.CollectionVisibleEndDate);
     var _SpineResourceName = _o.SpineResourceName == null ? default(StringOffset) : builder.CreateString(_o.SpineResourceName);
+    var _CampaignCompleteAnimationName = _o.CampaignCompleteAnimationName == null ? default(StringOffset) : builder.CreateString(_o.CampaignCompleteAnimationName);
+    var _CampaignFailAnimationName = _o.CampaignFailAnimationName == null ? default(StringOffset) : builder.CreateString(_o.CampaignFailAnimationName);
     var _SpineResourceNameDiorama = _o.SpineResourceNameDiorama == null ? default(StringOffset) : builder.CreateString(_o.SpineResourceNameDiorama);
     var _SpineResourceNameDioramaForFormConversion = default(VectorOffset);
     if (_o.SpineResourceNameDioramaForFormConversion != null) {
@@ -362,6 +397,7 @@ public struct CostumeExcel : IFlatbufferObject
       for (var _j = 0; _j < __TextureSkillCard.Length; ++_j) { __TextureSkillCard[_j] = builder.CreateString(_o.TextureSkillCard[_j]); }
       _TextureSkillCard = CreateTextureSkillCardVector(builder, __TextureSkillCard);
     }
+    var _TextureGachaCard = _o.TextureGachaCard == null ? default(StringOffset) : builder.CreateString(_o.TextureGachaCard);
     var _InformationPacel = _o.InformationPacel == null ? default(StringOffset) : builder.CreateString(_o.InformationPacel);
     var _AnimationSSR = _o.AnimationSSR == null ? default(StringOffset) : builder.CreateString(_o.AnimationSSR);
     var _EnterStrategyAnimationName = _o.EnterStrategyAnimationName == null ? default(StringOffset) : builder.CreateString(_o.EnterStrategyAnimationName);
@@ -379,6 +415,8 @@ public struct CostumeExcel : IFlatbufferObject
       _o.Rarity,
       _o.CharacterSkillListGroupId,
       _SpineResourceName,
+      _CampaignCompleteAnimationName,
+      _CampaignFailAnimationName,
       _SpineResourceNameDiorama,
       _SpineResourceNameDioramaForFormConversion,
       _o.EntityMaterialType,
@@ -394,6 +432,7 @@ public struct CostumeExcel : IFlatbufferObject
       _o.UseObjectHPBAR,
       _TextureBoss,
       _TextureSkillCard,
+      _TextureGachaCard,
       _InformationPacel,
       _AnimationSSR,
       _EnterStrategyAnimationName,
@@ -417,6 +456,8 @@ public class CostumeExcelT
   public Schale.FlatData.Rarity Rarity { get; set; }
   public long CharacterSkillListGroupId { get; set; }
   public string SpineResourceName { get; set; }
+  public string CampaignCompleteAnimationName { get; set; }
+  public string CampaignFailAnimationName { get; set; }
   public string SpineResourceNameDiorama { get; set; }
   public List<string> SpineResourceNameDioramaForFormConversion { get; set; }
   public Schale.FlatData.EntityMaterialType EntityMaterialType { get; set; }
@@ -432,6 +473,7 @@ public class CostumeExcelT
   public bool UseObjectHPBAR { get; set; }
   public string TextureBoss { get; set; }
   public List<string> TextureSkillCard { get; set; }
+  public string TextureGachaCard { get; set; }
   public string InformationPacel { get; set; }
   public string AnimationSSR { get; set; }
   public string EnterStrategyAnimationName { get; set; }
@@ -452,6 +494,8 @@ public class CostumeExcelT
     this.Rarity = Schale.FlatData.Rarity.N;
     this.CharacterSkillListGroupId = 0;
     this.SpineResourceName = null;
+    this.CampaignCompleteAnimationName = null;
+    this.CampaignFailAnimationName = null;
     this.SpineResourceNameDiorama = null;
     this.SpineResourceNameDioramaForFormConversion = null;
     this.EntityMaterialType = Schale.FlatData.EntityMaterialType.Wood;
@@ -467,6 +511,7 @@ public class CostumeExcelT
     this.UseObjectHPBAR = false;
     this.TextureBoss = null;
     this.TextureSkillCard = null;
+    this.TextureGachaCard = null;
     this.InformationPacel = null;
     this.AnimationSSR = null;
     this.EnterStrategyAnimationName = null;
@@ -494,27 +539,30 @@ static public class CostumeExcelVerify
       && verifier.VerifyField(tablePos, 22 /*Rarity*/, 4 /*Schale.FlatData.Rarity*/, 4, false)
       && verifier.VerifyField(tablePos, 24 /*CharacterSkillListGroupId*/, 8 /*long*/, 8, false)
       && verifier.VerifyString(tablePos, 26 /*SpineResourceName*/, false)
-      && verifier.VerifyString(tablePos, 28 /*SpineResourceNameDiorama*/, false)
-      && verifier.VerifyVectorOfStrings(tablePos, 30 /*SpineResourceNameDioramaForFormConversion*/, false)
-      && verifier.VerifyField(tablePos, 32 /*EntityMaterialType*/, 4 /*Schale.FlatData.EntityMaterialType*/, 4, false)
-      && verifier.VerifyString(tablePos, 34 /*ModelPrefabName*/, false)
-      && verifier.VerifyString(tablePos, 36 /*AnimatorName*/, false)
-      && verifier.VerifyString(tablePos, 38 /*CafeModelPrefabName*/, false)
-      && verifier.VerifyString(tablePos, 40 /*EchelonModelPrefabName*/, false)
-      && verifier.VerifyString(tablePos, 42 /*StrategyModelPrefabName*/, false)
-      && verifier.VerifyString(tablePos, 44 /*TextureDir*/, false)
-      && verifier.VerifyString(tablePos, 46 /*CollectionTexturePath*/, false)
-      && verifier.VerifyString(tablePos, 48 /*CollectionBGTexturePath*/, false)
-      && verifier.VerifyString(tablePos, 50 /*CombatStyleTexturePath*/, false)
-      && verifier.VerifyField(tablePos, 52 /*UseObjectHPBAR*/, 1 /*bool*/, 1, false)
-      && verifier.VerifyString(tablePos, 54 /*TextureBoss*/, false)
-      && verifier.VerifyVectorOfStrings(tablePos, 56 /*TextureSkillCard*/, false)
-      && verifier.VerifyString(tablePos, 58 /*InformationPacel*/, false)
-      && verifier.VerifyString(tablePos, 60 /*AnimationSSR*/, false)
-      && verifier.VerifyString(tablePos, 62 /*EnterStrategyAnimationName*/, false)
-      && verifier.VerifyField(tablePos, 64 /*AnimationValidator*/, 1 /*bool*/, 1, false)
-      && verifier.VerifyField(tablePos, 66 /*CharacterVoiceGroupId*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 68 /*ShowObjectHpStatus*/, 1 /*bool*/, 1, false)
+      && verifier.VerifyString(tablePos, 28 /*CampaignCompleteAnimationName*/, false)
+      && verifier.VerifyString(tablePos, 30 /*CampaignFailAnimationName*/, false)
+      && verifier.VerifyString(tablePos, 32 /*SpineResourceNameDiorama*/, false)
+      && verifier.VerifyVectorOfStrings(tablePos, 34 /*SpineResourceNameDioramaForFormConversion*/, false)
+      && verifier.VerifyField(tablePos, 36 /*EntityMaterialType*/, 4 /*Schale.FlatData.EntityMaterialType*/, 4, false)
+      && verifier.VerifyString(tablePos, 38 /*ModelPrefabName*/, false)
+      && verifier.VerifyString(tablePos, 40 /*AnimatorName*/, false)
+      && verifier.VerifyString(tablePos, 42 /*CafeModelPrefabName*/, false)
+      && verifier.VerifyString(tablePos, 44 /*EchelonModelPrefabName*/, false)
+      && verifier.VerifyString(tablePos, 46 /*StrategyModelPrefabName*/, false)
+      && verifier.VerifyString(tablePos, 48 /*TextureDir*/, false)
+      && verifier.VerifyString(tablePos, 50 /*CollectionTexturePath*/, false)
+      && verifier.VerifyString(tablePos, 52 /*CollectionBGTexturePath*/, false)
+      && verifier.VerifyString(tablePos, 54 /*CombatStyleTexturePath*/, false)
+      && verifier.VerifyField(tablePos, 56 /*UseObjectHPBAR*/, 1 /*bool*/, 1, false)
+      && verifier.VerifyString(tablePos, 58 /*TextureBoss*/, false)
+      && verifier.VerifyVectorOfStrings(tablePos, 60 /*TextureSkillCard*/, false)
+      && verifier.VerifyString(tablePos, 62 /*TextureGachaCard*/, false)
+      && verifier.VerifyString(tablePos, 64 /*InformationPacel*/, false)
+      && verifier.VerifyString(tablePos, 66 /*AnimationSSR*/, false)
+      && verifier.VerifyString(tablePos, 68 /*EnterStrategyAnimationName*/, false)
+      && verifier.VerifyField(tablePos, 70 /*AnimationValidator*/, 1 /*bool*/, 1, false)
+      && verifier.VerifyField(tablePos, 72 /*CharacterVoiceGroupId*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 74 /*ShowObjectHpStatus*/, 1 /*bool*/, 1, false)
       && verifier.VerifyTableEnd(tablePos);
   }
 }

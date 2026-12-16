@@ -1,3 +1,4 @@
+using System.Globalization;
 using AutoMapper;
 using BlueArchiveAPI.Services;
 using Schale.Data;
@@ -18,6 +19,47 @@ public class MissionService
     {
         _excelService = excelService;
         _mapper = mapper;
+    }
+
+    internal static DateTime DailyMissionStart(DateTime now) => ShopManager.PeriodStart(PurchaseCountResetType.Day, now).AddHours(4);
+
+    internal static bool IsVisibleToday(MissionExcelT mission, DateTime now) => mission.ViewFlag &&
+        (!DateTime.TryParse(mission.StartDate, CultureInfo.InvariantCulture, DateTimeStyles.None, out var start) || start <= now) &&
+        (!DateTime.TryParse(mission.EndDate, CultureInfo.InvariantCulture, DateTimeStyles.None, out var end) || now < end);
+
+    internal List<MissionProgressDB> UpdateDailyMilestone(SchaleDataContext db, AccountDBServer account, DateTime now)
+    {
+        var dayStart = DailyMissionStart(now);
+        var claimed = db.GetAccountMissionHistories(account.ServerId)
+            .Where(x => x.CompleteTime >= dayStart && x.CompleteTime <= now)
+            .Select(x => x.MissionUniqueId).ToHashSet();
+        claimed.UnionWith(db.MissionHistories.Local
+            .Where(x => x.AccountServerId == account.ServerId && x.CompleteTime >= dayStart && x.CompleteTime <= now)
+            .Select(x => x.MissionUniqueId));
+
+        var missions = _excelService.GetTable<MissionExcelT>();
+        var dailyCount = missions.Count(x => x.Category == MissionCategory.Daily && claimed.Contains(x.Id) && IsVisibleToday(x, now));
+        var updated = new List<MissionProgressDB>();
+        foreach (var milestone in missions.Where(x => x.Category == MissionCategory.DailyFixed && x.CompleteConditionType == MissionCompleteConditionType.Reset_DailyMissionFulfill && IsVisibleToday(x, now)))
+        {
+            if (claimed.Contains(milestone.Id))
+                continue;
+
+            var progress = db.GetAccountMissionProgresses(account.ServerId).FirstOrDefault(x => x.MissionUniqueId == milestone.Id);
+            if (progress == null)
+            {
+                progress = new MissionProgressDBServer { AccountServerId = account.ServerId, MissionUniqueId = milestone.Id, StartTime = now };
+                db.MissionProgresses.Add(progress);
+            }
+            else if (progress.StartTime < dayStart || progress.StartTime > now)
+                progress.StartTime = now;
+
+            progress.ProgressParameters = new Dictionary<long, long> { [0] = Math.Min(dailyCount, milestone.CompleteConditionCount) };
+            progress.Complete = dailyCount >= milestone.CompleteConditionCount;
+            updated.Add(progress.ToMap(_mapper));
+        }
+
+        return updated;
     }
 
     public List<MissionProgressDB> UpdateMissionProgress(

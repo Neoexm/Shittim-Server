@@ -28,157 +28,160 @@ public struct ConstCombatExcel : IFlatbufferObject
   public bool ShowBufficonExtraPassiveSkill { get { int o = __p.__offset(14); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
   public bool ShowBufficonLeaderSkill { get { int o = __p.__offset(16); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
   public bool ShowBufficonGroundPassiveSkill { get { int o = __p.__offset(18); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
-  public string SuppliesConditionStringId { get { int o = __p.__offset(20); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public bool ShowBufficonApcSynergyPassiveSkill { get { int o = __p.__offset(20); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
+  public string SuppliesConditionStringId { get { int o = __p.__offset(22); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetSuppliesConditionStringIdBytes() { return __p.__vector_as_span<byte>(20, 1); }
+  public Span<byte> GetSuppliesConditionStringIdBytes() { return __p.__vector_as_span<byte>(22, 1); }
 #else
-  public ArraySegment<byte>? GetSuppliesConditionStringIdBytes() { return __p.__vector_as_arraysegment(20); }
+  public ArraySegment<byte>? GetSuppliesConditionStringIdBytes() { return __p.__vector_as_arraysegment(22); }
 #endif
-  public byte[] GetSuppliesConditionStringIdArray() { return __p.__vector_as_array<byte>(20); }
-  public float PublicSpeechBubbleOffsetX { get { int o = __p.__offset(22); return o != 0 ? __p.bb.GetFloat(o + __p.bb_pos) : (float)0.0f; } }
-  public float PublicSpeechBubbleOffsetY { get { int o = __p.__offset(24); return o != 0 ? __p.bb.GetFloat(o + __p.bb_pos) : (float)0.0f; } }
-  public float PublicSpeechBubbleOffsetZ { get { int o = __p.__offset(26); return o != 0 ? __p.bb.GetFloat(o + __p.bb_pos) : (float)0.0f; } }
-  public int ShowRaidListCount { get { int o = __p.__offset(28); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public long MaxRaidTicketCount { get { int o = __p.__offset(30); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long MaxRaidBossSkillSlot { get { int o = __p.__offset(32); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public string EngageTimelinePath { get { int o = __p.__offset(34); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public byte[] GetSuppliesConditionStringIdArray() { return __p.__vector_as_array<byte>(22); }
+  public float PublicSpeechBubbleOffsetX { get { int o = __p.__offset(24); return o != 0 ? __p.bb.GetFloat(o + __p.bb_pos) : (float)0.0f; } }
+  public float PublicSpeechBubbleOffsetY { get { int o = __p.__offset(26); return o != 0 ? __p.bb.GetFloat(o + __p.bb_pos) : (float)0.0f; } }
+  public float PublicSpeechBubbleOffsetZ { get { int o = __p.__offset(28); return o != 0 ? __p.bb.GetFloat(o + __p.bb_pos) : (float)0.0f; } }
+  public int ShowRaidListCount { get { int o = __p.__offset(30); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public long MaxRaidTicketCount { get { int o = __p.__offset(32); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long MaxRaidBossSkillSlot { get { int o = __p.__offset(34); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public string EngageTimelinePath { get { int o = __p.__offset(36); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetEngageTimelinePathBytes() { return __p.__vector_as_span<byte>(34, 1); }
+  public Span<byte> GetEngageTimelinePathBytes() { return __p.__vector_as_span<byte>(36, 1); }
 #else
-  public ArraySegment<byte>? GetEngageTimelinePathBytes() { return __p.__vector_as_arraysegment(34); }
+  public ArraySegment<byte>? GetEngageTimelinePathBytes() { return __p.__vector_as_arraysegment(36); }
 #endif
-  public byte[] GetEngageTimelinePathArray() { return __p.__vector_as_array<byte>(34); }
-  public string EngageWithSupporterTimelinePath { get { int o = __p.__offset(36); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public byte[] GetEngageTimelinePathArray() { return __p.__vector_as_array<byte>(36); }
+  public string EngageWithSupporterTimelinePath { get { int o = __p.__offset(38); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetEngageWithSupporterTimelinePathBytes() { return __p.__vector_as_span<byte>(36, 1); }
+  public Span<byte> GetEngageWithSupporterTimelinePathBytes() { return __p.__vector_as_span<byte>(38, 1); }
 #else
-  public ArraySegment<byte>? GetEngageWithSupporterTimelinePathBytes() { return __p.__vector_as_arraysegment(36); }
+  public ArraySegment<byte>? GetEngageWithSupporterTimelinePathBytes() { return __p.__vector_as_arraysegment(38); }
 #endif
-  public byte[] GetEngageWithSupporterTimelinePathArray() { return __p.__vector_as_array<byte>(36); }
-  public string VictoryTimelinePath { get { int o = __p.__offset(38); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public byte[] GetEngageWithSupporterTimelinePathArray() { return __p.__vector_as_array<byte>(38); }
+  public string VictoryTimelinePath { get { int o = __p.__offset(40); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetVictoryTimelinePathBytes() { return __p.__vector_as_span<byte>(38, 1); }
+  public Span<byte> GetVictoryTimelinePathBytes() { return __p.__vector_as_span<byte>(40, 1); }
 #else
-  public ArraySegment<byte>? GetVictoryTimelinePathBytes() { return __p.__vector_as_arraysegment(38); }
+  public ArraySegment<byte>? GetVictoryTimelinePathBytes() { return __p.__vector_as_arraysegment(40); }
 #endif
-  public byte[] GetVictoryTimelinePathArray() { return __p.__vector_as_array<byte>(38); }
-  public long TimeLimitAlarm { get { int o = __p.__offset(40); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public int EchelonMaxCommonCost { get { int o = __p.__offset(42); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int EchelonInitCommonCost { get { int o = __p.__offset(44); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public long SkillSlotCoolTime { get { int o = __p.__offset(46); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long EnemyRegenCost { get { int o = __p.__offset(48); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long ChampionRegenCost { get { int o = __p.__offset(50); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long PlayerRegenCostDelay { get { int o = __p.__offset(52); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long CrowdControlFactor { get { int o = __p.__offset(54); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public string RaidOpenScenarioId { get { int o = __p.__offset(56); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public byte[] GetVictoryTimelinePathArray() { return __p.__vector_as_array<byte>(40); }
+  public long TimeLimitAlarm { get { int o = __p.__offset(42); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public int EchelonMaxCommonCost { get { int o = __p.__offset(44); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int EchelonInitCommonCost { get { int o = __p.__offset(46); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public long SkillSlotCoolTime { get { int o = __p.__offset(48); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long EnemyRegenCost { get { int o = __p.__offset(50); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long ChampionRegenCost { get { int o = __p.__offset(52); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long PlayerRegenCostDelay { get { int o = __p.__offset(54); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long PlayerAutoUseStartDelay { get { int o = __p.__offset(56); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long CrowdControlFactor { get { int o = __p.__offset(58); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public string RaidOpenScenarioId { get { int o = __p.__offset(60); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetRaidOpenScenarioIdBytes() { return __p.__vector_as_span<byte>(56, 1); }
+  public Span<byte> GetRaidOpenScenarioIdBytes() { return __p.__vector_as_span<byte>(60, 1); }
 #else
-  public ArraySegment<byte>? GetRaidOpenScenarioIdBytes() { return __p.__vector_as_arraysegment(56); }
+  public ArraySegment<byte>? GetRaidOpenScenarioIdBytes() { return __p.__vector_as_arraysegment(60); }
 #endif
-  public byte[] GetRaidOpenScenarioIdArray() { return __p.__vector_as_array<byte>(56); }
-  public string EliminateRaidOpenScenarioId { get { int o = __p.__offset(58); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public byte[] GetRaidOpenScenarioIdArray() { return __p.__vector_as_array<byte>(60); }
+  public string EliminateRaidOpenScenarioId { get { int o = __p.__offset(62); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetEliminateRaidOpenScenarioIdBytes() { return __p.__vector_as_span<byte>(58, 1); }
+  public Span<byte> GetEliminateRaidOpenScenarioIdBytes() { return __p.__vector_as_span<byte>(62, 1); }
 #else
-  public ArraySegment<byte>? GetEliminateRaidOpenScenarioIdBytes() { return __p.__vector_as_arraysegment(58); }
+  public ArraySegment<byte>? GetEliminateRaidOpenScenarioIdBytes() { return __p.__vector_as_arraysegment(62); }
 #endif
-  public byte[] GetEliminateRaidOpenScenarioIdArray() { return __p.__vector_as_array<byte>(58); }
-  public long DefenceConstA { get { int o = __p.__offset(60); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long DefenceConstB { get { int o = __p.__offset(62); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long DefenceConstC { get { int o = __p.__offset(64); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long DefenceConstD { get { int o = __p.__offset(66); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long AccuracyConstA { get { int o = __p.__offset(68); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long AccuracyConstB { get { int o = __p.__offset(70); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long AccuracyConstC { get { int o = __p.__offset(72); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long AccuracyConstD { get { int o = __p.__offset(74); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long CriticalConstA { get { int o = __p.__offset(76); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long CriticalConstB { get { int o = __p.__offset(78); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long CriticalConstC { get { int o = __p.__offset(80); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long CriticalConstD { get { int o = __p.__offset(82); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public int MaxGroupBuffLevel { get { int o = __p.__offset(84); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int EmojiDefaultTime { get { int o = __p.__offset(86); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public long TimeLineActionRotateSpeed { get { int o = __p.__offset(88); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long BodyRotateSpeed { get { int o = __p.__offset(90); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long NormalTimeScale { get { int o = __p.__offset(92); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long FastTimeScale { get { int o = __p.__offset(94); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long BulletTimeScale { get { int o = __p.__offset(96); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long UIDisplayDelayAfterSkillCutIn { get { int o = __p.__offset(98); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public bool UseInitialRangeForCoverMove { get { int o = __p.__offset(100); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
-  public long SlowTimeScale { get { int o = __p.__offset(102); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public float AimIKMinDegree { get { int o = __p.__offset(104); return o != 0 ? __p.bb.GetFloat(o + __p.bb_pos) : (float)0.0f; } }
-  public float AimIKMaxDegree { get { int o = __p.__offset(106); return o != 0 ? __p.bb.GetFloat(o + __p.bb_pos) : (float)0.0f; } }
-  public int MinimumClearTime { get { int o = __p.__offset(108); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int MinimumClearLevelGap { get { int o = __p.__offset(110); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int CheckCheaterMaxUseCostNonArena { get { int o = __p.__offset(112); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int CheckCheaterMaxUseCostArena { get { int o = __p.__offset(114); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public long AllowedMaxTimeScale { get { int o = __p.__offset(116); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long RandomAnimationOutput { get { int o = __p.__offset(118); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long SummonedTeleportDistance { get { int o = __p.__offset(120); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public int ArenaMinimumClearTime { get { int o = __p.__offset(122); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public long WORLDBOSSBATTLELITTLE { get { int o = __p.__offset(124); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long WORLDBOSSBATTLELITTLETw { get { int o = __p.__offset(126); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long WORLDBOSSBATTLELITTLEAsia { get { int o = __p.__offset(128); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long WORLDBOSSBATTLELITTLENa { get { int o = __p.__offset(130); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long WORLDBOSSBATTLELITTLEGlobal { get { int o = __p.__offset(132); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long WORLDBOSSBATTLEMIDDLE { get { int o = __p.__offset(134); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long WORLDBOSSBATTLEMIDDLETw { get { int o = __p.__offset(136); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long WORLDBOSSBATTLEMIDDLEAsia { get { int o = __p.__offset(138); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long WORLDBOSSBATTLEMIDDLENa { get { int o = __p.__offset(140); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long WORLDBOSSBATTLEMIDDLEGlobal { get { int o = __p.__offset(142); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long WORLDBOSSBATTLEHIGH { get { int o = __p.__offset(144); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long WORLDBOSSBATTLEHIGHTw { get { int o = __p.__offset(146); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long WORLDBOSSBATTLEHIGHAsia { get { int o = __p.__offset(148); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long WORLDBOSSBATTLEHIGHNa { get { int o = __p.__offset(150); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long WORLDBOSSBATTLEHIGHGlobal { get { int o = __p.__offset(152); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long WORLDBOSSBATTLEVERYHIGH { get { int o = __p.__offset(154); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long WORLDBOSSBATTLEVERYHIGHTw { get { int o = __p.__offset(156); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long WORLDBOSSBATTLEVERYHIGHAsia { get { int o = __p.__offset(158); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long WORLDBOSSBATTLEVERYHIGHNa { get { int o = __p.__offset(160); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long WORLDBOSSBATTLEVERYHIGHGlobal { get { int o = __p.__offset(162); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long WorldRaidAutoSyncTermSecond { get { int o = __p.__offset(164); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long WorldRaidBossHpDecreaseTerm { get { int o = __p.__offset(166); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long WorldRaidBossParcelReactionDelay { get { int o = __p.__offset(168); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long RaidRankingJumpMinimumWaitingTime { get { int o = __p.__offset(170); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public float EffectTeleportDistance { get { int o = __p.__offset(172); return o != 0 ? __p.bb.GetFloat(o + __p.bb_pos) : (float)0.0f; } }
-  public long AuraExitThresholdMargin { get { int o = __p.__offset(174); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long TSAInteractionDamageFactor { get { int o = __p.__offset(176); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long VictoryInteractionRate { get { int o = __p.__offset(178); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public string EchelonExtensionEngageTimelinePath { get { int o = __p.__offset(180); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public byte[] GetEliminateRaidOpenScenarioIdArray() { return __p.__vector_as_array<byte>(62); }
+  public long DefenceConstA { get { int o = __p.__offset(64); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long DefenceConstB { get { int o = __p.__offset(66); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long DefenceConstC { get { int o = __p.__offset(68); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long DefenceConstD { get { int o = __p.__offset(70); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long AccuracyConstA { get { int o = __p.__offset(72); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long AccuracyConstB { get { int o = __p.__offset(74); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long AccuracyConstC { get { int o = __p.__offset(76); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long AccuracyConstD { get { int o = __p.__offset(78); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long CriticalConstA { get { int o = __p.__offset(80); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long CriticalConstB { get { int o = __p.__offset(82); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long CriticalConstC { get { int o = __p.__offset(84); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long CriticalConstD { get { int o = __p.__offset(86); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public int MaxGroupBuffLevel { get { int o = __p.__offset(88); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int EmojiDefaultTime { get { int o = __p.__offset(90); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public long TimeLineActionRotateSpeed { get { int o = __p.__offset(92); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long BodyRotateSpeed { get { int o = __p.__offset(94); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long NormalTimeScale { get { int o = __p.__offset(96); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long FastTimeScale { get { int o = __p.__offset(98); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long BulletTimeScale { get { int o = __p.__offset(100); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long UIDisplayDelayAfterSkillCutIn { get { int o = __p.__offset(102); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public bool UseInitialRangeForCoverMove { get { int o = __p.__offset(104); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
+  public long SlowTimeScale { get { int o = __p.__offset(106); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public float AimIKMinDegree { get { int o = __p.__offset(108); return o != 0 ? __p.bb.GetFloat(o + __p.bb_pos) : (float)0.0f; } }
+  public float AimIKMaxDegree { get { int o = __p.__offset(110); return o != 0 ? __p.bb.GetFloat(o + __p.bb_pos) : (float)0.0f; } }
+  public int MinimumClearTime { get { int o = __p.__offset(112); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int MinimumClearLevelGap { get { int o = __p.__offset(114); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int CheckCheaterMaxUseCostNonArena { get { int o = __p.__offset(116); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int CheckCheaterMaxUseCostArena { get { int o = __p.__offset(118); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public long AllowedMaxTimeScale { get { int o = __p.__offset(120); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long RandomAnimationOutput { get { int o = __p.__offset(122); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long SummonedTeleportDistance { get { int o = __p.__offset(124); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public int ArenaMinimumClearTime { get { int o = __p.__offset(126); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public long WORLDBOSSBATTLELITTLE { get { int o = __p.__offset(128); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long WORLDBOSSBATTLELITTLETw { get { int o = __p.__offset(130); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long WORLDBOSSBATTLELITTLEAsia { get { int o = __p.__offset(132); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long WORLDBOSSBATTLELITTLENa { get { int o = __p.__offset(134); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long WORLDBOSSBATTLELITTLEGlobal { get { int o = __p.__offset(136); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long WORLDBOSSBATTLEMIDDLE { get { int o = __p.__offset(138); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long WORLDBOSSBATTLEMIDDLETw { get { int o = __p.__offset(140); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long WORLDBOSSBATTLEMIDDLEAsia { get { int o = __p.__offset(142); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long WORLDBOSSBATTLEMIDDLENa { get { int o = __p.__offset(144); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long WORLDBOSSBATTLEMIDDLEGlobal { get { int o = __p.__offset(146); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long WORLDBOSSBATTLEHIGH { get { int o = __p.__offset(148); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long WORLDBOSSBATTLEHIGHTw { get { int o = __p.__offset(150); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long WORLDBOSSBATTLEHIGHAsia { get { int o = __p.__offset(152); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long WORLDBOSSBATTLEHIGHNa { get { int o = __p.__offset(154); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long WORLDBOSSBATTLEHIGHGlobal { get { int o = __p.__offset(156); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long WORLDBOSSBATTLEVERYHIGH { get { int o = __p.__offset(158); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long WORLDBOSSBATTLEVERYHIGHTw { get { int o = __p.__offset(160); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long WORLDBOSSBATTLEVERYHIGHAsia { get { int o = __p.__offset(162); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long WORLDBOSSBATTLEVERYHIGHNa { get { int o = __p.__offset(164); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long WORLDBOSSBATTLEVERYHIGHGlobal { get { int o = __p.__offset(166); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long WorldRaidAutoSyncTermSecond { get { int o = __p.__offset(168); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long WorldRaidBossHpDecreaseTerm { get { int o = __p.__offset(170); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long WorldRaidBossParcelReactionDelay { get { int o = __p.__offset(172); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long RaidRankingJumpMinimumWaitingTime { get { int o = __p.__offset(174); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public float EffectTeleportDistance { get { int o = __p.__offset(176); return o != 0 ? __p.bb.GetFloat(o + __p.bb_pos) : (float)0.0f; } }
+  public long AuraExitThresholdMargin { get { int o = __p.__offset(178); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long TSAInteractionDamageFactor { get { int o = __p.__offset(180); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long VictoryInteractionRate { get { int o = __p.__offset(182); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public string EchelonExtensionEngageTimelinePath { get { int o = __p.__offset(184); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetEchelonExtensionEngageTimelinePathBytes() { return __p.__vector_as_span<byte>(180, 1); }
+  public Span<byte> GetEchelonExtensionEngageTimelinePathBytes() { return __p.__vector_as_span<byte>(184, 1); }
 #else
-  public ArraySegment<byte>? GetEchelonExtensionEngageTimelinePathBytes() { return __p.__vector_as_arraysegment(180); }
+  public ArraySegment<byte>? GetEchelonExtensionEngageTimelinePathBytes() { return __p.__vector_as_arraysegment(184); }
 #endif
-  public byte[] GetEchelonExtensionEngageTimelinePathArray() { return __p.__vector_as_array<byte>(180); }
-  public string EchelonExtensionEngageWithSupporterTimelinePath { get { int o = __p.__offset(182); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public byte[] GetEchelonExtensionEngageTimelinePathArray() { return __p.__vector_as_array<byte>(184); }
+  public string EchelonExtensionEngageWithSupporterTimelinePath { get { int o = __p.__offset(186); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetEchelonExtensionEngageWithSupporterTimelinePathBytes() { return __p.__vector_as_span<byte>(182, 1); }
+  public Span<byte> GetEchelonExtensionEngageWithSupporterTimelinePathBytes() { return __p.__vector_as_span<byte>(186, 1); }
 #else
-  public ArraySegment<byte>? GetEchelonExtensionEngageWithSupporterTimelinePathBytes() { return __p.__vector_as_arraysegment(182); }
+  public ArraySegment<byte>? GetEchelonExtensionEngageWithSupporterTimelinePathBytes() { return __p.__vector_as_arraysegment(186); }
 #endif
-  public byte[] GetEchelonExtensionEngageWithSupporterTimelinePathArray() { return __p.__vector_as_array<byte>(182); }
-  public string EchelonExtensionVictoryTimelinePath { get { int o = __p.__offset(184); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public byte[] GetEchelonExtensionEngageWithSupporterTimelinePathArray() { return __p.__vector_as_array<byte>(186); }
+  public string EchelonExtensionVictoryTimelinePath { get { int o = __p.__offset(188); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetEchelonExtensionVictoryTimelinePathBytes() { return __p.__vector_as_span<byte>(184, 1); }
+  public Span<byte> GetEchelonExtensionVictoryTimelinePathBytes() { return __p.__vector_as_span<byte>(188, 1); }
 #else
-  public ArraySegment<byte>? GetEchelonExtensionVictoryTimelinePathBytes() { return __p.__vector_as_arraysegment(184); }
+  public ArraySegment<byte>? GetEchelonExtensionVictoryTimelinePathBytes() { return __p.__vector_as_arraysegment(188); }
 #endif
-  public byte[] GetEchelonExtensionVictoryTimelinePathArray() { return __p.__vector_as_array<byte>(184); }
-  public int EchelonExtensionEchelonMaxCommonCost { get { int o = __p.__offset(186); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public long EchelonMaxOverloadCost { get { int o = __p.__offset(188); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long EchelonExtensionMaxOverloadCost { get { int o = __p.__offset(190); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public int EchelonExtensionEchelonInitCommonCost { get { int o = __p.__offset(192); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public long EchelonExtensionCostRegenRatio { get { int o = __p.__offset(194); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long EchelonOverloadCostRegenRatio { get { int o = __p.__offset(196); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long EchelonExtensionOverloadCostRegenRatio { get { int o = __p.__offset(198); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public int CheckCheaterMaxUseCostMultiFloorRaid { get { int o = __p.__offset(200); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public float ExcessiveTouchCheckTime { get { int o = __p.__offset(202); return o != 0 ? __p.bb.GetFloat(o + __p.bb_pos) : (float)0.0f; } }
-  public int ExcessiveTouchCheckCount { get { int o = __p.__offset(204); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int CampaignAlertPopupLevelGap { get { int o = __p.__offset(206); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int MoveCorrectionSkipRatio { get { int o = __p.__offset(208); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public float ObstacleColliderHeightJumpable { get { int o = __p.__offset(210); return o != 0 ? __p.bb.GetFloat(o + __p.bb_pos) : (float)0.0f; } }
-  public float ObstacleColliderHeightNotJumpable { get { int o = __p.__offset(212); return o != 0 ? __p.bb.GetFloat(o + __p.bb_pos) : (float)0.0f; } }
+  public byte[] GetEchelonExtensionVictoryTimelinePathArray() { return __p.__vector_as_array<byte>(188); }
+  public int EchelonExtensionEchelonMaxCommonCost { get { int o = __p.__offset(190); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public long EchelonMaxOverloadCost { get { int o = __p.__offset(192); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long EchelonExtensionMaxOverloadCost { get { int o = __p.__offset(194); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public int EchelonExtensionEchelonInitCommonCost { get { int o = __p.__offset(196); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public long EchelonExtensionCostRegenRatio { get { int o = __p.__offset(198); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long EchelonOverloadCostRegenRatio { get { int o = __p.__offset(200); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long EchelonExtensionOverloadCostRegenRatio { get { int o = __p.__offset(202); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public int CheckCheaterMaxUseCostMultiFloorRaid { get { int o = __p.__offset(204); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public float ExcessiveTouchCheckTime { get { int o = __p.__offset(206); return o != 0 ? __p.bb.GetFloat(o + __p.bb_pos) : (float)0.0f; } }
+  public int ExcessiveTouchCheckCount { get { int o = __p.__offset(208); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int CampaignAlertPopupLevelGap { get { int o = __p.__offset(210); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int MoveCorrectionSkipRatio { get { int o = __p.__offset(212); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public float ObstacleColliderHeightJumpable { get { int o = __p.__offset(214); return o != 0 ? __p.bb.GetFloat(o + __p.bb_pos) : (float)0.0f; } }
+  public float ObstacleColliderHeightNotJumpable { get { int o = __p.__offset(216); return o != 0 ? __p.bb.GetFloat(o + __p.bb_pos) : (float)0.0f; } }
+  public int CheckCheaterMaxUseCostTacticalRelay { get { int o = __p.__offset(218); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
 
   public static Offset<Schale.FlatData.ConstCombatExcel> CreateConstCombatExcel(FlatBufferBuilder builder,
       int SkillHandCount = 0,
@@ -189,6 +192,7 @@ public struct ConstCombatExcel : IFlatbufferObject
       bool ShowBufficon_ExtraPassiveSkill = false,
       bool ShowBufficon_LeaderSkill = false,
       bool ShowBufficon_GroundPassiveSkill = false,
+      bool ShowBufficon_ApcSynergyPassiveSkill = false,
       StringOffset SuppliesConditionStringIdOffset = default(StringOffset),
       float PublicSpeechBubbleOffset_X = 0.0f,
       float PublicSpeechBubbleOffset_Y = 0.0f,
@@ -206,6 +210,7 @@ public struct ConstCombatExcel : IFlatbufferObject
       long EnemyRegenCost = 0,
       long ChampionRegenCost = 0,
       long PlayerRegenCostDelay = 0,
+      long PlayerAutoUseStartDelay = 0,
       long CrowdControlFactor = 0,
       StringOffset RaidOpenScenarioIdOffset = default(StringOffset),
       StringOffset EliminateRaidOpenScenarioIdOffset = default(StringOffset),
@@ -285,8 +290,9 @@ public struct ConstCombatExcel : IFlatbufferObject
       int CampaignAlertPopupLevelGap = 0,
       int MoveCorrectionSkipRatio = 0,
       float ObstacleColliderHeightJumpable = 0.0f,
-      float ObstacleColliderHeightNotJumpable = 0.0f) {
-    builder.StartTable(105);
+      float ObstacleColliderHeightNotJumpable = 0.0f,
+      int CheckCheaterMaxUseCostTacticalRelay = 0) {
+    builder.StartTable(108);
     ConstCombatExcel.AddEchelonExtensionOverloadCostRegenRatio(builder, EchelonExtensionOverloadCostRegenRatio);
     ConstCombatExcel.AddEchelonOverloadCostRegenRatio(builder, EchelonOverloadCostRegenRatio);
     ConstCombatExcel.AddEchelonExtensionCostRegenRatio(builder, EchelonExtensionCostRegenRatio);
@@ -342,6 +348,7 @@ public struct ConstCombatExcel : IFlatbufferObject
     ConstCombatExcel.AddDefenceConstB(builder, DefenceConstB);
     ConstCombatExcel.AddDefenceConstA(builder, DefenceConstA);
     ConstCombatExcel.AddCrowdControlFactor(builder, CrowdControlFactor);
+    ConstCombatExcel.AddPlayerAutoUseStartDelay(builder, PlayerAutoUseStartDelay);
     ConstCombatExcel.AddPlayerRegenCostDelay(builder, PlayerRegenCostDelay);
     ConstCombatExcel.AddChampionRegenCost(builder, ChampionRegenCost);
     ConstCombatExcel.AddEnemyRegenCost(builder, EnemyRegenCost);
@@ -349,6 +356,7 @@ public struct ConstCombatExcel : IFlatbufferObject
     ConstCombatExcel.AddTimeLimitAlarm(builder, TimeLimitAlarm);
     ConstCombatExcel.AddMaxRaidBossSkillSlot(builder, MaxRaidBossSkillSlot);
     ConstCombatExcel.AddMaxRaidTicketCount(builder, MaxRaidTicketCount);
+    ConstCombatExcel.AddCheckCheaterMaxUseCostTacticalRelay(builder, CheckCheaterMaxUseCostTacticalRelay);
     ConstCombatExcel.AddObstacleColliderHeightNotJumpable(builder, ObstacleColliderHeightNotJumpable);
     ConstCombatExcel.AddObstacleColliderHeightJumpable(builder, ObstacleColliderHeightJumpable);
     ConstCombatExcel.AddMoveCorrectionSkipRatio(builder, MoveCorrectionSkipRatio);
@@ -387,6 +395,7 @@ public struct ConstCombatExcel : IFlatbufferObject
     ConstCombatExcel.AddDyingTime(builder, DyingTime);
     ConstCombatExcel.AddSkillHandCount(builder, SkillHandCount);
     ConstCombatExcel.AddUseInitialRangeForCoverMove(builder, UseInitialRangeForCoverMove);
+    ConstCombatExcel.AddShowBufficonApcSynergyPassiveSkill(builder, ShowBufficon_ApcSynergyPassiveSkill);
     ConstCombatExcel.AddShowBufficonGroundPassiveSkill(builder, ShowBufficon_GroundPassiveSkill);
     ConstCombatExcel.AddShowBufficonLeaderSkill(builder, ShowBufficon_LeaderSkill);
     ConstCombatExcel.AddShowBufficonExtraPassiveSkill(builder, ShowBufficon_ExtraPassiveSkill);
@@ -395,7 +404,7 @@ public struct ConstCombatExcel : IFlatbufferObject
     return ConstCombatExcel.EndConstCombatExcel(builder);
   }
 
-  public static void StartConstCombatExcel(FlatBufferBuilder builder) { builder.StartTable(105); }
+  public static void StartConstCombatExcel(FlatBufferBuilder builder) { builder.StartTable(108); }
   public static void AddSkillHandCount(FlatBufferBuilder builder, int skillHandCount) { builder.AddInt(0, skillHandCount, 0); }
   public static void AddDyingTime(FlatBufferBuilder builder, int dyingTime) { builder.AddInt(1, dyingTime, 0); }
   public static void AddBuffIconBlinkTime(FlatBufferBuilder builder, int buffIconBlinkTime) { builder.AddInt(2, buffIconBlinkTime, 0); }
@@ -404,103 +413,106 @@ public struct ConstCombatExcel : IFlatbufferObject
   public static void AddShowBufficonExtraPassiveSkill(FlatBufferBuilder builder, bool showBufficonExtraPassiveSkill) { builder.AddBool(5, showBufficonExtraPassiveSkill, false); }
   public static void AddShowBufficonLeaderSkill(FlatBufferBuilder builder, bool showBufficonLeaderSkill) { builder.AddBool(6, showBufficonLeaderSkill, false); }
   public static void AddShowBufficonGroundPassiveSkill(FlatBufferBuilder builder, bool showBufficonGroundPassiveSkill) { builder.AddBool(7, showBufficonGroundPassiveSkill, false); }
-  public static void AddSuppliesConditionStringId(FlatBufferBuilder builder, StringOffset suppliesConditionStringIdOffset) { builder.AddOffset(8, suppliesConditionStringIdOffset.Value, 0); }
-  public static void AddPublicSpeechBubbleOffsetX(FlatBufferBuilder builder, float publicSpeechBubbleOffsetX) { builder.AddFloat(9, publicSpeechBubbleOffsetX, 0.0f); }
-  public static void AddPublicSpeechBubbleOffsetY(FlatBufferBuilder builder, float publicSpeechBubbleOffsetY) { builder.AddFloat(10, publicSpeechBubbleOffsetY, 0.0f); }
-  public static void AddPublicSpeechBubbleOffsetZ(FlatBufferBuilder builder, float publicSpeechBubbleOffsetZ) { builder.AddFloat(11, publicSpeechBubbleOffsetZ, 0.0f); }
-  public static void AddShowRaidListCount(FlatBufferBuilder builder, int showRaidListCount) { builder.AddInt(12, showRaidListCount, 0); }
-  public static void AddMaxRaidTicketCount(FlatBufferBuilder builder, long maxRaidTicketCount) { builder.AddLong(13, maxRaidTicketCount, 0); }
-  public static void AddMaxRaidBossSkillSlot(FlatBufferBuilder builder, long maxRaidBossSkillSlot) { builder.AddLong(14, maxRaidBossSkillSlot, 0); }
-  public static void AddEngageTimelinePath(FlatBufferBuilder builder, StringOffset engageTimelinePathOffset) { builder.AddOffset(15, engageTimelinePathOffset.Value, 0); }
-  public static void AddEngageWithSupporterTimelinePath(FlatBufferBuilder builder, StringOffset engageWithSupporterTimelinePathOffset) { builder.AddOffset(16, engageWithSupporterTimelinePathOffset.Value, 0); }
-  public static void AddVictoryTimelinePath(FlatBufferBuilder builder, StringOffset victoryTimelinePathOffset) { builder.AddOffset(17, victoryTimelinePathOffset.Value, 0); }
-  public static void AddTimeLimitAlarm(FlatBufferBuilder builder, long timeLimitAlarm) { builder.AddLong(18, timeLimitAlarm, 0); }
-  public static void AddEchelonMaxCommonCost(FlatBufferBuilder builder, int echelonMaxCommonCost) { builder.AddInt(19, echelonMaxCommonCost, 0); }
-  public static void AddEchelonInitCommonCost(FlatBufferBuilder builder, int echelonInitCommonCost) { builder.AddInt(20, echelonInitCommonCost, 0); }
-  public static void AddSkillSlotCoolTime(FlatBufferBuilder builder, long skillSlotCoolTime) { builder.AddLong(21, skillSlotCoolTime, 0); }
-  public static void AddEnemyRegenCost(FlatBufferBuilder builder, long enemyRegenCost) { builder.AddLong(22, enemyRegenCost, 0); }
-  public static void AddChampionRegenCost(FlatBufferBuilder builder, long championRegenCost) { builder.AddLong(23, championRegenCost, 0); }
-  public static void AddPlayerRegenCostDelay(FlatBufferBuilder builder, long playerRegenCostDelay) { builder.AddLong(24, playerRegenCostDelay, 0); }
-  public static void AddCrowdControlFactor(FlatBufferBuilder builder, long crowdControlFactor) { builder.AddLong(25, crowdControlFactor, 0); }
-  public static void AddRaidOpenScenarioId(FlatBufferBuilder builder, StringOffset raidOpenScenarioIdOffset) { builder.AddOffset(26, raidOpenScenarioIdOffset.Value, 0); }
-  public static void AddEliminateRaidOpenScenarioId(FlatBufferBuilder builder, StringOffset eliminateRaidOpenScenarioIdOffset) { builder.AddOffset(27, eliminateRaidOpenScenarioIdOffset.Value, 0); }
-  public static void AddDefenceConstA(FlatBufferBuilder builder, long defenceConstA) { builder.AddLong(28, defenceConstA, 0); }
-  public static void AddDefenceConstB(FlatBufferBuilder builder, long defenceConstB) { builder.AddLong(29, defenceConstB, 0); }
-  public static void AddDefenceConstC(FlatBufferBuilder builder, long defenceConstC) { builder.AddLong(30, defenceConstC, 0); }
-  public static void AddDefenceConstD(FlatBufferBuilder builder, long defenceConstD) { builder.AddLong(31, defenceConstD, 0); }
-  public static void AddAccuracyConstA(FlatBufferBuilder builder, long accuracyConstA) { builder.AddLong(32, accuracyConstA, 0); }
-  public static void AddAccuracyConstB(FlatBufferBuilder builder, long accuracyConstB) { builder.AddLong(33, accuracyConstB, 0); }
-  public static void AddAccuracyConstC(FlatBufferBuilder builder, long accuracyConstC) { builder.AddLong(34, accuracyConstC, 0); }
-  public static void AddAccuracyConstD(FlatBufferBuilder builder, long accuracyConstD) { builder.AddLong(35, accuracyConstD, 0); }
-  public static void AddCriticalConstA(FlatBufferBuilder builder, long criticalConstA) { builder.AddLong(36, criticalConstA, 0); }
-  public static void AddCriticalConstB(FlatBufferBuilder builder, long criticalConstB) { builder.AddLong(37, criticalConstB, 0); }
-  public static void AddCriticalConstC(FlatBufferBuilder builder, long criticalConstC) { builder.AddLong(38, criticalConstC, 0); }
-  public static void AddCriticalConstD(FlatBufferBuilder builder, long criticalConstD) { builder.AddLong(39, criticalConstD, 0); }
-  public static void AddMaxGroupBuffLevel(FlatBufferBuilder builder, int maxGroupBuffLevel) { builder.AddInt(40, maxGroupBuffLevel, 0); }
-  public static void AddEmojiDefaultTime(FlatBufferBuilder builder, int emojiDefaultTime) { builder.AddInt(41, emojiDefaultTime, 0); }
-  public static void AddTimeLineActionRotateSpeed(FlatBufferBuilder builder, long timeLineActionRotateSpeed) { builder.AddLong(42, timeLineActionRotateSpeed, 0); }
-  public static void AddBodyRotateSpeed(FlatBufferBuilder builder, long bodyRotateSpeed) { builder.AddLong(43, bodyRotateSpeed, 0); }
-  public static void AddNormalTimeScale(FlatBufferBuilder builder, long normalTimeScale) { builder.AddLong(44, normalTimeScale, 0); }
-  public static void AddFastTimeScale(FlatBufferBuilder builder, long fastTimeScale) { builder.AddLong(45, fastTimeScale, 0); }
-  public static void AddBulletTimeScale(FlatBufferBuilder builder, long bulletTimeScale) { builder.AddLong(46, bulletTimeScale, 0); }
-  public static void AddUIDisplayDelayAfterSkillCutIn(FlatBufferBuilder builder, long uIDisplayDelayAfterSkillCutIn) { builder.AddLong(47, uIDisplayDelayAfterSkillCutIn, 0); }
-  public static void AddUseInitialRangeForCoverMove(FlatBufferBuilder builder, bool useInitialRangeForCoverMove) { builder.AddBool(48, useInitialRangeForCoverMove, false); }
-  public static void AddSlowTimeScale(FlatBufferBuilder builder, long slowTimeScale) { builder.AddLong(49, slowTimeScale, 0); }
-  public static void AddAimIKMinDegree(FlatBufferBuilder builder, float aimIKMinDegree) { builder.AddFloat(50, aimIKMinDegree, 0.0f); }
-  public static void AddAimIKMaxDegree(FlatBufferBuilder builder, float aimIKMaxDegree) { builder.AddFloat(51, aimIKMaxDegree, 0.0f); }
-  public static void AddMinimumClearTime(FlatBufferBuilder builder, int minimumClearTime) { builder.AddInt(52, minimumClearTime, 0); }
-  public static void AddMinimumClearLevelGap(FlatBufferBuilder builder, int minimumClearLevelGap) { builder.AddInt(53, minimumClearLevelGap, 0); }
-  public static void AddCheckCheaterMaxUseCostNonArena(FlatBufferBuilder builder, int checkCheaterMaxUseCostNonArena) { builder.AddInt(54, checkCheaterMaxUseCostNonArena, 0); }
-  public static void AddCheckCheaterMaxUseCostArena(FlatBufferBuilder builder, int checkCheaterMaxUseCostArena) { builder.AddInt(55, checkCheaterMaxUseCostArena, 0); }
-  public static void AddAllowedMaxTimeScale(FlatBufferBuilder builder, long allowedMaxTimeScale) { builder.AddLong(56, allowedMaxTimeScale, 0); }
-  public static void AddRandomAnimationOutput(FlatBufferBuilder builder, long randomAnimationOutput) { builder.AddLong(57, randomAnimationOutput, 0); }
-  public static void AddSummonedTeleportDistance(FlatBufferBuilder builder, long summonedTeleportDistance) { builder.AddLong(58, summonedTeleportDistance, 0); }
-  public static void AddArenaMinimumClearTime(FlatBufferBuilder builder, int arenaMinimumClearTime) { builder.AddInt(59, arenaMinimumClearTime, 0); }
-  public static void AddWORLDBOSSBATTLELITTLE(FlatBufferBuilder builder, long wORLDBOSSBATTLELITTLE) { builder.AddLong(60, wORLDBOSSBATTLELITTLE, 0); }
-  public static void AddWORLDBOSSBATTLELITTLETw(FlatBufferBuilder builder, long wORLDBOSSBATTLELITTLETw) { builder.AddLong(61, wORLDBOSSBATTLELITTLETw, 0); }
-  public static void AddWORLDBOSSBATTLELITTLEAsia(FlatBufferBuilder builder, long wORLDBOSSBATTLELITTLEAsia) { builder.AddLong(62, wORLDBOSSBATTLELITTLEAsia, 0); }
-  public static void AddWORLDBOSSBATTLELITTLENa(FlatBufferBuilder builder, long wORLDBOSSBATTLELITTLENa) { builder.AddLong(63, wORLDBOSSBATTLELITTLENa, 0); }
-  public static void AddWORLDBOSSBATTLELITTLEGlobal(FlatBufferBuilder builder, long wORLDBOSSBATTLELITTLEGlobal) { builder.AddLong(64, wORLDBOSSBATTLELITTLEGlobal, 0); }
-  public static void AddWORLDBOSSBATTLEMIDDLE(FlatBufferBuilder builder, long wORLDBOSSBATTLEMIDDLE) { builder.AddLong(65, wORLDBOSSBATTLEMIDDLE, 0); }
-  public static void AddWORLDBOSSBATTLEMIDDLETw(FlatBufferBuilder builder, long wORLDBOSSBATTLEMIDDLETw) { builder.AddLong(66, wORLDBOSSBATTLEMIDDLETw, 0); }
-  public static void AddWORLDBOSSBATTLEMIDDLEAsia(FlatBufferBuilder builder, long wORLDBOSSBATTLEMIDDLEAsia) { builder.AddLong(67, wORLDBOSSBATTLEMIDDLEAsia, 0); }
-  public static void AddWORLDBOSSBATTLEMIDDLENa(FlatBufferBuilder builder, long wORLDBOSSBATTLEMIDDLENa) { builder.AddLong(68, wORLDBOSSBATTLEMIDDLENa, 0); }
-  public static void AddWORLDBOSSBATTLEMIDDLEGlobal(FlatBufferBuilder builder, long wORLDBOSSBATTLEMIDDLEGlobal) { builder.AddLong(69, wORLDBOSSBATTLEMIDDLEGlobal, 0); }
-  public static void AddWORLDBOSSBATTLEHIGH(FlatBufferBuilder builder, long wORLDBOSSBATTLEHIGH) { builder.AddLong(70, wORLDBOSSBATTLEHIGH, 0); }
-  public static void AddWORLDBOSSBATTLEHIGHTw(FlatBufferBuilder builder, long wORLDBOSSBATTLEHIGHTw) { builder.AddLong(71, wORLDBOSSBATTLEHIGHTw, 0); }
-  public static void AddWORLDBOSSBATTLEHIGHAsia(FlatBufferBuilder builder, long wORLDBOSSBATTLEHIGHAsia) { builder.AddLong(72, wORLDBOSSBATTLEHIGHAsia, 0); }
-  public static void AddWORLDBOSSBATTLEHIGHNa(FlatBufferBuilder builder, long wORLDBOSSBATTLEHIGHNa) { builder.AddLong(73, wORLDBOSSBATTLEHIGHNa, 0); }
-  public static void AddWORLDBOSSBATTLEHIGHGlobal(FlatBufferBuilder builder, long wORLDBOSSBATTLEHIGHGlobal) { builder.AddLong(74, wORLDBOSSBATTLEHIGHGlobal, 0); }
-  public static void AddWORLDBOSSBATTLEVERYHIGH(FlatBufferBuilder builder, long wORLDBOSSBATTLEVERYHIGH) { builder.AddLong(75, wORLDBOSSBATTLEVERYHIGH, 0); }
-  public static void AddWORLDBOSSBATTLEVERYHIGHTw(FlatBufferBuilder builder, long wORLDBOSSBATTLEVERYHIGHTw) { builder.AddLong(76, wORLDBOSSBATTLEVERYHIGHTw, 0); }
-  public static void AddWORLDBOSSBATTLEVERYHIGHAsia(FlatBufferBuilder builder, long wORLDBOSSBATTLEVERYHIGHAsia) { builder.AddLong(77, wORLDBOSSBATTLEVERYHIGHAsia, 0); }
-  public static void AddWORLDBOSSBATTLEVERYHIGHNa(FlatBufferBuilder builder, long wORLDBOSSBATTLEVERYHIGHNa) { builder.AddLong(78, wORLDBOSSBATTLEVERYHIGHNa, 0); }
-  public static void AddWORLDBOSSBATTLEVERYHIGHGlobal(FlatBufferBuilder builder, long wORLDBOSSBATTLEVERYHIGHGlobal) { builder.AddLong(79, wORLDBOSSBATTLEVERYHIGHGlobal, 0); }
-  public static void AddWorldRaidAutoSyncTermSecond(FlatBufferBuilder builder, long worldRaidAutoSyncTermSecond) { builder.AddLong(80, worldRaidAutoSyncTermSecond, 0); }
-  public static void AddWorldRaidBossHpDecreaseTerm(FlatBufferBuilder builder, long worldRaidBossHpDecreaseTerm) { builder.AddLong(81, worldRaidBossHpDecreaseTerm, 0); }
-  public static void AddWorldRaidBossParcelReactionDelay(FlatBufferBuilder builder, long worldRaidBossParcelReactionDelay) { builder.AddLong(82, worldRaidBossParcelReactionDelay, 0); }
-  public static void AddRaidRankingJumpMinimumWaitingTime(FlatBufferBuilder builder, long raidRankingJumpMinimumWaitingTime) { builder.AddLong(83, raidRankingJumpMinimumWaitingTime, 0); }
-  public static void AddEffectTeleportDistance(FlatBufferBuilder builder, float effectTeleportDistance) { builder.AddFloat(84, effectTeleportDistance, 0.0f); }
-  public static void AddAuraExitThresholdMargin(FlatBufferBuilder builder, long auraExitThresholdMargin) { builder.AddLong(85, auraExitThresholdMargin, 0); }
-  public static void AddTSAInteractionDamageFactor(FlatBufferBuilder builder, long tSAInteractionDamageFactor) { builder.AddLong(86, tSAInteractionDamageFactor, 0); }
-  public static void AddVictoryInteractionRate(FlatBufferBuilder builder, long victoryInteractionRate) { builder.AddLong(87, victoryInteractionRate, 0); }
-  public static void AddEchelonExtensionEngageTimelinePath(FlatBufferBuilder builder, StringOffset echelonExtensionEngageTimelinePathOffset) { builder.AddOffset(88, echelonExtensionEngageTimelinePathOffset.Value, 0); }
-  public static void AddEchelonExtensionEngageWithSupporterTimelinePath(FlatBufferBuilder builder, StringOffset echelonExtensionEngageWithSupporterTimelinePathOffset) { builder.AddOffset(89, echelonExtensionEngageWithSupporterTimelinePathOffset.Value, 0); }
-  public static void AddEchelonExtensionVictoryTimelinePath(FlatBufferBuilder builder, StringOffset echelonExtensionVictoryTimelinePathOffset) { builder.AddOffset(90, echelonExtensionVictoryTimelinePathOffset.Value, 0); }
-  public static void AddEchelonExtensionEchelonMaxCommonCost(FlatBufferBuilder builder, int echelonExtensionEchelonMaxCommonCost) { builder.AddInt(91, echelonExtensionEchelonMaxCommonCost, 0); }
-  public static void AddEchelonMaxOverloadCost(FlatBufferBuilder builder, long echelonMaxOverloadCost) { builder.AddLong(92, echelonMaxOverloadCost, 0); }
-  public static void AddEchelonExtensionMaxOverloadCost(FlatBufferBuilder builder, long echelonExtensionMaxOverloadCost) { builder.AddLong(93, echelonExtensionMaxOverloadCost, 0); }
-  public static void AddEchelonExtensionEchelonInitCommonCost(FlatBufferBuilder builder, int echelonExtensionEchelonInitCommonCost) { builder.AddInt(94, echelonExtensionEchelonInitCommonCost, 0); }
-  public static void AddEchelonExtensionCostRegenRatio(FlatBufferBuilder builder, long echelonExtensionCostRegenRatio) { builder.AddLong(95, echelonExtensionCostRegenRatio, 0); }
-  public static void AddEchelonOverloadCostRegenRatio(FlatBufferBuilder builder, long echelonOverloadCostRegenRatio) { builder.AddLong(96, echelonOverloadCostRegenRatio, 0); }
-  public static void AddEchelonExtensionOverloadCostRegenRatio(FlatBufferBuilder builder, long echelonExtensionOverloadCostRegenRatio) { builder.AddLong(97, echelonExtensionOverloadCostRegenRatio, 0); }
-  public static void AddCheckCheaterMaxUseCostMultiFloorRaid(FlatBufferBuilder builder, int checkCheaterMaxUseCostMultiFloorRaid) { builder.AddInt(98, checkCheaterMaxUseCostMultiFloorRaid, 0); }
-  public static void AddExcessiveTouchCheckTime(FlatBufferBuilder builder, float excessiveTouchCheckTime) { builder.AddFloat(99, excessiveTouchCheckTime, 0.0f); }
-  public static void AddExcessiveTouchCheckCount(FlatBufferBuilder builder, int excessiveTouchCheckCount) { builder.AddInt(100, excessiveTouchCheckCount, 0); }
-  public static void AddCampaignAlertPopupLevelGap(FlatBufferBuilder builder, int campaignAlertPopupLevelGap) { builder.AddInt(101, campaignAlertPopupLevelGap, 0); }
-  public static void AddMoveCorrectionSkipRatio(FlatBufferBuilder builder, int moveCorrectionSkipRatio) { builder.AddInt(102, moveCorrectionSkipRatio, 0); }
-  public static void AddObstacleColliderHeightJumpable(FlatBufferBuilder builder, float obstacleColliderHeightJumpable) { builder.AddFloat(103, obstacleColliderHeightJumpable, 0.0f); }
-  public static void AddObstacleColliderHeightNotJumpable(FlatBufferBuilder builder, float obstacleColliderHeightNotJumpable) { builder.AddFloat(104, obstacleColliderHeightNotJumpable, 0.0f); }
+  public static void AddShowBufficonApcSynergyPassiveSkill(FlatBufferBuilder builder, bool showBufficonApcSynergyPassiveSkill) { builder.AddBool(8, showBufficonApcSynergyPassiveSkill, false); }
+  public static void AddSuppliesConditionStringId(FlatBufferBuilder builder, StringOffset suppliesConditionStringIdOffset) { builder.AddOffset(9, suppliesConditionStringIdOffset.Value, 0); }
+  public static void AddPublicSpeechBubbleOffsetX(FlatBufferBuilder builder, float publicSpeechBubbleOffsetX) { builder.AddFloat(10, publicSpeechBubbleOffsetX, 0.0f); }
+  public static void AddPublicSpeechBubbleOffsetY(FlatBufferBuilder builder, float publicSpeechBubbleOffsetY) { builder.AddFloat(11, publicSpeechBubbleOffsetY, 0.0f); }
+  public static void AddPublicSpeechBubbleOffsetZ(FlatBufferBuilder builder, float publicSpeechBubbleOffsetZ) { builder.AddFloat(12, publicSpeechBubbleOffsetZ, 0.0f); }
+  public static void AddShowRaidListCount(FlatBufferBuilder builder, int showRaidListCount) { builder.AddInt(13, showRaidListCount, 0); }
+  public static void AddMaxRaidTicketCount(FlatBufferBuilder builder, long maxRaidTicketCount) { builder.AddLong(14, maxRaidTicketCount, 0); }
+  public static void AddMaxRaidBossSkillSlot(FlatBufferBuilder builder, long maxRaidBossSkillSlot) { builder.AddLong(15, maxRaidBossSkillSlot, 0); }
+  public static void AddEngageTimelinePath(FlatBufferBuilder builder, StringOffset engageTimelinePathOffset) { builder.AddOffset(16, engageTimelinePathOffset.Value, 0); }
+  public static void AddEngageWithSupporterTimelinePath(FlatBufferBuilder builder, StringOffset engageWithSupporterTimelinePathOffset) { builder.AddOffset(17, engageWithSupporterTimelinePathOffset.Value, 0); }
+  public static void AddVictoryTimelinePath(FlatBufferBuilder builder, StringOffset victoryTimelinePathOffset) { builder.AddOffset(18, victoryTimelinePathOffset.Value, 0); }
+  public static void AddTimeLimitAlarm(FlatBufferBuilder builder, long timeLimitAlarm) { builder.AddLong(19, timeLimitAlarm, 0); }
+  public static void AddEchelonMaxCommonCost(FlatBufferBuilder builder, int echelonMaxCommonCost) { builder.AddInt(20, echelonMaxCommonCost, 0); }
+  public static void AddEchelonInitCommonCost(FlatBufferBuilder builder, int echelonInitCommonCost) { builder.AddInt(21, echelonInitCommonCost, 0); }
+  public static void AddSkillSlotCoolTime(FlatBufferBuilder builder, long skillSlotCoolTime) { builder.AddLong(22, skillSlotCoolTime, 0); }
+  public static void AddEnemyRegenCost(FlatBufferBuilder builder, long enemyRegenCost) { builder.AddLong(23, enemyRegenCost, 0); }
+  public static void AddChampionRegenCost(FlatBufferBuilder builder, long championRegenCost) { builder.AddLong(24, championRegenCost, 0); }
+  public static void AddPlayerRegenCostDelay(FlatBufferBuilder builder, long playerRegenCostDelay) { builder.AddLong(25, playerRegenCostDelay, 0); }
+  public static void AddPlayerAutoUseStartDelay(FlatBufferBuilder builder, long playerAutoUseStartDelay) { builder.AddLong(26, playerAutoUseStartDelay, 0); }
+  public static void AddCrowdControlFactor(FlatBufferBuilder builder, long crowdControlFactor) { builder.AddLong(27, crowdControlFactor, 0); }
+  public static void AddRaidOpenScenarioId(FlatBufferBuilder builder, StringOffset raidOpenScenarioIdOffset) { builder.AddOffset(28, raidOpenScenarioIdOffset.Value, 0); }
+  public static void AddEliminateRaidOpenScenarioId(FlatBufferBuilder builder, StringOffset eliminateRaidOpenScenarioIdOffset) { builder.AddOffset(29, eliminateRaidOpenScenarioIdOffset.Value, 0); }
+  public static void AddDefenceConstA(FlatBufferBuilder builder, long defenceConstA) { builder.AddLong(30, defenceConstA, 0); }
+  public static void AddDefenceConstB(FlatBufferBuilder builder, long defenceConstB) { builder.AddLong(31, defenceConstB, 0); }
+  public static void AddDefenceConstC(FlatBufferBuilder builder, long defenceConstC) { builder.AddLong(32, defenceConstC, 0); }
+  public static void AddDefenceConstD(FlatBufferBuilder builder, long defenceConstD) { builder.AddLong(33, defenceConstD, 0); }
+  public static void AddAccuracyConstA(FlatBufferBuilder builder, long accuracyConstA) { builder.AddLong(34, accuracyConstA, 0); }
+  public static void AddAccuracyConstB(FlatBufferBuilder builder, long accuracyConstB) { builder.AddLong(35, accuracyConstB, 0); }
+  public static void AddAccuracyConstC(FlatBufferBuilder builder, long accuracyConstC) { builder.AddLong(36, accuracyConstC, 0); }
+  public static void AddAccuracyConstD(FlatBufferBuilder builder, long accuracyConstD) { builder.AddLong(37, accuracyConstD, 0); }
+  public static void AddCriticalConstA(FlatBufferBuilder builder, long criticalConstA) { builder.AddLong(38, criticalConstA, 0); }
+  public static void AddCriticalConstB(FlatBufferBuilder builder, long criticalConstB) { builder.AddLong(39, criticalConstB, 0); }
+  public static void AddCriticalConstC(FlatBufferBuilder builder, long criticalConstC) { builder.AddLong(40, criticalConstC, 0); }
+  public static void AddCriticalConstD(FlatBufferBuilder builder, long criticalConstD) { builder.AddLong(41, criticalConstD, 0); }
+  public static void AddMaxGroupBuffLevel(FlatBufferBuilder builder, int maxGroupBuffLevel) { builder.AddInt(42, maxGroupBuffLevel, 0); }
+  public static void AddEmojiDefaultTime(FlatBufferBuilder builder, int emojiDefaultTime) { builder.AddInt(43, emojiDefaultTime, 0); }
+  public static void AddTimeLineActionRotateSpeed(FlatBufferBuilder builder, long timeLineActionRotateSpeed) { builder.AddLong(44, timeLineActionRotateSpeed, 0); }
+  public static void AddBodyRotateSpeed(FlatBufferBuilder builder, long bodyRotateSpeed) { builder.AddLong(45, bodyRotateSpeed, 0); }
+  public static void AddNormalTimeScale(FlatBufferBuilder builder, long normalTimeScale) { builder.AddLong(46, normalTimeScale, 0); }
+  public static void AddFastTimeScale(FlatBufferBuilder builder, long fastTimeScale) { builder.AddLong(47, fastTimeScale, 0); }
+  public static void AddBulletTimeScale(FlatBufferBuilder builder, long bulletTimeScale) { builder.AddLong(48, bulletTimeScale, 0); }
+  public static void AddUIDisplayDelayAfterSkillCutIn(FlatBufferBuilder builder, long uIDisplayDelayAfterSkillCutIn) { builder.AddLong(49, uIDisplayDelayAfterSkillCutIn, 0); }
+  public static void AddUseInitialRangeForCoverMove(FlatBufferBuilder builder, bool useInitialRangeForCoverMove) { builder.AddBool(50, useInitialRangeForCoverMove, false); }
+  public static void AddSlowTimeScale(FlatBufferBuilder builder, long slowTimeScale) { builder.AddLong(51, slowTimeScale, 0); }
+  public static void AddAimIKMinDegree(FlatBufferBuilder builder, float aimIKMinDegree) { builder.AddFloat(52, aimIKMinDegree, 0.0f); }
+  public static void AddAimIKMaxDegree(FlatBufferBuilder builder, float aimIKMaxDegree) { builder.AddFloat(53, aimIKMaxDegree, 0.0f); }
+  public static void AddMinimumClearTime(FlatBufferBuilder builder, int minimumClearTime) { builder.AddInt(54, minimumClearTime, 0); }
+  public static void AddMinimumClearLevelGap(FlatBufferBuilder builder, int minimumClearLevelGap) { builder.AddInt(55, minimumClearLevelGap, 0); }
+  public static void AddCheckCheaterMaxUseCostNonArena(FlatBufferBuilder builder, int checkCheaterMaxUseCostNonArena) { builder.AddInt(56, checkCheaterMaxUseCostNonArena, 0); }
+  public static void AddCheckCheaterMaxUseCostArena(FlatBufferBuilder builder, int checkCheaterMaxUseCostArena) { builder.AddInt(57, checkCheaterMaxUseCostArena, 0); }
+  public static void AddAllowedMaxTimeScale(FlatBufferBuilder builder, long allowedMaxTimeScale) { builder.AddLong(58, allowedMaxTimeScale, 0); }
+  public static void AddRandomAnimationOutput(FlatBufferBuilder builder, long randomAnimationOutput) { builder.AddLong(59, randomAnimationOutput, 0); }
+  public static void AddSummonedTeleportDistance(FlatBufferBuilder builder, long summonedTeleportDistance) { builder.AddLong(60, summonedTeleportDistance, 0); }
+  public static void AddArenaMinimumClearTime(FlatBufferBuilder builder, int arenaMinimumClearTime) { builder.AddInt(61, arenaMinimumClearTime, 0); }
+  public static void AddWORLDBOSSBATTLELITTLE(FlatBufferBuilder builder, long wORLDBOSSBATTLELITTLE) { builder.AddLong(62, wORLDBOSSBATTLELITTLE, 0); }
+  public static void AddWORLDBOSSBATTLELITTLETw(FlatBufferBuilder builder, long wORLDBOSSBATTLELITTLETw) { builder.AddLong(63, wORLDBOSSBATTLELITTLETw, 0); }
+  public static void AddWORLDBOSSBATTLELITTLEAsia(FlatBufferBuilder builder, long wORLDBOSSBATTLELITTLEAsia) { builder.AddLong(64, wORLDBOSSBATTLELITTLEAsia, 0); }
+  public static void AddWORLDBOSSBATTLELITTLENa(FlatBufferBuilder builder, long wORLDBOSSBATTLELITTLENa) { builder.AddLong(65, wORLDBOSSBATTLELITTLENa, 0); }
+  public static void AddWORLDBOSSBATTLELITTLEGlobal(FlatBufferBuilder builder, long wORLDBOSSBATTLELITTLEGlobal) { builder.AddLong(66, wORLDBOSSBATTLELITTLEGlobal, 0); }
+  public static void AddWORLDBOSSBATTLEMIDDLE(FlatBufferBuilder builder, long wORLDBOSSBATTLEMIDDLE) { builder.AddLong(67, wORLDBOSSBATTLEMIDDLE, 0); }
+  public static void AddWORLDBOSSBATTLEMIDDLETw(FlatBufferBuilder builder, long wORLDBOSSBATTLEMIDDLETw) { builder.AddLong(68, wORLDBOSSBATTLEMIDDLETw, 0); }
+  public static void AddWORLDBOSSBATTLEMIDDLEAsia(FlatBufferBuilder builder, long wORLDBOSSBATTLEMIDDLEAsia) { builder.AddLong(69, wORLDBOSSBATTLEMIDDLEAsia, 0); }
+  public static void AddWORLDBOSSBATTLEMIDDLENa(FlatBufferBuilder builder, long wORLDBOSSBATTLEMIDDLENa) { builder.AddLong(70, wORLDBOSSBATTLEMIDDLENa, 0); }
+  public static void AddWORLDBOSSBATTLEMIDDLEGlobal(FlatBufferBuilder builder, long wORLDBOSSBATTLEMIDDLEGlobal) { builder.AddLong(71, wORLDBOSSBATTLEMIDDLEGlobal, 0); }
+  public static void AddWORLDBOSSBATTLEHIGH(FlatBufferBuilder builder, long wORLDBOSSBATTLEHIGH) { builder.AddLong(72, wORLDBOSSBATTLEHIGH, 0); }
+  public static void AddWORLDBOSSBATTLEHIGHTw(FlatBufferBuilder builder, long wORLDBOSSBATTLEHIGHTw) { builder.AddLong(73, wORLDBOSSBATTLEHIGHTw, 0); }
+  public static void AddWORLDBOSSBATTLEHIGHAsia(FlatBufferBuilder builder, long wORLDBOSSBATTLEHIGHAsia) { builder.AddLong(74, wORLDBOSSBATTLEHIGHAsia, 0); }
+  public static void AddWORLDBOSSBATTLEHIGHNa(FlatBufferBuilder builder, long wORLDBOSSBATTLEHIGHNa) { builder.AddLong(75, wORLDBOSSBATTLEHIGHNa, 0); }
+  public static void AddWORLDBOSSBATTLEHIGHGlobal(FlatBufferBuilder builder, long wORLDBOSSBATTLEHIGHGlobal) { builder.AddLong(76, wORLDBOSSBATTLEHIGHGlobal, 0); }
+  public static void AddWORLDBOSSBATTLEVERYHIGH(FlatBufferBuilder builder, long wORLDBOSSBATTLEVERYHIGH) { builder.AddLong(77, wORLDBOSSBATTLEVERYHIGH, 0); }
+  public static void AddWORLDBOSSBATTLEVERYHIGHTw(FlatBufferBuilder builder, long wORLDBOSSBATTLEVERYHIGHTw) { builder.AddLong(78, wORLDBOSSBATTLEVERYHIGHTw, 0); }
+  public static void AddWORLDBOSSBATTLEVERYHIGHAsia(FlatBufferBuilder builder, long wORLDBOSSBATTLEVERYHIGHAsia) { builder.AddLong(79, wORLDBOSSBATTLEVERYHIGHAsia, 0); }
+  public static void AddWORLDBOSSBATTLEVERYHIGHNa(FlatBufferBuilder builder, long wORLDBOSSBATTLEVERYHIGHNa) { builder.AddLong(80, wORLDBOSSBATTLEVERYHIGHNa, 0); }
+  public static void AddWORLDBOSSBATTLEVERYHIGHGlobal(FlatBufferBuilder builder, long wORLDBOSSBATTLEVERYHIGHGlobal) { builder.AddLong(81, wORLDBOSSBATTLEVERYHIGHGlobal, 0); }
+  public static void AddWorldRaidAutoSyncTermSecond(FlatBufferBuilder builder, long worldRaidAutoSyncTermSecond) { builder.AddLong(82, worldRaidAutoSyncTermSecond, 0); }
+  public static void AddWorldRaidBossHpDecreaseTerm(FlatBufferBuilder builder, long worldRaidBossHpDecreaseTerm) { builder.AddLong(83, worldRaidBossHpDecreaseTerm, 0); }
+  public static void AddWorldRaidBossParcelReactionDelay(FlatBufferBuilder builder, long worldRaidBossParcelReactionDelay) { builder.AddLong(84, worldRaidBossParcelReactionDelay, 0); }
+  public static void AddRaidRankingJumpMinimumWaitingTime(FlatBufferBuilder builder, long raidRankingJumpMinimumWaitingTime) { builder.AddLong(85, raidRankingJumpMinimumWaitingTime, 0); }
+  public static void AddEffectTeleportDistance(FlatBufferBuilder builder, float effectTeleportDistance) { builder.AddFloat(86, effectTeleportDistance, 0.0f); }
+  public static void AddAuraExitThresholdMargin(FlatBufferBuilder builder, long auraExitThresholdMargin) { builder.AddLong(87, auraExitThresholdMargin, 0); }
+  public static void AddTSAInteractionDamageFactor(FlatBufferBuilder builder, long tSAInteractionDamageFactor) { builder.AddLong(88, tSAInteractionDamageFactor, 0); }
+  public static void AddVictoryInteractionRate(FlatBufferBuilder builder, long victoryInteractionRate) { builder.AddLong(89, victoryInteractionRate, 0); }
+  public static void AddEchelonExtensionEngageTimelinePath(FlatBufferBuilder builder, StringOffset echelonExtensionEngageTimelinePathOffset) { builder.AddOffset(90, echelonExtensionEngageTimelinePathOffset.Value, 0); }
+  public static void AddEchelonExtensionEngageWithSupporterTimelinePath(FlatBufferBuilder builder, StringOffset echelonExtensionEngageWithSupporterTimelinePathOffset) { builder.AddOffset(91, echelonExtensionEngageWithSupporterTimelinePathOffset.Value, 0); }
+  public static void AddEchelonExtensionVictoryTimelinePath(FlatBufferBuilder builder, StringOffset echelonExtensionVictoryTimelinePathOffset) { builder.AddOffset(92, echelonExtensionVictoryTimelinePathOffset.Value, 0); }
+  public static void AddEchelonExtensionEchelonMaxCommonCost(FlatBufferBuilder builder, int echelonExtensionEchelonMaxCommonCost) { builder.AddInt(93, echelonExtensionEchelonMaxCommonCost, 0); }
+  public static void AddEchelonMaxOverloadCost(FlatBufferBuilder builder, long echelonMaxOverloadCost) { builder.AddLong(94, echelonMaxOverloadCost, 0); }
+  public static void AddEchelonExtensionMaxOverloadCost(FlatBufferBuilder builder, long echelonExtensionMaxOverloadCost) { builder.AddLong(95, echelonExtensionMaxOverloadCost, 0); }
+  public static void AddEchelonExtensionEchelonInitCommonCost(FlatBufferBuilder builder, int echelonExtensionEchelonInitCommonCost) { builder.AddInt(96, echelonExtensionEchelonInitCommonCost, 0); }
+  public static void AddEchelonExtensionCostRegenRatio(FlatBufferBuilder builder, long echelonExtensionCostRegenRatio) { builder.AddLong(97, echelonExtensionCostRegenRatio, 0); }
+  public static void AddEchelonOverloadCostRegenRatio(FlatBufferBuilder builder, long echelonOverloadCostRegenRatio) { builder.AddLong(98, echelonOverloadCostRegenRatio, 0); }
+  public static void AddEchelonExtensionOverloadCostRegenRatio(FlatBufferBuilder builder, long echelonExtensionOverloadCostRegenRatio) { builder.AddLong(99, echelonExtensionOverloadCostRegenRatio, 0); }
+  public static void AddCheckCheaterMaxUseCostMultiFloorRaid(FlatBufferBuilder builder, int checkCheaterMaxUseCostMultiFloorRaid) { builder.AddInt(100, checkCheaterMaxUseCostMultiFloorRaid, 0); }
+  public static void AddExcessiveTouchCheckTime(FlatBufferBuilder builder, float excessiveTouchCheckTime) { builder.AddFloat(101, excessiveTouchCheckTime, 0.0f); }
+  public static void AddExcessiveTouchCheckCount(FlatBufferBuilder builder, int excessiveTouchCheckCount) { builder.AddInt(102, excessiveTouchCheckCount, 0); }
+  public static void AddCampaignAlertPopupLevelGap(FlatBufferBuilder builder, int campaignAlertPopupLevelGap) { builder.AddInt(103, campaignAlertPopupLevelGap, 0); }
+  public static void AddMoveCorrectionSkipRatio(FlatBufferBuilder builder, int moveCorrectionSkipRatio) { builder.AddInt(104, moveCorrectionSkipRatio, 0); }
+  public static void AddObstacleColliderHeightJumpable(FlatBufferBuilder builder, float obstacleColliderHeightJumpable) { builder.AddFloat(105, obstacleColliderHeightJumpable, 0.0f); }
+  public static void AddObstacleColliderHeightNotJumpable(FlatBufferBuilder builder, float obstacleColliderHeightNotJumpable) { builder.AddFloat(106, obstacleColliderHeightNotJumpable, 0.0f); }
+  public static void AddCheckCheaterMaxUseCostTacticalRelay(FlatBufferBuilder builder, int checkCheaterMaxUseCostTacticalRelay) { builder.AddInt(107, checkCheaterMaxUseCostTacticalRelay, 0); }
   public static Offset<Schale.FlatData.ConstCombatExcel> EndConstCombatExcel(FlatBufferBuilder builder) {
     int o = builder.EndTable();
     return new Offset<Schale.FlatData.ConstCombatExcel>(o);
@@ -520,6 +532,7 @@ public struct ConstCombatExcel : IFlatbufferObject
     _o.ShowBufficonExtraPassiveSkill = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.ShowBufficonExtraPassiveSkill, key) : this.ShowBufficonExtraPassiveSkill;
     _o.ShowBufficonLeaderSkill = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.ShowBufficonLeaderSkill, key) : this.ShowBufficonLeaderSkill;
     _o.ShowBufficonGroundPassiveSkill = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.ShowBufficonGroundPassiveSkill, key) : this.ShowBufficonGroundPassiveSkill;
+    _o.ShowBufficonApcSynergyPassiveSkill = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.ShowBufficonApcSynergyPassiveSkill, key) : this.ShowBufficonApcSynergyPassiveSkill;
     _o.SuppliesConditionStringId = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.SuppliesConditionStringId, key) : this.SuppliesConditionStringId;
     _o.PublicSpeechBubbleOffsetX = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.PublicSpeechBubbleOffsetX, key) : this.PublicSpeechBubbleOffsetX;
     _o.PublicSpeechBubbleOffsetY = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.PublicSpeechBubbleOffsetY, key) : this.PublicSpeechBubbleOffsetY;
@@ -537,6 +550,7 @@ public struct ConstCombatExcel : IFlatbufferObject
     _o.EnemyRegenCost = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.EnemyRegenCost, key) : this.EnemyRegenCost;
     _o.ChampionRegenCost = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.ChampionRegenCost, key) : this.ChampionRegenCost;
     _o.PlayerRegenCostDelay = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.PlayerRegenCostDelay, key) : this.PlayerRegenCostDelay;
+    _o.PlayerAutoUseStartDelay = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.PlayerAutoUseStartDelay, key) : this.PlayerAutoUseStartDelay;
     _o.CrowdControlFactor = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.CrowdControlFactor, key) : this.CrowdControlFactor;
     _o.RaidOpenScenarioId = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.RaidOpenScenarioId, key) : this.RaidOpenScenarioId;
     _o.EliminateRaidOpenScenarioId = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.EliminateRaidOpenScenarioId, key) : this.EliminateRaidOpenScenarioId;
@@ -617,6 +631,7 @@ public struct ConstCombatExcel : IFlatbufferObject
     _o.MoveCorrectionSkipRatio = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.MoveCorrectionSkipRatio, key) : this.MoveCorrectionSkipRatio;
     _o.ObstacleColliderHeightJumpable = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.ObstacleColliderHeightJumpable, key) : this.ObstacleColliderHeightJumpable;
     _o.ObstacleColliderHeightNotJumpable = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.ObstacleColliderHeightNotJumpable, key) : this.ObstacleColliderHeightNotJumpable;
+    _o.CheckCheaterMaxUseCostTacticalRelay = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.CheckCheaterMaxUseCostTacticalRelay, key) : this.CheckCheaterMaxUseCostTacticalRelay;
   }
   public static Offset<Schale.FlatData.ConstCombatExcel> Pack(FlatBufferBuilder builder, ConstCombatExcelT _o) {
     if (_o == null) return default(Offset<Schale.FlatData.ConstCombatExcel>);
@@ -639,6 +654,7 @@ public struct ConstCombatExcel : IFlatbufferObject
       _o.ShowBufficonExtraPassiveSkill,
       _o.ShowBufficonLeaderSkill,
       _o.ShowBufficonGroundPassiveSkill,
+      _o.ShowBufficonApcSynergyPassiveSkill,
       _SuppliesConditionStringId,
       _o.PublicSpeechBubbleOffsetX,
       _o.PublicSpeechBubbleOffsetY,
@@ -656,6 +672,7 @@ public struct ConstCombatExcel : IFlatbufferObject
       _o.EnemyRegenCost,
       _o.ChampionRegenCost,
       _o.PlayerRegenCostDelay,
+      _o.PlayerAutoUseStartDelay,
       _o.CrowdControlFactor,
       _RaidOpenScenarioId,
       _EliminateRaidOpenScenarioId,
@@ -735,7 +752,8 @@ public struct ConstCombatExcel : IFlatbufferObject
       _o.CampaignAlertPopupLevelGap,
       _o.MoveCorrectionSkipRatio,
       _o.ObstacleColliderHeightJumpable,
-      _o.ObstacleColliderHeightNotJumpable);
+      _o.ObstacleColliderHeightNotJumpable,
+      _o.CheckCheaterMaxUseCostTacticalRelay);
   }
 }
 
@@ -749,6 +767,7 @@ public class ConstCombatExcelT
   public bool ShowBufficonExtraPassiveSkill { get; set; }
   public bool ShowBufficonLeaderSkill { get; set; }
   public bool ShowBufficonGroundPassiveSkill { get; set; }
+  public bool ShowBufficonApcSynergyPassiveSkill { get; set; }
   public string SuppliesConditionStringId { get; set; }
   public float PublicSpeechBubbleOffsetX { get; set; }
   public float PublicSpeechBubbleOffsetY { get; set; }
@@ -766,6 +785,7 @@ public class ConstCombatExcelT
   public long EnemyRegenCost { get; set; }
   public long ChampionRegenCost { get; set; }
   public long PlayerRegenCostDelay { get; set; }
+  public long PlayerAutoUseStartDelay { get; set; }
   public long CrowdControlFactor { get; set; }
   public string RaidOpenScenarioId { get; set; }
   public string EliminateRaidOpenScenarioId { get; set; }
@@ -846,6 +866,7 @@ public class ConstCombatExcelT
   public int MoveCorrectionSkipRatio { get; set; }
   public float ObstacleColliderHeightJumpable { get; set; }
   public float ObstacleColliderHeightNotJumpable { get; set; }
+  public int CheckCheaterMaxUseCostTacticalRelay { get; set; }
 
   public ConstCombatExcelT() {
     this.SkillHandCount = 0;
@@ -856,6 +877,7 @@ public class ConstCombatExcelT
     this.ShowBufficonExtraPassiveSkill = false;
     this.ShowBufficonLeaderSkill = false;
     this.ShowBufficonGroundPassiveSkill = false;
+    this.ShowBufficonApcSynergyPassiveSkill = false;
     this.SuppliesConditionStringId = null;
     this.PublicSpeechBubbleOffsetX = 0.0f;
     this.PublicSpeechBubbleOffsetY = 0.0f;
@@ -873,6 +895,7 @@ public class ConstCombatExcelT
     this.EnemyRegenCost = 0;
     this.ChampionRegenCost = 0;
     this.PlayerRegenCostDelay = 0;
+    this.PlayerAutoUseStartDelay = 0;
     this.CrowdControlFactor = 0;
     this.RaidOpenScenarioId = null;
     this.EliminateRaidOpenScenarioId = null;
@@ -953,6 +976,7 @@ public class ConstCombatExcelT
     this.MoveCorrectionSkipRatio = 0;
     this.ObstacleColliderHeightJumpable = 0.0f;
     this.ObstacleColliderHeightNotJumpable = 0.0f;
+    this.CheckCheaterMaxUseCostTacticalRelay = 0;
   }
 }
 
@@ -970,103 +994,106 @@ static public class ConstCombatExcelVerify
       && verifier.VerifyField(tablePos, 14 /*ShowBufficonExtraPassiveSkill*/, 1 /*bool*/, 1, false)
       && verifier.VerifyField(tablePos, 16 /*ShowBufficonLeaderSkill*/, 1 /*bool*/, 1, false)
       && verifier.VerifyField(tablePos, 18 /*ShowBufficonGroundPassiveSkill*/, 1 /*bool*/, 1, false)
-      && verifier.VerifyString(tablePos, 20 /*SuppliesConditionStringId*/, false)
-      && verifier.VerifyField(tablePos, 22 /*PublicSpeechBubbleOffsetX*/, 4 /*float*/, 4, false)
-      && verifier.VerifyField(tablePos, 24 /*PublicSpeechBubbleOffsetY*/, 4 /*float*/, 4, false)
-      && verifier.VerifyField(tablePos, 26 /*PublicSpeechBubbleOffsetZ*/, 4 /*float*/, 4, false)
-      && verifier.VerifyField(tablePos, 28 /*ShowRaidListCount*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 30 /*MaxRaidTicketCount*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 32 /*MaxRaidBossSkillSlot*/, 8 /*long*/, 8, false)
-      && verifier.VerifyString(tablePos, 34 /*EngageTimelinePath*/, false)
-      && verifier.VerifyString(tablePos, 36 /*EngageWithSupporterTimelinePath*/, false)
-      && verifier.VerifyString(tablePos, 38 /*VictoryTimelinePath*/, false)
-      && verifier.VerifyField(tablePos, 40 /*TimeLimitAlarm*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 42 /*EchelonMaxCommonCost*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 44 /*EchelonInitCommonCost*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 46 /*SkillSlotCoolTime*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 48 /*EnemyRegenCost*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 50 /*ChampionRegenCost*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 52 /*PlayerRegenCostDelay*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 54 /*CrowdControlFactor*/, 8 /*long*/, 8, false)
-      && verifier.VerifyString(tablePos, 56 /*RaidOpenScenarioId*/, false)
-      && verifier.VerifyString(tablePos, 58 /*EliminateRaidOpenScenarioId*/, false)
-      && verifier.VerifyField(tablePos, 60 /*DefenceConstA*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 62 /*DefenceConstB*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 64 /*DefenceConstC*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 66 /*DefenceConstD*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 68 /*AccuracyConstA*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 70 /*AccuracyConstB*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 72 /*AccuracyConstC*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 74 /*AccuracyConstD*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 76 /*CriticalConstA*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 78 /*CriticalConstB*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 80 /*CriticalConstC*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 82 /*CriticalConstD*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 84 /*MaxGroupBuffLevel*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 86 /*EmojiDefaultTime*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 88 /*TimeLineActionRotateSpeed*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 90 /*BodyRotateSpeed*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 92 /*NormalTimeScale*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 94 /*FastTimeScale*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 96 /*BulletTimeScale*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 98 /*UIDisplayDelayAfterSkillCutIn*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 100 /*UseInitialRangeForCoverMove*/, 1 /*bool*/, 1, false)
-      && verifier.VerifyField(tablePos, 102 /*SlowTimeScale*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 104 /*AimIKMinDegree*/, 4 /*float*/, 4, false)
-      && verifier.VerifyField(tablePos, 106 /*AimIKMaxDegree*/, 4 /*float*/, 4, false)
-      && verifier.VerifyField(tablePos, 108 /*MinimumClearTime*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 110 /*MinimumClearLevelGap*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 112 /*CheckCheaterMaxUseCostNonArena*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 114 /*CheckCheaterMaxUseCostArena*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 116 /*AllowedMaxTimeScale*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 118 /*RandomAnimationOutput*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 120 /*SummonedTeleportDistance*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 122 /*ArenaMinimumClearTime*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 124 /*WORLDBOSSBATTLELITTLE*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 126 /*WORLDBOSSBATTLELITTLETw*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 128 /*WORLDBOSSBATTLELITTLEAsia*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 130 /*WORLDBOSSBATTLELITTLENa*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 132 /*WORLDBOSSBATTLELITTLEGlobal*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 134 /*WORLDBOSSBATTLEMIDDLE*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 136 /*WORLDBOSSBATTLEMIDDLETw*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 138 /*WORLDBOSSBATTLEMIDDLEAsia*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 140 /*WORLDBOSSBATTLEMIDDLENa*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 142 /*WORLDBOSSBATTLEMIDDLEGlobal*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 144 /*WORLDBOSSBATTLEHIGH*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 146 /*WORLDBOSSBATTLEHIGHTw*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 148 /*WORLDBOSSBATTLEHIGHAsia*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 150 /*WORLDBOSSBATTLEHIGHNa*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 152 /*WORLDBOSSBATTLEHIGHGlobal*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 154 /*WORLDBOSSBATTLEVERYHIGH*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 156 /*WORLDBOSSBATTLEVERYHIGHTw*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 158 /*WORLDBOSSBATTLEVERYHIGHAsia*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 160 /*WORLDBOSSBATTLEVERYHIGHNa*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 162 /*WORLDBOSSBATTLEVERYHIGHGlobal*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 164 /*WorldRaidAutoSyncTermSecond*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 166 /*WorldRaidBossHpDecreaseTerm*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 168 /*WorldRaidBossParcelReactionDelay*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 170 /*RaidRankingJumpMinimumWaitingTime*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 172 /*EffectTeleportDistance*/, 4 /*float*/, 4, false)
-      && verifier.VerifyField(tablePos, 174 /*AuraExitThresholdMargin*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 176 /*TSAInteractionDamageFactor*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 178 /*VictoryInteractionRate*/, 8 /*long*/, 8, false)
-      && verifier.VerifyString(tablePos, 180 /*EchelonExtensionEngageTimelinePath*/, false)
-      && verifier.VerifyString(tablePos, 182 /*EchelonExtensionEngageWithSupporterTimelinePath*/, false)
-      && verifier.VerifyString(tablePos, 184 /*EchelonExtensionVictoryTimelinePath*/, false)
-      && verifier.VerifyField(tablePos, 186 /*EchelonExtensionEchelonMaxCommonCost*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 188 /*EchelonMaxOverloadCost*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 190 /*EchelonExtensionMaxOverloadCost*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 192 /*EchelonExtensionEchelonInitCommonCost*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 194 /*EchelonExtensionCostRegenRatio*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 196 /*EchelonOverloadCostRegenRatio*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 198 /*EchelonExtensionOverloadCostRegenRatio*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 200 /*CheckCheaterMaxUseCostMultiFloorRaid*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 202 /*ExcessiveTouchCheckTime*/, 4 /*float*/, 4, false)
-      && verifier.VerifyField(tablePos, 204 /*ExcessiveTouchCheckCount*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 206 /*CampaignAlertPopupLevelGap*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 208 /*MoveCorrectionSkipRatio*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 210 /*ObstacleColliderHeightJumpable*/, 4 /*float*/, 4, false)
-      && verifier.VerifyField(tablePos, 212 /*ObstacleColliderHeightNotJumpable*/, 4 /*float*/, 4, false)
+      && verifier.VerifyField(tablePos, 20 /*ShowBufficonApcSynergyPassiveSkill*/, 1 /*bool*/, 1, false)
+      && verifier.VerifyString(tablePos, 22 /*SuppliesConditionStringId*/, false)
+      && verifier.VerifyField(tablePos, 24 /*PublicSpeechBubbleOffsetX*/, 4 /*float*/, 4, false)
+      && verifier.VerifyField(tablePos, 26 /*PublicSpeechBubbleOffsetY*/, 4 /*float*/, 4, false)
+      && verifier.VerifyField(tablePos, 28 /*PublicSpeechBubbleOffsetZ*/, 4 /*float*/, 4, false)
+      && verifier.VerifyField(tablePos, 30 /*ShowRaidListCount*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 32 /*MaxRaidTicketCount*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 34 /*MaxRaidBossSkillSlot*/, 8 /*long*/, 8, false)
+      && verifier.VerifyString(tablePos, 36 /*EngageTimelinePath*/, false)
+      && verifier.VerifyString(tablePos, 38 /*EngageWithSupporterTimelinePath*/, false)
+      && verifier.VerifyString(tablePos, 40 /*VictoryTimelinePath*/, false)
+      && verifier.VerifyField(tablePos, 42 /*TimeLimitAlarm*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 44 /*EchelonMaxCommonCost*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 46 /*EchelonInitCommonCost*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 48 /*SkillSlotCoolTime*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 50 /*EnemyRegenCost*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 52 /*ChampionRegenCost*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 54 /*PlayerRegenCostDelay*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 56 /*PlayerAutoUseStartDelay*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 58 /*CrowdControlFactor*/, 8 /*long*/, 8, false)
+      && verifier.VerifyString(tablePos, 60 /*RaidOpenScenarioId*/, false)
+      && verifier.VerifyString(tablePos, 62 /*EliminateRaidOpenScenarioId*/, false)
+      && verifier.VerifyField(tablePos, 64 /*DefenceConstA*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 66 /*DefenceConstB*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 68 /*DefenceConstC*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 70 /*DefenceConstD*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 72 /*AccuracyConstA*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 74 /*AccuracyConstB*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 76 /*AccuracyConstC*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 78 /*AccuracyConstD*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 80 /*CriticalConstA*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 82 /*CriticalConstB*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 84 /*CriticalConstC*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 86 /*CriticalConstD*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 88 /*MaxGroupBuffLevel*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 90 /*EmojiDefaultTime*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 92 /*TimeLineActionRotateSpeed*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 94 /*BodyRotateSpeed*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 96 /*NormalTimeScale*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 98 /*FastTimeScale*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 100 /*BulletTimeScale*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 102 /*UIDisplayDelayAfterSkillCutIn*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 104 /*UseInitialRangeForCoverMove*/, 1 /*bool*/, 1, false)
+      && verifier.VerifyField(tablePos, 106 /*SlowTimeScale*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 108 /*AimIKMinDegree*/, 4 /*float*/, 4, false)
+      && verifier.VerifyField(tablePos, 110 /*AimIKMaxDegree*/, 4 /*float*/, 4, false)
+      && verifier.VerifyField(tablePos, 112 /*MinimumClearTime*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 114 /*MinimumClearLevelGap*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 116 /*CheckCheaterMaxUseCostNonArena*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 118 /*CheckCheaterMaxUseCostArena*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 120 /*AllowedMaxTimeScale*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 122 /*RandomAnimationOutput*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 124 /*SummonedTeleportDistance*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 126 /*ArenaMinimumClearTime*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 128 /*WORLDBOSSBATTLELITTLE*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 130 /*WORLDBOSSBATTLELITTLETw*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 132 /*WORLDBOSSBATTLELITTLEAsia*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 134 /*WORLDBOSSBATTLELITTLENa*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 136 /*WORLDBOSSBATTLELITTLEGlobal*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 138 /*WORLDBOSSBATTLEMIDDLE*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 140 /*WORLDBOSSBATTLEMIDDLETw*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 142 /*WORLDBOSSBATTLEMIDDLEAsia*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 144 /*WORLDBOSSBATTLEMIDDLENa*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 146 /*WORLDBOSSBATTLEMIDDLEGlobal*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 148 /*WORLDBOSSBATTLEHIGH*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 150 /*WORLDBOSSBATTLEHIGHTw*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 152 /*WORLDBOSSBATTLEHIGHAsia*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 154 /*WORLDBOSSBATTLEHIGHNa*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 156 /*WORLDBOSSBATTLEHIGHGlobal*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 158 /*WORLDBOSSBATTLEVERYHIGH*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 160 /*WORLDBOSSBATTLEVERYHIGHTw*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 162 /*WORLDBOSSBATTLEVERYHIGHAsia*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 164 /*WORLDBOSSBATTLEVERYHIGHNa*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 166 /*WORLDBOSSBATTLEVERYHIGHGlobal*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 168 /*WorldRaidAutoSyncTermSecond*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 170 /*WorldRaidBossHpDecreaseTerm*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 172 /*WorldRaidBossParcelReactionDelay*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 174 /*RaidRankingJumpMinimumWaitingTime*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 176 /*EffectTeleportDistance*/, 4 /*float*/, 4, false)
+      && verifier.VerifyField(tablePos, 178 /*AuraExitThresholdMargin*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 180 /*TSAInteractionDamageFactor*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 182 /*VictoryInteractionRate*/, 8 /*long*/, 8, false)
+      && verifier.VerifyString(tablePos, 184 /*EchelonExtensionEngageTimelinePath*/, false)
+      && verifier.VerifyString(tablePos, 186 /*EchelonExtensionEngageWithSupporterTimelinePath*/, false)
+      && verifier.VerifyString(tablePos, 188 /*EchelonExtensionVictoryTimelinePath*/, false)
+      && verifier.VerifyField(tablePos, 190 /*EchelonExtensionEchelonMaxCommonCost*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 192 /*EchelonMaxOverloadCost*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 194 /*EchelonExtensionMaxOverloadCost*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 196 /*EchelonExtensionEchelonInitCommonCost*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 198 /*EchelonExtensionCostRegenRatio*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 200 /*EchelonOverloadCostRegenRatio*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 202 /*EchelonExtensionOverloadCostRegenRatio*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 204 /*CheckCheaterMaxUseCostMultiFloorRaid*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 206 /*ExcessiveTouchCheckTime*/, 4 /*float*/, 4, false)
+      && verifier.VerifyField(tablePos, 208 /*ExcessiveTouchCheckCount*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 210 /*CampaignAlertPopupLevelGap*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 212 /*MoveCorrectionSkipRatio*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 214 /*ObstacleColliderHeightJumpable*/, 4 /*float*/, 4, false)
+      && verifier.VerifyField(tablePos, 216 /*ObstacleColliderHeightNotJumpable*/, 4 /*float*/, 4, false)
+      && verifier.VerifyField(tablePos, 218 /*CheckCheaterMaxUseCostTacticalRelay*/, 4 /*int*/, 4, false)
       && verifier.VerifyTableEnd(tablePos);
   }
 }

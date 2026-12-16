@@ -17,6 +17,7 @@ public class ParcelHandler
 {
     private readonly ExcelTableService _excelService;
     private readonly IMapper _mapper;
+    private readonly MissionService _missionService;
 
     private readonly List<ExpLevelData> _characterExpData;
     private readonly List<ExpLevelData> _favorExpData;
@@ -32,6 +33,7 @@ public class ParcelHandler
     {
         _excelService = excelService;
         _mapper = mapper;
+        _missionService = new MissionService(excelService, mapper);
 
         var characterLevelExcel = _excelService.GetTable<CharacterLevelExcelT>();
         var favorLevelExcel = _excelService.GetTable<FavorLevelExcelT>();
@@ -172,6 +174,13 @@ public class ParcelHandler
                         Log.Warning("Unknown Parcel Type: {Type}", parcel.Type.ToString());
                         break;
                 }
+            }
+
+            if (isConsume)
+            {
+                var ap = filteredParcels.Where(x => x.Type == ParcelType.Currency && x.Id == (long)CurrencyTypes.ActionPoint && x.Amount < 0).Sum(x => -x.Amount);
+                if (ap > 0)
+                    _missionService.UpdateMissionProgress(context, account, MissionCompleteConditionType.Reset_UseActionPoint, ap);
             }
 
             await parcelResolver.FinalizeUpdates(transaction);

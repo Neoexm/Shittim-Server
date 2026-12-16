@@ -62,6 +62,12 @@ namespace Shittim.Commands
                             break;
                         case "characters":
                             await InventoryGM.AddAllCharacters(connection, options);
+                            if (options == "max")
+                            {
+                                await InventoryGM.AddAllWeapons(connection, options);
+                                await InventoryGM.AddAllEquipment(connection, options);
+                                await InventoryGM.AddAllGears(connection, options);
+                            }
                             break;
                         case "weapons":
                             await InventoryGM.AddAllWeapons(connection, options);

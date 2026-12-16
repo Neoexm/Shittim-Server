@@ -111,6 +111,8 @@ namespace Schale.MX.NetworkProtocol
         // Official Account_Auth never carries accountBanByNexonDBs, DailyRecordDBs or a false IsArenaAnonymous (both captured sessions omit them); the client tolerates the omission.
         public IEnumerable<AccountBanByNexonDB>? accountBanByNexonDBs { get; set; }
         public IEnumerable<object>? DailyRecordDBs { get; set; }
+        public List<StreakRecordDB>? StreakRecordDBs { get; set; }
+        public List<AttendanceSeasonRecordDB>? SeasonRecordDBs { get; set; }
         public bool IsArenaAnonymous { get; set; }
         // Official always emits these two (as [] when empty).
         public IEnumerable<object>? AccountLimitedFlashSaleDBs { get; set; } = new List<object>();
@@ -346,6 +348,7 @@ namespace Schale.MX.NetworkProtocol
         public AttachmentGetResponse? AttachmentGetResponse { get; set; }
         public BillingPurchaseListByNexonResponse? BillingPurchaseListByNexonResponse { get; set; }
         public AttachmentEmblemListResponse? AttachmentEmblemListResponse { get; set; }
+        public AttachmentStudentFrameListResponse? AttachmentStudentFrameListResponse { get; set; }
         public ContentSweepMultiSweepPresetListResponse? ContentSweepMultiSweepPresetListResponse { get; set; }
         public StickerLoginResponse? StickerListResponse { get; set; }
         public MultiFloorRaidSyncResponse? MultiFloorRaidSyncResponse { get; set; }
@@ -726,6 +729,41 @@ namespace Schale.MX.NetworkProtocol
     public class AttachmentEmblemAttachResponse : ResponsePacket
     {
         public override Protocol Protocol { get => Protocol.Attachment_EmblemAttach; }
+        public AccountAttachmentDB? AttachmentDB { get; set; }
+    }
+
+    public class AttachmentStudentFrameListRequest : RequestPacket
+    {
+        public override Protocol Protocol { get => Protocol.Attachment_StudentFrameList; }
+    }
+
+    public class AttachmentStudentFrameListResponse : ResponsePacket
+    {
+        public override Protocol Protocol { get => Protocol.Attachment_StudentFrameList; }
+        public List<StudentFrameDB>? StudentFrameDBs { get; set; }
+    }
+
+    public class AttachmentStudentFrameAcquireRequest : RequestPacket
+    {
+        public override Protocol Protocol { get => Protocol.Attachment_StudentFrameAcquire; }
+        public List<long>? UniqueIds { get; set; }
+    }
+
+    public class AttachmentStudentFrameAcquireResponse : ResponsePacket
+    {
+        public override Protocol Protocol { get => Protocol.Attachment_StudentFrameAcquire; }
+        public List<StudentFrameDB>? StudentFrameDBs { get; set; }
+    }
+
+    public class AttachmentStudentFrameAttachRequest : RequestPacket
+    {
+        public override Protocol Protocol { get => Protocol.Attachment_StudentFrameAttach; }
+        public long UniqueId { get; set; }
+    }
+
+    public class AttachmentStudentFrameAttachResponse : ResponsePacket
+    {
+        public override Protocol Protocol { get => Protocol.Attachment_StudentFrameAttach; }
         public AccountAttachmentDB? AttachmentDB { get; set; }
     }
 
@@ -2941,6 +2979,59 @@ namespace Schale.MX.NetworkProtocol
         public DailyRecordDB? DailyRecordDB { get; set; }
     }
 
+    public class DailyRecordClaimStreakRewardRequest : RequestPacket
+    {
+        public override Protocol Protocol { get => Protocol.DailyRecord_ClaimStreakReward; }
+        public long StreakRecordId { get; set; }
+    }
+
+    public class DailyRecordClaimStreakRewardResponse : ResponsePacket
+    {
+        public override Protocol Protocol { get => Protocol.DailyRecord_ClaimStreakReward; }
+        public ParcelResultDB? ParcelResultDB { get; set; }
+        public StreakRecordDB? StreakRecordDB { get; set; }
+    }
+
+    public class DailyRecordRestoreStreakAttendanceRequest : RequestPacket
+    {
+        public override Protocol Protocol { get => Protocol.DailyRecord_RestoreStreakAttendance; }
+        public long StreakRecordId { get; set; }
+    }
+
+    public class DailyRecordRestoreStreakAttendanceResponse : ResponsePacket
+    {
+        public override Protocol Protocol { get => Protocol.DailyRecord_RestoreStreakAttendance; }
+        public ParcelResultDB? ParcelResultDB { get; set; }
+        public StreakRecordDB? StreakRecordDB { get; set; }
+    }
+
+    public class DailyRecordSupplementSeasonAttendanceRequest : RequestPacket
+    {
+        public override Protocol Protocol { get => Protocol.DailyRecord_SupplementSeasonAttendance; }
+        public long SeasonRecordId { get; set; }
+        public int SupplementDays { get; set; }
+    }
+
+    public class DailyRecordSupplementSeasonAttendanceResponse : ResponsePacket
+    {
+        public override Protocol Protocol { get => Protocol.DailyRecord_SupplementSeasonAttendance; }
+        public ParcelResultDB? ParcelResultDB { get; set; }
+        public AttendanceSeasonRecordDB? SeasonRecordDB { get; set; }
+    }
+
+    public class DailyRecordClaimSeasonRewardRequest : RequestPacket
+    {
+        public override Protocol Protocol { get => Protocol.DailyRecord_ClaimSeasonReward; }
+        public long SeasonRecordId { get; set; }
+    }
+
+    public class DailyRecordClaimSeasonRewardResponse : ResponsePacket
+    {
+        public override Protocol Protocol { get => Protocol.DailyRecord_ClaimSeasonReward; }
+        public ParcelResultDB? ParcelResultDB { get; set; }
+        public AttendanceSeasonRecordDB? SeasonRecordDB { get; set; }
+    }
+
     public class EchelonListRequest : RequestPacket
     {
         public override Protocol Protocol { get => Protocol.Echelon_List; }
@@ -3229,6 +3320,7 @@ namespace Schale.MX.NetworkProtocol
         public List<long>? EquipmentServerIds { get; set; }
         public long EquipmentServerId { get; set; }
         public int SlotIndex { get; set; }
+        public EquipmentChangePieceInfo? ChangePieceInfo { get; set; }
     }
 
     public class EquipmentItemEquipResponse : ResponsePacket
@@ -3236,6 +3328,7 @@ namespace Schale.MX.NetworkProtocol
         public CharacterDB? CharacterDB { get; set; }
         public List<EquipmentDB>? EquipmentDBs { get; set; }
         public override Protocol Protocol { get => Protocol.Equipment_Equip; }
+        public long RemovedEquipmentServerId { get; set; }
     }
 
     public class EquipmentItemLevelUpRequest : RequestPacket
@@ -3272,6 +3365,7 @@ namespace Schale.MX.NetworkProtocol
         public override Protocol Protocol { get => Protocol.Equipment_TierUp; }
         public long TargetEquipmentServerId { get; set; }
         public List<SelectTicketReplaceInfo>? ReplaceInfos { get; set; }
+        public List<EquipmentChangePieceInfo>? ChangePieceInfos { get; set; }
     }
 
     public class EquipmentItemTierUpResponse : ResponsePacket
@@ -6234,6 +6328,17 @@ namespace Schale.MX.NetworkProtocol
         public override Protocol Protocol { get => Protocol.Scenario_List; }
         public List<ScenarioHistoryDB>? ScenarioHistoryDBs { get; set; }
         public List<ScenarioGroupHistoryDB>? ScenarioGroupHistoryDBs { get; set; }
+        public List<ScenarioCollectionDB>? ScenarioCollectionDBs { get; set; }
+    }
+
+    public class ScenarioCollectionRequest : RequestPacket
+    {
+        public override Protocol Protocol { get => Protocol.Scenario_Collection; }
+    }
+
+    public class ScenarioCollectionResponse : ResponsePacket
+    {
+        public override Protocol Protocol { get => Protocol.Scenario_Collection; }
         public List<ScenarioCollectionDB>? ScenarioCollectionDBs { get; set; }
     }
 

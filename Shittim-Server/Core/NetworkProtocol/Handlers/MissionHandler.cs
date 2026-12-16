@@ -108,7 +108,7 @@ public class MissionHandler : ProtocolHandlerBase
         Dictionary<long, MissionResetType> resetTypeById,
         DateTime now)
     {
-        var dayStart = (now.TimeOfDay < TimeSpan.FromHours(4) ? now.AddDays(-1) : now).Date.AddHours(4);
+        var dayStart = MissionService.DailyMissionStart(now);
         var weekStart = dayStart.AddDays(-(((int)dayStart.DayOfWeek + 6) % 7));
 
         return histories
@@ -299,6 +299,9 @@ public class MissionHandler : ProtocolHandlerBase
         var missionExcel = _excelService.GetTable<MissionExcelT>().FirstOrDefault(x => x.Id == request.MissionUniqueId)
             ?? throw new WebAPIException(WebAPIErrorCode.DataEntityNotFound,
                 $"Mission excel {request.MissionUniqueId} not found");
+        var completeTime = account.GameSettings.ServerDateTime();
+        if (missionExcel.Category == MissionCategory.DailyFixed && (!MissionService.IsVisibleToday(missionExcel, completeTime) || missionProgress.StartTime < MissionService.DailyMissionStart(completeTime) || missionProgress.StartTime > completeTime))
+            throw new WebAPIException(WebAPIErrorCode.MissionCannotComplete, $"Mission {request.MissionUniqueId} is outside the current day");
 
         response.MissionProgressDBs = new List<MissionProgressDB>();
 
@@ -313,8 +316,6 @@ public class MissionHandler : ProtocolHandlerBase
 
         // Delete progress to mark as claimed
         db.MissionProgresses.Remove(missionProgress);
-
-        var completeTime = account.GameSettings.ServerDateTime();
 
         // official's account-wide Mission_List returns the claim forever after
         db.MissionHistories.Add(new MissionHistoryDBServer
@@ -331,25 +332,10 @@ public class MissionHandler : ProtocolHandlerBase
             CompleteTime = completeTime
         };
 
-        await db.SaveChangesAsync();
-
         if (missionExcel.Category == MissionCategory.Daily)
-        {
-            var updatedMetaMissions = _missionService.UpdateMissionProgress(
-                db, 
-                account, 
-                MissionCompleteConditionType.Reset_DailyMissionFulfill, 
-                1
-            );
-            
-            // so the client sees the meta-mission progress bar move
-            response.MissionProgressDBs = updatedMetaMissions;
-            await db.SaveChangesAsync();
-        }
-        else
-        {
-            response.MissionProgressDBs = new List<MissionProgressDB>();
-        }
+            response.MissionProgressDBs = _missionService.UpdateDailyMilestone(db, account, completeTime);
+
+        await db.SaveChangesAsync();
 
         return response;
     }
@@ -381,10 +367,13 @@ public class MissionHandler : ProtocolHandlerBase
         var progresses = db.MissionProgresses
             .Where(x => x.AccountServerId == account.ServerId && x.Complete)
             .ToList();
+        var completeTime = account.GameSettings.ServerDateTime();
+        var dayStart = MissionService.DailyMissionStart(completeTime);
 
         // MissionCategory.All is the client's "claim everything" tab value; no excel row ever carries it, so it must bypass the category filter rather than match against it.
         var targetProgresses = progresses
             .Where(p => missionExcelById.TryGetValue(p.MissionUniqueId, out var missionExcel)
+                && (missionExcel.Category != MissionCategory.DailyFixed || p.StartTime >= dayStart && p.StartTime <= completeTime && MissionService.IsVisibleToday(missionExcel, completeTime))
                 && (request.MissionCategory == MissionCategory.All
                     || missionExcel.Category == request.MissionCategory))
             .ToList();
@@ -413,8 +402,6 @@ public class MissionHandler : ProtocolHandlerBase
                 missionExcel.MissionRewardParcelId,
                 missionExcel.MissionRewardAmount));
 
-            var completeTime = account.GameSettings.ServerDateTime();
-
             // Persist the claim for the account-wide MissionHistoryUniqueIds; the wire copy carries only the two members official emits.
             db.MissionHistories.Add(new MissionHistoryDBServer
             {
@@ -440,19 +427,11 @@ public class MissionHandler : ProtocolHandlerBase
 
         response.AddedHistoryDBs = addedHistory;
 
-        // Count only the rows that actually were Daily missions (with the All tab, the batch can span every category).
-        var claimedDailyCount = targetProgresses.Count(p =>
+        if (request.EventContentId.GetValueOrDefault() == 0 && targetProgresses.Any(p =>
             missionExcelById.TryGetValue(p.MissionUniqueId, out var excel)
-            && excel.Category == MissionCategory.Daily);
-
-        if (claimedDailyCount > 0)
+            && excel.Category == MissionCategory.Daily))
         {
-            var updatedMetaMissions = _missionService.UpdateMissionProgress(
-                db,
-                account,
-                MissionCompleteConditionType.Reset_DailyMissionFulfill,
-                claimedDailyCount);
-
+            var updatedMetaMissions = _missionService.UpdateDailyMilestone(db, account, completeTime);
             if (updatedMetaMissions.Count > 0)
                 response.MissionProgressDBs = updatedMetaMissions;
         }

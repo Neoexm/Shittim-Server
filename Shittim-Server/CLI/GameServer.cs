@@ -43,7 +43,6 @@ namespace Shittim.CLI
                 Config.Load();
                 Shittim_Server.Services.ServerNoticeService.Load();
                 Shittim_Server.Services.EventScheduleService.Load();
-                Shittim_Server.Services.WorldRaidService.Load();
 
                 Shittim_Server.Core.Diagnostics.GatewayWireLog.Configure(
                     Config.Instance.ServerConfiguration.PacketLogging.WireDump);
@@ -99,14 +98,16 @@ namespace Shittim.CLI
                 builder.Services.AddHostedService<ClientMetadataPatchService>();
                 builder.Services.AddHostedService<ClientSteamOfflinePatchService>();
                 builder.Services.AddHostedService<ClientGrap64ManagementService>();
-                builder.Services.AddHostedService<ClientInfaceConfigPatchService>();
                 builder.Services.AddHostedService<ClientNativeIasPatchService>();
-                builder.Services.AddHostedService<ClientExcelBannerPatchService>();
-                builder.Services.AddHostedService<ClientExcelCharacterSyncService>();
-                builder.Services.AddHostedService<ClientCatalogPatchService>();
+                if (Config.Instance.ServerConfiguration.AutoPatchClientResourceFiles)
+                {
+                    builder.Services.AddHostedService<ClientExcelBannerPatchService>();
+                    builder.Services.AddHostedService<ClientExcelShopPatchService>();
+                    builder.Services.AddHostedService<ClientExcelCharacterSyncService>();
+                    builder.Services.AddHostedService<ClientCatalogPatchService>();
+                }
                 builder.Services.AddHostedService<ClientRegionLabelPatchService>();
                 builder.Services.AddHostedService<ClientStoreUrlPatchService>();
-                builder.Services.AddHostedService<WorldRaidSyncService>();
                 builder.Services.AddGameClient();
                 builder.Services.AddManagers();
                 builder.Services.AddHandlers();
@@ -205,10 +206,9 @@ namespace Shittim.CLI
                     var parcelHandler = scope.ServiceProvider.GetRequiredService<ParcelHandler>();
                     AccountInitializationService.Initialize(excelService, parcelHandler);
 
-                    // A client update replaces ExcelDB.db and takes the forced dates with it, so re-apply whatever the operator left switched on. The cached world raid manifest rides the same pass.
-                    if (Shittim_Server.Services.EventScheduleService.Configured || Shittim_Server.Services.WorldRaidService.Manifest != null)
+                    if (Config.Instance.ServerConfiguration.AutoPatchClientResourceFiles)
                     {
-                        try { Shittim_Server.Services.EventScheduleService.Apply(excelService); }
+                        try { Shittim_Server.Services.EventScheduleService.Apply(excelService, requireClient: false); }
                         catch (Exception ex) { Log.Warning(ex, "Could not re-apply the event schedule override"); }
                     }
 

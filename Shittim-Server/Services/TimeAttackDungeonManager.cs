@@ -137,6 +137,8 @@ namespace Shittim_Server.Services
             room.BattleHistoryDBs.Add(battleHistory);
 
             var totalAllPoint = CalculateScoreRecord(room, GetTADGeas());
+            room.PlayCount = room.BattleHistoryDBs.Count;
+            room.TotalPointSum = totalAllPoint;
             var seasonBestRecord = account.ContentInfo.TimeAttackDungeonDataInfo.SeasonBestRecord;
             
             if (seasonBestRecord < totalAllPoint)

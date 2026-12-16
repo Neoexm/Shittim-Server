@@ -78,15 +78,17 @@ namespace Shittim_Server.Services
         {
             try
             {
+                var enabled = IsEnabled();
                 gameAssemblyPath = GetGameAssemblyPath();
 
                 if (string.IsNullOrWhiteSpace(gameAssemblyPath) || !File.Exists(gameAssemblyPath))
                 {
-                    logger.LogWarning("GameAssembly.dll not found for the Steam offline patch: {GameAssemblyPath}", gameAssemblyPath);
+                    if (enabled)
+                        logger.LogWarning("GameAssembly.dll not found for the Steam offline patch: {GameAssemblyPath}", gameAssemblyPath);
                     return Task.CompletedTask;
                 }
 
-                if (!IsEnabled())
+                if (!enabled)
                 {
                     Revert();
                     logger.LogInformation("Steam offline patch disabled");
@@ -184,10 +186,12 @@ namespace Shittim_Server.Services
 
             foreach (var patch in Patches)
             {
-                var offset = Locate(data, patch);
-                if (offset < 0)
+                // a signature this build does not carry has nothing of ours to put back, and Apply already said so if the patch was ever on
+                var matches = FindAll(data, patch.Signature);
+                if (matches.Count != 1)
                     continue;
 
+                var offset = matches[0] + patch.PatchOffset;
                 if (data.AsSpan((int)offset, patch.Patched.Length).SequenceEqual(patch.Patched))
                     restore.Add((offset, patch.Original));
             }

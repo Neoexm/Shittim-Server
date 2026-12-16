@@ -14,7 +14,7 @@ export const CURRENCIES = [
 ];
 export const CURRENCY_ID = Object.fromEntries(CURRENCIES.map(([id, name]) => [name, id]));
 export const CURRENCY_NAME = Object.fromEntries(CURRENCIES.map(([id, name]) => [id, name]));
-export const PRIMARY_CURRENCIES = [4, 1, 5, 7, 8, 18]; // Gem, Gold, AP, Arena, Raid, MasterCoin
+export const PRIMARY_CURRENCIES = [4, 1, 5, 7, 18]; // Gem, Gold, AP, Arena, MasterCoin
 
 let apiPort = 5000;
 

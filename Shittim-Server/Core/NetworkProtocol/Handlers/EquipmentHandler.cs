@@ -58,6 +58,7 @@ public class EquipmentHandler : ProtocolHandlerBase
 
         response.CharacterDB = equippedCharacter.ToMap(_mapper);
         response.EquipmentDBs = [newEquipment.ToMap(_mapper), originalStack.ToMap(_mapper)];
+        response.RemovedEquipmentServerId = originalStack.StackCount <= 0 ? originalStack.ServerId : 0;
 
         return response;
     }

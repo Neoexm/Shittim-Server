@@ -84,7 +84,8 @@ namespace Schale.MappingProfiles
             CreateMap<IdCardBackgroundDBServer, IdCardBackgroundDB>();
             CreateMap<CostumeDBServer, CostumeDB>();
             CreateMap<StickerDBServer, StickerDB>();
-            CreateMap<AccountAttachmentDBServer, AccountAttachmentDB>();
+            CreateMap<AccountAttachmentDBServer, AccountAttachmentDB>()
+                .ForMember(x => x.StudentFrameUniqueId, o => o.Ignore());
             CreateMap<AccountLevelRewardDBServer, AccountLevelRewardDB>();
         }
 

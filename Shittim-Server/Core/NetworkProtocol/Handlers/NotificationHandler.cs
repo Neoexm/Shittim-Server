@@ -43,12 +43,10 @@ public class NotificationHandler : ProtocolHandlerBase
         NotificationEventContentReddotRequest request,
         NotificationEventContentReddotResponse response)
     {
-        var account = await _sessionService.GetAuthenticatedUser(db, request.SessionKey);
+        await _sessionService.GetAuthenticatedUser(db, request.SessionKey);
 
         response.Reddots = new();
         // Official responses carry Reddots: {} but never EventContentUnlockCGDBs (omitted, not {}).
-        if (account.GameSettings.EnableMultiFloorRaid)
-            response.ServerTimeTicks = MultiFloorRaidHandler.MultiFloorRaidDateTime.Ticks;
 
         return response;
     }

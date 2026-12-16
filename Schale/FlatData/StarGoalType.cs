@@ -13,6 +13,8 @@ public enum StarGoalType : int
   GetBoxes = 3,
   ClearTimeInSec = 4,
   AllyBaseDamage = 5,
+  UsedTurn = 6,
+  LeftHitPoint = 7,
 };
 
 

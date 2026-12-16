@@ -25,90 +25,103 @@ public struct ShopRecruitExcel : IFlatbufferObject
   public bool IsLegacy { get { int o = __p.__offset(8); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
   public long OneGachaGoodsId { get { int o = __p.__offset(10); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
   public long TenGachaGoodsId { get { int o = __p.__offset(12); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public string GoodsDevName { get { int o = __p.__offset(14); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public long WishListOneGachaGoodsId { get { int o = __p.__offset(14); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long WishListTenGachaGoodsId { get { int o = __p.__offset(16); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public string GoodsDevName { get { int o = __p.__offset(18); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetGoodsDevNameBytes() { return __p.__vector_as_span<byte>(14, 1); }
+  public Span<byte> GetGoodsDevNameBytes() { return __p.__vector_as_span<byte>(18, 1); }
 #else
-  public ArraySegment<byte>? GetGoodsDevNameBytes() { return __p.__vector_as_arraysegment(14); }
+  public ArraySegment<byte>? GetGoodsDevNameBytes() { return __p.__vector_as_arraysegment(18); }
 #endif
-  public byte[] GetGoodsDevNameArray() { return __p.__vector_as_array<byte>(14); }
-  public Schale.FlatData.GachaDisplayTag DisplayTag { get { int o = __p.__offset(16); return o != 0 ? (Schale.FlatData.GachaDisplayTag)__p.bb.GetInt(o + __p.bb_pos) : Schale.FlatData.GachaDisplayTag.None; } }
-  public long DisplayOrder { get { int o = __p.__offset(18); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public string GachaBannerPath { get { int o = __p.__offset(20); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public byte[] GetGoodsDevNameArray() { return __p.__vector_as_array<byte>(18); }
+  public Schale.FlatData.GachaDisplayTag DisplayTag { get { int o = __p.__offset(20); return o != 0 ? (Schale.FlatData.GachaDisplayTag)__p.bb.GetInt(o + __p.bb_pos) : Schale.FlatData.GachaDisplayTag.None; } }
+  public long DisplayOrder { get { int o = __p.__offset(22); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public string GachaBannerPath { get { int o = __p.__offset(24); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetGachaBannerPathBytes() { return __p.__vector_as_span<byte>(20, 1); }
+  public Span<byte> GetGachaBannerPathBytes() { return __p.__vector_as_span<byte>(24, 1); }
 #else
-  public ArraySegment<byte>? GetGachaBannerPathBytes() { return __p.__vector_as_arraysegment(20); }
+  public ArraySegment<byte>? GetGachaBannerPathBytes() { return __p.__vector_as_arraysegment(24); }
 #endif
-  public byte[] GetGachaBannerPathArray() { return __p.__vector_as_array<byte>(20); }
-  public long VideoId(int j) { int o = __p.__offset(22); return o != 0 ? __p.bb.GetLong(__p.__vector(o) + j * 8) : (long)0; }
-  public int VideoIdLength { get { int o = __p.__offset(22); return o != 0 ? __p.__vector_len(o) : 0; } }
+  public byte[] GetGachaBannerPathArray() { return __p.__vector_as_array<byte>(24); }
+  public long VideoId(int j) { int o = __p.__offset(26); return o != 0 ? __p.bb.GetLong(__p.__vector(o) + j * 8) : (long)0; }
+  public int VideoIdLength { get { int o = __p.__offset(26); return o != 0 ? __p.__vector_len(o) : 0; } }
 #if ENABLE_SPAN_T
-  public Span<long> GetVideoIdBytes() { return __p.__vector_as_span<long>(22, 8); }
+  public Span<long> GetVideoIdBytes() { return __p.__vector_as_span<long>(26, 8); }
 #else
-  public ArraySegment<byte>? GetVideoIdBytes() { return __p.__vector_as_arraysegment(22); }
+  public ArraySegment<byte>? GetVideoIdBytes() { return __p.__vector_as_arraysegment(26); }
 #endif
-  public long[] GetVideoIdArray() { return __p.__vector_as_array<long>(22); }
-  public long LinkedRobbyBannerId { get { int o = __p.__offset(24); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long InfoCharacterId(int j) { int o = __p.__offset(26); return o != 0 ? __p.bb.GetLong(__p.__vector(o) + j * 8) : (long)0; }
-  public int InfoCharacterIdLength { get { int o = __p.__offset(26); return o != 0 ? __p.__vector_len(o) : 0; } }
+  public long[] GetVideoIdArray() { return __p.__vector_as_array<long>(26); }
+  public long LinkedRobbyBannerId { get { int o = __p.__offset(28); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long InfoCharacterId(int j) { int o = __p.__offset(30); return o != 0 ? __p.bb.GetLong(__p.__vector(o) + j * 8) : (long)0; }
+  public int InfoCharacterIdLength { get { int o = __p.__offset(30); return o != 0 ? __p.__vector_len(o) : 0; } }
 #if ENABLE_SPAN_T
-  public Span<long> GetInfoCharacterIdBytes() { return __p.__vector_as_span<long>(26, 8); }
+  public Span<long> GetInfoCharacterIdBytes() { return __p.__vector_as_span<long>(30, 8); }
 #else
-  public ArraySegment<byte>? GetInfoCharacterIdBytes() { return __p.__vector_as_arraysegment(26); }
+  public ArraySegment<byte>? GetInfoCharacterIdBytes() { return __p.__vector_as_arraysegment(30); }
 #endif
-  public long[] GetInfoCharacterIdArray() { return __p.__vector_as_array<long>(26); }
-  public bool SalePeriodVisible { get { int o = __p.__offset(28); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
-  public string SalePeriodFrom { get { int o = __p.__offset(30); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public long[] GetInfoCharacterIdArray() { return __p.__vector_as_array<long>(30); }
+  public bool SalePeriodVisible { get { int o = __p.__offset(32); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
+  public string SalePeriodFrom { get { int o = __p.__offset(34); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetSalePeriodFromBytes() { return __p.__vector_as_span<byte>(30, 1); }
+  public Span<byte> GetSalePeriodFromBytes() { return __p.__vector_as_span<byte>(34, 1); }
 #else
-  public ArraySegment<byte>? GetSalePeriodFromBytes() { return __p.__vector_as_arraysegment(30); }
+  public ArraySegment<byte>? GetSalePeriodFromBytes() { return __p.__vector_as_arraysegment(34); }
 #endif
-  public byte[] GetSalePeriodFromArray() { return __p.__vector_as_array<byte>(30); }
-  public string SalePeriodTo { get { int o = __p.__offset(32); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public byte[] GetSalePeriodFromArray() { return __p.__vector_as_array<byte>(34); }
+  public string SalePeriodTo { get { int o = __p.__offset(36); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetSalePeriodToBytes() { return __p.__vector_as_span<byte>(32, 1); }
+  public Span<byte> GetSalePeriodToBytes() { return __p.__vector_as_span<byte>(36, 1); }
 #else
-  public ArraySegment<byte>? GetSalePeriodToBytes() { return __p.__vector_as_arraysegment(32); }
+  public ArraySegment<byte>? GetSalePeriodToBytes() { return __p.__vector_as_arraysegment(36); }
 #endif
-  public byte[] GetSalePeriodToArray() { return __p.__vector_as_array<byte>(32); }
-  public long RecruitCoinId { get { int o = __p.__offset(34); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long RecruitSellectionShopId { get { int o = __p.__offset(36); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long PurchaseCooltimeMin { get { int o = __p.__offset(38); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long PurchaseCountLimit { get { int o = __p.__offset(40); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public Schale.FlatData.PurchaseCountResetType PurchaseCountResetType { get { int o = __p.__offset(42); return o != 0 ? (Schale.FlatData.PurchaseCountResetType)__p.bb.GetInt(o + __p.bb_pos) : Schale.FlatData.PurchaseCountResetType.None; } }
-  public long SalePeriodDayParameter { get { int o = __p.__offset(44); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public bool IsOverrideSalePeriodTo { get { int o = __p.__offset(46); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
-  public bool IsNewbie { get { int o = __p.__offset(48); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
-  public bool IsSelectRecruit { get { int o = __p.__offset(50); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
-  public long DirectPayInvisibleTokenId { get { int o = __p.__offset(52); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public string DirectPayProductId { get { int o = __p.__offset(54); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public byte[] GetSalePeriodToArray() { return __p.__vector_as_array<byte>(36); }
+  public long RecruitCoinId { get { int o = __p.__offset(38); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long RecruitSellectionShopId { get { int o = __p.__offset(40); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long RecruitStackItemId { get { int o = __p.__offset(42); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long RecruitMileageGroupId { get { int o = __p.__offset(44); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public bool MileageCountFreeRecruit { get { int o = __p.__offset(46); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
+  public long PurchaseCooltimeMin { get { int o = __p.__offset(48); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long PurchaseCountLimit { get { int o = __p.__offset(50); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public Schale.FlatData.PurchaseCountResetType PurchaseCountResetType { get { int o = __p.__offset(52); return o != 0 ? (Schale.FlatData.PurchaseCountResetType)__p.bb.GetInt(o + __p.bb_pos) : Schale.FlatData.PurchaseCountResetType.None; } }
+  public long SalePeriodDayParameter { get { int o = __p.__offset(54); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public bool IsOverrideSalePeriodTo { get { int o = __p.__offset(56); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
+  public bool IsNewbie { get { int o = __p.__offset(58); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
+  public bool IsSelectRecruit { get { int o = __p.__offset(60); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
+  public long DirectPayInvisibleTokenId { get { int o = __p.__offset(62); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public string DirectPayProductId { get { int o = __p.__offset(64); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetDirectPayProductIdBytes() { return __p.__vector_as_span<byte>(54, 1); }
+  public Span<byte> GetDirectPayProductIdBytes() { return __p.__vector_as_span<byte>(64, 1); }
 #else
-  public ArraySegment<byte>? GetDirectPayProductIdBytes() { return __p.__vector_as_arraysegment(54); }
+  public ArraySegment<byte>? GetDirectPayProductIdBytes() { return __p.__vector_as_arraysegment(64); }
 #endif
-  public byte[] GetDirectPayProductIdArray() { return __p.__vector_as_array<byte>(54); }
-  public long DirectPayAndroidShopCashId { get { int o = __p.__offset(56); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long DirectPayAppleShopCashId { get { int o = __p.__offset(58); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long SelectAbleGachaGroupId { get { int o = __p.__offset(60); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long MaxSelectCharacterNum { get { int o = __p.__offset(62); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long DirectPayOneStoreShopCashId { get { int o = __p.__offset(64); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public string ProbabilityUrlDev { get { int o = __p.__offset(66); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public byte[] GetDirectPayProductIdArray() { return __p.__vector_as_array<byte>(64); }
+  public long DirectPayAndroidShopCashId { get { int o = __p.__offset(66); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long DirectPayAppleShopCashId { get { int o = __p.__offset(68); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long SelectAbleGachaGroupId { get { int o = __p.__offset(70); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long MaxSelectCharacterNum { get { int o = __p.__offset(72); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long DirectPayOneStoreShopCashId { get { int o = __p.__offset(74); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public string ProbabilityUrlDev { get { int o = __p.__offset(76); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetProbabilityUrlDevBytes() { return __p.__vector_as_span<byte>(66, 1); }
+  public Span<byte> GetProbabilityUrlDevBytes() { return __p.__vector_as_span<byte>(76, 1); }
 #else
-  public ArraySegment<byte>? GetProbabilityUrlDevBytes() { return __p.__vector_as_arraysegment(66); }
+  public ArraySegment<byte>? GetProbabilityUrlDevBytes() { return __p.__vector_as_arraysegment(76); }
 #endif
-  public byte[] GetProbabilityUrlDevArray() { return __p.__vector_as_array<byte>(66); }
-  public string ProbabilityUrlLive { get { int o = __p.__offset(68); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public byte[] GetProbabilityUrlDevArray() { return __p.__vector_as_array<byte>(76); }
+  public string ProbabilityUrlLive { get { int o = __p.__offset(78); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetProbabilityUrlLiveBytes() { return __p.__vector_as_span<byte>(68, 1); }
+  public Span<byte> GetProbabilityUrlLiveBytes() { return __p.__vector_as_span<byte>(78, 1); }
 #else
-  public ArraySegment<byte>? GetProbabilityUrlLiveBytes() { return __p.__vector_as_arraysegment(68); }
+  public ArraySegment<byte>? GetProbabilityUrlLiveBytes() { return __p.__vector_as_arraysegment(78); }
 #endif
-  public byte[] GetProbabilityUrlLiveArray() { return __p.__vector_as_array<byte>(68); }
+  public byte[] GetProbabilityUrlLiveArray() { return __p.__vector_as_array<byte>(78); }
+  public long RecruitStackId { get { int o = __p.__offset(80); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long HalfStackDisplayItemId { get { int o = __p.__offset(82); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long HalfStackGachaGroupId { get { int o = __p.__offset(84); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long FullStackGachaGroupId { get { int o = __p.__offset(86); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public Schale.FlatData.WishListConfig WishListConfig { get { int o = __p.__offset(88); return o != 0 ? (Schale.FlatData.WishListConfig)__p.bb.GetInt(o + __p.bb_pos) : Schale.FlatData.WishListConfig.NotUse; } }
+  public long WishListHalfStackGachaGroupId { get { int o = __p.__offset(90); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long WishListFullStackGachaGroupId { get { int o = __p.__offset(92); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long RecruitSeason { get { int o = __p.__offset(94); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
 
   public static Offset<Schale.FlatData.ShopRecruitExcel> CreateShopRecruitExcel(FlatBufferBuilder builder,
       long Id = 0,
@@ -116,6 +129,8 @@ public struct ShopRecruitExcel : IFlatbufferObject
       bool IsLegacy = false,
       long OneGachaGoodsId = 0,
       long TenGachaGoodsId = 0,
+      long WishListOneGachaGoodsId = 0,
+      long WishListTenGachaGoodsId = 0,
       StringOffset GoodsDevNameOffset = default(StringOffset),
       Schale.FlatData.GachaDisplayTag DisplayTag = Schale.FlatData.GachaDisplayTag.None,
       long DisplayOrder = 0,
@@ -128,6 +143,9 @@ public struct ShopRecruitExcel : IFlatbufferObject
       StringOffset SalePeriodToOffset = default(StringOffset),
       long RecruitCoinId = 0,
       long RecruitSellectionShopId = 0,
+      long RecruitStackItemId = 0,
+      long RecruitMileageGroupId = 0,
+      bool MileageCountFreeRecruit = false,
       long PurchaseCooltimeMin = 0,
       long PurchaseCountLimit = 0,
       Schale.FlatData.PurchaseCountResetType PurchaseCountResetType = Schale.FlatData.PurchaseCountResetType.None,
@@ -143,8 +161,23 @@ public struct ShopRecruitExcel : IFlatbufferObject
       long MaxSelectCharacterNum = 0,
       long DirectPayOneStoreShopCashId = 0,
       StringOffset ProbabilityUrlDevOffset = default(StringOffset),
-      StringOffset ProbabilityUrlLiveOffset = default(StringOffset)) {
-    builder.StartTable(33);
+      StringOffset ProbabilityUrlLiveOffset = default(StringOffset),
+      long RecruitStackId = 0,
+      long HalfStackDisplayItemId = 0,
+      long HalfStackGachaGroupId = 0,
+      long FullStackGachaGroupId = 0,
+      Schale.FlatData.WishListConfig WishListConfig = Schale.FlatData.WishListConfig.NotUse,
+      long WishListHalfStackGachaGroupId = 0,
+      long WishListFullStackGachaGroupId = 0,
+      long RecruitSeason = 0) {
+    builder.StartTable(46);
+    ShopRecruitExcel.AddRecruitSeason(builder, RecruitSeason);
+    ShopRecruitExcel.AddWishListFullStackGachaGroupId(builder, WishListFullStackGachaGroupId);
+    ShopRecruitExcel.AddWishListHalfStackGachaGroupId(builder, WishListHalfStackGachaGroupId);
+    ShopRecruitExcel.AddFullStackGachaGroupId(builder, FullStackGachaGroupId);
+    ShopRecruitExcel.AddHalfStackGachaGroupId(builder, HalfStackGachaGroupId);
+    ShopRecruitExcel.AddHalfStackDisplayItemId(builder, HalfStackDisplayItemId);
+    ShopRecruitExcel.AddRecruitStackId(builder, RecruitStackId);
     ShopRecruitExcel.AddDirectPayOneStoreShopCashId(builder, DirectPayOneStoreShopCashId);
     ShopRecruitExcel.AddMaxSelectCharacterNum(builder, MaxSelectCharacterNum);
     ShopRecruitExcel.AddSelectAbleGachaGroupId(builder, SelectAbleGachaGroupId);
@@ -154,13 +187,18 @@ public struct ShopRecruitExcel : IFlatbufferObject
     ShopRecruitExcel.AddSalePeriodDayParameter(builder, SalePeriodDayParameter);
     ShopRecruitExcel.AddPurchaseCountLimit(builder, PurchaseCountLimit);
     ShopRecruitExcel.AddPurchaseCooltimeMin(builder, PurchaseCooltimeMin);
+    ShopRecruitExcel.AddRecruitMileageGroupId(builder, RecruitMileageGroupId);
+    ShopRecruitExcel.AddRecruitStackItemId(builder, RecruitStackItemId);
     ShopRecruitExcel.AddRecruitSellectionShopId(builder, RecruitSellectionShopId);
     ShopRecruitExcel.AddRecruitCoinId(builder, RecruitCoinId);
     ShopRecruitExcel.AddLinkedRobbyBannerId(builder, LinkedRobbyBannerId);
     ShopRecruitExcel.AddDisplayOrder(builder, DisplayOrder);
+    ShopRecruitExcel.AddWishListTenGachaGoodsId(builder, WishListTenGachaGoodsId);
+    ShopRecruitExcel.AddWishListOneGachaGoodsId(builder, WishListOneGachaGoodsId);
     ShopRecruitExcel.AddTenGachaGoodsId(builder, TenGachaGoodsId);
     ShopRecruitExcel.AddOneGachaGoodsId(builder, OneGachaGoodsId);
     ShopRecruitExcel.AddId(builder, Id);
+    ShopRecruitExcel.AddWishListConfig(builder, WishListConfig);
     ShopRecruitExcel.AddProbabilityUrlLive(builder, ProbabilityUrlLiveOffset);
     ShopRecruitExcel.AddProbabilityUrlDev(builder, ProbabilityUrlDevOffset);
     ShopRecruitExcel.AddDirectPayProductId(builder, DirectPayProductIdOffset);
@@ -176,55 +214,69 @@ public struct ShopRecruitExcel : IFlatbufferObject
     ShopRecruitExcel.AddIsSelectRecruit(builder, IsSelectRecruit);
     ShopRecruitExcel.AddIsNewbie(builder, IsNewbie);
     ShopRecruitExcel.AddIsOverrideSalePeriodTo(builder, IsOverrideSalePeriodTo);
+    ShopRecruitExcel.AddMileageCountFreeRecruit(builder, MileageCountFreeRecruit);
     ShopRecruitExcel.AddSalePeriodVisible(builder, SalePeriodVisible);
     ShopRecruitExcel.AddIsLegacy(builder, IsLegacy);
     return ShopRecruitExcel.EndShopRecruitExcel(builder);
   }
 
-  public static void StartShopRecruitExcel(FlatBufferBuilder builder) { builder.StartTable(33); }
+  public static void StartShopRecruitExcel(FlatBufferBuilder builder) { builder.StartTable(46); }
   public static void AddId(FlatBufferBuilder builder, long id) { builder.AddLong(0, id, 0); }
   public static void AddCategoryType(FlatBufferBuilder builder, Schale.FlatData.ShopCategoryType categoryType) { builder.AddInt(1, (int)categoryType, 0); }
   public static void AddIsLegacy(FlatBufferBuilder builder, bool isLegacy) { builder.AddBool(2, isLegacy, false); }
   public static void AddOneGachaGoodsId(FlatBufferBuilder builder, long oneGachaGoodsId) { builder.AddLong(3, oneGachaGoodsId, 0); }
   public static void AddTenGachaGoodsId(FlatBufferBuilder builder, long tenGachaGoodsId) { builder.AddLong(4, tenGachaGoodsId, 0); }
-  public static void AddGoodsDevName(FlatBufferBuilder builder, StringOffset goodsDevNameOffset) { builder.AddOffset(5, goodsDevNameOffset.Value, 0); }
-  public static void AddDisplayTag(FlatBufferBuilder builder, Schale.FlatData.GachaDisplayTag displayTag) { builder.AddInt(6, (int)displayTag, 0); }
-  public static void AddDisplayOrder(FlatBufferBuilder builder, long displayOrder) { builder.AddLong(7, displayOrder, 0); }
-  public static void AddGachaBannerPath(FlatBufferBuilder builder, StringOffset gachaBannerPathOffset) { builder.AddOffset(8, gachaBannerPathOffset.Value, 0); }
-  public static void AddVideoId(FlatBufferBuilder builder, VectorOffset videoIdOffset) { builder.AddOffset(9, videoIdOffset.Value, 0); }
+  public static void AddWishListOneGachaGoodsId(FlatBufferBuilder builder, long wishListOneGachaGoodsId) { builder.AddLong(5, wishListOneGachaGoodsId, 0); }
+  public static void AddWishListTenGachaGoodsId(FlatBufferBuilder builder, long wishListTenGachaGoodsId) { builder.AddLong(6, wishListTenGachaGoodsId, 0); }
+  public static void AddGoodsDevName(FlatBufferBuilder builder, StringOffset goodsDevNameOffset) { builder.AddOffset(7, goodsDevNameOffset.Value, 0); }
+  public static void AddDisplayTag(FlatBufferBuilder builder, Schale.FlatData.GachaDisplayTag displayTag) { builder.AddInt(8, (int)displayTag, 0); }
+  public static void AddDisplayOrder(FlatBufferBuilder builder, long displayOrder) { builder.AddLong(9, displayOrder, 0); }
+  public static void AddGachaBannerPath(FlatBufferBuilder builder, StringOffset gachaBannerPathOffset) { builder.AddOffset(10, gachaBannerPathOffset.Value, 0); }
+  public static void AddVideoId(FlatBufferBuilder builder, VectorOffset videoIdOffset) { builder.AddOffset(11, videoIdOffset.Value, 0); }
   public static VectorOffset CreateVideoIdVector(FlatBufferBuilder builder, long[] data) { builder.StartVector(8, data.Length, 8); for (int i = data.Length - 1; i >= 0; i--) builder.AddLong(data[i]); return builder.EndVector(); }
   public static VectorOffset CreateVideoIdVectorBlock(FlatBufferBuilder builder, long[] data) { builder.StartVector(8, data.Length, 8); builder.Add(data); return builder.EndVector(); }
   public static VectorOffset CreateVideoIdVectorBlock(FlatBufferBuilder builder, ArraySegment<long> data) { builder.StartVector(8, data.Count, 8); builder.Add(data); return builder.EndVector(); }
   public static VectorOffset CreateVideoIdVectorBlock(FlatBufferBuilder builder, IntPtr dataPtr, int sizeInBytes) { builder.StartVector(1, sizeInBytes, 1); builder.Add<long>(dataPtr, sizeInBytes); return builder.EndVector(); }
   public static void StartVideoIdVector(FlatBufferBuilder builder, int numElems) { builder.StartVector(8, numElems, 8); }
-  public static void AddLinkedRobbyBannerId(FlatBufferBuilder builder, long linkedRobbyBannerId) { builder.AddLong(10, linkedRobbyBannerId, 0); }
-  public static void AddInfoCharacterId(FlatBufferBuilder builder, VectorOffset infoCharacterIdOffset) { builder.AddOffset(11, infoCharacterIdOffset.Value, 0); }
+  public static void AddLinkedRobbyBannerId(FlatBufferBuilder builder, long linkedRobbyBannerId) { builder.AddLong(12, linkedRobbyBannerId, 0); }
+  public static void AddInfoCharacterId(FlatBufferBuilder builder, VectorOffset infoCharacterIdOffset) { builder.AddOffset(13, infoCharacterIdOffset.Value, 0); }
   public static VectorOffset CreateInfoCharacterIdVector(FlatBufferBuilder builder, long[] data) { builder.StartVector(8, data.Length, 8); for (int i = data.Length - 1; i >= 0; i--) builder.AddLong(data[i]); return builder.EndVector(); }
   public static VectorOffset CreateInfoCharacterIdVectorBlock(FlatBufferBuilder builder, long[] data) { builder.StartVector(8, data.Length, 8); builder.Add(data); return builder.EndVector(); }
   public static VectorOffset CreateInfoCharacterIdVectorBlock(FlatBufferBuilder builder, ArraySegment<long> data) { builder.StartVector(8, data.Count, 8); builder.Add(data); return builder.EndVector(); }
   public static VectorOffset CreateInfoCharacterIdVectorBlock(FlatBufferBuilder builder, IntPtr dataPtr, int sizeInBytes) { builder.StartVector(1, sizeInBytes, 1); builder.Add<long>(dataPtr, sizeInBytes); return builder.EndVector(); }
   public static void StartInfoCharacterIdVector(FlatBufferBuilder builder, int numElems) { builder.StartVector(8, numElems, 8); }
-  public static void AddSalePeriodVisible(FlatBufferBuilder builder, bool salePeriodVisible) { builder.AddBool(12, salePeriodVisible, false); }
-  public static void AddSalePeriodFrom(FlatBufferBuilder builder, StringOffset salePeriodFromOffset) { builder.AddOffset(13, salePeriodFromOffset.Value, 0); }
-  public static void AddSalePeriodTo(FlatBufferBuilder builder, StringOffset salePeriodToOffset) { builder.AddOffset(14, salePeriodToOffset.Value, 0); }
-  public static void AddRecruitCoinId(FlatBufferBuilder builder, long recruitCoinId) { builder.AddLong(15, recruitCoinId, 0); }
-  public static void AddRecruitSellectionShopId(FlatBufferBuilder builder, long recruitSellectionShopId) { builder.AddLong(16, recruitSellectionShopId, 0); }
-  public static void AddPurchaseCooltimeMin(FlatBufferBuilder builder, long purchaseCooltimeMin) { builder.AddLong(17, purchaseCooltimeMin, 0); }
-  public static void AddPurchaseCountLimit(FlatBufferBuilder builder, long purchaseCountLimit) { builder.AddLong(18, purchaseCountLimit, 0); }
-  public static void AddPurchaseCountResetType(FlatBufferBuilder builder, Schale.FlatData.PurchaseCountResetType purchaseCountResetType) { builder.AddInt(19, (int)purchaseCountResetType, 0); }
-  public static void AddSalePeriodDayParameter(FlatBufferBuilder builder, long salePeriodDayParameter) { builder.AddLong(20, salePeriodDayParameter, 0); }
-  public static void AddIsOverrideSalePeriodTo(FlatBufferBuilder builder, bool isOverrideSalePeriodTo) { builder.AddBool(21, isOverrideSalePeriodTo, false); }
-  public static void AddIsNewbie(FlatBufferBuilder builder, bool isNewbie) { builder.AddBool(22, isNewbie, false); }
-  public static void AddIsSelectRecruit(FlatBufferBuilder builder, bool isSelectRecruit) { builder.AddBool(23, isSelectRecruit, false); }
-  public static void AddDirectPayInvisibleTokenId(FlatBufferBuilder builder, long directPayInvisibleTokenId) { builder.AddLong(24, directPayInvisibleTokenId, 0); }
-  public static void AddDirectPayProductId(FlatBufferBuilder builder, StringOffset directPayProductIdOffset) { builder.AddOffset(25, directPayProductIdOffset.Value, 0); }
-  public static void AddDirectPayAndroidShopCashId(FlatBufferBuilder builder, long directPayAndroidShopCashId) { builder.AddLong(26, directPayAndroidShopCashId, 0); }
-  public static void AddDirectPayAppleShopCashId(FlatBufferBuilder builder, long directPayAppleShopCashId) { builder.AddLong(27, directPayAppleShopCashId, 0); }
-  public static void AddSelectAbleGachaGroupId(FlatBufferBuilder builder, long selectAbleGachaGroupId) { builder.AddLong(28, selectAbleGachaGroupId, 0); }
-  public static void AddMaxSelectCharacterNum(FlatBufferBuilder builder, long maxSelectCharacterNum) { builder.AddLong(29, maxSelectCharacterNum, 0); }
-  public static void AddDirectPayOneStoreShopCashId(FlatBufferBuilder builder, long directPayOneStoreShopCashId) { builder.AddLong(30, directPayOneStoreShopCashId, 0); }
-  public static void AddProbabilityUrlDev(FlatBufferBuilder builder, StringOffset probabilityUrlDevOffset) { builder.AddOffset(31, probabilityUrlDevOffset.Value, 0); }
-  public static void AddProbabilityUrlLive(FlatBufferBuilder builder, StringOffset probabilityUrlLiveOffset) { builder.AddOffset(32, probabilityUrlLiveOffset.Value, 0); }
+  public static void AddSalePeriodVisible(FlatBufferBuilder builder, bool salePeriodVisible) { builder.AddBool(14, salePeriodVisible, false); }
+  public static void AddSalePeriodFrom(FlatBufferBuilder builder, StringOffset salePeriodFromOffset) { builder.AddOffset(15, salePeriodFromOffset.Value, 0); }
+  public static void AddSalePeriodTo(FlatBufferBuilder builder, StringOffset salePeriodToOffset) { builder.AddOffset(16, salePeriodToOffset.Value, 0); }
+  public static void AddRecruitCoinId(FlatBufferBuilder builder, long recruitCoinId) { builder.AddLong(17, recruitCoinId, 0); }
+  public static void AddRecruitSellectionShopId(FlatBufferBuilder builder, long recruitSellectionShopId) { builder.AddLong(18, recruitSellectionShopId, 0); }
+  public static void AddRecruitStackItemId(FlatBufferBuilder builder, long recruitStackItemId) { builder.AddLong(19, recruitStackItemId, 0); }
+  public static void AddRecruitMileageGroupId(FlatBufferBuilder builder, long recruitMileageGroupId) { builder.AddLong(20, recruitMileageGroupId, 0); }
+  public static void AddMileageCountFreeRecruit(FlatBufferBuilder builder, bool mileageCountFreeRecruit) { builder.AddBool(21, mileageCountFreeRecruit, false); }
+  public static void AddPurchaseCooltimeMin(FlatBufferBuilder builder, long purchaseCooltimeMin) { builder.AddLong(22, purchaseCooltimeMin, 0); }
+  public static void AddPurchaseCountLimit(FlatBufferBuilder builder, long purchaseCountLimit) { builder.AddLong(23, purchaseCountLimit, 0); }
+  public static void AddPurchaseCountResetType(FlatBufferBuilder builder, Schale.FlatData.PurchaseCountResetType purchaseCountResetType) { builder.AddInt(24, (int)purchaseCountResetType, 0); }
+  public static void AddSalePeriodDayParameter(FlatBufferBuilder builder, long salePeriodDayParameter) { builder.AddLong(25, salePeriodDayParameter, 0); }
+  public static void AddIsOverrideSalePeriodTo(FlatBufferBuilder builder, bool isOverrideSalePeriodTo) { builder.AddBool(26, isOverrideSalePeriodTo, false); }
+  public static void AddIsNewbie(FlatBufferBuilder builder, bool isNewbie) { builder.AddBool(27, isNewbie, false); }
+  public static void AddIsSelectRecruit(FlatBufferBuilder builder, bool isSelectRecruit) { builder.AddBool(28, isSelectRecruit, false); }
+  public static void AddDirectPayInvisibleTokenId(FlatBufferBuilder builder, long directPayInvisibleTokenId) { builder.AddLong(29, directPayInvisibleTokenId, 0); }
+  public static void AddDirectPayProductId(FlatBufferBuilder builder, StringOffset directPayProductIdOffset) { builder.AddOffset(30, directPayProductIdOffset.Value, 0); }
+  public static void AddDirectPayAndroidShopCashId(FlatBufferBuilder builder, long directPayAndroidShopCashId) { builder.AddLong(31, directPayAndroidShopCashId, 0); }
+  public static void AddDirectPayAppleShopCashId(FlatBufferBuilder builder, long directPayAppleShopCashId) { builder.AddLong(32, directPayAppleShopCashId, 0); }
+  public static void AddSelectAbleGachaGroupId(FlatBufferBuilder builder, long selectAbleGachaGroupId) { builder.AddLong(33, selectAbleGachaGroupId, 0); }
+  public static void AddMaxSelectCharacterNum(FlatBufferBuilder builder, long maxSelectCharacterNum) { builder.AddLong(34, maxSelectCharacterNum, 0); }
+  public static void AddDirectPayOneStoreShopCashId(FlatBufferBuilder builder, long directPayOneStoreShopCashId) { builder.AddLong(35, directPayOneStoreShopCashId, 0); }
+  public static void AddProbabilityUrlDev(FlatBufferBuilder builder, StringOffset probabilityUrlDevOffset) { builder.AddOffset(36, probabilityUrlDevOffset.Value, 0); }
+  public static void AddProbabilityUrlLive(FlatBufferBuilder builder, StringOffset probabilityUrlLiveOffset) { builder.AddOffset(37, probabilityUrlLiveOffset.Value, 0); }
+  public static void AddRecruitStackId(FlatBufferBuilder builder, long recruitStackId) { builder.AddLong(38, recruitStackId, 0); }
+  public static void AddHalfStackDisplayItemId(FlatBufferBuilder builder, long halfStackDisplayItemId) { builder.AddLong(39, halfStackDisplayItemId, 0); }
+  public static void AddHalfStackGachaGroupId(FlatBufferBuilder builder, long halfStackGachaGroupId) { builder.AddLong(40, halfStackGachaGroupId, 0); }
+  public static void AddFullStackGachaGroupId(FlatBufferBuilder builder, long fullStackGachaGroupId) { builder.AddLong(41, fullStackGachaGroupId, 0); }
+  public static void AddWishListConfig(FlatBufferBuilder builder, Schale.FlatData.WishListConfig wishListConfig) { builder.AddInt(42, (int)wishListConfig, 0); }
+  public static void AddWishListHalfStackGachaGroupId(FlatBufferBuilder builder, long wishListHalfStackGachaGroupId) { builder.AddLong(43, wishListHalfStackGachaGroupId, 0); }
+  public static void AddWishListFullStackGachaGroupId(FlatBufferBuilder builder, long wishListFullStackGachaGroupId) { builder.AddLong(44, wishListFullStackGachaGroupId, 0); }
+  public static void AddRecruitSeason(FlatBufferBuilder builder, long recruitSeason) { builder.AddLong(45, recruitSeason, 0); }
   public static Offset<Schale.FlatData.ShopRecruitExcel> EndShopRecruitExcel(FlatBufferBuilder builder) {
     int o = builder.EndTable();
     return new Offset<Schale.FlatData.ShopRecruitExcel>(o);
@@ -241,6 +293,8 @@ public struct ShopRecruitExcel : IFlatbufferObject
     _o.IsLegacy = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.IsLegacy, key) : this.IsLegacy;
     _o.OneGachaGoodsId = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.OneGachaGoodsId, key) : this.OneGachaGoodsId;
     _o.TenGachaGoodsId = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.TenGachaGoodsId, key) : this.TenGachaGoodsId;
+    _o.WishListOneGachaGoodsId = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.WishListOneGachaGoodsId, key) : this.WishListOneGachaGoodsId;
+    _o.WishListTenGachaGoodsId = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.WishListTenGachaGoodsId, key) : this.WishListTenGachaGoodsId;
     _o.GoodsDevName = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.GoodsDevName, key) : this.GoodsDevName;
     _o.DisplayTag = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.DisplayTag, key) : this.DisplayTag;
     _o.DisplayOrder = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.DisplayOrder, key) : this.DisplayOrder;
@@ -255,6 +309,9 @@ public struct ShopRecruitExcel : IFlatbufferObject
     _o.SalePeriodTo = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.SalePeriodTo, key) : this.SalePeriodTo;
     _o.RecruitCoinId = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.RecruitCoinId, key) : this.RecruitCoinId;
     _o.RecruitSellectionShopId = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.RecruitSellectionShopId, key) : this.RecruitSellectionShopId;
+    _o.RecruitStackItemId = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.RecruitStackItemId, key) : this.RecruitStackItemId;
+    _o.RecruitMileageGroupId = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.RecruitMileageGroupId, key) : this.RecruitMileageGroupId;
+    _o.MileageCountFreeRecruit = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.MileageCountFreeRecruit, key) : this.MileageCountFreeRecruit;
     _o.PurchaseCooltimeMin = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.PurchaseCooltimeMin, key) : this.PurchaseCooltimeMin;
     _o.PurchaseCountLimit = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.PurchaseCountLimit, key) : this.PurchaseCountLimit;
     _o.PurchaseCountResetType = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.PurchaseCountResetType, key) : this.PurchaseCountResetType;
@@ -271,6 +328,14 @@ public struct ShopRecruitExcel : IFlatbufferObject
     _o.DirectPayOneStoreShopCashId = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.DirectPayOneStoreShopCashId, key) : this.DirectPayOneStoreShopCashId;
     _o.ProbabilityUrlDev = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.ProbabilityUrlDev, key) : this.ProbabilityUrlDev;
     _o.ProbabilityUrlLive = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.ProbabilityUrlLive, key) : this.ProbabilityUrlLive;
+    _o.RecruitStackId = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.RecruitStackId, key) : this.RecruitStackId;
+    _o.HalfStackDisplayItemId = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.HalfStackDisplayItemId, key) : this.HalfStackDisplayItemId;
+    _o.HalfStackGachaGroupId = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.HalfStackGachaGroupId, key) : this.HalfStackGachaGroupId;
+    _o.FullStackGachaGroupId = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.FullStackGachaGroupId, key) : this.FullStackGachaGroupId;
+    _o.WishListConfig = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.WishListConfig, key) : this.WishListConfig;
+    _o.WishListHalfStackGachaGroupId = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.WishListHalfStackGachaGroupId, key) : this.WishListHalfStackGachaGroupId;
+    _o.WishListFullStackGachaGroupId = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.WishListFullStackGachaGroupId, key) : this.WishListFullStackGachaGroupId;
+    _o.RecruitSeason = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.RecruitSeason, key) : this.RecruitSeason;
   }
   public static Offset<Schale.FlatData.ShopRecruitExcel> Pack(FlatBufferBuilder builder, ShopRecruitExcelT _o) {
     if (_o == null) return default(Offset<Schale.FlatData.ShopRecruitExcel>);
@@ -298,6 +363,8 @@ public struct ShopRecruitExcel : IFlatbufferObject
       _o.IsLegacy,
       _o.OneGachaGoodsId,
       _o.TenGachaGoodsId,
+      _o.WishListOneGachaGoodsId,
+      _o.WishListTenGachaGoodsId,
       _GoodsDevName,
       _o.DisplayTag,
       _o.DisplayOrder,
@@ -310,6 +377,9 @@ public struct ShopRecruitExcel : IFlatbufferObject
       _SalePeriodTo,
       _o.RecruitCoinId,
       _o.RecruitSellectionShopId,
+      _o.RecruitStackItemId,
+      _o.RecruitMileageGroupId,
+      _o.MileageCountFreeRecruit,
       _o.PurchaseCooltimeMin,
       _o.PurchaseCountLimit,
       _o.PurchaseCountResetType,
@@ -325,7 +395,15 @@ public struct ShopRecruitExcel : IFlatbufferObject
       _o.MaxSelectCharacterNum,
       _o.DirectPayOneStoreShopCashId,
       _ProbabilityUrlDev,
-      _ProbabilityUrlLive);
+      _ProbabilityUrlLive,
+      _o.RecruitStackId,
+      _o.HalfStackDisplayItemId,
+      _o.HalfStackGachaGroupId,
+      _o.FullStackGachaGroupId,
+      _o.WishListConfig,
+      _o.WishListHalfStackGachaGroupId,
+      _o.WishListFullStackGachaGroupId,
+      _o.RecruitSeason);
   }
 }
 
@@ -336,6 +414,8 @@ public class ShopRecruitExcelT
   public bool IsLegacy { get; set; }
   public long OneGachaGoodsId { get; set; }
   public long TenGachaGoodsId { get; set; }
+  public long WishListOneGachaGoodsId { get; set; }
+  public long WishListTenGachaGoodsId { get; set; }
   public string GoodsDevName { get; set; }
   public Schale.FlatData.GachaDisplayTag DisplayTag { get; set; }
   public long DisplayOrder { get; set; }
@@ -348,6 +428,9 @@ public class ShopRecruitExcelT
   public string SalePeriodTo { get; set; }
   public long RecruitCoinId { get; set; }
   public long RecruitSellectionShopId { get; set; }
+  public long RecruitStackItemId { get; set; }
+  public long RecruitMileageGroupId { get; set; }
+  public bool MileageCountFreeRecruit { get; set; }
   public long PurchaseCooltimeMin { get; set; }
   public long PurchaseCountLimit { get; set; }
   public Schale.FlatData.PurchaseCountResetType PurchaseCountResetType { get; set; }
@@ -364,6 +447,14 @@ public class ShopRecruitExcelT
   public long DirectPayOneStoreShopCashId { get; set; }
   public string ProbabilityUrlDev { get; set; }
   public string ProbabilityUrlLive { get; set; }
+  public long RecruitStackId { get; set; }
+  public long HalfStackDisplayItemId { get; set; }
+  public long HalfStackGachaGroupId { get; set; }
+  public long FullStackGachaGroupId { get; set; }
+  public Schale.FlatData.WishListConfig WishListConfig { get; set; }
+  public long WishListHalfStackGachaGroupId { get; set; }
+  public long WishListFullStackGachaGroupId { get; set; }
+  public long RecruitSeason { get; set; }
 
   public ShopRecruitExcelT() {
     this.Id = 0;
@@ -371,6 +462,8 @@ public class ShopRecruitExcelT
     this.IsLegacy = false;
     this.OneGachaGoodsId = 0;
     this.TenGachaGoodsId = 0;
+    this.WishListOneGachaGoodsId = 0;
+    this.WishListTenGachaGoodsId = 0;
     this.GoodsDevName = null;
     this.DisplayTag = Schale.FlatData.GachaDisplayTag.None;
     this.DisplayOrder = 0;
@@ -383,6 +476,9 @@ public class ShopRecruitExcelT
     this.SalePeriodTo = null;
     this.RecruitCoinId = 0;
     this.RecruitSellectionShopId = 0;
+    this.RecruitStackItemId = 0;
+    this.RecruitMileageGroupId = 0;
+    this.MileageCountFreeRecruit = false;
     this.PurchaseCooltimeMin = 0;
     this.PurchaseCountLimit = 0;
     this.PurchaseCountResetType = Schale.FlatData.PurchaseCountResetType.None;
@@ -399,6 +495,14 @@ public class ShopRecruitExcelT
     this.DirectPayOneStoreShopCashId = 0;
     this.ProbabilityUrlDev = null;
     this.ProbabilityUrlLive = null;
+    this.RecruitStackId = 0;
+    this.HalfStackDisplayItemId = 0;
+    this.HalfStackGachaGroupId = 0;
+    this.FullStackGachaGroupId = 0;
+    this.WishListConfig = Schale.FlatData.WishListConfig.NotUse;
+    this.WishListHalfStackGachaGroupId = 0;
+    this.WishListFullStackGachaGroupId = 0;
+    this.RecruitSeason = 0;
   }
 }
 
@@ -413,34 +517,47 @@ static public class ShopRecruitExcelVerify
       && verifier.VerifyField(tablePos, 8 /*IsLegacy*/, 1 /*bool*/, 1, false)
       && verifier.VerifyField(tablePos, 10 /*OneGachaGoodsId*/, 8 /*long*/, 8, false)
       && verifier.VerifyField(tablePos, 12 /*TenGachaGoodsId*/, 8 /*long*/, 8, false)
-      && verifier.VerifyString(tablePos, 14 /*GoodsDevName*/, false)
-      && verifier.VerifyField(tablePos, 16 /*DisplayTag*/, 4 /*Schale.FlatData.GachaDisplayTag*/, 4, false)
-      && verifier.VerifyField(tablePos, 18 /*DisplayOrder*/, 8 /*long*/, 8, false)
-      && verifier.VerifyString(tablePos, 20 /*GachaBannerPath*/, false)
-      && verifier.VerifyVectorOfData(tablePos, 22 /*VideoId*/, 8 /*long*/, false)
-      && verifier.VerifyField(tablePos, 24 /*LinkedRobbyBannerId*/, 8 /*long*/, 8, false)
-      && verifier.VerifyVectorOfData(tablePos, 26 /*InfoCharacterId*/, 8 /*long*/, false)
-      && verifier.VerifyField(tablePos, 28 /*SalePeriodVisible*/, 1 /*bool*/, 1, false)
-      && verifier.VerifyString(tablePos, 30 /*SalePeriodFrom*/, false)
-      && verifier.VerifyString(tablePos, 32 /*SalePeriodTo*/, false)
-      && verifier.VerifyField(tablePos, 34 /*RecruitCoinId*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 36 /*RecruitSellectionShopId*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 38 /*PurchaseCooltimeMin*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 40 /*PurchaseCountLimit*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 42 /*PurchaseCountResetType*/, 4 /*Schale.FlatData.PurchaseCountResetType*/, 4, false)
-      && verifier.VerifyField(tablePos, 44 /*SalePeriodDayParameter*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 46 /*IsOverrideSalePeriodTo*/, 1 /*bool*/, 1, false)
-      && verifier.VerifyField(tablePos, 48 /*IsNewbie*/, 1 /*bool*/, 1, false)
-      && verifier.VerifyField(tablePos, 50 /*IsSelectRecruit*/, 1 /*bool*/, 1, false)
-      && verifier.VerifyField(tablePos, 52 /*DirectPayInvisibleTokenId*/, 8 /*long*/, 8, false)
-      && verifier.VerifyString(tablePos, 54 /*DirectPayProductId*/, false)
-      && verifier.VerifyField(tablePos, 56 /*DirectPayAndroidShopCashId*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 58 /*DirectPayAppleShopCashId*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 60 /*SelectAbleGachaGroupId*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 62 /*MaxSelectCharacterNum*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 64 /*DirectPayOneStoreShopCashId*/, 8 /*long*/, 8, false)
-      && verifier.VerifyString(tablePos, 66 /*ProbabilityUrlDev*/, false)
-      && verifier.VerifyString(tablePos, 68 /*ProbabilityUrlLive*/, false)
+      && verifier.VerifyField(tablePos, 14 /*WishListOneGachaGoodsId*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 16 /*WishListTenGachaGoodsId*/, 8 /*long*/, 8, false)
+      && verifier.VerifyString(tablePos, 18 /*GoodsDevName*/, false)
+      && verifier.VerifyField(tablePos, 20 /*DisplayTag*/, 4 /*Schale.FlatData.GachaDisplayTag*/, 4, false)
+      && verifier.VerifyField(tablePos, 22 /*DisplayOrder*/, 8 /*long*/, 8, false)
+      && verifier.VerifyString(tablePos, 24 /*GachaBannerPath*/, false)
+      && verifier.VerifyVectorOfData(tablePos, 26 /*VideoId*/, 8 /*long*/, false)
+      && verifier.VerifyField(tablePos, 28 /*LinkedRobbyBannerId*/, 8 /*long*/, 8, false)
+      && verifier.VerifyVectorOfData(tablePos, 30 /*InfoCharacterId*/, 8 /*long*/, false)
+      && verifier.VerifyField(tablePos, 32 /*SalePeriodVisible*/, 1 /*bool*/, 1, false)
+      && verifier.VerifyString(tablePos, 34 /*SalePeriodFrom*/, false)
+      && verifier.VerifyString(tablePos, 36 /*SalePeriodTo*/, false)
+      && verifier.VerifyField(tablePos, 38 /*RecruitCoinId*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 40 /*RecruitSellectionShopId*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 42 /*RecruitStackItemId*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 44 /*RecruitMileageGroupId*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 46 /*MileageCountFreeRecruit*/, 1 /*bool*/, 1, false)
+      && verifier.VerifyField(tablePos, 48 /*PurchaseCooltimeMin*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 50 /*PurchaseCountLimit*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 52 /*PurchaseCountResetType*/, 4 /*Schale.FlatData.PurchaseCountResetType*/, 4, false)
+      && verifier.VerifyField(tablePos, 54 /*SalePeriodDayParameter*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 56 /*IsOverrideSalePeriodTo*/, 1 /*bool*/, 1, false)
+      && verifier.VerifyField(tablePos, 58 /*IsNewbie*/, 1 /*bool*/, 1, false)
+      && verifier.VerifyField(tablePos, 60 /*IsSelectRecruit*/, 1 /*bool*/, 1, false)
+      && verifier.VerifyField(tablePos, 62 /*DirectPayInvisibleTokenId*/, 8 /*long*/, 8, false)
+      && verifier.VerifyString(tablePos, 64 /*DirectPayProductId*/, false)
+      && verifier.VerifyField(tablePos, 66 /*DirectPayAndroidShopCashId*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 68 /*DirectPayAppleShopCashId*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 70 /*SelectAbleGachaGroupId*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 72 /*MaxSelectCharacterNum*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 74 /*DirectPayOneStoreShopCashId*/, 8 /*long*/, 8, false)
+      && verifier.VerifyString(tablePos, 76 /*ProbabilityUrlDev*/, false)
+      && verifier.VerifyString(tablePos, 78 /*ProbabilityUrlLive*/, false)
+      && verifier.VerifyField(tablePos, 80 /*RecruitStackId*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 82 /*HalfStackDisplayItemId*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 84 /*HalfStackGachaGroupId*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 86 /*FullStackGachaGroupId*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 88 /*WishListConfig*/, 4 /*Schale.FlatData.WishListConfig*/, 4, false)
+      && verifier.VerifyField(tablePos, 90 /*WishListHalfStackGachaGroupId*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 92 /*WishListFullStackGachaGroupId*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 94 /*RecruitSeason*/, 8 /*long*/, 8, false)
       && verifier.VerifyTableEnd(tablePos);
   }
 }

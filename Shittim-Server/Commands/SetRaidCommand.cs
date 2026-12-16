@@ -12,7 +12,7 @@ namespace Shittim.Commands
     {
         public SetRaidCommand(IClientConnection connection, string[] args, bool validate = true) : base(connection, args, validate) { }
 
-        [Argument(0, @"^(total|grand)$", "Type of content to set", ArgumentFlags.IgnoreCase)]
+        [Argument(0, @"^grand$", "Type of content to set", ArgumentFlags.IgnoreCase)]
         public string Type { get; set; } = string.Empty;
 
         [Argument(1, @"^(to|show)$", "Type of options", ArgumentFlags.IgnoreCase | ArgumentFlags.Optional)]
@@ -35,22 +35,16 @@ namespace Shittim.Commands
             using var context = await connection.Context.CreateDbContextAsync();
             var account = context.GetAccount(connection.AccountServerId);
 
-            var parsedType = Type.ToLower() switch
-            {
-                "total" => ContentTypeSummary.Raid,
-                "grand" => ContentTypeSummary.EliminateRaid,
-                _ => ContentTypeSummary.Raid,
-            };
             long parsedSnapshotNum = string.IsNullOrEmpty(SnapshotNum) ? -1 : long.Parse(SnapshotNum);
             long parsedBattleNum = string.IsNullOrEmpty(BattleNum) ? 0 : long.Parse(BattleNum);
 
             switch (Options.ToLower())
             {
                 case "show":
-                    await ShowSnapshotData(account, parsedType, parsedSnapshotNum, parsedBattleNum);
+                    await ShowSnapshotData(account, parsedSnapshotNum, parsedBattleNum);
                     break;
                 case "to":
-                    await SetRaidData(context, account, parsedType, parsedSnapshotNum, parsedBattleNum);
+                    await SetRaidData(context, account, parsedSnapshotNum, parsedBattleNum);
                     break;
                 default:
                     await ShowHelp();
@@ -61,20 +55,16 @@ namespace Shittim.Commands
         }
 
         private async Task SetRaidData(
-            SchaleDataContext context, AccountDBServer account, ContentTypeSummary contentType,
-            long snapshotNum, long battleNum)
+            SchaleDataContext context, AccountDBServer account, long snapshotNum, long battleNum)
         {
-            var raidType = contentType == ContentTypeSummary.Raid ? ContentType.Raid : ContentType.EliminateRaid;
-            var raidSummary = account.RaidSummaries.FirstOrDefault(x => x.BattleStatus == BattleStatus.Pending && x.ContentType == contentType);
+            var raidSummary = account.RaidSummaries.FirstOrDefault(x => x.BattleStatus == BattleStatus.Pending && x.ContentType == ContentTypeSummary.EliminateRaid);
             if (raidSummary == null)
             {
                 await connection.SendChatMessage("No pending raid data found");
                 return;
             }
 
-            RaidLobbyInfoDBServer? thisRaidLobby = raidType == ContentType.Raid ?
-                context.GetAccountSingleRaidLobbyInfos(account.ServerId).FirstOrDefault() :
-                context.GetAccountEliminateRaidLobbyInfos(account.ServerId).FirstOrDefault();
+            var thisRaidLobby = context.GetAccountEliminateRaidLobbyInfos(account.ServerId).FirstOrDefault();
             if (thisRaidLobby == null)
             {
                 await connection.SendChatMessage("No raid lobby found");
@@ -87,8 +77,8 @@ namespace Shittim.Commands
                 return;
             }
 
-            var raid = context.Raids.FirstOrDefault(x => x.AccountServerId == account.ServerId && x.RaidState == RaidStatus.Playing && x.ContentType == raidType);
-            var raidBattle = context.RaidBattles.FirstOrDefault(x => x.AccountServerId == account.ServerId && x.IsClear == false && x.ContentType == raidType);
+            var raid = context.Raids.FirstOrDefault(x => x.AccountServerId == account.ServerId && x.RaidState == RaidStatus.Playing && x.ContentType == ContentType.EliminateRaid);
+            var raidBattle = context.RaidBattles.FirstOrDefault(x => x.AccountServerId == account.ServerId && x.IsClear == false && x.ContentType == ContentType.EliminateRaid);
             var isCurrent = snapshotNum == 0 || raidSummary.BattleSnapshotDatas.Count == 0;
             var snapshotDatas = isCurrent ?
                 raidSummary.BattleSummaryIds :
@@ -118,21 +108,15 @@ namespace Shittim.Commands
             context.Raids.Update(raid);
             context.RaidBattles.Update(raidBattle);
             context.RaidSummaries.Update(raidSummary);
-            if (thisRaidLobby is SingleRaidLobbyInfoDBServer singleRaidLobby)
-                context.SingleRaidLobbyInfos.Update(singleRaidLobby);
-            else if (thisRaidLobby is EliminateRaidLobbyInfoDBServer eliminateRaidLobby)
-                context.EliminateRaidLobbyInfos.Update(eliminateRaidLobby);
+            context.EliminateRaidLobbyInfos.Update(thisRaidLobby);
             context.Entry(account).Property(x => x.ContentInfo).IsModified = true;
 
             await context.SaveChangesAsync();
         }
 
-        private async Task ShowSnapshotData(
-            AccountDBServer account, ContentTypeSummary contentType,
-            long snapshotNum, long battleNum)
+        private async Task ShowSnapshotData(AccountDBServer account, long snapshotNum, long battleNum)
         {
-            var raidType = contentType == ContentTypeSummary.Raid ? ContentType.Raid : ContentType.EliminateRaid;
-            var raidSummary = account.RaidSummaries.FirstOrDefault(x => x.BattleStatus == BattleStatus.Pending && x.ContentType == contentType);
+            var raidSummary = account.RaidSummaries.FirstOrDefault(x => x.BattleStatus == BattleStatus.Pending && x.ContentType == ContentTypeSummary.EliminateRaid);
             if (raidSummary == null)
             {
                 await connection.SendChatMessage("No pending raid data found");
@@ -274,15 +258,14 @@ namespace Shittim.Commands
         private async Task ShowHelp()
         {
             await connection.SendChatMessage("!setraid - Command to change content teams data");
-            await connection.SendChatMessage("Usage: !setraid <total|grand> <show|to> [snapshotNum] [battleNum]");
-            await connection.SendChatMessage("Type: total, grand");
+            await connection.SendChatMessage("Usage: !setraid grand <show|to> [snapshotNum] [battleNum]");
             await connection.SendChatMessage("Option: show, to");
             await connection.SendChatMessage(" show - Show current raid data");
             await connection.SendChatMessage(" to - Set raid data to current raid progress");
             await connection.SendChatMessage("SnapshotID: 0, 1, 2, 3, ... (0 for current raid data)");
             await connection.SendChatMessage("BattleID: 1, 2, 3, ...");
-            await connection.SendChatMessage("!setraid total show 0 - Show all current raid data");
-            await connection.SendChatMessage("!setraid total set 2 2 - Set current raid data to snapshot 2 team 2");
+            await connection.SendChatMessage("!setraid grand show 0 - Show all current raid data");
+            await connection.SendChatMessage("!setraid grand to 2 2 - Set current raid data to snapshot 2 team 2");
         }
     }
 }

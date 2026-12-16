@@ -631,7 +631,7 @@ public class ConcentrateCampaignManager
         // missions tick off the tactic, not the stage: official sends MissionProgressDBs on every Campaign_TacticResult, including the three that did not finish the stage
         var missionProgresses = await TickTacticMissions(
             context, account, stageSaveData, tacticWon, isStageClear,
-            StarCount(historyDb) - starsBefore);
+            StarCount(historyDb) - starsBefore, campaignChapterExcels.IsHardCampaignStage(stageSaveData.StageUniqueId));
 
         return (stageSaveData, historyMap, tacticRank, clearReward, endBattleType, parcelResult, missionProgresses);
     }
@@ -736,7 +736,8 @@ public class ConcentrateCampaignManager
         CampaignMainStageSaveDBServer stageSaveData,
         bool tacticWon,
         bool isStageClear,
-        long starsGained)
+        long starsGained,
+        bool isHardStage)
     {
         if (!tacticWon) return [];
 
@@ -751,6 +752,8 @@ public class ConcentrateCampaignManager
         if (isStageClear)
         {
             Tick(MissionCompleteConditionType.Achieve_ClearCampaignStageCount);
+            if (isHardStage)
+                Tick(MissionCompleteConditionType.Reset_ClearCampaignStageDifficultyHard);
             Tick(MissionCompleteConditionType.Reset_ClearSpecificCampaignStageCount,
                 parameter: stageSaveData.StageUniqueId);
 

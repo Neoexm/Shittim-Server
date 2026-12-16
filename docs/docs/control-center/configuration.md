@@ -43,7 +43,6 @@ Override the version id and the CDN base URL to pin the server to a specific dat
 | --- | --- |
 | Patch metadata | the gateway public key and the region label in `global-metadata.dat` |
 | Patch gamescale.core IAS | the login endpoint in `gamescale.core.dll` |
-| Patch inface config | the inface configuration file |
 | Manage grap64 | grap64 plugin management |
 | Patch recruitment banners | writes banners into the client's `ExcelDB.db` |
 | Region label | the title-screen region name, blank for the stock one |

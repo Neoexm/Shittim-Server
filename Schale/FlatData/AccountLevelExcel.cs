@@ -27,6 +27,45 @@ public struct AccountLevelExcel : IFlatbufferObject
   public int CloseInterval { get { int o = __p.__offset(12); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
   public long APAutoChargeMax { get { int o = __p.__offset(14); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
   public bool NeedReportEvent { get { int o = __p.__offset(16); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
+  public long PlusExpProductMonthlyId1(int j) { int o = __p.__offset(18); return o != 0 ? __p.bb.GetLong(__p.__vector(o) + j * 8) : (long)0; }
+  public int PlusExpProductMonthlyId1Length { get { int o = __p.__offset(18); return o != 0 ? __p.__vector_len(o) : 0; } }
+#if ENABLE_SPAN_T
+  public Span<long> GetPlusExpProductMonthlyId1Bytes() { return __p.__vector_as_span<long>(18, 8); }
+#else
+  public ArraySegment<byte>? GetPlusExpProductMonthlyId1Bytes() { return __p.__vector_as_arraysegment(18); }
+#endif
+  public long[] GetPlusExpProductMonthlyId1Array() { return __p.__vector_as_array<long>(18); }
+  public long PlusExpRatio1 { get { int o = __p.__offset(20); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public string PlusExpIconName1 { get { int o = __p.__offset(22); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+#if ENABLE_SPAN_T
+  public Span<byte> GetPlusExpIconName1Bytes() { return __p.__vector_as_span<byte>(22, 1); }
+#else
+  public ArraySegment<byte>? GetPlusExpIconName1Bytes() { return __p.__vector_as_arraysegment(22); }
+#endif
+  public byte[] GetPlusExpIconName1Array() { return __p.__vector_as_array<byte>(22); }
+  public long PlusExpProductMonthlyId2(int j) { int o = __p.__offset(24); return o != 0 ? __p.bb.GetLong(__p.__vector(o) + j * 8) : (long)0; }
+  public int PlusExpProductMonthlyId2Length { get { int o = __p.__offset(24); return o != 0 ? __p.__vector_len(o) : 0; } }
+#if ENABLE_SPAN_T
+  public Span<long> GetPlusExpProductMonthlyId2Bytes() { return __p.__vector_as_span<long>(24, 8); }
+#else
+  public ArraySegment<byte>? GetPlusExpProductMonthlyId2Bytes() { return __p.__vector_as_arraysegment(24); }
+#endif
+  public long[] GetPlusExpProductMonthlyId2Array() { return __p.__vector_as_array<long>(24); }
+  public long PlusExpRatio2 { get { int o = __p.__offset(26); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public string PlusExpIconName2 { get { int o = __p.__offset(28); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+#if ENABLE_SPAN_T
+  public Span<byte> GetPlusExpIconName2Bytes() { return __p.__vector_as_span<byte>(28, 1); }
+#else
+  public ArraySegment<byte>? GetPlusExpIconName2Bytes() { return __p.__vector_as_arraysegment(28); }
+#endif
+  public byte[] GetPlusExpIconName2Array() { return __p.__vector_as_array<byte>(28); }
+  public string PlusExpIconName3 { get { int o = __p.__offset(30); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+#if ENABLE_SPAN_T
+  public Span<byte> GetPlusExpIconName3Bytes() { return __p.__vector_as_span<byte>(30, 1); }
+#else
+  public ArraySegment<byte>? GetPlusExpIconName3Bytes() { return __p.__vector_as_arraysegment(30); }
+#endif
+  public byte[] GetPlusExpIconName3Array() { return __p.__vector_as_array<byte>(30); }
 
   public static Offset<Schale.FlatData.AccountLevelExcel> CreateAccountLevelExcel(FlatBufferBuilder builder,
       long Id = 0,
@@ -35,19 +74,33 @@ public struct AccountLevelExcel : IFlatbufferObject
       int NewbieExpRatio = 0,
       int CloseInterval = 0,
       long APAutoChargeMax = 0,
-      bool NeedReportEvent = false) {
-    builder.StartTable(7);
+      bool NeedReportEvent = false,
+      VectorOffset PlusExpProductMonthlyId1Offset = default(VectorOffset),
+      long PlusExpRatio1 = 0,
+      StringOffset PlusExpIconName1Offset = default(StringOffset),
+      VectorOffset PlusExpProductMonthlyId2Offset = default(VectorOffset),
+      long PlusExpRatio2 = 0,
+      StringOffset PlusExpIconName2Offset = default(StringOffset),
+      StringOffset PlusExpIconName3Offset = default(StringOffset)) {
+    builder.StartTable(14);
+    AccountLevelExcel.AddPlusExpRatio2(builder, PlusExpRatio2);
+    AccountLevelExcel.AddPlusExpRatio1(builder, PlusExpRatio1);
     AccountLevelExcel.AddAPAutoChargeMax(builder, APAutoChargeMax);
     AccountLevelExcel.AddExp(builder, Exp);
     AccountLevelExcel.AddLevel(builder, Level);
     AccountLevelExcel.AddId(builder, Id);
+    AccountLevelExcel.AddPlusExpIconName3(builder, PlusExpIconName3Offset);
+    AccountLevelExcel.AddPlusExpIconName2(builder, PlusExpIconName2Offset);
+    AccountLevelExcel.AddPlusExpProductMonthlyId2(builder, PlusExpProductMonthlyId2Offset);
+    AccountLevelExcel.AddPlusExpIconName1(builder, PlusExpIconName1Offset);
+    AccountLevelExcel.AddPlusExpProductMonthlyId1(builder, PlusExpProductMonthlyId1Offset);
     AccountLevelExcel.AddCloseInterval(builder, CloseInterval);
     AccountLevelExcel.AddNewbieExpRatio(builder, NewbieExpRatio);
     AccountLevelExcel.AddNeedReportEvent(builder, NeedReportEvent);
     return AccountLevelExcel.EndAccountLevelExcel(builder);
   }
 
-  public static void StartAccountLevelExcel(FlatBufferBuilder builder) { builder.StartTable(7); }
+  public static void StartAccountLevelExcel(FlatBufferBuilder builder) { builder.StartTable(14); }
   public static void AddId(FlatBufferBuilder builder, long id) { builder.AddLong(0, id, 0); }
   public static void AddLevel(FlatBufferBuilder builder, long level) { builder.AddLong(1, level, 0); }
   public static void AddExp(FlatBufferBuilder builder, long exp) { builder.AddLong(2, exp, 0); }
@@ -55,6 +108,23 @@ public struct AccountLevelExcel : IFlatbufferObject
   public static void AddCloseInterval(FlatBufferBuilder builder, int closeInterval) { builder.AddInt(4, closeInterval, 0); }
   public static void AddAPAutoChargeMax(FlatBufferBuilder builder, long aPAutoChargeMax) { builder.AddLong(5, aPAutoChargeMax, 0); }
   public static void AddNeedReportEvent(FlatBufferBuilder builder, bool needReportEvent) { builder.AddBool(6, needReportEvent, false); }
+  public static void AddPlusExpProductMonthlyId1(FlatBufferBuilder builder, VectorOffset plusExpProductMonthlyId1Offset) { builder.AddOffset(7, plusExpProductMonthlyId1Offset.Value, 0); }
+  public static VectorOffset CreatePlusExpProductMonthlyId1Vector(FlatBufferBuilder builder, long[] data) { builder.StartVector(8, data.Length, 8); for (int i = data.Length - 1; i >= 0; i--) builder.AddLong(data[i]); return builder.EndVector(); }
+  public static VectorOffset CreatePlusExpProductMonthlyId1VectorBlock(FlatBufferBuilder builder, long[] data) { builder.StartVector(8, data.Length, 8); builder.Add(data); return builder.EndVector(); }
+  public static VectorOffset CreatePlusExpProductMonthlyId1VectorBlock(FlatBufferBuilder builder, ArraySegment<long> data) { builder.StartVector(8, data.Count, 8); builder.Add(data); return builder.EndVector(); }
+  public static VectorOffset CreatePlusExpProductMonthlyId1VectorBlock(FlatBufferBuilder builder, IntPtr dataPtr, int sizeInBytes) { builder.StartVector(1, sizeInBytes, 1); builder.Add<long>(dataPtr, sizeInBytes); return builder.EndVector(); }
+  public static void StartPlusExpProductMonthlyId1Vector(FlatBufferBuilder builder, int numElems) { builder.StartVector(8, numElems, 8); }
+  public static void AddPlusExpRatio1(FlatBufferBuilder builder, long plusExpRatio1) { builder.AddLong(8, plusExpRatio1, 0); }
+  public static void AddPlusExpIconName1(FlatBufferBuilder builder, StringOffset plusExpIconName1Offset) { builder.AddOffset(9, plusExpIconName1Offset.Value, 0); }
+  public static void AddPlusExpProductMonthlyId2(FlatBufferBuilder builder, VectorOffset plusExpProductMonthlyId2Offset) { builder.AddOffset(10, plusExpProductMonthlyId2Offset.Value, 0); }
+  public static VectorOffset CreatePlusExpProductMonthlyId2Vector(FlatBufferBuilder builder, long[] data) { builder.StartVector(8, data.Length, 8); for (int i = data.Length - 1; i >= 0; i--) builder.AddLong(data[i]); return builder.EndVector(); }
+  public static VectorOffset CreatePlusExpProductMonthlyId2VectorBlock(FlatBufferBuilder builder, long[] data) { builder.StartVector(8, data.Length, 8); builder.Add(data); return builder.EndVector(); }
+  public static VectorOffset CreatePlusExpProductMonthlyId2VectorBlock(FlatBufferBuilder builder, ArraySegment<long> data) { builder.StartVector(8, data.Count, 8); builder.Add(data); return builder.EndVector(); }
+  public static VectorOffset CreatePlusExpProductMonthlyId2VectorBlock(FlatBufferBuilder builder, IntPtr dataPtr, int sizeInBytes) { builder.StartVector(1, sizeInBytes, 1); builder.Add<long>(dataPtr, sizeInBytes); return builder.EndVector(); }
+  public static void StartPlusExpProductMonthlyId2Vector(FlatBufferBuilder builder, int numElems) { builder.StartVector(8, numElems, 8); }
+  public static void AddPlusExpRatio2(FlatBufferBuilder builder, long plusExpRatio2) { builder.AddLong(11, plusExpRatio2, 0); }
+  public static void AddPlusExpIconName2(FlatBufferBuilder builder, StringOffset plusExpIconName2Offset) { builder.AddOffset(12, plusExpIconName2Offset.Value, 0); }
+  public static void AddPlusExpIconName3(FlatBufferBuilder builder, StringOffset plusExpIconName3Offset) { builder.AddOffset(13, plusExpIconName3Offset.Value, 0); }
   public static Offset<Schale.FlatData.AccountLevelExcel> EndAccountLevelExcel(FlatBufferBuilder builder) {
     int o = builder.EndTable();
     return new Offset<Schale.FlatData.AccountLevelExcel>(o);
@@ -73,9 +143,31 @@ public struct AccountLevelExcel : IFlatbufferObject
     _o.CloseInterval = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.CloseInterval, key) : this.CloseInterval;
     _o.APAutoChargeMax = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.APAutoChargeMax, key) : this.APAutoChargeMax;
     _o.NeedReportEvent = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.NeedReportEvent, key) : this.NeedReportEvent;
+    _o.PlusExpProductMonthlyId1 = new List<long>();
+    for (var _j = 0; _j < this.PlusExpProductMonthlyId1Length; ++_j) {_o.PlusExpProductMonthlyId1.Add(TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.PlusExpProductMonthlyId1(_j), key) : this.PlusExpProductMonthlyId1(_j));}
+    _o.PlusExpRatio1 = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.PlusExpRatio1, key) : this.PlusExpRatio1;
+    _o.PlusExpIconName1 = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.PlusExpIconName1, key) : this.PlusExpIconName1;
+    _o.PlusExpProductMonthlyId2 = new List<long>();
+    for (var _j = 0; _j < this.PlusExpProductMonthlyId2Length; ++_j) {_o.PlusExpProductMonthlyId2.Add(TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.PlusExpProductMonthlyId2(_j), key) : this.PlusExpProductMonthlyId2(_j));}
+    _o.PlusExpRatio2 = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.PlusExpRatio2, key) : this.PlusExpRatio2;
+    _o.PlusExpIconName2 = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.PlusExpIconName2, key) : this.PlusExpIconName2;
+    _o.PlusExpIconName3 = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.PlusExpIconName3, key) : this.PlusExpIconName3;
   }
   public static Offset<Schale.FlatData.AccountLevelExcel> Pack(FlatBufferBuilder builder, AccountLevelExcelT _o) {
     if (_o == null) return default(Offset<Schale.FlatData.AccountLevelExcel>);
+    var _PlusExpProductMonthlyId1 = default(VectorOffset);
+    if (_o.PlusExpProductMonthlyId1 != null) {
+      var __PlusExpProductMonthlyId1 = _o.PlusExpProductMonthlyId1.ToArray();
+      _PlusExpProductMonthlyId1 = CreatePlusExpProductMonthlyId1Vector(builder, __PlusExpProductMonthlyId1);
+    }
+    var _PlusExpIconName1 = _o.PlusExpIconName1 == null ? default(StringOffset) : builder.CreateString(_o.PlusExpIconName1);
+    var _PlusExpProductMonthlyId2 = default(VectorOffset);
+    if (_o.PlusExpProductMonthlyId2 != null) {
+      var __PlusExpProductMonthlyId2 = _o.PlusExpProductMonthlyId2.ToArray();
+      _PlusExpProductMonthlyId2 = CreatePlusExpProductMonthlyId2Vector(builder, __PlusExpProductMonthlyId2);
+    }
+    var _PlusExpIconName2 = _o.PlusExpIconName2 == null ? default(StringOffset) : builder.CreateString(_o.PlusExpIconName2);
+    var _PlusExpIconName3 = _o.PlusExpIconName3 == null ? default(StringOffset) : builder.CreateString(_o.PlusExpIconName3);
     return CreateAccountLevelExcel(
       builder,
       _o.Id,
@@ -84,7 +176,14 @@ public struct AccountLevelExcel : IFlatbufferObject
       _o.NewbieExpRatio,
       _o.CloseInterval,
       _o.APAutoChargeMax,
-      _o.NeedReportEvent);
+      _o.NeedReportEvent,
+      _PlusExpProductMonthlyId1,
+      _o.PlusExpRatio1,
+      _PlusExpIconName1,
+      _PlusExpProductMonthlyId2,
+      _o.PlusExpRatio2,
+      _PlusExpIconName2,
+      _PlusExpIconName3);
   }
 }
 
@@ -97,6 +196,13 @@ public class AccountLevelExcelT
   public int CloseInterval { get; set; }
   public long APAutoChargeMax { get; set; }
   public bool NeedReportEvent { get; set; }
+  public List<long> PlusExpProductMonthlyId1 { get; set; }
+  public long PlusExpRatio1 { get; set; }
+  public string PlusExpIconName1 { get; set; }
+  public List<long> PlusExpProductMonthlyId2 { get; set; }
+  public long PlusExpRatio2 { get; set; }
+  public string PlusExpIconName2 { get; set; }
+  public string PlusExpIconName3 { get; set; }
 
   public AccountLevelExcelT() {
     this.Id = 0;
@@ -106,6 +212,13 @@ public class AccountLevelExcelT
     this.CloseInterval = 0;
     this.APAutoChargeMax = 0;
     this.NeedReportEvent = false;
+    this.PlusExpProductMonthlyId1 = null;
+    this.PlusExpRatio1 = 0;
+    this.PlusExpIconName1 = null;
+    this.PlusExpProductMonthlyId2 = null;
+    this.PlusExpRatio2 = 0;
+    this.PlusExpIconName2 = null;
+    this.PlusExpIconName3 = null;
   }
 }
 
@@ -122,6 +235,13 @@ static public class AccountLevelExcelVerify
       && verifier.VerifyField(tablePos, 12 /*CloseInterval*/, 4 /*int*/, 4, false)
       && verifier.VerifyField(tablePos, 14 /*APAutoChargeMax*/, 8 /*long*/, 8, false)
       && verifier.VerifyField(tablePos, 16 /*NeedReportEvent*/, 1 /*bool*/, 1, false)
+      && verifier.VerifyVectorOfData(tablePos, 18 /*PlusExpProductMonthlyId1*/, 8 /*long*/, false)
+      && verifier.VerifyField(tablePos, 20 /*PlusExpRatio1*/, 8 /*long*/, 8, false)
+      && verifier.VerifyString(tablePos, 22 /*PlusExpIconName1*/, false)
+      && verifier.VerifyVectorOfData(tablePos, 24 /*PlusExpProductMonthlyId2*/, 8 /*long*/, false)
+      && verifier.VerifyField(tablePos, 26 /*PlusExpRatio2*/, 8 /*long*/, 8, false)
+      && verifier.VerifyString(tablePos, 28 /*PlusExpIconName2*/, false)
+      && verifier.VerifyString(tablePos, 30 /*PlusExpIconName3*/, false)
       && verifier.VerifyTableEnd(tablePos);
   }
 }

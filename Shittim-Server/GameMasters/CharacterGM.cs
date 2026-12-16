@@ -121,55 +121,56 @@ namespace Shittim.GameMasters
         public async static Task AddWeapon(SchaleDataContext context, AccountDBServer account, uint characterId, int weaponLevel)
         {
             var owner = context.Characters.FirstOrDefault(x => x.AccountServerId == account.ServerId && x.UniqueId == characterId);
-            var data = weaponExcel.GetCharacterWeaponExcelByCharacterId(owner.UniqueId);
-            var unlock = data?.Unlock;
+            var data = weaponExcel.FirstOrDefault(x => x.Id == characterId);
+            if (owner == null || data == null) return;
 
-            if (owner != null && unlock != null)
+            var weapon = context.Weapons.FirstOrDefault(x => x.AccountServerId == account.ServerId && x.BoundCharacterServerId == owner.ServerId);
+            if (weapon == null)
             {
-                context.AddWeapons(account.ServerId, [
-                    new WeaponDBServer
-                    {
-                        UniqueId = owner.UniqueId,
-                        BoundCharacterServerId = owner.ServerId,
-                        StarGrade = unlock.TakeWhile(x => x).Count(),
-                        Level = weaponLevel
-                    }
-                ]);
-                await context.SaveChangesAsync();
+                weapon = new WeaponDBServer { AccountServerId = account.ServerId, UniqueId = data.Id, BoundCharacterServerId = owner.ServerId };
+                context.Weapons.Add(weapon);
             }
+            weapon.StarGrade = data.MaxLevel.TakeWhile(x => x <= weaponLevel).Count();
+            weapon.Level = weaponLevel;
+            weapon.Exp = 0;
+            await context.SaveChangesAsync();
         }
 
         public async static Task AddEquipment(SchaleDataContext context, AccountDBServer account, uint characterId)
         {
-            var characterEquipmentData = characterExcel.GetCharacter(characterId);
-            var charEquipmentData = context.Characters.FirstOrDefault(y => y.AccountServerId == account.ServerId && y.UniqueId == characterEquipmentData.Id);
-            if (characterEquipmentData != null)
+            var characterEquipmentData = characterExcel.FirstOrDefault(x => x.Id == characterId);
+            var character = context.Characters.FirstOrDefault(y => y.AccountServerId == account.ServerId && y.UniqueId == characterId);
+            if (characterEquipmentData != null && character != null)
             {
-                var characterEquipment = characterEquipmentData.EquipmentSlot.Select(x =>
+                var existingEquipment = context.GetAccountEquipments(account.ServerId).Where(x => x.BoundCharacterServerId == character.ServerId).ToList();
+                var characterEquipment = new List<EquipmentDBServer>();
+                for (var i = 0; i < characterEquipmentData.EquipmentSlot.Count; i++)
                 {
                     var equipmentData = equipmentExcel
-                        .GetEquipmentExcelByCategory(x)
+                        .GetEquipmentExcelByCategory(characterEquipmentData.EquipmentSlot[i])
                         .GetCharacterEquipment()
                         .OrderByDescending(y => y.MaxLevel)
                         .FirstOrDefault();
-                    return new EquipmentDBServer()
+                    var currentId = i < character.EquipmentServerIds.Count ? character.EquipmentServerIds[i] : 0;
+                    var equipment = existingEquipment.FirstOrDefault(x => x.ServerId == currentId);
+                    if (equipment == null)
                     {
-                        UniqueId = equipmentData.Id,
-                        Level = equipmentData.MaxLevel,
-                        Tier = (int)equipmentData.TierInit,
-                        StackCount = 1,
-                        BoundCharacterServerId = charEquipmentData.ServerId
-                    };
-                }).ToList();
-                context.AddEquipment(account.ServerId, [.. characterEquipment]);
+                        equipment = new EquipmentDBServer { AccountServerId = account.ServerId, BoundCharacterServerId = character.ServerId, StackCount = 1 };
+                        context.Equipments.Add(equipment);
+                    }
+                    equipment.UniqueId = equipmentData.Id;
+                    equipment.Level = equipmentData.MaxLevel;
+                    equipment.Exp = 0;
+                    equipment.Tier = (int)equipmentData.TierInit;
+                    characterEquipment.Add(equipment);
+                }
                 await context.SaveChangesAsync();
-                charEquipmentData.EquipmentServerIds.Clear();
-                charEquipmentData.EquipmentServerIds.AddRange(characterEquipment.Select(x => x.ServerId));
+                character.EquipmentServerIds = characterEquipment.Select(x => x.ServerId).Concat(character.EquipmentServerIds.Skip(3)).ToList();
                 await context.SaveChangesAsync();
             }
         }
 
-        public async static Task AddGear(SchaleDataContext context, AccountDBServer account, uint characterId)
+        public async static Task AddGear(SchaleDataContext context, AccountDBServer account, uint characterId, string addOption)
         {
             var uniqueGear = uniqueGearExcel
                 .GetCharacterGearExcelByCharacterId(characterId)
@@ -177,16 +178,21 @@ namespace Shittim.GameMasters
             var characterGear = context.Characters.FirstOrDefault(z => z.AccountServerId == account.ServerId && z.UniqueId == uniqueGear.CharacterId);
             if (uniqueGear.CharacterId != 0)
             {
-                var uniqueGearDB = new GearDBServer()
+                var uniqueGearDB = context.Gears.FirstOrDefault(x => x.AccountServerId == account.ServerId && x.BoundCharacterServerId == characterGear.ServerId);
+                if (uniqueGearDB == null)
                 {
-                    UniqueId = uniqueGear.Id,
-                    Level = 1,
-                    SlotIndex = 4,
-                    BoundCharacterServerId = characterGear.ServerId,
-                    Tier = (int)uniqueGear.Tier,
-                    Exp = 0,
-                };
-                context.AddGears(account.ServerId, [uniqueGearDB]);
+                    uniqueGearDB = new GearDBServer { AccountServerId = account.ServerId, BoundCharacterServerId = characterGear.ServerId };
+                    context.Gears.Add(uniqueGearDB);
+                }
+                uniqueGearDB.UniqueId = uniqueGear.Id;
+                uniqueGearDB.Level = addOption == "max" ? (int)uniqueGear.MaxLevel : 1;
+                uniqueGearDB.Tier = (int)uniqueGear.Tier;
+                uniqueGearDB.SlotIndex = 4;
+                uniqueGearDB.Exp = 0;
+                await context.SaveChangesAsync();
+                while (characterGear.EquipmentServerIds.Count < 4)
+                    characterGear.EquipmentServerIds.Add(0);
+                characterGear.EquipmentServerIds[3] = uniqueGearDB.ServerId;
                 await context.SaveChangesAsync();
             }
         }
@@ -242,7 +248,7 @@ namespace Shittim.GameMasters
             if (context.Characters.Any(x => x.AccountServerId == account.ServerId && x.UniqueId == characterId))
             {
                 var character = context.Characters.FirstOrDefault(x => x.AccountServerId == account.ServerId && x.UniqueId == characterId);
-                character.StarGrade = starGrade == 0 ? starGrade : chData.DefaultStarGrade;
+                character.StarGrade = starGrade == 0 ? chData.DefaultStarGrade : starGrade;
                 character.Level = starGrade == 0 ? 1 : characterLevelExcel.Count;
                 character.Exp = 0;
                 character.ExSkillLevel = useOptions ? 5 : 1;
@@ -261,7 +267,7 @@ namespace Shittim.GameMasters
                 var characterDB = new CharacterDBServer()
                 {
                     UniqueId = characterId,
-                    StarGrade = starGrade == 0 ? starGrade : chData.DefaultStarGrade,
+                    StarGrade = starGrade == 0 ? chData.DefaultStarGrade : starGrade,
                     Level = starGrade == 0 ? 1 : characterLevelExcel.Count,
                     Exp = 0,
                     ExSkillLevel = useOptions ? 5 : 1,
@@ -285,7 +291,7 @@ namespace Shittim.GameMasters
             if (useOptions && useEquipment)
                 await AddEquipment(context, account, characterId);
             if (useOptions && useGear && uniqueGearExcel.Any(x => x.CharacterId == characterId))
-                await AddGear(context, account, characterId);
+                await AddGear(context, account, characterId, addOption);
         }
 
         public async static Task RemoveCharacter(IClientConnection connection, uint characterId)

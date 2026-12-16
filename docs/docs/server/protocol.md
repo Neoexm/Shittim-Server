@@ -48,7 +48,7 @@ public class NetworkTimeHandler : ProtocolHandlerBase
 
 The database context, the deserialized request and a pre-populated response are injected as parameters. The response already carries the server time and the session envelope, so a handler that has nothing to add can authenticate and return it unchanged.
 
-Handlers are discovered by reflection at startup. There are 65 handler files covering everything from `AccountHandler` to `WorldRaidHandler`, and they are deliberately uneven - some are several hundred lines, some are under thirty, and 21 of them have no comments at all.
+Handlers are discovered by reflection at startup. There are 64 handler files covering everything from `AccountHandler` to `WeekDungeonHandler`, and they are deliberately uneven - some are several hundred lines, some are under thirty, and 21 of them have no comments at all.
 
 ## Missing handlers
 

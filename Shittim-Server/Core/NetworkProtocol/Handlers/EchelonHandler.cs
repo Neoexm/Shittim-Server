@@ -1,5 +1,4 @@
 using AutoMapper;
-using Microsoft.EntityFrameworkCore;
 using BlueArchiveAPI.Services;
 using Schale.Data;
 using Schale.Data.GameModel;
@@ -8,6 +7,7 @@ using Schale.MX.NetworkProtocol;
 using Schale.FlatData;
 using Shittim_Server.Core;
 using Shittim_Server.Managers;
+using Shittim_Server.Services;
 
 namespace Shittim_Server.Core.NetworkProtocol.Handlers;
 
@@ -38,7 +38,7 @@ public class EchelonHandler : ProtocolHandlerBase
 
         response.EchelonDBs = db.GetAccountEchelons(account.ServerId).ToMapList(_mapper);
         response.ArenaEchelonDB = new();
-        if (account.GameSettings.EnableMultiFloorRaid)
+        if (account.GameSettings.EnableMultiFloorRaid && MultiFloorRaidHandler.MultiFloorRaidDateTime != default)
             response.ServerTimeTicks = MultiFloorRaidHandler.MultiFloorRaidDateTime.Ticks;
 
         return response;
@@ -55,7 +55,7 @@ public class EchelonHandler : ProtocolHandlerBase
         await _echelonManager.SaveEchelon(db, account, request.EchelonDB);
 
         response.EchelonDB = request.EchelonDB;
-        if (account.GameSettings.EnableMultiFloorRaid)
+        if (account.GameSettings.EnableMultiFloorRaid && MultiFloorRaidHandler.MultiFloorRaidDateTime != default)
             response.ServerTimeTicks = MultiFloorRaidHandler.MultiFloorRaidDateTime.Ticks;
 
         return response;
@@ -69,10 +69,10 @@ public class EchelonHandler : ProtocolHandlerBase
     {
         var account = await _sessionService.GetAuthenticatedUser(db, request.SessionKey);
 
-        response.PresetGroupDBs = db.GetAccountEchelonPresetGroups(account.ServerId)
-            .Where(g => g.ExtensionType == request.EchelonExtensionType)
-            .ToMapList(_mapper).ToArray();
-        if (account.GameSettings.EnableMultiFloorRaid)
+        var groups = EchelonService.EnsurePresetGroups(db, account.ServerId, request.EchelonExtensionType);
+        await db.SaveChangesAsync();
+        response.PresetGroupDBs = groups.ToMapList(_mapper).ToArray();
+        if (account.GameSettings.EnableMultiFloorRaid && MultiFloorRaidHandler.MultiFloorRaidDateTime != default)
             response.ServerTimeTicks = MultiFloorRaidHandler.MultiFloorRaidDateTime.Ticks;
 
         return response;
@@ -86,10 +86,8 @@ public class EchelonHandler : ProtocolHandlerBase
     {
         var account = await _sessionService.GetAuthenticatedUser(db, request.SessionKey);
 
-        await _echelonManager.SaveEchelonPreset(db, account, request.PresetDB);
-
-        response.PresetDB = request.PresetDB;
-        if (account.GameSettings.EnableMultiFloorRaid)
+        response.PresetDB = await _echelonManager.SaveEchelonPreset(db, account, request.PresetDB);
+        if (account.GameSettings.EnableMultiFloorRaid && MultiFloorRaidHandler.MultiFloorRaidDateTime != default)
             response.ServerTimeTicks = MultiFloorRaidHandler.MultiFloorRaidDateTime.Ticks;
 
         return response;
@@ -103,19 +101,16 @@ public class EchelonHandler : ProtocolHandlerBase
     {
         var account = await _sessionService.GetAuthenticatedUser(db, request.SessionKey);
 
-        var presetGroup = await db.EchelonPresetGroups
-            .FirstOrDefaultAsync(g => g.AccountServerId == account.ServerId 
-                && g.GroupIndex == request.PresetGroupIndex 
-                && g.ExtensionType == request.ExtensionType);
+        if (request.PresetGroupIndex < 0 || request.PresetGroupIndex >= EchelonService.PresetGroupCount)
+            throw new WebAPIException(WebAPIErrorCode.EchelonPresetInvalidSave);
 
-        if (presetGroup != null)
-        {
-            presetGroup.GroupLabel = request.PresetGroupLabel;
-            await db.SaveChangesAsync();
+        var groups = EchelonService.EnsurePresetGroups(db, account.ServerId, request.ExtensionType);
+        var presetGroup = groups[request.PresetGroupIndex];
+        presetGroup.GroupLabel = request.PresetGroupLabel;
+        await db.SaveChangesAsync();
 
-            response.PresetGroupDB = presetGroup.ToMap(_mapper);
-        }
-        if (account.GameSettings.EnableMultiFloorRaid)
+        response.PresetGroupDB = presetGroup.ToMap(_mapper);
+        if (account.GameSettings.EnableMultiFloorRaid && MultiFloorRaidHandler.MultiFloorRaidDateTime != default)
             response.ServerTimeTicks = MultiFloorRaidHandler.MultiFloorRaidDateTime.Ticks;
 
         return response;

@@ -90,25 +90,33 @@ public struct CharacterStatExcel : IFlatbufferObject
   public long ReduceBasicsDamagedRate { get { int o = __p.__offset(138); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
   public long EnhanceWeakDamageRate { get { int o = __p.__offset(140); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
   public long ReduceWeakDamagedRate { get { int o = __p.__offset(142); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long WeakDamagedRatio { get { int o = __p.__offset(144); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long EffectiveDamagedRatio { get { int o = __p.__offset(146); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long NormalDamagedRatio { get { int o = __p.__offset(148); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long ResistDamagedRatio { get { int o = __p.__offset(150); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long HealRate { get { int o = __p.__offset(152); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long HealLightArmorRate { get { int o = __p.__offset(154); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long HealHeavyArmorRate { get { int o = __p.__offset(156); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long HealUnarmedRate { get { int o = __p.__offset(158); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long HealElasticArmorRate { get { int o = __p.__offset(160); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long HealNormalArmorRate { get { int o = __p.__offset(162); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long HealedExplosionRate { get { int o = __p.__offset(164); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long HealedPierceRate { get { int o = __p.__offset(166); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long HealedMysticRate { get { int o = __p.__offset(168); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long HealedSonicRate { get { int o = __p.__offset(170); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long HealedNormalRate { get { int o = __p.__offset(172); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public Schale.FlatData.TerrainAdaptationStat StreetBattleAdaptation { get { int o = __p.__offset(174); return o != 0 ? (Schale.FlatData.TerrainAdaptationStat)__p.bb.GetInt(o + __p.bb_pos) : Schale.FlatData.TerrainAdaptationStat.D; } }
-  public Schale.FlatData.TerrainAdaptationStat OutdoorBattleAdaptation { get { int o = __p.__offset(176); return o != 0 ? (Schale.FlatData.TerrainAdaptationStat)__p.bb.GetInt(o + __p.bb_pos) : Schale.FlatData.TerrainAdaptationStat.D; } }
-  public Schale.FlatData.TerrainAdaptationStat IndoorBattleAdaptation { get { int o = __p.__offset(178); return o != 0 ? (Schale.FlatData.TerrainAdaptationStat)__p.bb.GetInt(o + __p.bb_pos) : Schale.FlatData.TerrainAdaptationStat.D; } }
-  public long RegenCost { get { int o = __p.__offset(180); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long EnhanceResistDamageRate { get { int o = __p.__offset(144); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long ReduceResistDamagedRate { get { int o = __p.__offset(146); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long WeakDamagedRatio { get { int o = __p.__offset(148); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long EffectiveDamagedRatio { get { int o = __p.__offset(150); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long NormalDamagedRatio { get { int o = __p.__offset(152); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long ResistDamagedRatio { get { int o = __p.__offset(154); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long AddDamageRatioSynergyBulletType { get { int o = __p.__offset(156); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long AddSummonedObstacleDamagedRatio { get { int o = __p.__offset(158); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long DamagedRatioObstacle { get { int o = __p.__offset(160); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long HealRate { get { int o = __p.__offset(162); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long HealLightArmorRate { get { int o = __p.__offset(164); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long HealHeavyArmorRate { get { int o = __p.__offset(166); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long HealUnarmedRate { get { int o = __p.__offset(168); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long HealElasticArmorRate { get { int o = __p.__offset(170); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long HealNormalArmorRate { get { int o = __p.__offset(172); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long HealedExplosionRate { get { int o = __p.__offset(174); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long HealedPierceRate { get { int o = __p.__offset(176); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long HealedMysticRate { get { int o = __p.__offset(178); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long HealedSonicRate { get { int o = __p.__offset(180); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long HealedNormalRate { get { int o = __p.__offset(182); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long AddStreetTerrainFactor { get { int o = __p.__offset(184); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long AddOutdoorTerrainFactor { get { int o = __p.__offset(186); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long AddIndoorTerrainFactor { get { int o = __p.__offset(188); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public Schale.FlatData.TerrainAdaptationStat StreetBattleAdaptation { get { int o = __p.__offset(190); return o != 0 ? (Schale.FlatData.TerrainAdaptationStat)__p.bb.GetInt(o + __p.bb_pos) : Schale.FlatData.TerrainAdaptationStat.D; } }
+  public Schale.FlatData.TerrainAdaptationStat OutdoorBattleAdaptation { get { int o = __p.__offset(192); return o != 0 ? (Schale.FlatData.TerrainAdaptationStat)__p.bb.GetInt(o + __p.bb_pos) : Schale.FlatData.TerrainAdaptationStat.D; } }
+  public Schale.FlatData.TerrainAdaptationStat IndoorBattleAdaptation { get { int o = __p.__offset(194); return o != 0 ? (Schale.FlatData.TerrainAdaptationStat)__p.bb.GetInt(o + __p.bb_pos) : Schale.FlatData.TerrainAdaptationStat.D; } }
+  public long RegenCost { get { int o = __p.__offset(196); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
 
   public static Offset<Schale.FlatData.CharacterStatExcel> CreateCharacterStatExcel(FlatBufferBuilder builder,
       long CharacterId = 0,
@@ -181,10 +189,15 @@ public struct CharacterStatExcel : IFlatbufferObject
       long ReduceBasicsDamagedRate = 0,
       long EnhanceWeakDamageRate = 0,
       long ReduceWeakDamagedRate = 0,
+      long EnhanceResistDamageRate = 0,
+      long ReduceResistDamagedRate = 0,
       long WeakDamagedRatio = 0,
       long EffectiveDamagedRatio = 0,
       long NormalDamagedRatio = 0,
       long ResistDamagedRatio = 0,
+      long AddDamageRatioSynergyBulletType = 0,
+      long AddSummonedObstacleDamagedRatio = 0,
+      long DamagedRatio_Obstacle = 0,
       long HealRate = 0,
       long HealLightArmorRate = 0,
       long HealHeavyArmorRate = 0,
@@ -196,12 +209,18 @@ public struct CharacterStatExcel : IFlatbufferObject
       long HealedMysticRate = 0,
       long HealedSonicRate = 0,
       long HealedNormalRate = 0,
+      long AddStreetTerrainFactor = 0,
+      long AddOutdoorTerrainFactor = 0,
+      long AddIndoorTerrainFactor = 0,
       Schale.FlatData.TerrainAdaptationStat StreetBattleAdaptation = Schale.FlatData.TerrainAdaptationStat.D,
       Schale.FlatData.TerrainAdaptationStat OutdoorBattleAdaptation = Schale.FlatData.TerrainAdaptationStat.D,
       Schale.FlatData.TerrainAdaptationStat IndoorBattleAdaptation = Schale.FlatData.TerrainAdaptationStat.D,
       long RegenCost = 0) {
-    builder.StartTable(89);
+    builder.StartTable(97);
     CharacterStatExcel.AddRegenCost(builder, RegenCost);
+    CharacterStatExcel.AddAddIndoorTerrainFactor(builder, AddIndoorTerrainFactor);
+    CharacterStatExcel.AddAddOutdoorTerrainFactor(builder, AddOutdoorTerrainFactor);
+    CharacterStatExcel.AddAddStreetTerrainFactor(builder, AddStreetTerrainFactor);
     CharacterStatExcel.AddHealedNormalRate(builder, HealedNormalRate);
     CharacterStatExcel.AddHealedSonicRate(builder, HealedSonicRate);
     CharacterStatExcel.AddHealedMysticRate(builder, HealedMysticRate);
@@ -213,10 +232,15 @@ public struct CharacterStatExcel : IFlatbufferObject
     CharacterStatExcel.AddHealHeavyArmorRate(builder, HealHeavyArmorRate);
     CharacterStatExcel.AddHealLightArmorRate(builder, HealLightArmorRate);
     CharacterStatExcel.AddHealRate(builder, HealRate);
+    CharacterStatExcel.AddDamagedRatioObstacle(builder, DamagedRatio_Obstacle);
+    CharacterStatExcel.AddAddSummonedObstacleDamagedRatio(builder, AddSummonedObstacleDamagedRatio);
+    CharacterStatExcel.AddAddDamageRatioSynergyBulletType(builder, AddDamageRatioSynergyBulletType);
     CharacterStatExcel.AddResistDamagedRatio(builder, ResistDamagedRatio);
     CharacterStatExcel.AddNormalDamagedRatio(builder, NormalDamagedRatio);
     CharacterStatExcel.AddEffectiveDamagedRatio(builder, EffectiveDamagedRatio);
     CharacterStatExcel.AddWeakDamagedRatio(builder, WeakDamagedRatio);
+    CharacterStatExcel.AddReduceResistDamagedRate(builder, ReduceResistDamagedRate);
+    CharacterStatExcel.AddEnhanceResistDamageRate(builder, EnhanceResistDamageRate);
     CharacterStatExcel.AddReduceWeakDamagedRate(builder, ReduceWeakDamagedRate);
     CharacterStatExcel.AddEnhanceWeakDamageRate(builder, EnhanceWeakDamageRate);
     CharacterStatExcel.AddReduceBasicsDamagedRate(builder, ReduceBasicsDamagedRate);
@@ -293,7 +317,7 @@ public struct CharacterStatExcel : IFlatbufferObject
     return CharacterStatExcel.EndCharacterStatExcel(builder);
   }
 
-  public static void StartCharacterStatExcel(FlatBufferBuilder builder) { builder.StartTable(89); }
+  public static void StartCharacterStatExcel(FlatBufferBuilder builder) { builder.StartTable(97); }
   public static void AddCharacterId(FlatBufferBuilder builder, long characterId) { builder.AddLong(0, characterId, 0); }
   public static void AddStabilityRate(FlatBufferBuilder builder, long stabilityRate) { builder.AddLong(1, stabilityRate, 0); }
   public static void AddStabilityPoint(FlatBufferBuilder builder, long stabilityPoint) { builder.AddLong(2, stabilityPoint, 0); }
@@ -364,25 +388,33 @@ public struct CharacterStatExcel : IFlatbufferObject
   public static void AddReduceBasicsDamagedRate(FlatBufferBuilder builder, long reduceBasicsDamagedRate) { builder.AddLong(67, reduceBasicsDamagedRate, 0); }
   public static void AddEnhanceWeakDamageRate(FlatBufferBuilder builder, long enhanceWeakDamageRate) { builder.AddLong(68, enhanceWeakDamageRate, 0); }
   public static void AddReduceWeakDamagedRate(FlatBufferBuilder builder, long reduceWeakDamagedRate) { builder.AddLong(69, reduceWeakDamagedRate, 0); }
-  public static void AddWeakDamagedRatio(FlatBufferBuilder builder, long weakDamagedRatio) { builder.AddLong(70, weakDamagedRatio, 0); }
-  public static void AddEffectiveDamagedRatio(FlatBufferBuilder builder, long effectiveDamagedRatio) { builder.AddLong(71, effectiveDamagedRatio, 0); }
-  public static void AddNormalDamagedRatio(FlatBufferBuilder builder, long normalDamagedRatio) { builder.AddLong(72, normalDamagedRatio, 0); }
-  public static void AddResistDamagedRatio(FlatBufferBuilder builder, long resistDamagedRatio) { builder.AddLong(73, resistDamagedRatio, 0); }
-  public static void AddHealRate(FlatBufferBuilder builder, long healRate) { builder.AddLong(74, healRate, 0); }
-  public static void AddHealLightArmorRate(FlatBufferBuilder builder, long healLightArmorRate) { builder.AddLong(75, healLightArmorRate, 0); }
-  public static void AddHealHeavyArmorRate(FlatBufferBuilder builder, long healHeavyArmorRate) { builder.AddLong(76, healHeavyArmorRate, 0); }
-  public static void AddHealUnarmedRate(FlatBufferBuilder builder, long healUnarmedRate) { builder.AddLong(77, healUnarmedRate, 0); }
-  public static void AddHealElasticArmorRate(FlatBufferBuilder builder, long healElasticArmorRate) { builder.AddLong(78, healElasticArmorRate, 0); }
-  public static void AddHealNormalArmorRate(FlatBufferBuilder builder, long healNormalArmorRate) { builder.AddLong(79, healNormalArmorRate, 0); }
-  public static void AddHealedExplosionRate(FlatBufferBuilder builder, long healedExplosionRate) { builder.AddLong(80, healedExplosionRate, 0); }
-  public static void AddHealedPierceRate(FlatBufferBuilder builder, long healedPierceRate) { builder.AddLong(81, healedPierceRate, 0); }
-  public static void AddHealedMysticRate(FlatBufferBuilder builder, long healedMysticRate) { builder.AddLong(82, healedMysticRate, 0); }
-  public static void AddHealedSonicRate(FlatBufferBuilder builder, long healedSonicRate) { builder.AddLong(83, healedSonicRate, 0); }
-  public static void AddHealedNormalRate(FlatBufferBuilder builder, long healedNormalRate) { builder.AddLong(84, healedNormalRate, 0); }
-  public static void AddStreetBattleAdaptation(FlatBufferBuilder builder, Schale.FlatData.TerrainAdaptationStat streetBattleAdaptation) { builder.AddInt(85, (int)streetBattleAdaptation, 0); }
-  public static void AddOutdoorBattleAdaptation(FlatBufferBuilder builder, Schale.FlatData.TerrainAdaptationStat outdoorBattleAdaptation) { builder.AddInt(86, (int)outdoorBattleAdaptation, 0); }
-  public static void AddIndoorBattleAdaptation(FlatBufferBuilder builder, Schale.FlatData.TerrainAdaptationStat indoorBattleAdaptation) { builder.AddInt(87, (int)indoorBattleAdaptation, 0); }
-  public static void AddRegenCost(FlatBufferBuilder builder, long regenCost) { builder.AddLong(88, regenCost, 0); }
+  public static void AddEnhanceResistDamageRate(FlatBufferBuilder builder, long enhanceResistDamageRate) { builder.AddLong(70, enhanceResistDamageRate, 0); }
+  public static void AddReduceResistDamagedRate(FlatBufferBuilder builder, long reduceResistDamagedRate) { builder.AddLong(71, reduceResistDamagedRate, 0); }
+  public static void AddWeakDamagedRatio(FlatBufferBuilder builder, long weakDamagedRatio) { builder.AddLong(72, weakDamagedRatio, 0); }
+  public static void AddEffectiveDamagedRatio(FlatBufferBuilder builder, long effectiveDamagedRatio) { builder.AddLong(73, effectiveDamagedRatio, 0); }
+  public static void AddNormalDamagedRatio(FlatBufferBuilder builder, long normalDamagedRatio) { builder.AddLong(74, normalDamagedRatio, 0); }
+  public static void AddResistDamagedRatio(FlatBufferBuilder builder, long resistDamagedRatio) { builder.AddLong(75, resistDamagedRatio, 0); }
+  public static void AddAddDamageRatioSynergyBulletType(FlatBufferBuilder builder, long addDamageRatioSynergyBulletType) { builder.AddLong(76, addDamageRatioSynergyBulletType, 0); }
+  public static void AddAddSummonedObstacleDamagedRatio(FlatBufferBuilder builder, long addSummonedObstacleDamagedRatio) { builder.AddLong(77, addSummonedObstacleDamagedRatio, 0); }
+  public static void AddDamagedRatioObstacle(FlatBufferBuilder builder, long damagedRatioObstacle) { builder.AddLong(78, damagedRatioObstacle, 0); }
+  public static void AddHealRate(FlatBufferBuilder builder, long healRate) { builder.AddLong(79, healRate, 0); }
+  public static void AddHealLightArmorRate(FlatBufferBuilder builder, long healLightArmorRate) { builder.AddLong(80, healLightArmorRate, 0); }
+  public static void AddHealHeavyArmorRate(FlatBufferBuilder builder, long healHeavyArmorRate) { builder.AddLong(81, healHeavyArmorRate, 0); }
+  public static void AddHealUnarmedRate(FlatBufferBuilder builder, long healUnarmedRate) { builder.AddLong(82, healUnarmedRate, 0); }
+  public static void AddHealElasticArmorRate(FlatBufferBuilder builder, long healElasticArmorRate) { builder.AddLong(83, healElasticArmorRate, 0); }
+  public static void AddHealNormalArmorRate(FlatBufferBuilder builder, long healNormalArmorRate) { builder.AddLong(84, healNormalArmorRate, 0); }
+  public static void AddHealedExplosionRate(FlatBufferBuilder builder, long healedExplosionRate) { builder.AddLong(85, healedExplosionRate, 0); }
+  public static void AddHealedPierceRate(FlatBufferBuilder builder, long healedPierceRate) { builder.AddLong(86, healedPierceRate, 0); }
+  public static void AddHealedMysticRate(FlatBufferBuilder builder, long healedMysticRate) { builder.AddLong(87, healedMysticRate, 0); }
+  public static void AddHealedSonicRate(FlatBufferBuilder builder, long healedSonicRate) { builder.AddLong(88, healedSonicRate, 0); }
+  public static void AddHealedNormalRate(FlatBufferBuilder builder, long healedNormalRate) { builder.AddLong(89, healedNormalRate, 0); }
+  public static void AddAddStreetTerrainFactor(FlatBufferBuilder builder, long addStreetTerrainFactor) { builder.AddLong(90, addStreetTerrainFactor, 0); }
+  public static void AddAddOutdoorTerrainFactor(FlatBufferBuilder builder, long addOutdoorTerrainFactor) { builder.AddLong(91, addOutdoorTerrainFactor, 0); }
+  public static void AddAddIndoorTerrainFactor(FlatBufferBuilder builder, long addIndoorTerrainFactor) { builder.AddLong(92, addIndoorTerrainFactor, 0); }
+  public static void AddStreetBattleAdaptation(FlatBufferBuilder builder, Schale.FlatData.TerrainAdaptationStat streetBattleAdaptation) { builder.AddInt(93, (int)streetBattleAdaptation, 0); }
+  public static void AddOutdoorBattleAdaptation(FlatBufferBuilder builder, Schale.FlatData.TerrainAdaptationStat outdoorBattleAdaptation) { builder.AddInt(94, (int)outdoorBattleAdaptation, 0); }
+  public static void AddIndoorBattleAdaptation(FlatBufferBuilder builder, Schale.FlatData.TerrainAdaptationStat indoorBattleAdaptation) { builder.AddInt(95, (int)indoorBattleAdaptation, 0); }
+  public static void AddRegenCost(FlatBufferBuilder builder, long regenCost) { builder.AddLong(96, regenCost, 0); }
   public static Offset<Schale.FlatData.CharacterStatExcel> EndCharacterStatExcel(FlatBufferBuilder builder) {
     int o = builder.EndTable();
     return new Offset<Schale.FlatData.CharacterStatExcel>(o);
@@ -464,10 +496,15 @@ public struct CharacterStatExcel : IFlatbufferObject
     _o.ReduceBasicsDamagedRate = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.ReduceBasicsDamagedRate, key) : this.ReduceBasicsDamagedRate;
     _o.EnhanceWeakDamageRate = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.EnhanceWeakDamageRate, key) : this.EnhanceWeakDamageRate;
     _o.ReduceWeakDamagedRate = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.ReduceWeakDamagedRate, key) : this.ReduceWeakDamagedRate;
+    _o.EnhanceResistDamageRate = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.EnhanceResistDamageRate, key) : this.EnhanceResistDamageRate;
+    _o.ReduceResistDamagedRate = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.ReduceResistDamagedRate, key) : this.ReduceResistDamagedRate;
     _o.WeakDamagedRatio = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.WeakDamagedRatio, key) : this.WeakDamagedRatio;
     _o.EffectiveDamagedRatio = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.EffectiveDamagedRatio, key) : this.EffectiveDamagedRatio;
     _o.NormalDamagedRatio = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.NormalDamagedRatio, key) : this.NormalDamagedRatio;
     _o.ResistDamagedRatio = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.ResistDamagedRatio, key) : this.ResistDamagedRatio;
+    _o.AddDamageRatioSynergyBulletType = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.AddDamageRatioSynergyBulletType, key) : this.AddDamageRatioSynergyBulletType;
+    _o.AddSummonedObstacleDamagedRatio = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.AddSummonedObstacleDamagedRatio, key) : this.AddSummonedObstacleDamagedRatio;
+    _o.DamagedRatioObstacle = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.DamagedRatioObstacle, key) : this.DamagedRatioObstacle;
     _o.HealRate = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.HealRate, key) : this.HealRate;
     _o.HealLightArmorRate = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.HealLightArmorRate, key) : this.HealLightArmorRate;
     _o.HealHeavyArmorRate = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.HealHeavyArmorRate, key) : this.HealHeavyArmorRate;
@@ -479,6 +516,9 @@ public struct CharacterStatExcel : IFlatbufferObject
     _o.HealedMysticRate = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.HealedMysticRate, key) : this.HealedMysticRate;
     _o.HealedSonicRate = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.HealedSonicRate, key) : this.HealedSonicRate;
     _o.HealedNormalRate = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.HealedNormalRate, key) : this.HealedNormalRate;
+    _o.AddStreetTerrainFactor = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.AddStreetTerrainFactor, key) : this.AddStreetTerrainFactor;
+    _o.AddOutdoorTerrainFactor = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.AddOutdoorTerrainFactor, key) : this.AddOutdoorTerrainFactor;
+    _o.AddIndoorTerrainFactor = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.AddIndoorTerrainFactor, key) : this.AddIndoorTerrainFactor;
     _o.StreetBattleAdaptation = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.StreetBattleAdaptation, key) : this.StreetBattleAdaptation;
     _o.OutdoorBattleAdaptation = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.OutdoorBattleAdaptation, key) : this.OutdoorBattleAdaptation;
     _o.IndoorBattleAdaptation = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.IndoorBattleAdaptation, key) : this.IndoorBattleAdaptation;
@@ -558,10 +598,15 @@ public struct CharacterStatExcel : IFlatbufferObject
       _o.ReduceBasicsDamagedRate,
       _o.EnhanceWeakDamageRate,
       _o.ReduceWeakDamagedRate,
+      _o.EnhanceResistDamageRate,
+      _o.ReduceResistDamagedRate,
       _o.WeakDamagedRatio,
       _o.EffectiveDamagedRatio,
       _o.NormalDamagedRatio,
       _o.ResistDamagedRatio,
+      _o.AddDamageRatioSynergyBulletType,
+      _o.AddSummonedObstacleDamagedRatio,
+      _o.DamagedRatioObstacle,
       _o.HealRate,
       _o.HealLightArmorRate,
       _o.HealHeavyArmorRate,
@@ -573,6 +618,9 @@ public struct CharacterStatExcel : IFlatbufferObject
       _o.HealedMysticRate,
       _o.HealedSonicRate,
       _o.HealedNormalRate,
+      _o.AddStreetTerrainFactor,
+      _o.AddOutdoorTerrainFactor,
+      _o.AddIndoorTerrainFactor,
       _o.StreetBattleAdaptation,
       _o.OutdoorBattleAdaptation,
       _o.IndoorBattleAdaptation,
@@ -652,10 +700,15 @@ public class CharacterStatExcelT
   public long ReduceBasicsDamagedRate { get; set; }
   public long EnhanceWeakDamageRate { get; set; }
   public long ReduceWeakDamagedRate { get; set; }
+  public long EnhanceResistDamageRate { get; set; }
+  public long ReduceResistDamagedRate { get; set; }
   public long WeakDamagedRatio { get; set; }
   public long EffectiveDamagedRatio { get; set; }
   public long NormalDamagedRatio { get; set; }
   public long ResistDamagedRatio { get; set; }
+  public long AddDamageRatioSynergyBulletType { get; set; }
+  public long AddSummonedObstacleDamagedRatio { get; set; }
+  public long DamagedRatioObstacle { get; set; }
   public long HealRate { get; set; }
   public long HealLightArmorRate { get; set; }
   public long HealHeavyArmorRate { get; set; }
@@ -667,6 +720,9 @@ public class CharacterStatExcelT
   public long HealedMysticRate { get; set; }
   public long HealedSonicRate { get; set; }
   public long HealedNormalRate { get; set; }
+  public long AddStreetTerrainFactor { get; set; }
+  public long AddOutdoorTerrainFactor { get; set; }
+  public long AddIndoorTerrainFactor { get; set; }
   public Schale.FlatData.TerrainAdaptationStat StreetBattleAdaptation { get; set; }
   public Schale.FlatData.TerrainAdaptationStat OutdoorBattleAdaptation { get; set; }
   public Schale.FlatData.TerrainAdaptationStat IndoorBattleAdaptation { get; set; }
@@ -743,10 +799,15 @@ public class CharacterStatExcelT
     this.ReduceBasicsDamagedRate = 0;
     this.EnhanceWeakDamageRate = 0;
     this.ReduceWeakDamagedRate = 0;
+    this.EnhanceResistDamageRate = 0;
+    this.ReduceResistDamagedRate = 0;
     this.WeakDamagedRatio = 0;
     this.EffectiveDamagedRatio = 0;
     this.NormalDamagedRatio = 0;
     this.ResistDamagedRatio = 0;
+    this.AddDamageRatioSynergyBulletType = 0;
+    this.AddSummonedObstacleDamagedRatio = 0;
+    this.DamagedRatioObstacle = 0;
     this.HealRate = 0;
     this.HealLightArmorRate = 0;
     this.HealHeavyArmorRate = 0;
@@ -758,6 +819,9 @@ public class CharacterStatExcelT
     this.HealedMysticRate = 0;
     this.HealedSonicRate = 0;
     this.HealedNormalRate = 0;
+    this.AddStreetTerrainFactor = 0;
+    this.AddOutdoorTerrainFactor = 0;
+    this.AddIndoorTerrainFactor = 0;
     this.StreetBattleAdaptation = Schale.FlatData.TerrainAdaptationStat.D;
     this.OutdoorBattleAdaptation = Schale.FlatData.TerrainAdaptationStat.D;
     this.IndoorBattleAdaptation = Schale.FlatData.TerrainAdaptationStat.D;
@@ -841,25 +905,33 @@ static public class CharacterStatExcelVerify
       && verifier.VerifyField(tablePos, 138 /*ReduceBasicsDamagedRate*/, 8 /*long*/, 8, false)
       && verifier.VerifyField(tablePos, 140 /*EnhanceWeakDamageRate*/, 8 /*long*/, 8, false)
       && verifier.VerifyField(tablePos, 142 /*ReduceWeakDamagedRate*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 144 /*WeakDamagedRatio*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 146 /*EffectiveDamagedRatio*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 148 /*NormalDamagedRatio*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 150 /*ResistDamagedRatio*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 152 /*HealRate*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 154 /*HealLightArmorRate*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 156 /*HealHeavyArmorRate*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 158 /*HealUnarmedRate*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 160 /*HealElasticArmorRate*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 162 /*HealNormalArmorRate*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 164 /*HealedExplosionRate*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 166 /*HealedPierceRate*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 168 /*HealedMysticRate*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 170 /*HealedSonicRate*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 172 /*HealedNormalRate*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 174 /*StreetBattleAdaptation*/, 4 /*Schale.FlatData.TerrainAdaptationStat*/, 4, false)
-      && verifier.VerifyField(tablePos, 176 /*OutdoorBattleAdaptation*/, 4 /*Schale.FlatData.TerrainAdaptationStat*/, 4, false)
-      && verifier.VerifyField(tablePos, 178 /*IndoorBattleAdaptation*/, 4 /*Schale.FlatData.TerrainAdaptationStat*/, 4, false)
-      && verifier.VerifyField(tablePos, 180 /*RegenCost*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 144 /*EnhanceResistDamageRate*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 146 /*ReduceResistDamagedRate*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 148 /*WeakDamagedRatio*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 150 /*EffectiveDamagedRatio*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 152 /*NormalDamagedRatio*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 154 /*ResistDamagedRatio*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 156 /*AddDamageRatioSynergyBulletType*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 158 /*AddSummonedObstacleDamagedRatio*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 160 /*DamagedRatioObstacle*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 162 /*HealRate*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 164 /*HealLightArmorRate*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 166 /*HealHeavyArmorRate*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 168 /*HealUnarmedRate*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 170 /*HealElasticArmorRate*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 172 /*HealNormalArmorRate*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 174 /*HealedExplosionRate*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 176 /*HealedPierceRate*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 178 /*HealedMysticRate*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 180 /*HealedSonicRate*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 182 /*HealedNormalRate*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 184 /*AddStreetTerrainFactor*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 186 /*AddOutdoorTerrainFactor*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 188 /*AddIndoorTerrainFactor*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 190 /*StreetBattleAdaptation*/, 4 /*Schale.FlatData.TerrainAdaptationStat*/, 4, false)
+      && verifier.VerifyField(tablePos, 192 /*OutdoorBattleAdaptation*/, 4 /*Schale.FlatData.TerrainAdaptationStat*/, 4, false)
+      && verifier.VerifyField(tablePos, 194 /*IndoorBattleAdaptation*/, 4 /*Schale.FlatData.TerrainAdaptationStat*/, 4, false)
+      && verifier.VerifyField(tablePos, 196 /*RegenCost*/, 8 /*long*/, 8, false)
       && verifier.VerifyTableEnd(tablePos);
   }
 }

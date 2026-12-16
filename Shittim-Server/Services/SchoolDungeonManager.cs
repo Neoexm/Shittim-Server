@@ -6,6 +6,7 @@ using Schale.Data.GameModel;
 using Schale.Data.ModelMapping;
 using Schale.Excel;
 using Schale.FlatData;
+using Schale.MX.GameLogic.DBModel;
 using Schale.MX.GameLogic.Parcel;
 using Schale.MX.Logic.Battles;
 using Schale.MX.Logic.Battles.Summary;
@@ -18,15 +19,18 @@ public class SchoolDungeonManager
     private readonly ExcelTableService _excelTableService;
     private readonly ParcelHandler _parcelHandler;
     private readonly IMapper _mapper;
+    private readonly MissionService _missionService;
 
     public SchoolDungeonManager(
         ExcelTableService excelTableService,
         ParcelHandler parcelHandler,
-        IMapper mapper)
+        IMapper mapper,
+        MissionService missionService)
     {
         _excelTableService = excelTableService;
         _parcelHandler = parcelHandler;
         _mapper = mapper;
+        _missionService = missionService;
     }
 
     public async Task<ParcelResultDB> SchoolDungeonEnterStage(
@@ -47,7 +51,7 @@ public class SchoolDungeonManager
         return parcelResolver.ParcelResult;
     }
 
-    public async Task<(SchoolDungeonStageHistoryDBServer, ParcelResultDB)> SchoolDungeonBattleResult(
+    public async Task<(SchoolDungeonStageHistoryDBServer, ParcelResultDB, List<MissionProgressDB>)> SchoolDungeonBattleResult(
         SchaleDataContext context,
         AccountDBServer account,
         SchoolDungeonBattleResultRequest req)
@@ -61,8 +65,11 @@ public class SchoolDungeonManager
         if (!CheckIfCleared(req.Summary))
         {
             var retreatParcel = await SchoolDungeonRetreat(context, account, req.StageUniqueId);
-            return (historyDb, retreatParcel);
+            return (historyDb, retreatParcel, []);
         }
+
+        var firstClear = historyDb == null;
+        var wasThreeStar = historyDb != null && historyDb.StarFlags.Length == schoolDungeonExcel.StarGoal.Count && historyDb.StarFlags.All(x => x);
 
         if (historyDb == null)
         {
@@ -88,8 +95,12 @@ public class SchoolDungeonManager
         }
 
         var dungeonRewards = _excelTableService.GetTable<SchoolDungeonRewardExcelT>();
-        var rewardDatas = dungeonRewards.GetAllRewardsByGroupId(schoolDungeonExcel.StageRewardId);
-        var parcelInfo = GetCalcProbability(rewardDatas);
+        var rewardDatas = dungeonRewards.GetAllRewardsByGroupId(schoolDungeonExcel.StageRewardId).ToList();
+        var parcelInfo = GetCalcProbability(rewardDatas.Where(x => x.RewardTag == RewardTag.Default));
+        if (firstClear)
+            parcelInfo.AddRange(GetCalcProbability(rewardDatas.Where(x => x.RewardTag == RewardTag.FirstClear)));
+        if (!wasThreeStar && historyDb.StarFlags.Length == schoolDungeonExcel.StarGoal.Count && historyDb.StarFlags.All(x => x))
+            parcelInfo.AddRange(GetCalcProbability(rewardDatas.Where(x => x.RewardTag == RewardTag.ThreeStar)));
 
         var parcelAccount = ParcelResult.ConvertParcelResult(
             schoolDungeonExcel.StageEnterCostType,
@@ -99,10 +110,11 @@ public class SchoolDungeonManager
 
         var parcelResolver = await _parcelHandler.BuildParcel(context, account, parcelInfo);
         var parcelResultDb = parcelResolver.ParcelResult;
+        var missionProgress = _missionService.UpdateMissionProgress(context, account, MissionCompleteConditionType.Achieve_ClearSchoolDungeonCount);
 
         await context.SaveChangesAsync();
 
-        return (historyDb, parcelResultDb);
+        return (historyDb, parcelResultDb, missionProgress);
     }
 
     public async Task<ParcelResultDB> SchoolDungeonRetreat(

@@ -11,6 +11,7 @@ using Schale.MX.Logic.Battles.Summary;
 using Schale.MX.Logic.Data;
 using Schale.MX.NetworkProtocol;
 using Schale.MX.TableBoard;
+using System.ComponentModel;
 
 namespace Schale.MX.GameLogic.DBModel
 {
@@ -89,6 +90,16 @@ namespace Schale.MX.GameLogic.DBModel
     {
         public long AccountId { get; set; }
         public long EmblemUniqueId { get; set; }
+        public long StudentFrameUniqueId { get; set; }
+    }
+
+    public class StudentFrameDB : ParcelBase
+    {
+        public override ParcelType Type { get => ParcelType.StudentFrame; }
+
+        public long UniqueId { get; set; }
+        public DateTime ReceiveDate { get; set; }
+        public override IEnumerable<ParcelInfo>? ParcelInfos { get; }
     }
 
     public class AccountBanByNexonDB
@@ -414,6 +425,7 @@ namespace Schale.MX.GameLogic.DBModel
     public class CafePresetDB
     {
         public long ServerId { get; set; }
+        [Newtonsoft.Json.JsonProperty(DefaultValueHandling = Newtonsoft.Json.DefaultValueHandling.Include)]
         public int SlotId { get; set; }
         public string? PresetName { get; set; }
         public bool IsEmpty { get; set; }
@@ -548,6 +560,7 @@ namespace Schale.MX.GameLogic.DBModel
         public bool IsFavorite { get; set; }
         public List<long>? EquipmentServerIds { get; set; }
         public Dictionary<int, int>? PotentialStats { get; set; }
+        public Dictionary<int, int> EngraveFlagByTreeType { get; set; } = new() { { 1, 0 }, { 2, 0 }, { 3, 0 } };
         // Server-side slot bookkeeping; official never sends it (verified across 59 characters with equipment) - the client reads EquipmentServerIds instead.
         [Newtonsoft.Json.JsonIgnore]
         public Dictionary<int, long>? EquipmentSlotAndDBIds { get; set; }
@@ -897,6 +910,7 @@ namespace Schale.MX.GameLogic.DBModel
         public long AfterLevel { get; set; }
         public long AfterExp { get; set; }
         public List<SelectTicketReplaceInfo>? ReplaceInfos { get; set; }
+        public List<EquipmentChangePieceInfo>? ItemChangeInfos { get; set; }
     }
 
     public class SkillLevelBatchGrowthRequestDB
@@ -912,6 +926,13 @@ namespace Schale.MX.GameLogic.DBModel
         public long MaterialId { get; set; }
         public long TicketItemId { get; set; }
         public int Amount { get; set; }
+    }
+
+    public class EquipmentChangePieceInfo
+    {
+        public long SourceItemId { get; set; }
+        public long ConsumeCount { get; set; }
+        public long DestinationItemId { get; set; }
     }
 
     public class GearTierUpRequestDB
@@ -1038,6 +1059,28 @@ namespace Schale.MX.GameLogic.DBModel
         public int ReceivedRewardDay { get; set; }
     }
 
+    public class StreakRecordDB
+    {
+        public long SeasonId { get; set; }
+        public int Step { get; set; }
+        public int Day { get; set; }
+        public int PeakStreakStep { get; set; }
+        public int PeakStreakDay { get; set; }
+        public int FreeRewardStep { get; set; }
+        public int FreeRewardDay { get; set; }
+        public int PurchaseRewardStep { get; set; }
+        public int PurchaseRewardDay { get; set; }
+        public long ProductId { get; set; }
+        public int AbsentDay { get; set; }
+    }
+
+    public class AttendanceSeasonRecordDB
+    {
+        public long SeasonRecordId { get; set; }
+        public int CurrentDay { get; set; }
+        public int ReceivedRewardDay { get; set; }
+    }
+
     public class DetailedAccountInfoDB
     {
         public long AccountId { get; set; }
@@ -1096,7 +1139,8 @@ namespace Schale.MX.GameLogic.DBModel
 
     public class EchelonPresetGroupDB
     {
-        public int GroupIndex { get; set; }
+        [DefaultValue(-1)]
+        public int GroupIndex { get; set; } = -1;
         public EchelonExtensionType ExtensionType { get; set; }
         public string? GroupLabel { get; set; }
         public Dictionary<int, EchelonPresetDB>? PresetDBs { get; set; }
@@ -1105,8 +1149,10 @@ namespace Schale.MX.GameLogic.DBModel
 
     public class EchelonPresetDB
     {
-        public int GroupIndex { get; set; }
-        public int Index { get; set; }
+        [DefaultValue(-1)]
+        public int GroupIndex { get; set; } = -1;
+        [DefaultValue(-1)]
+        public int Index { get; set; } = -1;
         public string? Label { get; set; }
         public long LeaderUniqueId { get; set; }
         public long TSSInteractionUniqueId { get; set; }
@@ -1837,10 +1883,10 @@ namespace Schale.MX.GameLogic.DBModel
         public DateTime StartDate { get; set; }
         public DateTime EndDate { get; set; }
         public RaidStatus Status { get; set; }
+        public long AssistCharacterDBId { get; set; }
         public RaidBattleDB? RaidBattleDB { get; set; }
         public List<RaidBossDB>? RaidBossDBs { get; set; }
-        public List<long>? ParticipateCharacterServerIds { get; set; }
-        public ClanAssistUseInfo? AssistUseInfo { get; set; }
+        public List<long>? ParticipateCharacterUniqueIds { get; set; }
     }
 
     public class PickupCharacterSelectionDB

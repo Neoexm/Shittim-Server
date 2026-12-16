@@ -24,12 +24,10 @@ namespace BlueArchiveAPI.Configuration.ConfigType
         public string ClientGameAssemblyPath { get; set; } = "";
         public bool AutoPatchClientGamescaleIas { get; set; } = true;
         public string ClientGamescaleCorePath { get; set; } = "";
-        public string ClientInfacePath { get; set; } = "";
-        public bool AutoPatchClientInfaceConfig { get; set; } = true;
-        public string ClientInfaceConfigPath { get; set; } = "";
         public string ClientPluginDirectory { get; set; } = "";
-        public bool AutoManageGrap64 { get; set; } = true;
+        public bool AutoManageGrap64 { get; set; } = false;
         public string ClientGrap64Path { get; set; } = "";
+        public bool AutoPatchClientResourceFiles { get; set; } = false;
         public bool AutoPatchClientBanners { get; set; } = true;
         public string ClientExcelDbPath { get; set; } = "";
         // Sends the client's steam store lookup to this server instead, so the shop currency check still answers with no route out.
@@ -45,8 +43,6 @@ namespace BlueArchiveAPI.Configuration.ConfigType
         public bool UseCustomExcel { get; set; } = false;
         // Fills every cafe with Koyuki and swaps the lobby banner list for the single webview banner. Off means stock random visitors and no banners.
         public bool KoyukiIncident { get; set; } = false;
-        // Base url of the shared world raid coordinator. Empty means no coordinator: the raid still runs off whatever manifest is cached (or dropped) in worldraid_manifest.json, just with a purely local HP pool. Point every install at the same coordinator and they all chip away at one pool.
-        public string WorldRaidCoordinatorUrl { get; set; } = "https://raid.shittem-server.com";
         public bool AutoCheckVersion { get; set; } = true;
         public bool AutoUpdateVersion { get; set; } = true;
         public bool AutoUpdateResources { get; set; } = true;
@@ -55,7 +51,7 @@ namespace BlueArchiveAPI.Configuration.ConfigType
         // Shared secret for the /api/admin surface, sent by the client as an X-Admin-Key header and overridable per-machine with SHITTIM_ADMIN_API_KEY.
         // Empty by default, which restricts admin endpoints to loopback (see AdminAuthAttribute) - enough for the Control Center, which connects to 127.0.0.1. Set this only if you need to administer the server remotely.
         public string AdminApiKey { get; set; } = "";
-        public string ExcelDbSqlCipherKey { get; set; } = "ef0aaca06f34b4a4be3172a75a3ea565e815f9ece35b1fb12b7a166ba0807bc4";
+        public string ExcelDbSqlCipherKey { get; set; } = "05f508236ff3dc4e5dc7cb6fcea0ede0d90a89753dc5e5d36c30393e9b072f48";
         public string ExcelDbSqlCipherLicense { get; set; } = "OmNpZDowMDFWSjAwMDAwY3pzaVlZQVE6cGxhdGZvcm06MjY6ZXhwaXJlOm5ldmVyOnZlcnNpb246MTpsaWJ2ZXI6NC4xMC4wOmhtYWM6ODQ1Y2JkMzQ0MDc3YjIxNmRlYTgyOWI3OTIyMzRkM2UwYmUyMzNhYw==";
         public string ServerInfoUrl { get; set; } = "https://d2vaidpni345rp.cloudfront.net/com.nexon.bluearchivesteam/server_config/439170_Live_77acRXMErRIj8461BJ0KXJP3t.json";
         public PacketLogging PacketLogging { get; set; } = new();

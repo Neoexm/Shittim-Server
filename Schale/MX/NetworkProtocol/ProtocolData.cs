@@ -190,6 +190,7 @@ namespace Schale.MX.NetworkProtocol
         Scenario_Portal = 19018,
         Scenario_RestartMainStage = 19019,
         Scenario_SkipMainStage = 19020,
+        Scenario_Collection = 19021,
         Cafe_Get = 20000,
         Cafe_Ack = 20001,
         Cafe_Deploy = 20002,
@@ -482,6 +483,9 @@ namespace Schale.MX.NetworkProtocol
         Attachment_EmblemList = 46001,
         Attachment_EmblemAcquire = 46002,
         Attachment_EmblemAttach = 46003,
+        Attachment_StudentFrameList = 46004,
+        Attachment_StudentFrameAcquire = 46005,
+        Attachment_StudentFrameAttach = 46006,
         Sticker_Login = 47000,
         Sticker_Lobby = 47001,
         Sticker_UseSticker = 47002,
@@ -511,6 +515,10 @@ namespace Schale.MX.NetworkProtocol
         BattlePass_MissionMultipleReward = 51005,
         BattlePass_Check = 51006,
         DailyRecord_Reward = 52000,
+        DailyRecord_ClaimStreakReward = 52001,
+        DailyRecord_SupplementSeasonAttendance = 52002,
+        DailyRecord_ClaimSeasonReward = 52003,
+        DailyRecord_RestoreStreakAttendance = 52004,
         Option_Save = 53000,
         PermanentRaid_Lobby = 54000,
         PermanentRaid_EnterBattle = 54001,
@@ -1259,6 +1267,9 @@ namespace Schale.MX.NetworkProtocol
         BattlePassExpiredError = 50005,
         PermanentRaidNotOpen = 52000,
         PermanentRaidDataNotFound = 52001,
+        SeasonRecordInvalidSeasonId = 55500,
+        SeasonRecordAlreadyAttendedAll = 55501,
+        SeasonRecordInvalidSupplementRequest = 55502,
     }
 
 }

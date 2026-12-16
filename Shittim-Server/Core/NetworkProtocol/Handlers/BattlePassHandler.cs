@@ -69,7 +69,7 @@ public class BattlePassHandler : ProtocolHandlerBase
             await db.SaveChangesAsync();
         }
 
-        response.BattlePassInfo = battlePass;
+        response.BattlePassInfo = GetBattlePassInfo(battlePass);
 
         return response;
     }
@@ -141,7 +141,7 @@ public class BattlePassHandler : ProtocolHandlerBase
 
         await db.SaveChangesAsync();
 
-        response.BattlePassInfo = battlePass;
+        response.BattlePassInfo = GetBattlePassInfo(battlePass);
         response.ParcelResult = parcelResultDB;
 
         return response;
@@ -167,7 +167,7 @@ public class BattlePassHandler : ProtocolHandlerBase
 
         await db.SaveChangesAsync();
 
-        response.BattlePassInfo = battlePass;
+        response.BattlePassInfo = GetBattlePassInfo(battlePass);
 
         // Client syncs currency off this response, so echo the current state back.
         var currency = await db.Currencies.FirstOrDefaultAsync(x => x.AccountServerId == account.ServerId);
@@ -266,7 +266,7 @@ public class BattlePassHandler : ProtocolHandlerBase
             CompleteTime = completeTime
         };
         response.ParcelResultDB = new ParcelResultDB();
-        response.BattlePassInfo = battlePass;
+        response.BattlePassInfo = GetBattlePassInfo(battlePass);
 
         return response;
     }
@@ -320,9 +320,29 @@ public class BattlePassHandler : ProtocolHandlerBase
 
         response.AddedHistoryDBs = addedHistory;
         response.ParcelResultDB = new ParcelResultDB();
-        response.BattlePassInfo = battlePass;
+        response.BattlePassInfo = GetBattlePassInfo(battlePass);
 
         return response;
+    }
+
+    internal BattlePassInfoDB GetBattlePassInfo(BattlePassInfoDB battlePass)
+    {
+        if (battlePass.PurchaseGroupId != 1) return battlePass;
+
+        var season = _excelTableService.GetTable<BattlePassInfoExcelT>().FirstOrDefault(x => x.Id == battlePass.BattlePassId);
+        if (season == null || season.NormalProductGroupID == 0) return battlePass;
+
+        return new BattlePassInfoDB
+        {
+            BattlePassId = battlePass.BattlePassId,
+            PassLevel = battlePass.PassLevel,
+            PassExp = battlePass.PassExp,
+            PurchaseGroupId = season.NormalProductGroupID,
+            ReceiveRewardLevel = battlePass.ReceiveRewardLevel,
+            ReceivePurchaseRewardLevel = battlePass.ReceivePurchaseRewardLevel,
+            WeeklyPassExp = battlePass.WeeklyPassExp,
+            LastWeeklyPassExpLimitRefreshDate = battlePass.LastWeeklyPassExpLimitRefreshDate
+        };
     }
 
     private void AddPassExp(BattlePassDBServer battlePass, long battlePassId, int amount)

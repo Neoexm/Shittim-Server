@@ -1,8 +1,10 @@
+using System.Globalization;
 using BlueArchiveAPI.Services;
 using Schale.Data;
 using Schale.Data.GameModel;
 using Schale.FlatData;
 using Schale.MX.Logic.Battles.Summary;
+using Shittim.GameMasters;
 
 namespace Shittim_Server.Services;
 
@@ -23,11 +25,29 @@ public class EliminateRaidManager
         characterStatExcels = excelTableService.GetTable<CharacterStatExcelT>();
     }
 
+    internal static RaidSeasonType GetCalendarSeasonType(ExcelTableService excel, DateTime now)
+    {
+        var result = RaidSeasonType.Close;
+        foreach (var season in excel.GetTable<EliminateRaidSeasonManageExcelT>())
+        {
+            if (!DateTime.TryParse(season.SeasonStartData, CultureInfo.InvariantCulture, DateTimeStyles.None, out var start) ||
+                !DateTime.TryParse(season.SeasonEndData, CultureInfo.InvariantCulture, DateTimeStyles.None, out var end) || start >= end || now < start)
+                continue;
+
+            if (now < end)
+                return RaidSeasonType.Open;
+
+            if (DateTime.TryParse(season.SettlementEndDate, CultureInfo.InvariantCulture, DateTimeStyles.None, out var settlementEnd) && now < settlementEnd)
+                result = RaidSeasonType.Settlement;
+        }
+
+        return result;
+    }
+
     public DateTime GetRaidTimeTicks(AccountDBServer account)
     {
-        return DateTime.Parse(
-            raidSeasonExcels.FirstOrDefault(x => x.SeasonId == account.ContentInfo.EliminateRaidDataInfo.SeasonId).SeasonStartData
-        );
+        var ticks = account.GameSettings.ServerDateTimeTicks();
+        return new DateTime(ticks - ticks % TimeSpan.TicksPerSecond);
     }
 
     public EliminateRaidLobbyInfoDBServer GetLobbyData(SchaleDataContext context, AccountDBServer account)
@@ -71,11 +91,26 @@ public class EliminateRaidManager
 
     public async Task<EliminateRaidLobbyInfoDBServer> GetUpdatedLobby(SchaleDataContext context, AccountDBServer account)
     {
+        var now = account.GameSettings.ServerDateTime();
+        var currentSeason = raidSeasonExcels.Where(x => DateTime.TryParse(x.SeasonStartData, CultureInfo.InvariantCulture, DateTimeStyles.None, out var start) && start <= now)
+            .OrderByDescending(x => x.SeasonId).FirstOrDefault();
+        if (currentSeason != null && currentSeason.SeasonId > account.ContentInfo.EliminateRaidDataInfo.SeasonId)
+        {
+            await ContentGM.SetEliminateRaidSeason(context, account, excelTableService, currentSeason.SeasonId);
+            context.Entry(account).Property(x => x.ContentInfo).IsModified = true;
+        }
+
         var targetSeason = raidSeasonExcels.FirstOrDefault(x => x.SeasonId == account.ContentInfo.EliminateRaidDataInfo.SeasonId);
+        var nextSeason = raidSeasonExcels.FirstOrDefault(x => x.SeasonId == targetSeason.SeasonId + 1);
 
         var raidLobby = GetLobbyData(context, account);
 
         DateTime serverTime = DateTime.Parse(targetSeason.SeasonStartData);
+        DateTime seasonEnd = DateTime.Parse(targetSeason.SeasonEndData);
+        DateTime settlementEnd = DateTime.Parse(targetSeason.SettlementEndDate);
+        DateTime nextStart = nextSeason == null ? serverTime.AddMonths(1) : DateTime.Parse(nextSeason.SeasonStartData);
+        DateTime nextEnd = nextSeason == null ? nextStart.AddDays(7) : DateTime.Parse(nextSeason.SeasonEndData);
+        DateTime nextSettlementEnd = nextSeason == null ? nextEnd.AddDays(1) : DateTime.Parse(nextSeason.SettlementEndDate);
 
         if (raidLobby == null)
         {
@@ -108,13 +143,13 @@ public class EliminateRaidManager
                     { targetSeason.OpenRaidBossGroup03, 0 }
                 },
                 SweepPointByRaidUniqueId = new Dictionary<long, long>(),
-                SeasonStartDate = serverTime.AddHours(-3),
-                SeasonEndDate = serverTime.AddDays(4),
-                SettlementEndDate = serverTime.AddDays(5),
+                SeasonStartDate = serverTime,
+                SeasonEndDate = seasonEnd,
+                SettlementEndDate = settlementEnd,
                 NextSeasonId = account.ContentInfo.EliminateRaidDataInfo.SeasonId + 1,
-                NextSeasonStartDate = serverTime.AddMonths(1),
-                NextSeasonEndDate = serverTime.AddMonths(1).AddDays(7),
-                NextSettlementEndDate = serverTime.AddMonths(1).AddDays(8),
+                NextSeasonStartDate = nextStart,
+                NextSeasonEndDate = nextEnd,
+                NextSettlementEndDate = nextSettlementEnd,
                 RemainFailCompensation = new Dictionary<int, bool>() { { 0, true } },
                 ReceivedRankingRewardId = new(),
                 ReceiveLimitedRewardIds = new List<long>(),
@@ -127,13 +162,13 @@ public class EliminateRaidManager
             if (raidLobby.SeasonId != account.ContentInfo.EliminateRaidDataInfo.SeasonId)
             {
                 raidLobby.SeasonId = account.ContentInfo.EliminateRaidDataInfo.SeasonId;
-                raidLobby.SeasonStartDate = serverTime.AddHours(-3);
-                raidLobby.SeasonEndDate = serverTime.AddDays(4);
-                raidLobby.SettlementEndDate = serverTime.AddDays(5);
+                raidLobby.SeasonStartDate = serverTime;
+                raidLobby.SeasonEndDate = seasonEnd;
+                raidLobby.SettlementEndDate = settlementEnd;
                 raidLobby.NextSeasonId = account.ContentInfo.EliminateRaidDataInfo.SeasonId + 1;
-                raidLobby.NextSeasonStartDate = serverTime.AddMonths(1);
-                raidLobby.NextSeasonEndDate = serverTime.AddMonths(1).AddDays(7);
-                raidLobby.NextSettlementEndDate = serverTime.AddMonths(1).AddDays(8);
+                raidLobby.NextSeasonStartDate = nextStart;
+                raidLobby.NextSeasonEndDate = nextEnd;
+                raidLobby.NextSettlementEndDate = nextSettlementEnd;
                 raidLobby.ReceiveRewardIds = targetSeason.SeasonRewardId;
                 raidLobby.PlayableHighestDifficulty = new()
                 {
@@ -156,6 +191,12 @@ public class EliminateRaidManager
             }
             raidLobby.BestRankingPoint = account.ContentInfo.EliminateRaidDataInfo.BestRankingPoint;
             raidLobby.TotalRankingPoint = account.ContentInfo.EliminateRaidDataInfo.TotalRankingPoint;
+            raidLobby.SeasonStartDate = serverTime;
+            raidLobby.SeasonEndDate = seasonEnd;
+            raidLobby.SettlementEndDate = settlementEnd;
+            raidLobby.NextSeasonStartDate = nextStart;
+            raidLobby.NextSeasonEndDate = nextEnd;
+            raidLobby.NextSettlementEndDate = nextSettlementEnd;
 
             // Repair rows persisted before OpenedBossGroups/BestRankingPointPerBossGroup were set.
             if (raidLobby.OpenedBossGroups == null || raidLobby.OpenedBossGroups.Count == 0)
@@ -201,6 +242,8 @@ public class EliminateRaidManager
                 RaidState = RaidStatus.Playing,
                 SeasonId = account.ContentInfo.EliminateRaidDataInfo.SeasonId,
                 UniqueId = raidId,
+                BossGroup = targetStage.RaidBossGroup,
+                BossDifficulty = targetStage.Difficulty,
                 SecretCode = "0",
                 Begin = serverTime,
                 End = serverTime.AddHours(1),
@@ -214,6 +257,7 @@ public class EliminateRaidManager
         else
         {
             raid.BossDifficulty = account.ContentInfo.EliminateRaidDataInfo.CurrentDifficulty;
+            raid.BossGroup = targetStage.RaidBossGroup;
             raid.UniqueId = raidId;
             raid.IsPractice = isPractice;
         }

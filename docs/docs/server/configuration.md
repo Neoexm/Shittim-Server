@@ -41,8 +41,7 @@ The file has three sections. `ServerConfiguration` is the one that matters; `Irc
 | `AutoPatchClientMetadata` | true | gateway public key and region label in `global-metadata.dat` |
 | `AutoPatchClientSteamOffline` | **false** | lets the client hand out an external ticket with Steam offline or not running; rewrites `GameAssembly.dll`, which Steam restores on a file verify |
 | `AutoPatchClientGamescaleIas` | true | `gamescale.core.dll` |
-| `AutoPatchClientInfaceConfig` | true | the inface config file |
-| `AutoManageGrap64` | true | grap64 plugin |
+| `AutoManageGrap64` | false | keeps the signed grap64 plugin in place; set true to use the bundled stub |
 | `AutoPatchClientBanners` | true | recruitment banners into the client's `ExcelDB.db` |
 | `AutoPatchClientStoreUrl` | true | sends the client's Steam store lookup to this server, so the shop currency check still answers with no route out |
 | `RegionDisplayText` | empty | title-screen region label; blank restores the stock name |
@@ -66,7 +65,6 @@ The file has three sections. `ServerConfiguration` is the one that matters; `Irc
 | `BypassAuthentication` | false | |
 | `SelectedAccountId` | 0 | when nonzero, every login is answered with this account regardless of which publisher identity connects. 0 disables |
 | `KoyukiIncident` | false | fills every cafe with Koyuki and swaps the lobby banner list for a single webview banner |
-| `WorldRaidCoordinatorUrl` | `https://raid.shittem-server.com` | shared world raid coordinator. Empty means the raid runs off the cached manifest with a purely local HP pool |
 | `AdminApiKey` | empty | shared secret for `/api/admin`, sent as `X-Admin-Key`. Empty restricts the admin surface to loopback, which is enough for the Control Center. Overridable with `SHITTIM_ADMIN_API_KEY` |
 
 ### PacketLogging
@@ -95,5 +93,4 @@ Wire dumping writes request and response bytes to `logs/wire-<date>.txt` in the 
 | `gacha_config.json` | one level above the build directory | rate overrides and the guaranteed pickup, hot-reloaded |
 | the server notice | next to the build | notification flags and the login gate |
 | the event schedule override | next to the build | which events are forced open |
-| `worldraid_manifest.json` | next to the build | the cached world raid schedule |
 | `Data/Mods/characters.json` | next to the build | the custom character registry |

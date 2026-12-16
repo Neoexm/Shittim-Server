@@ -93,42 +93,42 @@ public struct ConstCommonExcel : IFlatbufferObject
   public long ClanMaxMember { get { int o = __p.__offset(102); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
   public long ClanSearchResultCount { get { int o = __p.__offset(104); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
   public long ClanMaxApplicant { get { int o = __p.__offset(106); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long ClanRejoinCoolTimeFromSecond { get { int o = __p.__offset(108); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public int ClanWordBalloonMaxCharacter { get { int o = __p.__offset(110); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public long CallNameRenameCoolTimeFromHour { get { int o = __p.__offset(112); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long CallNameMinimumLength { get { int o = __p.__offset(114); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long CallNameMaximumLength { get { int o = __p.__offset(116); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long LobbyToScreenModeWaitTime { get { int o = __p.__offset(118); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long ScreenshotToLobbyButtonHideDelay { get { int o = __p.__offset(120); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long PrologueScenarioID01 { get { int o = __p.__offset(122); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long PrologueScenarioID02 { get { int o = __p.__offset(124); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long TutorialHardStage11 { get { int o = __p.__offset(126); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long TutorialSpeedButtonStage { get { int o = __p.__offset(128); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long TutorialCharacterDefaultCount { get { int o = __p.__offset(130); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public Schale.FlatData.ShopCategoryType TutorialShopCategoryType { get { int o = __p.__offset(132); return o != 0 ? (Schale.FlatData.ShopCategoryType)__p.bb.GetInt(o + __p.bb_pos) : Schale.FlatData.ShopCategoryType.General; } }
-  public long AdventureStrategyPlayTimeLimitInSeconds { get { int o = __p.__offset(134); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long WeekDungoenTacticPlayTimeLimitInSeconds { get { int o = __p.__offset(136); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long RaidTacticPlayTimeLimitInSeconds { get { int o = __p.__offset(138); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long RaidOpponentListAmount { get { int o = __p.__offset(140); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long CraftBaseGoldRequired(int j) { int o = __p.__offset(142); return o != 0 ? __p.bb.GetLong(__p.__vector(o) + j * 8) : (long)0; }
-  public int CraftBaseGoldRequiredLength { get { int o = __p.__offset(142); return o != 0 ? __p.__vector_len(o) : 0; } }
+  public int ClanKickHistoryMax { get { int o = __p.__offset(108); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public long ClanRejoinCoolTimeFromSecond { get { int o = __p.__offset(110); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public int ClanWordBalloonMaxCharacter { get { int o = __p.__offset(112); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public long CallNameRenameCoolTimeFromHour { get { int o = __p.__offset(114); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long CallNameMinimumLength { get { int o = __p.__offset(116); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long CallNameMaximumLength { get { int o = __p.__offset(118); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long LobbyToScreenModeWaitTime { get { int o = __p.__offset(120); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long ScreenshotToLobbyButtonHideDelay { get { int o = __p.__offset(122); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long PrologueScenarioID01 { get { int o = __p.__offset(124); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long PrologueScenarioID02 { get { int o = __p.__offset(126); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long TutorialHardStage11 { get { int o = __p.__offset(128); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long TutorialSpeedButtonStage { get { int o = __p.__offset(130); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long TutorialCharacterDefaultCount { get { int o = __p.__offset(132); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public Schale.FlatData.ShopCategoryType TutorialShopCategoryType { get { int o = __p.__offset(134); return o != 0 ? (Schale.FlatData.ShopCategoryType)__p.bb.GetInt(o + __p.bb_pos) : Schale.FlatData.ShopCategoryType.General; } }
+  public long AdventureStrategyPlayTimeLimitInSeconds { get { int o = __p.__offset(136); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long WeekDungoenTacticPlayTimeLimitInSeconds { get { int o = __p.__offset(138); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long RaidTacticPlayTimeLimitInSeconds { get { int o = __p.__offset(140); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long RaidOpponentListAmount { get { int o = __p.__offset(142); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long CraftBaseGoldRequired(int j) { int o = __p.__offset(144); return o != 0 ? __p.bb.GetLong(__p.__vector(o) + j * 8) : (long)0; }
+  public int CraftBaseGoldRequiredLength { get { int o = __p.__offset(144); return o != 0 ? __p.__vector_len(o) : 0; } }
 #if ENABLE_SPAN_T
-  public Span<long> GetCraftBaseGoldRequiredBytes() { return __p.__vector_as_span<long>(142, 8); }
+  public Span<long> GetCraftBaseGoldRequiredBytes() { return __p.__vector_as_span<long>(144, 8); }
 #else
-  public ArraySegment<byte>? GetCraftBaseGoldRequiredBytes() { return __p.__vector_as_arraysegment(142); }
+  public ArraySegment<byte>? GetCraftBaseGoldRequiredBytes() { return __p.__vector_as_arraysegment(144); }
 #endif
-  public long[] GetCraftBaseGoldRequiredArray() { return __p.__vector_as_array<long>(142); }
-  public int PostExpiredDayAttendance { get { int o = __p.__offset(144); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int PostExpiredDayInventoryOverflow { get { int o = __p.__offset(146); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int PostExpiredDayGameManager { get { int o = __p.__offset(148); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public string UILabelCharacterWrap { get { int o = __p.__offset(150); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public long[] GetCraftBaseGoldRequiredArray() { return __p.__vector_as_array<long>(144); }
+  public int PostExpiredDayAttendance { get { int o = __p.__offset(146); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int PostExpiredDayInventoryOverflow { get { int o = __p.__offset(148); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int PostExpiredDayGameManager { get { int o = __p.__offset(150); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public string UILabelCharacterWrap { get { int o = __p.__offset(152); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetUILabelCharacterWrapBytes() { return __p.__vector_as_span<byte>(150, 1); }
+  public Span<byte> GetUILabelCharacterWrapBytes() { return __p.__vector_as_span<byte>(152, 1); }
 #else
-  public ArraySegment<byte>? GetUILabelCharacterWrapBytes() { return __p.__vector_as_arraysegment(150); }
+  public ArraySegment<byte>? GetUILabelCharacterWrapBytes() { return __p.__vector_as_arraysegment(152); }
 #endif
-  public byte[] GetUILabelCharacterWrapArray() { return __p.__vector_as_array<byte>(150); }
-  public float RequestTimeOut { get { int o = __p.__offset(152); return o != 0 ? __p.bb.GetFloat(o + __p.bb_pos) : (float)0.0f; } }
+  public byte[] GetUILabelCharacterWrapArray() { return __p.__vector_as_array<byte>(152); }
   public int MailStorageSoftCap { get { int o = __p.__offset(154); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
   public int MailStorageHardCap { get { int o = __p.__offset(156); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
   public int ClearDeckStorageSize { get { int o = __p.__offset(158); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
@@ -177,143 +177,169 @@ public struct ConstCommonExcel : IFlatbufferObject
 #endif
   public Schale.FlatData.Tag[] GetCommonFavorItemTagsArray() { int o = __p.__offset(220); if (o == 0) return null; int p = __p.__vector(o); int l = __p.__vector_len(o); Schale.FlatData.Tag[] a = new Schale.FlatData.Tag[l]; for (int i = 0; i < l; i++) { a[i] = (Schale.FlatData.Tag)__p.bb.GetInt(p + i * 4); } return a; }
   public long MaxApMasterCoinPerWeek { get { int o = __p.__offset(222); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long CraftOpenExpTier1 { get { int o = __p.__offset(224); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long CraftOpenExpTier2 { get { int o = __p.__offset(226); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long CraftOpenExpTier3 { get { int o = __p.__offset(228); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long CharacterEquipmentGearSlot { get { int o = __p.__offset(230); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public int BirthDayDDay { get { int o = __p.__offset(232); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int RecommendedFriendsLvDifferenceLimit { get { int o = __p.__offset(234); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int DDosDetectCount { get { int o = __p.__offset(236); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int DDosCheckIntervalInSeconds { get { int o = __p.__offset(238); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int MaxFriendsCount { get { int o = __p.__offset(240); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int MaxFriendsRequest { get { int o = __p.__offset(242); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int FriendsSearchRequestCount { get { int o = __p.__offset(244); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int FriendsMaxApplicant { get { int o = __p.__offset(246); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public long IdCardDefaultCharacterId { get { int o = __p.__offset(248); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long IdCardDefaultBgId { get { int o = __p.__offset(250); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long WorldRaidGemEnterCost { get { int o = __p.__offset(252); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long WorldRaidGemEnterAmout { get { int o = __p.__offset(254); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long FriendIdCardCommentMaxLength { get { int o = __p.__offset(256); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public int FormationPresetNumberOfEchelonTab { get { int o = __p.__offset(258); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int FormationPresetNumberOfEchelon { get { int o = __p.__offset(260); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int FormationPresetRecentNumberOfEchelon { get { int o = __p.__offset(262); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int FormationPresetEchelonTabTextLength { get { int o = __p.__offset(264); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int FormationPresetEchelonSlotTextLength { get { int o = __p.__offset(266); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int CharProfileRowIntervalKr { get { int o = __p.__offset(268); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int CallnameLengthEn { get { int o = __p.__offset(270); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int CallnameLengthKr { get { int o = __p.__offset(272); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int NicknameLengthKr { get { int o = __p.__offset(274); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int ClanNameLength { get { int o = __p.__offset(276); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int CafePresetEditNameLength { get { int o = __p.__offset(278); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int FormationPresetEchelonTabTextLengthKr { get { int o = __p.__offset(280); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int FormationPresetEchelonSlotTextLengthKr { get { int o = __p.__offset(282); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int CharProfileRowIntervalJp { get { int o = __p.__offset(284); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int CharProfilePopupRowIntervalKr { get { int o = __p.__offset(286); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int CharProfilePopupRowIntervalJp { get { int o = __p.__offset(288); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int BeforehandGachaCount { get { int o = __p.__offset(290); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public long LowMemorySizeGL { get { int o = __p.__offset(292); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public int BeforehandGachaGroupId { get { int o = __p.__offset(294); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int RenewalDisplayOrderDay { get { int o = __p.__offset(296); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public long EmblemDefaultId { get { int o = __p.__offset(298); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public string BirthdayMailStartDate { get { int o = __p.__offset(300); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public long PlusMaxApMasterCoinPerWeekProductMonthlyId1(int j) { int o = __p.__offset(224); return o != 0 ? __p.bb.GetLong(__p.__vector(o) + j * 8) : (long)0; }
+  public int PlusMaxApMasterCoinPerWeekProductMonthlyId1Length { get { int o = __p.__offset(224); return o != 0 ? __p.__vector_len(o) : 0; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetBirthdayMailStartDateBytes() { return __p.__vector_as_span<byte>(300, 1); }
+  public Span<long> GetPlusMaxApMasterCoinPerWeekProductMonthlyId1Bytes() { return __p.__vector_as_span<long>(224, 8); }
 #else
-  public ArraySegment<byte>? GetBirthdayMailStartDateBytes() { return __p.__vector_as_arraysegment(300); }
+  public ArraySegment<byte>? GetPlusMaxApMasterCoinPerWeekProductMonthlyId1Bytes() { return __p.__vector_as_arraysegment(224); }
 #endif
-  public byte[] GetBirthdayMailStartDateArray() { return __p.__vector_as_array<byte>(300); }
-  public int BirthdayMailRemainDate { get { int o = __p.__offset(302); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public Schale.FlatData.ParcelType BirthdayMailParcelType { get { int o = __p.__offset(304); return o != 0 ? (Schale.FlatData.ParcelType)__p.bb.GetInt(o + __p.bb_pos) : Schale.FlatData.ParcelType.None; } }
-  public long BirthdayMailParcelId { get { int o = __p.__offset(306); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public int BirthdayMailParcelAmount { get { int o = __p.__offset(308); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int ClearDeckAverageDeckCount { get { int o = __p.__offset(310); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int ClearDeckWorldRaidSaveConditionCoefficient { get { int o = __p.__offset(312); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int ClearDeckShowCount { get { int o = __p.__offset(314); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int CharacterMaxLevel { get { int o = __p.__offset(316); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int PotentialBonusStatMaxLevelMaxHP { get { int o = __p.__offset(318); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int PotentialBonusStatMaxLevelAttackPower { get { int o = __p.__offset(320); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int PotentialBonusStatMaxLevelHealPower { get { int o = __p.__offset(322); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int PotentialOpenConditionCharacterLevel { get { int o = __p.__offset(324); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int AssistStrangerMinLevel { get { int o = __p.__offset(326); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public float ClanChattingNoticeCautionDelay { get { int o = __p.__offset(328); return o != 0 ? __p.bb.GetFloat(o + __p.bb_pos) : (float)0.0f; } }
-  public float CallNameWaitTimeGL { get { int o = __p.__offset(330); return o != 0 ? __p.bb.GetFloat(o + __p.bb_pos) : (float)0.0f; } }
-  public int AssistStrangerMaxLevel { get { int o = __p.__offset(332); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int MaxBlockedUserCount { get { int o = __p.__offset(334); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public long CafeRandomVisitMinComfortBonus { get { int o = __p.__offset(336); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public int CafeRandomVisitMinLastLogin { get { int o = __p.__offset(338); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int CafeTravelSyncIntervalByMillisec { get { int o = __p.__offset(340); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int RankBracketPercentage1 { get { int o = __p.__offset(342); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int RankBracketPercentage2 { get { int o = __p.__offset(344); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int RankBracketPercentage3 { get { int o = __p.__offset(346); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int RankBracketPercentage4 { get { int o = __p.__offset(348); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int RankBracketPercentage5 { get { int o = __p.__offset(350); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int RankBracketPercentage6 { get { int o = __p.__offset(352); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int RankBracketPercentage7 { get { int o = __p.__offset(354); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int ExpiryBattlePassItemReceiveDay { get { int o = __p.__offset(356); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public long BattlePassFlavorTextIdleDurationMilliSec { get { int o = __p.__offset(358); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public int BattlePassEndImminentDay { get { int o = __p.__offset(360); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public string BattlePassExpIconPath { get { int o = __p.__offset(362); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public long[] GetPlusMaxApMasterCoinPerWeekProductMonthlyId1Array() { return __p.__vector_as_array<long>(224); }
+  public long PlusMaxApMasterCoinPerWeek1 { get { int o = __p.__offset(226); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long PlusMaxApMasterCoinPerWeekProductMonthlyId2(int j) { int o = __p.__offset(228); return o != 0 ? __p.bb.GetLong(__p.__vector(o) + j * 8) : (long)0; }
+  public int PlusMaxApMasterCoinPerWeekProductMonthlyId2Length { get { int o = __p.__offset(228); return o != 0 ? __p.__vector_len(o) : 0; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetBattlePassExpIconPathBytes() { return __p.__vector_as_span<byte>(362, 1); }
+  public Span<long> GetPlusMaxApMasterCoinPerWeekProductMonthlyId2Bytes() { return __p.__vector_as_span<long>(228, 8); }
 #else
-  public ArraySegment<byte>? GetBattlePassExpIconPathBytes() { return __p.__vector_as_arraysegment(362); }
+  public ArraySegment<byte>? GetPlusMaxApMasterCoinPerWeekProductMonthlyId2Bytes() { return __p.__vector_as_arraysegment(228); }
 #endif
-  public byte[] GetBattlePassExpIconPathArray() { return __p.__vector_as_array<byte>(362); }
-  public float CafeCameraDragThreshold { get { int o = __p.__offset(364); return o != 0 ? __p.bb.GetFloat(o + __p.bb_pos) : (float)0.0f; } }
-  public int CafeSummonTicketBuyLimitForValidate { get { int o = __p.__offset(366); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int BattlePassNotifyDateGL { get { int o = __p.__offset(368); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int PurchaseMailExpiredDayGL { get { int o = __p.__offset(370); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public string ReviewEventDateGL { get { int o = __p.__offset(372); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public long[] GetPlusMaxApMasterCoinPerWeekProductMonthlyId2Array() { return __p.__vector_as_array<long>(228); }
+  public long PlusMaxApMasterCoinPerWeek2 { get { int o = __p.__offset(230); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long CraftOpenExpTier1 { get { int o = __p.__offset(232); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long CraftOpenExpTier2 { get { int o = __p.__offset(234); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long CraftOpenExpTier3 { get { int o = __p.__offset(236); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long CharacterEquipmentGearSlot { get { int o = __p.__offset(238); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public int BirthDayDDay { get { int o = __p.__offset(240); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int RecommendedFriendsLvDifferenceLimit { get { int o = __p.__offset(242); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int DDosDetectCount { get { int o = __p.__offset(244); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int DDosCheckIntervalInSeconds { get { int o = __p.__offset(246); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int MaxFriendsCount { get { int o = __p.__offset(248); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int MaxFriendsRequest { get { int o = __p.__offset(250); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int FriendsSearchRequestCount { get { int o = __p.__offset(252); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int FriendsMaxApplicant { get { int o = __p.__offset(254); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public long IdCardDefaultCharacterId { get { int o = __p.__offset(256); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long IdCardDefaultBgId { get { int o = __p.__offset(258); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long WorldRaidGemEnterCost { get { int o = __p.__offset(260); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long WorldRaidGemEnterAmout { get { int o = __p.__offset(262); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long FriendIdCardCommentMaxLength { get { int o = __p.__offset(264); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public int FormationPresetNumberOfEchelonTab { get { int o = __p.__offset(266); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int FormationPresetNumberOfEchelon { get { int o = __p.__offset(268); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int FormationPresetRecentNumberOfEchelon { get { int o = __p.__offset(270); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int FormationPresetEchelonTabTextLength { get { int o = __p.__offset(272); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int FormationPresetEchelonSlotTextLength { get { int o = __p.__offset(274); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int CharProfileRowIntervalKr { get { int o = __p.__offset(276); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int CallnameLengthEn { get { int o = __p.__offset(278); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int CallnameLengthKr { get { int o = __p.__offset(280); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int NicknameLengthKr { get { int o = __p.__offset(282); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int ClanNameLength { get { int o = __p.__offset(284); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int CafePresetEditNameLength { get { int o = __p.__offset(286); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int FormationPresetEchelonTabTextLengthKr { get { int o = __p.__offset(288); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int FormationPresetEchelonSlotTextLengthKr { get { int o = __p.__offset(290); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int CharProfileRowIntervalJp { get { int o = __p.__offset(292); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int CharProfilePopupRowIntervalKr { get { int o = __p.__offset(294); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int CharProfilePopupRowIntervalJp { get { int o = __p.__offset(296); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int BeforehandGachaCount { get { int o = __p.__offset(298); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public long LowMemorySizeGL { get { int o = __p.__offset(300); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public int BeforehandGachaGroupId { get { int o = __p.__offset(302); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int RenewalDisplayOrderDay { get { int o = __p.__offset(304); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public long EmblemDefaultId { get { int o = __p.__offset(306); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long StudentFrameDefaultId { get { int o = __p.__offset(308); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public string BirthdayMailStartDate { get { int o = __p.__offset(310); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetReviewEventDateGLBytes() { return __p.__vector_as_span<byte>(372, 1); }
+  public Span<byte> GetBirthdayMailStartDateBytes() { return __p.__vector_as_span<byte>(310, 1); }
 #else
-  public ArraySegment<byte>? GetReviewEventDateGLBytes() { return __p.__vector_as_arraysegment(372); }
+  public ArraySegment<byte>? GetBirthdayMailStartDateBytes() { return __p.__vector_as_arraysegment(310); }
 #endif
-  public byte[] GetReviewEventDateGLArray() { return __p.__vector_as_array<byte>(372); }
-  public long ReviewEventStageIDGL { get { int o = __p.__offset(374); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long ReviewEventCharIDGL { get { int o = __p.__offset(376); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public int AutoCraftPresetCountLimit { get { int o = __p.__offset(378); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int AutoCraftNodeSelectCount { get { int o = __p.__offset(380); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int CraftPresetNameMaxLength { get { int o = __p.__offset(382); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public long SelectionWaitTime { get { int o = __p.__offset(384); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long RewardWaitTime { get { int o = __p.__offset(386); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public long EpisodeContinueWaitTime { get { int o = __p.__offset(388); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
-  public float ScenarioAutoDelayMillisecLong { get { int o = __p.__offset(390); return o != 0 ? __p.bb.GetFloat(o + __p.bb_pos) : (float)0.0f; } }
-  public float ScenarioAutoDelayMillisec { get { int o = __p.__offset(392); return o != 0 ? __p.bb.GetFloat(o + __p.bb_pos) : (float)0.0f; } }
-  public float ScenarioAutoDelayMillisecShort { get { int o = __p.__offset(394); return o != 0 ? __p.bb.GetFloat(o + __p.bb_pos) : (float)0.0f; } }
-  public float ScenarioAutoDelayMillisecVeryShort { get { int o = __p.__offset(396); return o != 0 ? __p.bb.GetFloat(o + __p.bb_pos) : (float)0.0f; } }
-  public int PcBuildEnterInformation { get { int o = __p.__offset(398); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int ComebackUserStandardDay { get { int o = __p.__offset(400); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int ComebackUserLogSaveDay { get { int o = __p.__offset(402); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int ComeBackActivateCooldown { get { int o = __p.__offset(404); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int CafeCopyPresetSlotCount { get { int o = __p.__offset(406); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int ExpiryProductDailyRecordItemReceiveDay { get { int o = __p.__offset(408); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int NewbieUserStandardDay { get { int o = __p.__offset(410); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public int NewbieStateHoldDay { get { int o = __p.__offset(412); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
-  public string QRIconUrlDev { get { int o = __p.__offset(414); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public byte[] GetBirthdayMailStartDateArray() { return __p.__vector_as_array<byte>(310); }
+  public int BirthdayMailRemainDate { get { int o = __p.__offset(312); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public Schale.FlatData.ParcelType BirthdayMailParcelType { get { int o = __p.__offset(314); return o != 0 ? (Schale.FlatData.ParcelType)__p.bb.GetInt(o + __p.bb_pos) : Schale.FlatData.ParcelType.None; } }
+  public long BirthdayMailParcelId { get { int o = __p.__offset(316); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public int BirthdayMailParcelAmount { get { int o = __p.__offset(318); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int ClearDeckAverageDeckCount { get { int o = __p.__offset(320); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int ClearDeckWorldRaidSaveConditionCoefficient { get { int o = __p.__offset(322); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int ClearDeckShowCount { get { int o = __p.__offset(324); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int CharacterMaxLevel { get { int o = __p.__offset(326); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int PotentialBonusStatMaxLevelMaxHP { get { int o = __p.__offset(328); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int PotentialBonusStatMaxLevelAttackPower { get { int o = __p.__offset(330); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int PotentialBonusStatMaxLevelHealPower { get { int o = __p.__offset(332); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int PotentialOpenConditionCharacterLevel { get { int o = __p.__offset(334); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int AssistStrangerMinLevel { get { int o = __p.__offset(336); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public float ClanChattingNoticeCautionDelay { get { int o = __p.__offset(338); return o != 0 ? __p.bb.GetFloat(o + __p.bb_pos) : (float)0.0f; } }
+  public float CallNameWaitTimeGL { get { int o = __p.__offset(340); return o != 0 ? __p.bb.GetFloat(o + __p.bb_pos) : (float)0.0f; } }
+  public int AssistStrangerMaxLevel { get { int o = __p.__offset(342); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int MaxBlockedUserCount { get { int o = __p.__offset(344); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public long CafeRandomVisitMinComfortBonus { get { int o = __p.__offset(346); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public int CafeRandomVisitMinLastLogin { get { int o = __p.__offset(348); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int CafeTravelSyncIntervalByMillisec { get { int o = __p.__offset(350); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int RankBracketPercentage1 { get { int o = __p.__offset(352); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int RankBracketPercentage2 { get { int o = __p.__offset(354); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int RankBracketPercentage3 { get { int o = __p.__offset(356); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int RankBracketPercentage4 { get { int o = __p.__offset(358); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int RankBracketPercentage5 { get { int o = __p.__offset(360); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int RankBracketPercentage6 { get { int o = __p.__offset(362); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int RankBracketPercentage7 { get { int o = __p.__offset(364); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int ExpiryBattlePassItemReceiveDay { get { int o = __p.__offset(366); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public long BattlePassFlavorTextIdleDurationMilliSec { get { int o = __p.__offset(368); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public int BattlePassEndImminentDay { get { int o = __p.__offset(370); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public string BattlePassExpIconPath { get { int o = __p.__offset(372); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetQRIconUrlDevBytes() { return __p.__vector_as_span<byte>(414, 1); }
+  public Span<byte> GetBattlePassExpIconPathBytes() { return __p.__vector_as_span<byte>(372, 1); }
 #else
-  public ArraySegment<byte>? GetQRIconUrlDevBytes() { return __p.__vector_as_arraysegment(414); }
+  public ArraySegment<byte>? GetBattlePassExpIconPathBytes() { return __p.__vector_as_arraysegment(372); }
 #endif
-  public byte[] GetQRIconUrlDevArray() { return __p.__vector_as_array<byte>(414); }
-  public string QRIconUrlLive { get { int o = __p.__offset(416); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public byte[] GetBattlePassExpIconPathArray() { return __p.__vector_as_array<byte>(372); }
+  public float CafeCameraDragThreshold { get { int o = __p.__offset(374); return o != 0 ? __p.bb.GetFloat(o + __p.bb_pos) : (float)0.0f; } }
+  public int CafeSummonTicketBuyLimitForValidate { get { int o = __p.__offset(376); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int BattlePassNotifyDateGL { get { int o = __p.__offset(378); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int PurchaseMailExpiredDayGL { get { int o = __p.__offset(380); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public string ReviewEventDateGL { get { int o = __p.__offset(382); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetQRIconUrlLiveBytes() { return __p.__vector_as_span<byte>(416, 1); }
+  public Span<byte> GetReviewEventDateGLBytes() { return __p.__vector_as_span<byte>(382, 1); }
 #else
-  public ArraySegment<byte>? GetQRIconUrlLiveBytes() { return __p.__vector_as_arraysegment(416); }
+  public ArraySegment<byte>? GetReviewEventDateGLBytes() { return __p.__vector_as_arraysegment(382); }
 #endif
-  public byte[] GetQRIconUrlLiveArray() { return __p.__vector_as_array<byte>(416); }
-  public string ProbablityInfoBtnLinkKR { get { int o = __p.__offset(418); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+  public byte[] GetReviewEventDateGLArray() { return __p.__vector_as_array<byte>(382); }
+  public long ReviewEventStageIDGL { get { int o = __p.__offset(384); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long ReviewEventCharIDGL { get { int o = __p.__offset(386); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public int AutoCraftPresetCountLimit { get { int o = __p.__offset(388); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int AutoCraftNodeSelectCount { get { int o = __p.__offset(390); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int CraftPresetNameMaxLength { get { int o = __p.__offset(392); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public long SelectionWaitTime { get { int o = __p.__offset(394); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long RewardWaitTime { get { int o = __p.__offset(396); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public long EpisodeContinueWaitTime { get { int o = __p.__offset(398); return o != 0 ? __p.bb.GetLong(o + __p.bb_pos) : (long)0; } }
+  public float ScenarioAutoDelayMillisecLong { get { int o = __p.__offset(400); return o != 0 ? __p.bb.GetFloat(o + __p.bb_pos) : (float)0.0f; } }
+  public float ScenarioAutoDelayMillisec { get { int o = __p.__offset(402); return o != 0 ? __p.bb.GetFloat(o + __p.bb_pos) : (float)0.0f; } }
+  public float ScenarioAutoDelayMillisecShort { get { int o = __p.__offset(404); return o != 0 ? __p.bb.GetFloat(o + __p.bb_pos) : (float)0.0f; } }
+  public float ScenarioAutoDelayMillisecVeryShort { get { int o = __p.__offset(406); return o != 0 ? __p.bb.GetFloat(o + __p.bb_pos) : (float)0.0f; } }
+  public int PcBuildEnterInformation { get { int o = __p.__offset(408); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int ComebackUserStandardDay { get { int o = __p.__offset(410); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int ComebackUserLogSaveDay { get { int o = __p.__offset(412); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int ComeBackActivateCooldown { get { int o = __p.__offset(414); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int CafeCopyPresetSlotCount { get { int o = __p.__offset(416); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int ExpiryProductDailyRecordItemReceiveDay { get { int o = __p.__offset(418); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int NewbieUserStandardDay { get { int o = __p.__offset(420); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int NewbieStateHoldDay { get { int o = __p.__offset(422); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public string QRIconUrlDev { get { int o = __p.__offset(424); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
 #if ENABLE_SPAN_T
-  public Span<byte> GetProbablityInfoBtnLinkKRBytes() { return __p.__vector_as_span<byte>(418, 1); }
+  public Span<byte> GetQRIconUrlDevBytes() { return __p.__vector_as_span<byte>(424, 1); }
 #else
-  public ArraySegment<byte>? GetProbablityInfoBtnLinkKRBytes() { return __p.__vector_as_arraysegment(418); }
+  public ArraySegment<byte>? GetQRIconUrlDevBytes() { return __p.__vector_as_arraysegment(424); }
 #endif
-  public byte[] GetProbablityInfoBtnLinkKRArray() { return __p.__vector_as_array<byte>(418); }
-  public int ClearDeckEchelonShowMaxCount { get { int o = __p.__offset(420); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public byte[] GetQRIconUrlDevArray() { return __p.__vector_as_array<byte>(424); }
+  public string QRIconUrlLive { get { int o = __p.__offset(426); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+#if ENABLE_SPAN_T
+  public Span<byte> GetQRIconUrlLiveBytes() { return __p.__vector_as_span<byte>(426, 1); }
+#else
+  public ArraySegment<byte>? GetQRIconUrlLiveBytes() { return __p.__vector_as_arraysegment(426); }
+#endif
+  public byte[] GetQRIconUrlLiveArray() { return __p.__vector_as_array<byte>(426); }
+  public string ProbablityInfoBtnLinkKR { get { int o = __p.__offset(428); return o != 0 ? __p.__string(o + __p.bb_pos) : null; } }
+#if ENABLE_SPAN_T
+  public Span<byte> GetProbablityInfoBtnLinkKRBytes() { return __p.__vector_as_span<byte>(428, 1); }
+#else
+  public ArraySegment<byte>? GetProbablityInfoBtnLinkKRBytes() { return __p.__vector_as_arraysegment(428); }
+#endif
+  public byte[] GetProbablityInfoBtnLinkKRArray() { return __p.__vector_as_array<byte>(428); }
+  public int ClearDeckEchelonShowMaxCount { get { int o = __p.__offset(430); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int ExpiryStreakRecordItemReceiveDay { get { int o = __p.__offset(432); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int ExpirySeasonRecordItemReceiveDay { get { int o = __p.__offset(434); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public bool EngraveContentsIsOpen { get { int o = __p.__offset(436); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
+  public bool TacticalRelayContentsIsOpen { get { int o = __p.__offset(438); return o != 0 ? 0!=__p.bb.Get(o + __p.bb_pos) : (bool)false; } }
+  public int ExSkillLevelMaxByEngrave { get { int o = __p.__offset(440); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int ExSkillUpgradeLevelMax { get { int o = __p.__offset(442); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int RaidResetCount { get { int o = __p.__offset(444); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
 
-  public static void StartConstCommonExcel(FlatBufferBuilder builder) { builder.StartTable(209); }
+  public static void StartConstCommonExcel(FlatBufferBuilder builder) { builder.StartTable(221); }
   public static void AddCampaignMainStageMaxRank(FlatBufferBuilder builder, int campaignMainStageMaxRank) { builder.AddInt(0, campaignMainStageMaxRank, 0); }
   public static void AddCampaignMainStageBestRecord(FlatBufferBuilder builder, int campaignMainStageBestRecord) { builder.AddInt(1, campaignMainStageBestRecord, 0); }
   public static void AddHardAdventurePlayCountRecoverDailyNumber(FlatBufferBuilder builder, int hardAdventurePlayCountRecoverDailyNumber) { builder.AddInt(2, hardAdventurePlayCountRecoverDailyNumber, 0); }
@@ -381,34 +407,34 @@ public struct ConstCommonExcel : IFlatbufferObject
   public static void AddClanMaxMember(FlatBufferBuilder builder, long clanMaxMember) { builder.AddLong(49, clanMaxMember, 0); }
   public static void AddClanSearchResultCount(FlatBufferBuilder builder, long clanSearchResultCount) { builder.AddLong(50, clanSearchResultCount, 0); }
   public static void AddClanMaxApplicant(FlatBufferBuilder builder, long clanMaxApplicant) { builder.AddLong(51, clanMaxApplicant, 0); }
-  public static void AddClanRejoinCoolTimeFromSecond(FlatBufferBuilder builder, long clanRejoinCoolTimeFromSecond) { builder.AddLong(52, clanRejoinCoolTimeFromSecond, 0); }
-  public static void AddClanWordBalloonMaxCharacter(FlatBufferBuilder builder, int clanWordBalloonMaxCharacter) { builder.AddInt(53, clanWordBalloonMaxCharacter, 0); }
-  public static void AddCallNameRenameCoolTimeFromHour(FlatBufferBuilder builder, long callNameRenameCoolTimeFromHour) { builder.AddLong(54, callNameRenameCoolTimeFromHour, 0); }
-  public static void AddCallNameMinimumLength(FlatBufferBuilder builder, long callNameMinimumLength) { builder.AddLong(55, callNameMinimumLength, 0); }
-  public static void AddCallNameMaximumLength(FlatBufferBuilder builder, long callNameMaximumLength) { builder.AddLong(56, callNameMaximumLength, 0); }
-  public static void AddLobbyToScreenModeWaitTime(FlatBufferBuilder builder, long lobbyToScreenModeWaitTime) { builder.AddLong(57, lobbyToScreenModeWaitTime, 0); }
-  public static void AddScreenshotToLobbyButtonHideDelay(FlatBufferBuilder builder, long screenshotToLobbyButtonHideDelay) { builder.AddLong(58, screenshotToLobbyButtonHideDelay, 0); }
-  public static void AddPrologueScenarioID01(FlatBufferBuilder builder, long prologueScenarioID01) { builder.AddLong(59, prologueScenarioID01, 0); }
-  public static void AddPrologueScenarioID02(FlatBufferBuilder builder, long prologueScenarioID02) { builder.AddLong(60, prologueScenarioID02, 0); }
-  public static void AddTutorialHardStage11(FlatBufferBuilder builder, long tutorialHardStage11) { builder.AddLong(61, tutorialHardStage11, 0); }
-  public static void AddTutorialSpeedButtonStage(FlatBufferBuilder builder, long tutorialSpeedButtonStage) { builder.AddLong(62, tutorialSpeedButtonStage, 0); }
-  public static void AddTutorialCharacterDefaultCount(FlatBufferBuilder builder, long tutorialCharacterDefaultCount) { builder.AddLong(63, tutorialCharacterDefaultCount, 0); }
-  public static void AddTutorialShopCategoryType(FlatBufferBuilder builder, Schale.FlatData.ShopCategoryType tutorialShopCategoryType) { builder.AddInt(64, (int)tutorialShopCategoryType, 0); }
-  public static void AddAdventureStrategyPlayTimeLimitInSeconds(FlatBufferBuilder builder, long adventureStrategyPlayTimeLimitInSeconds) { builder.AddLong(65, adventureStrategyPlayTimeLimitInSeconds, 0); }
-  public static void AddWeekDungoenTacticPlayTimeLimitInSeconds(FlatBufferBuilder builder, long weekDungoenTacticPlayTimeLimitInSeconds) { builder.AddLong(66, weekDungoenTacticPlayTimeLimitInSeconds, 0); }
-  public static void AddRaidTacticPlayTimeLimitInSeconds(FlatBufferBuilder builder, long raidTacticPlayTimeLimitInSeconds) { builder.AddLong(67, raidTacticPlayTimeLimitInSeconds, 0); }
-  public static void AddRaidOpponentListAmount(FlatBufferBuilder builder, long raidOpponentListAmount) { builder.AddLong(68, raidOpponentListAmount, 0); }
-  public static void AddCraftBaseGoldRequired(FlatBufferBuilder builder, VectorOffset craftBaseGoldRequiredOffset) { builder.AddOffset(69, craftBaseGoldRequiredOffset.Value, 0); }
+  public static void AddClanKickHistoryMax(FlatBufferBuilder builder, int clanKickHistoryMax) { builder.AddInt(52, clanKickHistoryMax, 0); }
+  public static void AddClanRejoinCoolTimeFromSecond(FlatBufferBuilder builder, long clanRejoinCoolTimeFromSecond) { builder.AddLong(53, clanRejoinCoolTimeFromSecond, 0); }
+  public static void AddClanWordBalloonMaxCharacter(FlatBufferBuilder builder, int clanWordBalloonMaxCharacter) { builder.AddInt(54, clanWordBalloonMaxCharacter, 0); }
+  public static void AddCallNameRenameCoolTimeFromHour(FlatBufferBuilder builder, long callNameRenameCoolTimeFromHour) { builder.AddLong(55, callNameRenameCoolTimeFromHour, 0); }
+  public static void AddCallNameMinimumLength(FlatBufferBuilder builder, long callNameMinimumLength) { builder.AddLong(56, callNameMinimumLength, 0); }
+  public static void AddCallNameMaximumLength(FlatBufferBuilder builder, long callNameMaximumLength) { builder.AddLong(57, callNameMaximumLength, 0); }
+  public static void AddLobbyToScreenModeWaitTime(FlatBufferBuilder builder, long lobbyToScreenModeWaitTime) { builder.AddLong(58, lobbyToScreenModeWaitTime, 0); }
+  public static void AddScreenshotToLobbyButtonHideDelay(FlatBufferBuilder builder, long screenshotToLobbyButtonHideDelay) { builder.AddLong(59, screenshotToLobbyButtonHideDelay, 0); }
+  public static void AddPrologueScenarioID01(FlatBufferBuilder builder, long prologueScenarioID01) { builder.AddLong(60, prologueScenarioID01, 0); }
+  public static void AddPrologueScenarioID02(FlatBufferBuilder builder, long prologueScenarioID02) { builder.AddLong(61, prologueScenarioID02, 0); }
+  public static void AddTutorialHardStage11(FlatBufferBuilder builder, long tutorialHardStage11) { builder.AddLong(62, tutorialHardStage11, 0); }
+  public static void AddTutorialSpeedButtonStage(FlatBufferBuilder builder, long tutorialSpeedButtonStage) { builder.AddLong(63, tutorialSpeedButtonStage, 0); }
+  public static void AddTutorialCharacterDefaultCount(FlatBufferBuilder builder, long tutorialCharacterDefaultCount) { builder.AddLong(64, tutorialCharacterDefaultCount, 0); }
+  public static void AddTutorialShopCategoryType(FlatBufferBuilder builder, Schale.FlatData.ShopCategoryType tutorialShopCategoryType) { builder.AddInt(65, (int)tutorialShopCategoryType, 0); }
+  public static void AddAdventureStrategyPlayTimeLimitInSeconds(FlatBufferBuilder builder, long adventureStrategyPlayTimeLimitInSeconds) { builder.AddLong(66, adventureStrategyPlayTimeLimitInSeconds, 0); }
+  public static void AddWeekDungoenTacticPlayTimeLimitInSeconds(FlatBufferBuilder builder, long weekDungoenTacticPlayTimeLimitInSeconds) { builder.AddLong(67, weekDungoenTacticPlayTimeLimitInSeconds, 0); }
+  public static void AddRaidTacticPlayTimeLimitInSeconds(FlatBufferBuilder builder, long raidTacticPlayTimeLimitInSeconds) { builder.AddLong(68, raidTacticPlayTimeLimitInSeconds, 0); }
+  public static void AddRaidOpponentListAmount(FlatBufferBuilder builder, long raidOpponentListAmount) { builder.AddLong(69, raidOpponentListAmount, 0); }
+  public static void AddCraftBaseGoldRequired(FlatBufferBuilder builder, VectorOffset craftBaseGoldRequiredOffset) { builder.AddOffset(70, craftBaseGoldRequiredOffset.Value, 0); }
   public static VectorOffset CreateCraftBaseGoldRequiredVector(FlatBufferBuilder builder, long[] data) { builder.StartVector(8, data.Length, 8); for (int i = data.Length - 1; i >= 0; i--) builder.AddLong(data[i]); return builder.EndVector(); }
   public static VectorOffset CreateCraftBaseGoldRequiredVectorBlock(FlatBufferBuilder builder, long[] data) { builder.StartVector(8, data.Length, 8); builder.Add(data); return builder.EndVector(); }
   public static VectorOffset CreateCraftBaseGoldRequiredVectorBlock(FlatBufferBuilder builder, ArraySegment<long> data) { builder.StartVector(8, data.Count, 8); builder.Add(data); return builder.EndVector(); }
   public static VectorOffset CreateCraftBaseGoldRequiredVectorBlock(FlatBufferBuilder builder, IntPtr dataPtr, int sizeInBytes) { builder.StartVector(1, sizeInBytes, 1); builder.Add<long>(dataPtr, sizeInBytes); return builder.EndVector(); }
   public static void StartCraftBaseGoldRequiredVector(FlatBufferBuilder builder, int numElems) { builder.StartVector(8, numElems, 8); }
-  public static void AddPostExpiredDayAttendance(FlatBufferBuilder builder, int postExpiredDayAttendance) { builder.AddInt(70, postExpiredDayAttendance, 0); }
-  public static void AddPostExpiredDayInventoryOverflow(FlatBufferBuilder builder, int postExpiredDayInventoryOverflow) { builder.AddInt(71, postExpiredDayInventoryOverflow, 0); }
-  public static void AddPostExpiredDayGameManager(FlatBufferBuilder builder, int postExpiredDayGameManager) { builder.AddInt(72, postExpiredDayGameManager, 0); }
-  public static void AddUILabelCharacterWrap(FlatBufferBuilder builder, StringOffset uILabelCharacterWrapOffset) { builder.AddOffset(73, uILabelCharacterWrapOffset.Value, 0); }
-  public static void AddRequestTimeOut(FlatBufferBuilder builder, float requestTimeOut) { builder.AddFloat(74, requestTimeOut, 0.0f); }
+  public static void AddPostExpiredDayAttendance(FlatBufferBuilder builder, int postExpiredDayAttendance) { builder.AddInt(71, postExpiredDayAttendance, 0); }
+  public static void AddPostExpiredDayInventoryOverflow(FlatBufferBuilder builder, int postExpiredDayInventoryOverflow) { builder.AddInt(72, postExpiredDayInventoryOverflow, 0); }
+  public static void AddPostExpiredDayGameManager(FlatBufferBuilder builder, int postExpiredDayGameManager) { builder.AddInt(73, postExpiredDayGameManager, 0); }
+  public static void AddUILabelCharacterWrap(FlatBufferBuilder builder, StringOffset uILabelCharacterWrapOffset) { builder.AddOffset(74, uILabelCharacterWrapOffset.Value, 0); }
   public static void AddMailStorageSoftCap(FlatBufferBuilder builder, int mailStorageSoftCap) { builder.AddInt(75, mailStorageSoftCap, 0); }
   public static void AddMailStorageHardCap(FlatBufferBuilder builder, int mailStorageHardCap) { builder.AddInt(76, mailStorageHardCap, 0); }
   public static void AddClearDeckStorageSize(FlatBufferBuilder builder, int clearDeckStorageSize) { builder.AddInt(77, clearDeckStorageSize, 0); }
@@ -449,105 +475,127 @@ public struct ConstCommonExcel : IFlatbufferObject
   public static VectorOffset CreateCommonFavorItemTagsVectorBlock(FlatBufferBuilder builder, IntPtr dataPtr, int sizeInBytes) { builder.StartVector(1, sizeInBytes, 1); builder.Add<Schale.FlatData.Tag>(dataPtr, sizeInBytes); return builder.EndVector(); }
   public static void StartCommonFavorItemTagsVector(FlatBufferBuilder builder, int numElems) { builder.StartVector(4, numElems, 4); }
   public static void AddMaxApMasterCoinPerWeek(FlatBufferBuilder builder, long maxApMasterCoinPerWeek) { builder.AddLong(109, maxApMasterCoinPerWeek, 0); }
-  public static void AddCraftOpenExpTier1(FlatBufferBuilder builder, long craftOpenExpTier1) { builder.AddLong(110, craftOpenExpTier1, 0); }
-  public static void AddCraftOpenExpTier2(FlatBufferBuilder builder, long craftOpenExpTier2) { builder.AddLong(111, craftOpenExpTier2, 0); }
-  public static void AddCraftOpenExpTier3(FlatBufferBuilder builder, long craftOpenExpTier3) { builder.AddLong(112, craftOpenExpTier3, 0); }
-  public static void AddCharacterEquipmentGearSlot(FlatBufferBuilder builder, long characterEquipmentGearSlot) { builder.AddLong(113, characterEquipmentGearSlot, 0); }
-  public static void AddBirthDayDDay(FlatBufferBuilder builder, int birthDayDDay) { builder.AddInt(114, birthDayDDay, 0); }
-  public static void AddRecommendedFriendsLvDifferenceLimit(FlatBufferBuilder builder, int recommendedFriendsLvDifferenceLimit) { builder.AddInt(115, recommendedFriendsLvDifferenceLimit, 0); }
-  public static void AddDDosDetectCount(FlatBufferBuilder builder, int dDosDetectCount) { builder.AddInt(116, dDosDetectCount, 0); }
-  public static void AddDDosCheckIntervalInSeconds(FlatBufferBuilder builder, int dDosCheckIntervalInSeconds) { builder.AddInt(117, dDosCheckIntervalInSeconds, 0); }
-  public static void AddMaxFriendsCount(FlatBufferBuilder builder, int maxFriendsCount) { builder.AddInt(118, maxFriendsCount, 0); }
-  public static void AddMaxFriendsRequest(FlatBufferBuilder builder, int maxFriendsRequest) { builder.AddInt(119, maxFriendsRequest, 0); }
-  public static void AddFriendsSearchRequestCount(FlatBufferBuilder builder, int friendsSearchRequestCount) { builder.AddInt(120, friendsSearchRequestCount, 0); }
-  public static void AddFriendsMaxApplicant(FlatBufferBuilder builder, int friendsMaxApplicant) { builder.AddInt(121, friendsMaxApplicant, 0); }
-  public static void AddIdCardDefaultCharacterId(FlatBufferBuilder builder, long idCardDefaultCharacterId) { builder.AddLong(122, idCardDefaultCharacterId, 0); }
-  public static void AddIdCardDefaultBgId(FlatBufferBuilder builder, long idCardDefaultBgId) { builder.AddLong(123, idCardDefaultBgId, 0); }
-  public static void AddWorldRaidGemEnterCost(FlatBufferBuilder builder, long worldRaidGemEnterCost) { builder.AddLong(124, worldRaidGemEnterCost, 0); }
-  public static void AddWorldRaidGemEnterAmout(FlatBufferBuilder builder, long worldRaidGemEnterAmout) { builder.AddLong(125, worldRaidGemEnterAmout, 0); }
-  public static void AddFriendIdCardCommentMaxLength(FlatBufferBuilder builder, long friendIdCardCommentMaxLength) { builder.AddLong(126, friendIdCardCommentMaxLength, 0); }
-  public static void AddFormationPresetNumberOfEchelonTab(FlatBufferBuilder builder, int formationPresetNumberOfEchelonTab) { builder.AddInt(127, formationPresetNumberOfEchelonTab, 0); }
-  public static void AddFormationPresetNumberOfEchelon(FlatBufferBuilder builder, int formationPresetNumberOfEchelon) { builder.AddInt(128, formationPresetNumberOfEchelon, 0); }
-  public static void AddFormationPresetRecentNumberOfEchelon(FlatBufferBuilder builder, int formationPresetRecentNumberOfEchelon) { builder.AddInt(129, formationPresetRecentNumberOfEchelon, 0); }
-  public static void AddFormationPresetEchelonTabTextLength(FlatBufferBuilder builder, int formationPresetEchelonTabTextLength) { builder.AddInt(130, formationPresetEchelonTabTextLength, 0); }
-  public static void AddFormationPresetEchelonSlotTextLength(FlatBufferBuilder builder, int formationPresetEchelonSlotTextLength) { builder.AddInt(131, formationPresetEchelonSlotTextLength, 0); }
-  public static void AddCharProfileRowIntervalKr(FlatBufferBuilder builder, int charProfileRowIntervalKr) { builder.AddInt(132, charProfileRowIntervalKr, 0); }
-  public static void AddCallnameLengthEn(FlatBufferBuilder builder, int callnameLengthEn) { builder.AddInt(133, callnameLengthEn, 0); }
-  public static void AddCallnameLengthKr(FlatBufferBuilder builder, int callnameLengthKr) { builder.AddInt(134, callnameLengthKr, 0); }
-  public static void AddNicknameLengthKr(FlatBufferBuilder builder, int nicknameLengthKr) { builder.AddInt(135, nicknameLengthKr, 0); }
-  public static void AddClanNameLength(FlatBufferBuilder builder, int clanNameLength) { builder.AddInt(136, clanNameLength, 0); }
-  public static void AddCafePresetEditNameLength(FlatBufferBuilder builder, int cafePresetEditNameLength) { builder.AddInt(137, cafePresetEditNameLength, 0); }
-  public static void AddFormationPresetEchelonTabTextLengthKr(FlatBufferBuilder builder, int formationPresetEchelonTabTextLengthKr) { builder.AddInt(138, formationPresetEchelonTabTextLengthKr, 0); }
-  public static void AddFormationPresetEchelonSlotTextLengthKr(FlatBufferBuilder builder, int formationPresetEchelonSlotTextLengthKr) { builder.AddInt(139, formationPresetEchelonSlotTextLengthKr, 0); }
-  public static void AddCharProfileRowIntervalJp(FlatBufferBuilder builder, int charProfileRowIntervalJp) { builder.AddInt(140, charProfileRowIntervalJp, 0); }
-  public static void AddCharProfilePopupRowIntervalKr(FlatBufferBuilder builder, int charProfilePopupRowIntervalKr) { builder.AddInt(141, charProfilePopupRowIntervalKr, 0); }
-  public static void AddCharProfilePopupRowIntervalJp(FlatBufferBuilder builder, int charProfilePopupRowIntervalJp) { builder.AddInt(142, charProfilePopupRowIntervalJp, 0); }
-  public static void AddBeforehandGachaCount(FlatBufferBuilder builder, int beforehandGachaCount) { builder.AddInt(143, beforehandGachaCount, 0); }
-  public static void AddLowMemorySizeGL(FlatBufferBuilder builder, long lowMemorySizeGL) { builder.AddLong(144, lowMemorySizeGL, 0); }
-  public static void AddBeforehandGachaGroupId(FlatBufferBuilder builder, int beforehandGachaGroupId) { builder.AddInt(145, beforehandGachaGroupId, 0); }
-  public static void AddRenewalDisplayOrderDay(FlatBufferBuilder builder, int renewalDisplayOrderDay) { builder.AddInt(146, renewalDisplayOrderDay, 0); }
-  public static void AddEmblemDefaultId(FlatBufferBuilder builder, long emblemDefaultId) { builder.AddLong(147, emblemDefaultId, 0); }
-  public static void AddBirthdayMailStartDate(FlatBufferBuilder builder, StringOffset birthdayMailStartDateOffset) { builder.AddOffset(148, birthdayMailStartDateOffset.Value, 0); }
-  public static void AddBirthdayMailRemainDate(FlatBufferBuilder builder, int birthdayMailRemainDate) { builder.AddInt(149, birthdayMailRemainDate, 0); }
-  public static void AddBirthdayMailParcelType(FlatBufferBuilder builder, Schale.FlatData.ParcelType birthdayMailParcelType) { builder.AddInt(150, (int)birthdayMailParcelType, 0); }
-  public static void AddBirthdayMailParcelId(FlatBufferBuilder builder, long birthdayMailParcelId) { builder.AddLong(151, birthdayMailParcelId, 0); }
-  public static void AddBirthdayMailParcelAmount(FlatBufferBuilder builder, int birthdayMailParcelAmount) { builder.AddInt(152, birthdayMailParcelAmount, 0); }
-  public static void AddClearDeckAverageDeckCount(FlatBufferBuilder builder, int clearDeckAverageDeckCount) { builder.AddInt(153, clearDeckAverageDeckCount, 0); }
-  public static void AddClearDeckWorldRaidSaveConditionCoefficient(FlatBufferBuilder builder, int clearDeckWorldRaidSaveConditionCoefficient) { builder.AddInt(154, clearDeckWorldRaidSaveConditionCoefficient, 0); }
-  public static void AddClearDeckShowCount(FlatBufferBuilder builder, int clearDeckShowCount) { builder.AddInt(155, clearDeckShowCount, 0); }
-  public static void AddCharacterMaxLevel(FlatBufferBuilder builder, int characterMaxLevel) { builder.AddInt(156, characterMaxLevel, 0); }
-  public static void AddPotentialBonusStatMaxLevelMaxHP(FlatBufferBuilder builder, int potentialBonusStatMaxLevelMaxHP) { builder.AddInt(157, potentialBonusStatMaxLevelMaxHP, 0); }
-  public static void AddPotentialBonusStatMaxLevelAttackPower(FlatBufferBuilder builder, int potentialBonusStatMaxLevelAttackPower) { builder.AddInt(158, potentialBonusStatMaxLevelAttackPower, 0); }
-  public static void AddPotentialBonusStatMaxLevelHealPower(FlatBufferBuilder builder, int potentialBonusStatMaxLevelHealPower) { builder.AddInt(159, potentialBonusStatMaxLevelHealPower, 0); }
-  public static void AddPotentialOpenConditionCharacterLevel(FlatBufferBuilder builder, int potentialOpenConditionCharacterLevel) { builder.AddInt(160, potentialOpenConditionCharacterLevel, 0); }
-  public static void AddAssistStrangerMinLevel(FlatBufferBuilder builder, int assistStrangerMinLevel) { builder.AddInt(161, assistStrangerMinLevel, 0); }
-  public static void AddClanChattingNoticeCautionDelay(FlatBufferBuilder builder, float clanChattingNoticeCautionDelay) { builder.AddFloat(162, clanChattingNoticeCautionDelay, 0.0f); }
-  public static void AddCallNameWaitTimeGL(FlatBufferBuilder builder, float callNameWaitTimeGL) { builder.AddFloat(163, callNameWaitTimeGL, 0.0f); }
-  public static void AddAssistStrangerMaxLevel(FlatBufferBuilder builder, int assistStrangerMaxLevel) { builder.AddInt(164, assistStrangerMaxLevel, 0); }
-  public static void AddMaxBlockedUserCount(FlatBufferBuilder builder, int maxBlockedUserCount) { builder.AddInt(165, maxBlockedUserCount, 0); }
-  public static void AddCafeRandomVisitMinComfortBonus(FlatBufferBuilder builder, long cafeRandomVisitMinComfortBonus) { builder.AddLong(166, cafeRandomVisitMinComfortBonus, 0); }
-  public static void AddCafeRandomVisitMinLastLogin(FlatBufferBuilder builder, int cafeRandomVisitMinLastLogin) { builder.AddInt(167, cafeRandomVisitMinLastLogin, 0); }
-  public static void AddCafeTravelSyncIntervalByMillisec(FlatBufferBuilder builder, int cafeTravelSyncIntervalByMillisec) { builder.AddInt(168, cafeTravelSyncIntervalByMillisec, 0); }
-  public static void AddRankBracketPercentage1(FlatBufferBuilder builder, int rankBracketPercentage1) { builder.AddInt(169, rankBracketPercentage1, 0); }
-  public static void AddRankBracketPercentage2(FlatBufferBuilder builder, int rankBracketPercentage2) { builder.AddInt(170, rankBracketPercentage2, 0); }
-  public static void AddRankBracketPercentage3(FlatBufferBuilder builder, int rankBracketPercentage3) { builder.AddInt(171, rankBracketPercentage3, 0); }
-  public static void AddRankBracketPercentage4(FlatBufferBuilder builder, int rankBracketPercentage4) { builder.AddInt(172, rankBracketPercentage4, 0); }
-  public static void AddRankBracketPercentage5(FlatBufferBuilder builder, int rankBracketPercentage5) { builder.AddInt(173, rankBracketPercentage5, 0); }
-  public static void AddRankBracketPercentage6(FlatBufferBuilder builder, int rankBracketPercentage6) { builder.AddInt(174, rankBracketPercentage6, 0); }
-  public static void AddRankBracketPercentage7(FlatBufferBuilder builder, int rankBracketPercentage7) { builder.AddInt(175, rankBracketPercentage7, 0); }
-  public static void AddExpiryBattlePassItemReceiveDay(FlatBufferBuilder builder, int expiryBattlePassItemReceiveDay) { builder.AddInt(176, expiryBattlePassItemReceiveDay, 0); }
-  public static void AddBattlePassFlavorTextIdleDurationMilliSec(FlatBufferBuilder builder, long battlePassFlavorTextIdleDurationMilliSec) { builder.AddLong(177, battlePassFlavorTextIdleDurationMilliSec, 0); }
-  public static void AddBattlePassEndImminentDay(FlatBufferBuilder builder, int battlePassEndImminentDay) { builder.AddInt(178, battlePassEndImminentDay, 0); }
-  public static void AddBattlePassExpIconPath(FlatBufferBuilder builder, StringOffset battlePassExpIconPathOffset) { builder.AddOffset(179, battlePassExpIconPathOffset.Value, 0); }
-  public static void AddCafeCameraDragThreshold(FlatBufferBuilder builder, float cafeCameraDragThreshold) { builder.AddFloat(180, cafeCameraDragThreshold, 0.0f); }
-  public static void AddCafeSummonTicketBuyLimitForValidate(FlatBufferBuilder builder, int cafeSummonTicketBuyLimitForValidate) { builder.AddInt(181, cafeSummonTicketBuyLimitForValidate, 0); }
-  public static void AddBattlePassNotifyDateGL(FlatBufferBuilder builder, int battlePassNotifyDateGL) { builder.AddInt(182, battlePassNotifyDateGL, 0); }
-  public static void AddPurchaseMailExpiredDayGL(FlatBufferBuilder builder, int purchaseMailExpiredDayGL) { builder.AddInt(183, purchaseMailExpiredDayGL, 0); }
-  public static void AddReviewEventDateGL(FlatBufferBuilder builder, StringOffset reviewEventDateGLOffset) { builder.AddOffset(184, reviewEventDateGLOffset.Value, 0); }
-  public static void AddReviewEventStageIDGL(FlatBufferBuilder builder, long reviewEventStageIDGL) { builder.AddLong(185, reviewEventStageIDGL, 0); }
-  public static void AddReviewEventCharIDGL(FlatBufferBuilder builder, long reviewEventCharIDGL) { builder.AddLong(186, reviewEventCharIDGL, 0); }
-  public static void AddAutoCraftPresetCountLimit(FlatBufferBuilder builder, int autoCraftPresetCountLimit) { builder.AddInt(187, autoCraftPresetCountLimit, 0); }
-  public static void AddAutoCraftNodeSelectCount(FlatBufferBuilder builder, int autoCraftNodeSelectCount) { builder.AddInt(188, autoCraftNodeSelectCount, 0); }
-  public static void AddCraftPresetNameMaxLength(FlatBufferBuilder builder, int craftPresetNameMaxLength) { builder.AddInt(189, craftPresetNameMaxLength, 0); }
-  public static void AddSelectionWaitTime(FlatBufferBuilder builder, long selectionWaitTime) { builder.AddLong(190, selectionWaitTime, 0); }
-  public static void AddRewardWaitTime(FlatBufferBuilder builder, long rewardWaitTime) { builder.AddLong(191, rewardWaitTime, 0); }
-  public static void AddEpisodeContinueWaitTime(FlatBufferBuilder builder, long episodeContinueWaitTime) { builder.AddLong(192, episodeContinueWaitTime, 0); }
-  public static void AddScenarioAutoDelayMillisecLong(FlatBufferBuilder builder, float scenarioAutoDelayMillisecLong) { builder.AddFloat(193, scenarioAutoDelayMillisecLong, 0.0f); }
-  public static void AddScenarioAutoDelayMillisec(FlatBufferBuilder builder, float scenarioAutoDelayMillisec) { builder.AddFloat(194, scenarioAutoDelayMillisec, 0.0f); }
-  public static void AddScenarioAutoDelayMillisecShort(FlatBufferBuilder builder, float scenarioAutoDelayMillisecShort) { builder.AddFloat(195, scenarioAutoDelayMillisecShort, 0.0f); }
-  public static void AddScenarioAutoDelayMillisecVeryShort(FlatBufferBuilder builder, float scenarioAutoDelayMillisecVeryShort) { builder.AddFloat(196, scenarioAutoDelayMillisecVeryShort, 0.0f); }
-  public static void AddPcBuildEnterInformation(FlatBufferBuilder builder, int pcBuildEnterInformation) { builder.AddInt(197, pcBuildEnterInformation, 0); }
-  public static void AddComebackUserStandardDay(FlatBufferBuilder builder, int comebackUserStandardDay) { builder.AddInt(198, comebackUserStandardDay, 0); }
-  public static void AddComebackUserLogSaveDay(FlatBufferBuilder builder, int comebackUserLogSaveDay) { builder.AddInt(199, comebackUserLogSaveDay, 0); }
-  public static void AddComeBackActivateCooldown(FlatBufferBuilder builder, int comeBackActivateCooldown) { builder.AddInt(200, comeBackActivateCooldown, 0); }
-  public static void AddCafeCopyPresetSlotCount(FlatBufferBuilder builder, int cafeCopyPresetSlotCount) { builder.AddInt(201, cafeCopyPresetSlotCount, 0); }
-  public static void AddExpiryProductDailyRecordItemReceiveDay(FlatBufferBuilder builder, int expiryProductDailyRecordItemReceiveDay) { builder.AddInt(202, expiryProductDailyRecordItemReceiveDay, 0); }
-  public static void AddNewbieUserStandardDay(FlatBufferBuilder builder, int newbieUserStandardDay) { builder.AddInt(203, newbieUserStandardDay, 0); }
-  public static void AddNewbieStateHoldDay(FlatBufferBuilder builder, int newbieStateHoldDay) { builder.AddInt(204, newbieStateHoldDay, 0); }
-  public static void AddQRIconUrlDev(FlatBufferBuilder builder, StringOffset qRIconUrlDevOffset) { builder.AddOffset(205, qRIconUrlDevOffset.Value, 0); }
-  public static void AddQRIconUrlLive(FlatBufferBuilder builder, StringOffset qRIconUrlLiveOffset) { builder.AddOffset(206, qRIconUrlLiveOffset.Value, 0); }
-  public static void AddProbablityInfoBtnLinkKR(FlatBufferBuilder builder, StringOffset probablityInfoBtnLinkKROffset) { builder.AddOffset(207, probablityInfoBtnLinkKROffset.Value, 0); }
-  public static void AddClearDeckEchelonShowMaxCount(FlatBufferBuilder builder, int clearDeckEchelonShowMaxCount) { builder.AddInt(208, clearDeckEchelonShowMaxCount, 0); }
+  public static void AddPlusMaxApMasterCoinPerWeekProductMonthlyId1(FlatBufferBuilder builder, VectorOffset plusMaxApMasterCoinPerWeekProductMonthlyId1Offset) { builder.AddOffset(110, plusMaxApMasterCoinPerWeekProductMonthlyId1Offset.Value, 0); }
+  public static VectorOffset CreatePlusMaxApMasterCoinPerWeekProductMonthlyId1Vector(FlatBufferBuilder builder, long[] data) { builder.StartVector(8, data.Length, 8); for (int i = data.Length - 1; i >= 0; i--) builder.AddLong(data[i]); return builder.EndVector(); }
+  public static VectorOffset CreatePlusMaxApMasterCoinPerWeekProductMonthlyId1VectorBlock(FlatBufferBuilder builder, long[] data) { builder.StartVector(8, data.Length, 8); builder.Add(data); return builder.EndVector(); }
+  public static VectorOffset CreatePlusMaxApMasterCoinPerWeekProductMonthlyId1VectorBlock(FlatBufferBuilder builder, ArraySegment<long> data) { builder.StartVector(8, data.Count, 8); builder.Add(data); return builder.EndVector(); }
+  public static VectorOffset CreatePlusMaxApMasterCoinPerWeekProductMonthlyId1VectorBlock(FlatBufferBuilder builder, IntPtr dataPtr, int sizeInBytes) { builder.StartVector(1, sizeInBytes, 1); builder.Add<long>(dataPtr, sizeInBytes); return builder.EndVector(); }
+  public static void StartPlusMaxApMasterCoinPerWeekProductMonthlyId1Vector(FlatBufferBuilder builder, int numElems) { builder.StartVector(8, numElems, 8); }
+  public static void AddPlusMaxApMasterCoinPerWeek1(FlatBufferBuilder builder, long plusMaxApMasterCoinPerWeek1) { builder.AddLong(111, plusMaxApMasterCoinPerWeek1, 0); }
+  public static void AddPlusMaxApMasterCoinPerWeekProductMonthlyId2(FlatBufferBuilder builder, VectorOffset plusMaxApMasterCoinPerWeekProductMonthlyId2Offset) { builder.AddOffset(112, plusMaxApMasterCoinPerWeekProductMonthlyId2Offset.Value, 0); }
+  public static VectorOffset CreatePlusMaxApMasterCoinPerWeekProductMonthlyId2Vector(FlatBufferBuilder builder, long[] data) { builder.StartVector(8, data.Length, 8); for (int i = data.Length - 1; i >= 0; i--) builder.AddLong(data[i]); return builder.EndVector(); }
+  public static VectorOffset CreatePlusMaxApMasterCoinPerWeekProductMonthlyId2VectorBlock(FlatBufferBuilder builder, long[] data) { builder.StartVector(8, data.Length, 8); builder.Add(data); return builder.EndVector(); }
+  public static VectorOffset CreatePlusMaxApMasterCoinPerWeekProductMonthlyId2VectorBlock(FlatBufferBuilder builder, ArraySegment<long> data) { builder.StartVector(8, data.Count, 8); builder.Add(data); return builder.EndVector(); }
+  public static VectorOffset CreatePlusMaxApMasterCoinPerWeekProductMonthlyId2VectorBlock(FlatBufferBuilder builder, IntPtr dataPtr, int sizeInBytes) { builder.StartVector(1, sizeInBytes, 1); builder.Add<long>(dataPtr, sizeInBytes); return builder.EndVector(); }
+  public static void StartPlusMaxApMasterCoinPerWeekProductMonthlyId2Vector(FlatBufferBuilder builder, int numElems) { builder.StartVector(8, numElems, 8); }
+  public static void AddPlusMaxApMasterCoinPerWeek2(FlatBufferBuilder builder, long plusMaxApMasterCoinPerWeek2) { builder.AddLong(113, plusMaxApMasterCoinPerWeek2, 0); }
+  public static void AddCraftOpenExpTier1(FlatBufferBuilder builder, long craftOpenExpTier1) { builder.AddLong(114, craftOpenExpTier1, 0); }
+  public static void AddCraftOpenExpTier2(FlatBufferBuilder builder, long craftOpenExpTier2) { builder.AddLong(115, craftOpenExpTier2, 0); }
+  public static void AddCraftOpenExpTier3(FlatBufferBuilder builder, long craftOpenExpTier3) { builder.AddLong(116, craftOpenExpTier3, 0); }
+  public static void AddCharacterEquipmentGearSlot(FlatBufferBuilder builder, long characterEquipmentGearSlot) { builder.AddLong(117, characterEquipmentGearSlot, 0); }
+  public static void AddBirthDayDDay(FlatBufferBuilder builder, int birthDayDDay) { builder.AddInt(118, birthDayDDay, 0); }
+  public static void AddRecommendedFriendsLvDifferenceLimit(FlatBufferBuilder builder, int recommendedFriendsLvDifferenceLimit) { builder.AddInt(119, recommendedFriendsLvDifferenceLimit, 0); }
+  public static void AddDDosDetectCount(FlatBufferBuilder builder, int dDosDetectCount) { builder.AddInt(120, dDosDetectCount, 0); }
+  public static void AddDDosCheckIntervalInSeconds(FlatBufferBuilder builder, int dDosCheckIntervalInSeconds) { builder.AddInt(121, dDosCheckIntervalInSeconds, 0); }
+  public static void AddMaxFriendsCount(FlatBufferBuilder builder, int maxFriendsCount) { builder.AddInt(122, maxFriendsCount, 0); }
+  public static void AddMaxFriendsRequest(FlatBufferBuilder builder, int maxFriendsRequest) { builder.AddInt(123, maxFriendsRequest, 0); }
+  public static void AddFriendsSearchRequestCount(FlatBufferBuilder builder, int friendsSearchRequestCount) { builder.AddInt(124, friendsSearchRequestCount, 0); }
+  public static void AddFriendsMaxApplicant(FlatBufferBuilder builder, int friendsMaxApplicant) { builder.AddInt(125, friendsMaxApplicant, 0); }
+  public static void AddIdCardDefaultCharacterId(FlatBufferBuilder builder, long idCardDefaultCharacterId) { builder.AddLong(126, idCardDefaultCharacterId, 0); }
+  public static void AddIdCardDefaultBgId(FlatBufferBuilder builder, long idCardDefaultBgId) { builder.AddLong(127, idCardDefaultBgId, 0); }
+  public static void AddWorldRaidGemEnterCost(FlatBufferBuilder builder, long worldRaidGemEnterCost) { builder.AddLong(128, worldRaidGemEnterCost, 0); }
+  public static void AddWorldRaidGemEnterAmout(FlatBufferBuilder builder, long worldRaidGemEnterAmout) { builder.AddLong(129, worldRaidGemEnterAmout, 0); }
+  public static void AddFriendIdCardCommentMaxLength(FlatBufferBuilder builder, long friendIdCardCommentMaxLength) { builder.AddLong(130, friendIdCardCommentMaxLength, 0); }
+  public static void AddFormationPresetNumberOfEchelonTab(FlatBufferBuilder builder, int formationPresetNumberOfEchelonTab) { builder.AddInt(131, formationPresetNumberOfEchelonTab, 0); }
+  public static void AddFormationPresetNumberOfEchelon(FlatBufferBuilder builder, int formationPresetNumberOfEchelon) { builder.AddInt(132, formationPresetNumberOfEchelon, 0); }
+  public static void AddFormationPresetRecentNumberOfEchelon(FlatBufferBuilder builder, int formationPresetRecentNumberOfEchelon) { builder.AddInt(133, formationPresetRecentNumberOfEchelon, 0); }
+  public static void AddFormationPresetEchelonTabTextLength(FlatBufferBuilder builder, int formationPresetEchelonTabTextLength) { builder.AddInt(134, formationPresetEchelonTabTextLength, 0); }
+  public static void AddFormationPresetEchelonSlotTextLength(FlatBufferBuilder builder, int formationPresetEchelonSlotTextLength) { builder.AddInt(135, formationPresetEchelonSlotTextLength, 0); }
+  public static void AddCharProfileRowIntervalKr(FlatBufferBuilder builder, int charProfileRowIntervalKr) { builder.AddInt(136, charProfileRowIntervalKr, 0); }
+  public static void AddCallnameLengthEn(FlatBufferBuilder builder, int callnameLengthEn) { builder.AddInt(137, callnameLengthEn, 0); }
+  public static void AddCallnameLengthKr(FlatBufferBuilder builder, int callnameLengthKr) { builder.AddInt(138, callnameLengthKr, 0); }
+  public static void AddNicknameLengthKr(FlatBufferBuilder builder, int nicknameLengthKr) { builder.AddInt(139, nicknameLengthKr, 0); }
+  public static void AddClanNameLength(FlatBufferBuilder builder, int clanNameLength) { builder.AddInt(140, clanNameLength, 0); }
+  public static void AddCafePresetEditNameLength(FlatBufferBuilder builder, int cafePresetEditNameLength) { builder.AddInt(141, cafePresetEditNameLength, 0); }
+  public static void AddFormationPresetEchelonTabTextLengthKr(FlatBufferBuilder builder, int formationPresetEchelonTabTextLengthKr) { builder.AddInt(142, formationPresetEchelonTabTextLengthKr, 0); }
+  public static void AddFormationPresetEchelonSlotTextLengthKr(FlatBufferBuilder builder, int formationPresetEchelonSlotTextLengthKr) { builder.AddInt(143, formationPresetEchelonSlotTextLengthKr, 0); }
+  public static void AddCharProfileRowIntervalJp(FlatBufferBuilder builder, int charProfileRowIntervalJp) { builder.AddInt(144, charProfileRowIntervalJp, 0); }
+  public static void AddCharProfilePopupRowIntervalKr(FlatBufferBuilder builder, int charProfilePopupRowIntervalKr) { builder.AddInt(145, charProfilePopupRowIntervalKr, 0); }
+  public static void AddCharProfilePopupRowIntervalJp(FlatBufferBuilder builder, int charProfilePopupRowIntervalJp) { builder.AddInt(146, charProfilePopupRowIntervalJp, 0); }
+  public static void AddBeforehandGachaCount(FlatBufferBuilder builder, int beforehandGachaCount) { builder.AddInt(147, beforehandGachaCount, 0); }
+  public static void AddLowMemorySizeGL(FlatBufferBuilder builder, long lowMemorySizeGL) { builder.AddLong(148, lowMemorySizeGL, 0); }
+  public static void AddBeforehandGachaGroupId(FlatBufferBuilder builder, int beforehandGachaGroupId) { builder.AddInt(149, beforehandGachaGroupId, 0); }
+  public static void AddRenewalDisplayOrderDay(FlatBufferBuilder builder, int renewalDisplayOrderDay) { builder.AddInt(150, renewalDisplayOrderDay, 0); }
+  public static void AddEmblemDefaultId(FlatBufferBuilder builder, long emblemDefaultId) { builder.AddLong(151, emblemDefaultId, 0); }
+  public static void AddStudentFrameDefaultId(FlatBufferBuilder builder, long studentFrameDefaultId) { builder.AddLong(152, studentFrameDefaultId, 0); }
+  public static void AddBirthdayMailStartDate(FlatBufferBuilder builder, StringOffset birthdayMailStartDateOffset) { builder.AddOffset(153, birthdayMailStartDateOffset.Value, 0); }
+  public static void AddBirthdayMailRemainDate(FlatBufferBuilder builder, int birthdayMailRemainDate) { builder.AddInt(154, birthdayMailRemainDate, 0); }
+  public static void AddBirthdayMailParcelType(FlatBufferBuilder builder, Schale.FlatData.ParcelType birthdayMailParcelType) { builder.AddInt(155, (int)birthdayMailParcelType, 0); }
+  public static void AddBirthdayMailParcelId(FlatBufferBuilder builder, long birthdayMailParcelId) { builder.AddLong(156, birthdayMailParcelId, 0); }
+  public static void AddBirthdayMailParcelAmount(FlatBufferBuilder builder, int birthdayMailParcelAmount) { builder.AddInt(157, birthdayMailParcelAmount, 0); }
+  public static void AddClearDeckAverageDeckCount(FlatBufferBuilder builder, int clearDeckAverageDeckCount) { builder.AddInt(158, clearDeckAverageDeckCount, 0); }
+  public static void AddClearDeckWorldRaidSaveConditionCoefficient(FlatBufferBuilder builder, int clearDeckWorldRaidSaveConditionCoefficient) { builder.AddInt(159, clearDeckWorldRaidSaveConditionCoefficient, 0); }
+  public static void AddClearDeckShowCount(FlatBufferBuilder builder, int clearDeckShowCount) { builder.AddInt(160, clearDeckShowCount, 0); }
+  public static void AddCharacterMaxLevel(FlatBufferBuilder builder, int characterMaxLevel) { builder.AddInt(161, characterMaxLevel, 0); }
+  public static void AddPotentialBonusStatMaxLevelMaxHP(FlatBufferBuilder builder, int potentialBonusStatMaxLevelMaxHP) { builder.AddInt(162, potentialBonusStatMaxLevelMaxHP, 0); }
+  public static void AddPotentialBonusStatMaxLevelAttackPower(FlatBufferBuilder builder, int potentialBonusStatMaxLevelAttackPower) { builder.AddInt(163, potentialBonusStatMaxLevelAttackPower, 0); }
+  public static void AddPotentialBonusStatMaxLevelHealPower(FlatBufferBuilder builder, int potentialBonusStatMaxLevelHealPower) { builder.AddInt(164, potentialBonusStatMaxLevelHealPower, 0); }
+  public static void AddPotentialOpenConditionCharacterLevel(FlatBufferBuilder builder, int potentialOpenConditionCharacterLevel) { builder.AddInt(165, potentialOpenConditionCharacterLevel, 0); }
+  public static void AddAssistStrangerMinLevel(FlatBufferBuilder builder, int assistStrangerMinLevel) { builder.AddInt(166, assistStrangerMinLevel, 0); }
+  public static void AddClanChattingNoticeCautionDelay(FlatBufferBuilder builder, float clanChattingNoticeCautionDelay) { builder.AddFloat(167, clanChattingNoticeCautionDelay, 0.0f); }
+  public static void AddCallNameWaitTimeGL(FlatBufferBuilder builder, float callNameWaitTimeGL) { builder.AddFloat(168, callNameWaitTimeGL, 0.0f); }
+  public static void AddAssistStrangerMaxLevel(FlatBufferBuilder builder, int assistStrangerMaxLevel) { builder.AddInt(169, assistStrangerMaxLevel, 0); }
+  public static void AddMaxBlockedUserCount(FlatBufferBuilder builder, int maxBlockedUserCount) { builder.AddInt(170, maxBlockedUserCount, 0); }
+  public static void AddCafeRandomVisitMinComfortBonus(FlatBufferBuilder builder, long cafeRandomVisitMinComfortBonus) { builder.AddLong(171, cafeRandomVisitMinComfortBonus, 0); }
+  public static void AddCafeRandomVisitMinLastLogin(FlatBufferBuilder builder, int cafeRandomVisitMinLastLogin) { builder.AddInt(172, cafeRandomVisitMinLastLogin, 0); }
+  public static void AddCafeTravelSyncIntervalByMillisec(FlatBufferBuilder builder, int cafeTravelSyncIntervalByMillisec) { builder.AddInt(173, cafeTravelSyncIntervalByMillisec, 0); }
+  public static void AddRankBracketPercentage1(FlatBufferBuilder builder, int rankBracketPercentage1) { builder.AddInt(174, rankBracketPercentage1, 0); }
+  public static void AddRankBracketPercentage2(FlatBufferBuilder builder, int rankBracketPercentage2) { builder.AddInt(175, rankBracketPercentage2, 0); }
+  public static void AddRankBracketPercentage3(FlatBufferBuilder builder, int rankBracketPercentage3) { builder.AddInt(176, rankBracketPercentage3, 0); }
+  public static void AddRankBracketPercentage4(FlatBufferBuilder builder, int rankBracketPercentage4) { builder.AddInt(177, rankBracketPercentage4, 0); }
+  public static void AddRankBracketPercentage5(FlatBufferBuilder builder, int rankBracketPercentage5) { builder.AddInt(178, rankBracketPercentage5, 0); }
+  public static void AddRankBracketPercentage6(FlatBufferBuilder builder, int rankBracketPercentage6) { builder.AddInt(179, rankBracketPercentage6, 0); }
+  public static void AddRankBracketPercentage7(FlatBufferBuilder builder, int rankBracketPercentage7) { builder.AddInt(180, rankBracketPercentage7, 0); }
+  public static void AddExpiryBattlePassItemReceiveDay(FlatBufferBuilder builder, int expiryBattlePassItemReceiveDay) { builder.AddInt(181, expiryBattlePassItemReceiveDay, 0); }
+  public static void AddBattlePassFlavorTextIdleDurationMilliSec(FlatBufferBuilder builder, long battlePassFlavorTextIdleDurationMilliSec) { builder.AddLong(182, battlePassFlavorTextIdleDurationMilliSec, 0); }
+  public static void AddBattlePassEndImminentDay(FlatBufferBuilder builder, int battlePassEndImminentDay) { builder.AddInt(183, battlePassEndImminentDay, 0); }
+  public static void AddBattlePassExpIconPath(FlatBufferBuilder builder, StringOffset battlePassExpIconPathOffset) { builder.AddOffset(184, battlePassExpIconPathOffset.Value, 0); }
+  public static void AddCafeCameraDragThreshold(FlatBufferBuilder builder, float cafeCameraDragThreshold) { builder.AddFloat(185, cafeCameraDragThreshold, 0.0f); }
+  public static void AddCafeSummonTicketBuyLimitForValidate(FlatBufferBuilder builder, int cafeSummonTicketBuyLimitForValidate) { builder.AddInt(186, cafeSummonTicketBuyLimitForValidate, 0); }
+  public static void AddBattlePassNotifyDateGL(FlatBufferBuilder builder, int battlePassNotifyDateGL) { builder.AddInt(187, battlePassNotifyDateGL, 0); }
+  public static void AddPurchaseMailExpiredDayGL(FlatBufferBuilder builder, int purchaseMailExpiredDayGL) { builder.AddInt(188, purchaseMailExpiredDayGL, 0); }
+  public static void AddReviewEventDateGL(FlatBufferBuilder builder, StringOffset reviewEventDateGLOffset) { builder.AddOffset(189, reviewEventDateGLOffset.Value, 0); }
+  public static void AddReviewEventStageIDGL(FlatBufferBuilder builder, long reviewEventStageIDGL) { builder.AddLong(190, reviewEventStageIDGL, 0); }
+  public static void AddReviewEventCharIDGL(FlatBufferBuilder builder, long reviewEventCharIDGL) { builder.AddLong(191, reviewEventCharIDGL, 0); }
+  public static void AddAutoCraftPresetCountLimit(FlatBufferBuilder builder, int autoCraftPresetCountLimit) { builder.AddInt(192, autoCraftPresetCountLimit, 0); }
+  public static void AddAutoCraftNodeSelectCount(FlatBufferBuilder builder, int autoCraftNodeSelectCount) { builder.AddInt(193, autoCraftNodeSelectCount, 0); }
+  public static void AddCraftPresetNameMaxLength(FlatBufferBuilder builder, int craftPresetNameMaxLength) { builder.AddInt(194, craftPresetNameMaxLength, 0); }
+  public static void AddSelectionWaitTime(FlatBufferBuilder builder, long selectionWaitTime) { builder.AddLong(195, selectionWaitTime, 0); }
+  public static void AddRewardWaitTime(FlatBufferBuilder builder, long rewardWaitTime) { builder.AddLong(196, rewardWaitTime, 0); }
+  public static void AddEpisodeContinueWaitTime(FlatBufferBuilder builder, long episodeContinueWaitTime) { builder.AddLong(197, episodeContinueWaitTime, 0); }
+  public static void AddScenarioAutoDelayMillisecLong(FlatBufferBuilder builder, float scenarioAutoDelayMillisecLong) { builder.AddFloat(198, scenarioAutoDelayMillisecLong, 0.0f); }
+  public static void AddScenarioAutoDelayMillisec(FlatBufferBuilder builder, float scenarioAutoDelayMillisec) { builder.AddFloat(199, scenarioAutoDelayMillisec, 0.0f); }
+  public static void AddScenarioAutoDelayMillisecShort(FlatBufferBuilder builder, float scenarioAutoDelayMillisecShort) { builder.AddFloat(200, scenarioAutoDelayMillisecShort, 0.0f); }
+  public static void AddScenarioAutoDelayMillisecVeryShort(FlatBufferBuilder builder, float scenarioAutoDelayMillisecVeryShort) { builder.AddFloat(201, scenarioAutoDelayMillisecVeryShort, 0.0f); }
+  public static void AddPcBuildEnterInformation(FlatBufferBuilder builder, int pcBuildEnterInformation) { builder.AddInt(202, pcBuildEnterInformation, 0); }
+  public static void AddComebackUserStandardDay(FlatBufferBuilder builder, int comebackUserStandardDay) { builder.AddInt(203, comebackUserStandardDay, 0); }
+  public static void AddComebackUserLogSaveDay(FlatBufferBuilder builder, int comebackUserLogSaveDay) { builder.AddInt(204, comebackUserLogSaveDay, 0); }
+  public static void AddComeBackActivateCooldown(FlatBufferBuilder builder, int comeBackActivateCooldown) { builder.AddInt(205, comeBackActivateCooldown, 0); }
+  public static void AddCafeCopyPresetSlotCount(FlatBufferBuilder builder, int cafeCopyPresetSlotCount) { builder.AddInt(206, cafeCopyPresetSlotCount, 0); }
+  public static void AddExpiryProductDailyRecordItemReceiveDay(FlatBufferBuilder builder, int expiryProductDailyRecordItemReceiveDay) { builder.AddInt(207, expiryProductDailyRecordItemReceiveDay, 0); }
+  public static void AddNewbieUserStandardDay(FlatBufferBuilder builder, int newbieUserStandardDay) { builder.AddInt(208, newbieUserStandardDay, 0); }
+  public static void AddNewbieStateHoldDay(FlatBufferBuilder builder, int newbieStateHoldDay) { builder.AddInt(209, newbieStateHoldDay, 0); }
+  public static void AddQRIconUrlDev(FlatBufferBuilder builder, StringOffset qRIconUrlDevOffset) { builder.AddOffset(210, qRIconUrlDevOffset.Value, 0); }
+  public static void AddQRIconUrlLive(FlatBufferBuilder builder, StringOffset qRIconUrlLiveOffset) { builder.AddOffset(211, qRIconUrlLiveOffset.Value, 0); }
+  public static void AddProbablityInfoBtnLinkKR(FlatBufferBuilder builder, StringOffset probablityInfoBtnLinkKROffset) { builder.AddOffset(212, probablityInfoBtnLinkKROffset.Value, 0); }
+  public static void AddClearDeckEchelonShowMaxCount(FlatBufferBuilder builder, int clearDeckEchelonShowMaxCount) { builder.AddInt(213, clearDeckEchelonShowMaxCount, 0); }
+  public static void AddExpiryStreakRecordItemReceiveDay(FlatBufferBuilder builder, int expiryStreakRecordItemReceiveDay) { builder.AddInt(214, expiryStreakRecordItemReceiveDay, 0); }
+  public static void AddExpirySeasonRecordItemReceiveDay(FlatBufferBuilder builder, int expirySeasonRecordItemReceiveDay) { builder.AddInt(215, expirySeasonRecordItemReceiveDay, 0); }
+  public static void AddEngraveContentsIsOpen(FlatBufferBuilder builder, bool engraveContentsIsOpen) { builder.AddBool(216, engraveContentsIsOpen, false); }
+  public static void AddTacticalRelayContentsIsOpen(FlatBufferBuilder builder, bool tacticalRelayContentsIsOpen) { builder.AddBool(217, tacticalRelayContentsIsOpen, false); }
+  public static void AddExSkillLevelMaxByEngrave(FlatBufferBuilder builder, int exSkillLevelMaxByEngrave) { builder.AddInt(218, exSkillLevelMaxByEngrave, 0); }
+  public static void AddExSkillUpgradeLevelMax(FlatBufferBuilder builder, int exSkillUpgradeLevelMax) { builder.AddInt(219, exSkillUpgradeLevelMax, 0); }
+  public static void AddRaidResetCount(FlatBufferBuilder builder, int raidResetCount) { builder.AddInt(220, raidResetCount, 0); }
   public static Offset<Schale.FlatData.ConstCommonExcel> EndConstCommonExcel(FlatBufferBuilder builder) {
     int o = builder.EndTable();
     return new Offset<Schale.FlatData.ConstCommonExcel>(o);
@@ -614,6 +662,7 @@ public struct ConstCommonExcel : IFlatbufferObject
     _o.ClanMaxMember = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.ClanMaxMember, key) : this.ClanMaxMember;
     _o.ClanSearchResultCount = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.ClanSearchResultCount, key) : this.ClanSearchResultCount;
     _o.ClanMaxApplicant = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.ClanMaxApplicant, key) : this.ClanMaxApplicant;
+    _o.ClanKickHistoryMax = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.ClanKickHistoryMax, key) : this.ClanKickHistoryMax;
     _o.ClanRejoinCoolTimeFromSecond = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.ClanRejoinCoolTimeFromSecond, key) : this.ClanRejoinCoolTimeFromSecond;
     _o.ClanWordBalloonMaxCharacter = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.ClanWordBalloonMaxCharacter, key) : this.ClanWordBalloonMaxCharacter;
     _o.CallNameRenameCoolTimeFromHour = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.CallNameRenameCoolTimeFromHour, key) : this.CallNameRenameCoolTimeFromHour;
@@ -637,7 +686,6 @@ public struct ConstCommonExcel : IFlatbufferObject
     _o.PostExpiredDayInventoryOverflow = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.PostExpiredDayInventoryOverflow, key) : this.PostExpiredDayInventoryOverflow;
     _o.PostExpiredDayGameManager = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.PostExpiredDayGameManager, key) : this.PostExpiredDayGameManager;
     _o.UILabelCharacterWrap = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.UILabelCharacterWrap, key) : this.UILabelCharacterWrap;
-    _o.RequestTimeOut = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.RequestTimeOut, key) : this.RequestTimeOut;
     _o.MailStorageSoftCap = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.MailStorageSoftCap, key) : this.MailStorageSoftCap;
     _o.MailStorageHardCap = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.MailStorageHardCap, key) : this.MailStorageHardCap;
     _o.ClearDeckStorageSize = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.ClearDeckStorageSize, key) : this.ClearDeckStorageSize;
@@ -674,6 +722,12 @@ public struct ConstCommonExcel : IFlatbufferObject
     _o.CommonFavorItemTags = new List<Schale.FlatData.Tag>();
     for (var _j = 0; _j < this.CommonFavorItemTagsLength; ++_j) {_o.CommonFavorItemTags.Add(TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.CommonFavorItemTags(_j), key) : this.CommonFavorItemTags(_j));}
     _o.MaxApMasterCoinPerWeek = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.MaxApMasterCoinPerWeek, key) : this.MaxApMasterCoinPerWeek;
+    _o.PlusMaxApMasterCoinPerWeekProductMonthlyId1 = new List<long>();
+    for (var _j = 0; _j < this.PlusMaxApMasterCoinPerWeekProductMonthlyId1Length; ++_j) {_o.PlusMaxApMasterCoinPerWeekProductMonthlyId1.Add(TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.PlusMaxApMasterCoinPerWeekProductMonthlyId1(_j), key) : this.PlusMaxApMasterCoinPerWeekProductMonthlyId1(_j));}
+    _o.PlusMaxApMasterCoinPerWeek1 = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.PlusMaxApMasterCoinPerWeek1, key) : this.PlusMaxApMasterCoinPerWeek1;
+    _o.PlusMaxApMasterCoinPerWeekProductMonthlyId2 = new List<long>();
+    for (var _j = 0; _j < this.PlusMaxApMasterCoinPerWeekProductMonthlyId2Length; ++_j) {_o.PlusMaxApMasterCoinPerWeekProductMonthlyId2.Add(TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.PlusMaxApMasterCoinPerWeekProductMonthlyId2(_j), key) : this.PlusMaxApMasterCoinPerWeekProductMonthlyId2(_j));}
+    _o.PlusMaxApMasterCoinPerWeek2 = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.PlusMaxApMasterCoinPerWeek2, key) : this.PlusMaxApMasterCoinPerWeek2;
     _o.CraftOpenExpTier1 = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.CraftOpenExpTier1, key) : this.CraftOpenExpTier1;
     _o.CraftOpenExpTier2 = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.CraftOpenExpTier2, key) : this.CraftOpenExpTier2;
     _o.CraftOpenExpTier3 = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.CraftOpenExpTier3, key) : this.CraftOpenExpTier3;
@@ -712,6 +766,7 @@ public struct ConstCommonExcel : IFlatbufferObject
     _o.BeforehandGachaGroupId = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.BeforehandGachaGroupId, key) : this.BeforehandGachaGroupId;
     _o.RenewalDisplayOrderDay = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.RenewalDisplayOrderDay, key) : this.RenewalDisplayOrderDay;
     _o.EmblemDefaultId = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.EmblemDefaultId, key) : this.EmblemDefaultId;
+    _o.StudentFrameDefaultId = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.StudentFrameDefaultId, key) : this.StudentFrameDefaultId;
     _o.BirthdayMailStartDate = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.BirthdayMailStartDate, key) : this.BirthdayMailStartDate;
     _o.BirthdayMailRemainDate = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.BirthdayMailRemainDate, key) : this.BirthdayMailRemainDate;
     _o.BirthdayMailParcelType = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.BirthdayMailParcelType, key) : this.BirthdayMailParcelType;
@@ -773,6 +828,13 @@ public struct ConstCommonExcel : IFlatbufferObject
     _o.QRIconUrlLive = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.QRIconUrlLive, key) : this.QRIconUrlLive;
     _o.ProbablityInfoBtnLinkKR = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.ProbablityInfoBtnLinkKR, key) : this.ProbablityInfoBtnLinkKR;
     _o.ClearDeckEchelonShowMaxCount = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.ClearDeckEchelonShowMaxCount, key) : this.ClearDeckEchelonShowMaxCount;
+    _o.ExpiryStreakRecordItemReceiveDay = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.ExpiryStreakRecordItemReceiveDay, key) : this.ExpiryStreakRecordItemReceiveDay;
+    _o.ExpirySeasonRecordItemReceiveDay = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.ExpirySeasonRecordItemReceiveDay, key) : this.ExpirySeasonRecordItemReceiveDay;
+    _o.EngraveContentsIsOpen = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.EngraveContentsIsOpen, key) : this.EngraveContentsIsOpen;
+    _o.TacticalRelayContentsIsOpen = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.TacticalRelayContentsIsOpen, key) : this.TacticalRelayContentsIsOpen;
+    _o.ExSkillLevelMaxByEngrave = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.ExSkillLevelMaxByEngrave, key) : this.ExSkillLevelMaxByEngrave;
+    _o.ExSkillUpgradeLevelMax = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.ExSkillUpgradeLevelMax, key) : this.ExSkillUpgradeLevelMax;
+    _o.RaidResetCount = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.RaidResetCount, key) : this.RaidResetCount;
   }
   public static Offset<Schale.FlatData.ConstCommonExcel> Pack(FlatBufferBuilder builder, ConstCommonExcelT _o) {
     if (_o == null) return default(Offset<Schale.FlatData.ConstCommonExcel>);
@@ -802,6 +864,16 @@ public struct ConstCommonExcel : IFlatbufferObject
     if (_o.CommonFavorItemTags != null) {
       var __CommonFavorItemTags = _o.CommonFavorItemTags.ToArray();
       _CommonFavorItemTags = CreateCommonFavorItemTagsVector(builder, __CommonFavorItemTags);
+    }
+    var _PlusMaxApMasterCoinPerWeekProductMonthlyId1 = default(VectorOffset);
+    if (_o.PlusMaxApMasterCoinPerWeekProductMonthlyId1 != null) {
+      var __PlusMaxApMasterCoinPerWeekProductMonthlyId1 = _o.PlusMaxApMasterCoinPerWeekProductMonthlyId1.ToArray();
+      _PlusMaxApMasterCoinPerWeekProductMonthlyId1 = CreatePlusMaxApMasterCoinPerWeekProductMonthlyId1Vector(builder, __PlusMaxApMasterCoinPerWeekProductMonthlyId1);
+    }
+    var _PlusMaxApMasterCoinPerWeekProductMonthlyId2 = default(VectorOffset);
+    if (_o.PlusMaxApMasterCoinPerWeekProductMonthlyId2 != null) {
+      var __PlusMaxApMasterCoinPerWeekProductMonthlyId2 = _o.PlusMaxApMasterCoinPerWeekProductMonthlyId2.ToArray();
+      _PlusMaxApMasterCoinPerWeekProductMonthlyId2 = CreatePlusMaxApMasterCoinPerWeekProductMonthlyId2Vector(builder, __PlusMaxApMasterCoinPerWeekProductMonthlyId2);
     }
     var _BirthdayMailStartDate = _o.BirthdayMailStartDate == null ? default(StringOffset) : builder.CreateString(_o.BirthdayMailStartDate);
     var _BattlePassExpIconPath = _o.BattlePassExpIconPath == null ? default(StringOffset) : builder.CreateString(_o.BattlePassExpIconPath);
@@ -862,6 +934,7 @@ public struct ConstCommonExcel : IFlatbufferObject
     AddClanMaxMember(builder, _o.ClanMaxMember);
     AddClanSearchResultCount(builder, _o.ClanSearchResultCount);
     AddClanMaxApplicant(builder, _o.ClanMaxApplicant);
+    AddClanKickHistoryMax(builder, _o.ClanKickHistoryMax);
     AddClanRejoinCoolTimeFromSecond(builder, _o.ClanRejoinCoolTimeFromSecond);
     AddClanWordBalloonMaxCharacter(builder, _o.ClanWordBalloonMaxCharacter);
     AddCallNameRenameCoolTimeFromHour(builder, _o.CallNameRenameCoolTimeFromHour);
@@ -884,7 +957,6 @@ public struct ConstCommonExcel : IFlatbufferObject
     AddPostExpiredDayInventoryOverflow(builder, _o.PostExpiredDayInventoryOverflow);
     AddPostExpiredDayGameManager(builder, _o.PostExpiredDayGameManager);
     AddUILabelCharacterWrap(builder, _UILabelCharacterWrap);
-    AddRequestTimeOut(builder, _o.RequestTimeOut);
     AddMailStorageSoftCap(builder, _o.MailStorageSoftCap);
     AddMailStorageHardCap(builder, _o.MailStorageHardCap);
     AddClearDeckStorageSize(builder, _o.ClearDeckStorageSize);
@@ -920,6 +992,10 @@ public struct ConstCommonExcel : IFlatbufferObject
     AddMonthlyProductRepurchasePopupLimit(builder, _o.MonthlyProductRepurchasePopupLimit);
     AddCommonFavorItemTags(builder, _CommonFavorItemTags);
     AddMaxApMasterCoinPerWeek(builder, _o.MaxApMasterCoinPerWeek);
+    AddPlusMaxApMasterCoinPerWeekProductMonthlyId1(builder, _PlusMaxApMasterCoinPerWeekProductMonthlyId1);
+    AddPlusMaxApMasterCoinPerWeek1(builder, _o.PlusMaxApMasterCoinPerWeek1);
+    AddPlusMaxApMasterCoinPerWeekProductMonthlyId2(builder, _PlusMaxApMasterCoinPerWeekProductMonthlyId2);
+    AddPlusMaxApMasterCoinPerWeek2(builder, _o.PlusMaxApMasterCoinPerWeek2);
     AddCraftOpenExpTier1(builder, _o.CraftOpenExpTier1);
     AddCraftOpenExpTier2(builder, _o.CraftOpenExpTier2);
     AddCraftOpenExpTier3(builder, _o.CraftOpenExpTier3);
@@ -958,6 +1034,7 @@ public struct ConstCommonExcel : IFlatbufferObject
     AddBeforehandGachaGroupId(builder, _o.BeforehandGachaGroupId);
     AddRenewalDisplayOrderDay(builder, _o.RenewalDisplayOrderDay);
     AddEmblemDefaultId(builder, _o.EmblemDefaultId);
+    AddStudentFrameDefaultId(builder, _o.StudentFrameDefaultId);
     AddBirthdayMailStartDate(builder, _BirthdayMailStartDate);
     AddBirthdayMailRemainDate(builder, _o.BirthdayMailRemainDate);
     AddBirthdayMailParcelType(builder, _o.BirthdayMailParcelType);
@@ -1019,6 +1096,13 @@ public struct ConstCommonExcel : IFlatbufferObject
     AddQRIconUrlLive(builder, _QRIconUrlLive);
     AddProbablityInfoBtnLinkKR(builder, _ProbablityInfoBtnLinkKR);
     AddClearDeckEchelonShowMaxCount(builder, _o.ClearDeckEchelonShowMaxCount);
+    AddExpiryStreakRecordItemReceiveDay(builder, _o.ExpiryStreakRecordItemReceiveDay);
+    AddExpirySeasonRecordItemReceiveDay(builder, _o.ExpirySeasonRecordItemReceiveDay);
+    AddEngraveContentsIsOpen(builder, _o.EngraveContentsIsOpen);
+    AddTacticalRelayContentsIsOpen(builder, _o.TacticalRelayContentsIsOpen);
+    AddExSkillLevelMaxByEngrave(builder, _o.ExSkillLevelMaxByEngrave);
+    AddExSkillUpgradeLevelMax(builder, _o.ExSkillUpgradeLevelMax);
+    AddRaidResetCount(builder, _o.RaidResetCount);
     return EndConstCommonExcel(builder);
   }
 }
@@ -1077,6 +1161,7 @@ public class ConstCommonExcelT
   public long ClanMaxMember { get; set; }
   public long ClanSearchResultCount { get; set; }
   public long ClanMaxApplicant { get; set; }
+  public int ClanKickHistoryMax { get; set; }
   public long ClanRejoinCoolTimeFromSecond { get; set; }
   public int ClanWordBalloonMaxCharacter { get; set; }
   public long CallNameRenameCoolTimeFromHour { get; set; }
@@ -1099,7 +1184,6 @@ public class ConstCommonExcelT
   public int PostExpiredDayInventoryOverflow { get; set; }
   public int PostExpiredDayGameManager { get; set; }
   public string UILabelCharacterWrap { get; set; }
-  public float RequestTimeOut { get; set; }
   public int MailStorageSoftCap { get; set; }
   public int MailStorageHardCap { get; set; }
   public int ClearDeckStorageSize { get; set; }
@@ -1135,6 +1219,10 @@ public class ConstCommonExcelT
   public int MonthlyProductRepurchasePopupLimit { get; set; }
   public List<Schale.FlatData.Tag> CommonFavorItemTags { get; set; }
   public long MaxApMasterCoinPerWeek { get; set; }
+  public List<long> PlusMaxApMasterCoinPerWeekProductMonthlyId1 { get; set; }
+  public long PlusMaxApMasterCoinPerWeek1 { get; set; }
+  public List<long> PlusMaxApMasterCoinPerWeekProductMonthlyId2 { get; set; }
+  public long PlusMaxApMasterCoinPerWeek2 { get; set; }
   public long CraftOpenExpTier1 { get; set; }
   public long CraftOpenExpTier2 { get; set; }
   public long CraftOpenExpTier3 { get; set; }
@@ -1173,6 +1261,7 @@ public class ConstCommonExcelT
   public int BeforehandGachaGroupId { get; set; }
   public int RenewalDisplayOrderDay { get; set; }
   public long EmblemDefaultId { get; set; }
+  public long StudentFrameDefaultId { get; set; }
   public string BirthdayMailStartDate { get; set; }
   public int BirthdayMailRemainDate { get; set; }
   public Schale.FlatData.ParcelType BirthdayMailParcelType { get; set; }
@@ -1234,6 +1323,13 @@ public class ConstCommonExcelT
   public string QRIconUrlLive { get; set; }
   public string ProbablityInfoBtnLinkKR { get; set; }
   public int ClearDeckEchelonShowMaxCount { get; set; }
+  public int ExpiryStreakRecordItemReceiveDay { get; set; }
+  public int ExpirySeasonRecordItemReceiveDay { get; set; }
+  public bool EngraveContentsIsOpen { get; set; }
+  public bool TacticalRelayContentsIsOpen { get; set; }
+  public int ExSkillLevelMaxByEngrave { get; set; }
+  public int ExSkillUpgradeLevelMax { get; set; }
+  public int RaidResetCount { get; set; }
 
   public ConstCommonExcelT() {
     this.CampaignMainStageMaxRank = 0;
@@ -1288,6 +1384,7 @@ public class ConstCommonExcelT
     this.ClanMaxMember = 0;
     this.ClanSearchResultCount = 0;
     this.ClanMaxApplicant = 0;
+    this.ClanKickHistoryMax = 0;
     this.ClanRejoinCoolTimeFromSecond = 0;
     this.ClanWordBalloonMaxCharacter = 0;
     this.CallNameRenameCoolTimeFromHour = 0;
@@ -1310,7 +1407,6 @@ public class ConstCommonExcelT
     this.PostExpiredDayInventoryOverflow = 0;
     this.PostExpiredDayGameManager = 0;
     this.UILabelCharacterWrap = null;
-    this.RequestTimeOut = 0.0f;
     this.MailStorageSoftCap = 0;
     this.MailStorageHardCap = 0;
     this.ClearDeckStorageSize = 0;
@@ -1346,6 +1442,10 @@ public class ConstCommonExcelT
     this.MonthlyProductRepurchasePopupLimit = 0;
     this.CommonFavorItemTags = null;
     this.MaxApMasterCoinPerWeek = 0;
+    this.PlusMaxApMasterCoinPerWeekProductMonthlyId1 = null;
+    this.PlusMaxApMasterCoinPerWeek1 = 0;
+    this.PlusMaxApMasterCoinPerWeekProductMonthlyId2 = null;
+    this.PlusMaxApMasterCoinPerWeek2 = 0;
     this.CraftOpenExpTier1 = 0;
     this.CraftOpenExpTier2 = 0;
     this.CraftOpenExpTier3 = 0;
@@ -1384,6 +1484,7 @@ public class ConstCommonExcelT
     this.BeforehandGachaGroupId = 0;
     this.RenewalDisplayOrderDay = 0;
     this.EmblemDefaultId = 0;
+    this.StudentFrameDefaultId = 0;
     this.BirthdayMailStartDate = null;
     this.BirthdayMailRemainDate = 0;
     this.BirthdayMailParcelType = Schale.FlatData.ParcelType.None;
@@ -1445,6 +1546,13 @@ public class ConstCommonExcelT
     this.QRIconUrlLive = null;
     this.ProbablityInfoBtnLinkKR = null;
     this.ClearDeckEchelonShowMaxCount = 0;
+    this.ExpiryStreakRecordItemReceiveDay = 0;
+    this.ExpirySeasonRecordItemReceiveDay = 0;
+    this.EngraveContentsIsOpen = false;
+    this.TacticalRelayContentsIsOpen = false;
+    this.ExSkillLevelMaxByEngrave = 0;
+    this.ExSkillUpgradeLevelMax = 0;
+    this.RaidResetCount = 0;
   }
 }
 
@@ -1506,29 +1614,29 @@ static public class ConstCommonExcelVerify
       && verifier.VerifyField(tablePos, 102 /*ClanMaxMember*/, 8 /*long*/, 8, false)
       && verifier.VerifyField(tablePos, 104 /*ClanSearchResultCount*/, 8 /*long*/, 8, false)
       && verifier.VerifyField(tablePos, 106 /*ClanMaxApplicant*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 108 /*ClanRejoinCoolTimeFromSecond*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 110 /*ClanWordBalloonMaxCharacter*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 112 /*CallNameRenameCoolTimeFromHour*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 114 /*CallNameMinimumLength*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 116 /*CallNameMaximumLength*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 118 /*LobbyToScreenModeWaitTime*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 120 /*ScreenshotToLobbyButtonHideDelay*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 122 /*PrologueScenarioID01*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 124 /*PrologueScenarioID02*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 126 /*TutorialHardStage11*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 128 /*TutorialSpeedButtonStage*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 130 /*TutorialCharacterDefaultCount*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 132 /*TutorialShopCategoryType*/, 4 /*Schale.FlatData.ShopCategoryType*/, 4, false)
-      && verifier.VerifyField(tablePos, 134 /*AdventureStrategyPlayTimeLimitInSeconds*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 136 /*WeekDungoenTacticPlayTimeLimitInSeconds*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 138 /*RaidTacticPlayTimeLimitInSeconds*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 140 /*RaidOpponentListAmount*/, 8 /*long*/, 8, false)
-      && verifier.VerifyVectorOfData(tablePos, 142 /*CraftBaseGoldRequired*/, 8 /*long*/, false)
-      && verifier.VerifyField(tablePos, 144 /*PostExpiredDayAttendance*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 146 /*PostExpiredDayInventoryOverflow*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 148 /*PostExpiredDayGameManager*/, 4 /*int*/, 4, false)
-      && verifier.VerifyString(tablePos, 150 /*UILabelCharacterWrap*/, false)
-      && verifier.VerifyField(tablePos, 152 /*RequestTimeOut*/, 4 /*float*/, 4, false)
+      && verifier.VerifyField(tablePos, 108 /*ClanKickHistoryMax*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 110 /*ClanRejoinCoolTimeFromSecond*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 112 /*ClanWordBalloonMaxCharacter*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 114 /*CallNameRenameCoolTimeFromHour*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 116 /*CallNameMinimumLength*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 118 /*CallNameMaximumLength*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 120 /*LobbyToScreenModeWaitTime*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 122 /*ScreenshotToLobbyButtonHideDelay*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 124 /*PrologueScenarioID01*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 126 /*PrologueScenarioID02*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 128 /*TutorialHardStage11*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 130 /*TutorialSpeedButtonStage*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 132 /*TutorialCharacterDefaultCount*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 134 /*TutorialShopCategoryType*/, 4 /*Schale.FlatData.ShopCategoryType*/, 4, false)
+      && verifier.VerifyField(tablePos, 136 /*AdventureStrategyPlayTimeLimitInSeconds*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 138 /*WeekDungoenTacticPlayTimeLimitInSeconds*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 140 /*RaidTacticPlayTimeLimitInSeconds*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 142 /*RaidOpponentListAmount*/, 8 /*long*/, 8, false)
+      && verifier.VerifyVectorOfData(tablePos, 144 /*CraftBaseGoldRequired*/, 8 /*long*/, false)
+      && verifier.VerifyField(tablePos, 146 /*PostExpiredDayAttendance*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 148 /*PostExpiredDayInventoryOverflow*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 150 /*PostExpiredDayGameManager*/, 4 /*int*/, 4, false)
+      && verifier.VerifyString(tablePos, 152 /*UILabelCharacterWrap*/, false)
       && verifier.VerifyField(tablePos, 154 /*MailStorageSoftCap*/, 4 /*int*/, 4, false)
       && verifier.VerifyField(tablePos, 156 /*MailStorageHardCap*/, 4 /*int*/, 4, false)
       && verifier.VerifyField(tablePos, 158 /*ClearDeckStorageSize*/, 4 /*int*/, 4, false)
@@ -1564,105 +1672,117 @@ static public class ConstCommonExcelVerify
       && verifier.VerifyField(tablePos, 218 /*MonthlyProductRepurchasePopupLimit*/, 4 /*int*/, 4, false)
       && verifier.VerifyVectorOfData(tablePos, 220 /*CommonFavorItemTags*/, 4 /*Schale.FlatData.Tag*/, false)
       && verifier.VerifyField(tablePos, 222 /*MaxApMasterCoinPerWeek*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 224 /*CraftOpenExpTier1*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 226 /*CraftOpenExpTier2*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 228 /*CraftOpenExpTier3*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 230 /*CharacterEquipmentGearSlot*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 232 /*BirthDayDDay*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 234 /*RecommendedFriendsLvDifferenceLimit*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 236 /*DDosDetectCount*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 238 /*DDosCheckIntervalInSeconds*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 240 /*MaxFriendsCount*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 242 /*MaxFriendsRequest*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 244 /*FriendsSearchRequestCount*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 246 /*FriendsMaxApplicant*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 248 /*IdCardDefaultCharacterId*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 250 /*IdCardDefaultBgId*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 252 /*WorldRaidGemEnterCost*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 254 /*WorldRaidGemEnterAmout*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 256 /*FriendIdCardCommentMaxLength*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 258 /*FormationPresetNumberOfEchelonTab*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 260 /*FormationPresetNumberOfEchelon*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 262 /*FormationPresetRecentNumberOfEchelon*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 264 /*FormationPresetEchelonTabTextLength*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 266 /*FormationPresetEchelonSlotTextLength*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 268 /*CharProfileRowIntervalKr*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 270 /*CallnameLengthEn*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 272 /*CallnameLengthKr*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 274 /*NicknameLengthKr*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 276 /*ClanNameLength*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 278 /*CafePresetEditNameLength*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 280 /*FormationPresetEchelonTabTextLengthKr*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 282 /*FormationPresetEchelonSlotTextLengthKr*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 284 /*CharProfileRowIntervalJp*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 286 /*CharProfilePopupRowIntervalKr*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 288 /*CharProfilePopupRowIntervalJp*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 290 /*BeforehandGachaCount*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 292 /*LowMemorySizeGL*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 294 /*BeforehandGachaGroupId*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 296 /*RenewalDisplayOrderDay*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 298 /*EmblemDefaultId*/, 8 /*long*/, 8, false)
-      && verifier.VerifyString(tablePos, 300 /*BirthdayMailStartDate*/, false)
-      && verifier.VerifyField(tablePos, 302 /*BirthdayMailRemainDate*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 304 /*BirthdayMailParcelType*/, 4 /*Schale.FlatData.ParcelType*/, 4, false)
-      && verifier.VerifyField(tablePos, 306 /*BirthdayMailParcelId*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 308 /*BirthdayMailParcelAmount*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 310 /*ClearDeckAverageDeckCount*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 312 /*ClearDeckWorldRaidSaveConditionCoefficient*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 314 /*ClearDeckShowCount*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 316 /*CharacterMaxLevel*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 318 /*PotentialBonusStatMaxLevelMaxHP*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 320 /*PotentialBonusStatMaxLevelAttackPower*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 322 /*PotentialBonusStatMaxLevelHealPower*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 324 /*PotentialOpenConditionCharacterLevel*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 326 /*AssistStrangerMinLevel*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 328 /*ClanChattingNoticeCautionDelay*/, 4 /*float*/, 4, false)
-      && verifier.VerifyField(tablePos, 330 /*CallNameWaitTimeGL*/, 4 /*float*/, 4, false)
-      && verifier.VerifyField(tablePos, 332 /*AssistStrangerMaxLevel*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 334 /*MaxBlockedUserCount*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 336 /*CafeRandomVisitMinComfortBonus*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 338 /*CafeRandomVisitMinLastLogin*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 340 /*CafeTravelSyncIntervalByMillisec*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 342 /*RankBracketPercentage1*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 344 /*RankBracketPercentage2*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 346 /*RankBracketPercentage3*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 348 /*RankBracketPercentage4*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 350 /*RankBracketPercentage5*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 352 /*RankBracketPercentage6*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 354 /*RankBracketPercentage7*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 356 /*ExpiryBattlePassItemReceiveDay*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 358 /*BattlePassFlavorTextIdleDurationMilliSec*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 360 /*BattlePassEndImminentDay*/, 4 /*int*/, 4, false)
-      && verifier.VerifyString(tablePos, 362 /*BattlePassExpIconPath*/, false)
-      && verifier.VerifyField(tablePos, 364 /*CafeCameraDragThreshold*/, 4 /*float*/, 4, false)
-      && verifier.VerifyField(tablePos, 366 /*CafeSummonTicketBuyLimitForValidate*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 368 /*BattlePassNotifyDateGL*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 370 /*PurchaseMailExpiredDayGL*/, 4 /*int*/, 4, false)
-      && verifier.VerifyString(tablePos, 372 /*ReviewEventDateGL*/, false)
-      && verifier.VerifyField(tablePos, 374 /*ReviewEventStageIDGL*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 376 /*ReviewEventCharIDGL*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 378 /*AutoCraftPresetCountLimit*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 380 /*AutoCraftNodeSelectCount*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 382 /*CraftPresetNameMaxLength*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 384 /*SelectionWaitTime*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 386 /*RewardWaitTime*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 388 /*EpisodeContinueWaitTime*/, 8 /*long*/, 8, false)
-      && verifier.VerifyField(tablePos, 390 /*ScenarioAutoDelayMillisecLong*/, 4 /*float*/, 4, false)
-      && verifier.VerifyField(tablePos, 392 /*ScenarioAutoDelayMillisec*/, 4 /*float*/, 4, false)
-      && verifier.VerifyField(tablePos, 394 /*ScenarioAutoDelayMillisecShort*/, 4 /*float*/, 4, false)
-      && verifier.VerifyField(tablePos, 396 /*ScenarioAutoDelayMillisecVeryShort*/, 4 /*float*/, 4, false)
-      && verifier.VerifyField(tablePos, 398 /*PcBuildEnterInformation*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 400 /*ComebackUserStandardDay*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 402 /*ComebackUserLogSaveDay*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 404 /*ComeBackActivateCooldown*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 406 /*CafeCopyPresetSlotCount*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 408 /*ExpiryProductDailyRecordItemReceiveDay*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 410 /*NewbieUserStandardDay*/, 4 /*int*/, 4, false)
-      && verifier.VerifyField(tablePos, 412 /*NewbieStateHoldDay*/, 4 /*int*/, 4, false)
-      && verifier.VerifyString(tablePos, 414 /*QRIconUrlDev*/, false)
-      && verifier.VerifyString(tablePos, 416 /*QRIconUrlLive*/, false)
-      && verifier.VerifyString(tablePos, 418 /*ProbablityInfoBtnLinkKR*/, false)
-      && verifier.VerifyField(tablePos, 420 /*ClearDeckEchelonShowMaxCount*/, 4 /*int*/, 4, false)
+      && verifier.VerifyVectorOfData(tablePos, 224 /*PlusMaxApMasterCoinPerWeekProductMonthlyId1*/, 8 /*long*/, false)
+      && verifier.VerifyField(tablePos, 226 /*PlusMaxApMasterCoinPerWeek1*/, 8 /*long*/, 8, false)
+      && verifier.VerifyVectorOfData(tablePos, 228 /*PlusMaxApMasterCoinPerWeekProductMonthlyId2*/, 8 /*long*/, false)
+      && verifier.VerifyField(tablePos, 230 /*PlusMaxApMasterCoinPerWeek2*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 232 /*CraftOpenExpTier1*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 234 /*CraftOpenExpTier2*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 236 /*CraftOpenExpTier3*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 238 /*CharacterEquipmentGearSlot*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 240 /*BirthDayDDay*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 242 /*RecommendedFriendsLvDifferenceLimit*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 244 /*DDosDetectCount*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 246 /*DDosCheckIntervalInSeconds*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 248 /*MaxFriendsCount*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 250 /*MaxFriendsRequest*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 252 /*FriendsSearchRequestCount*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 254 /*FriendsMaxApplicant*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 256 /*IdCardDefaultCharacterId*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 258 /*IdCardDefaultBgId*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 260 /*WorldRaidGemEnterCost*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 262 /*WorldRaidGemEnterAmout*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 264 /*FriendIdCardCommentMaxLength*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 266 /*FormationPresetNumberOfEchelonTab*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 268 /*FormationPresetNumberOfEchelon*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 270 /*FormationPresetRecentNumberOfEchelon*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 272 /*FormationPresetEchelonTabTextLength*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 274 /*FormationPresetEchelonSlotTextLength*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 276 /*CharProfileRowIntervalKr*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 278 /*CallnameLengthEn*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 280 /*CallnameLengthKr*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 282 /*NicknameLengthKr*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 284 /*ClanNameLength*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 286 /*CafePresetEditNameLength*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 288 /*FormationPresetEchelonTabTextLengthKr*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 290 /*FormationPresetEchelonSlotTextLengthKr*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 292 /*CharProfileRowIntervalJp*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 294 /*CharProfilePopupRowIntervalKr*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 296 /*CharProfilePopupRowIntervalJp*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 298 /*BeforehandGachaCount*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 300 /*LowMemorySizeGL*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 302 /*BeforehandGachaGroupId*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 304 /*RenewalDisplayOrderDay*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 306 /*EmblemDefaultId*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 308 /*StudentFrameDefaultId*/, 8 /*long*/, 8, false)
+      && verifier.VerifyString(tablePos, 310 /*BirthdayMailStartDate*/, false)
+      && verifier.VerifyField(tablePos, 312 /*BirthdayMailRemainDate*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 314 /*BirthdayMailParcelType*/, 4 /*Schale.FlatData.ParcelType*/, 4, false)
+      && verifier.VerifyField(tablePos, 316 /*BirthdayMailParcelId*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 318 /*BirthdayMailParcelAmount*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 320 /*ClearDeckAverageDeckCount*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 322 /*ClearDeckWorldRaidSaveConditionCoefficient*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 324 /*ClearDeckShowCount*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 326 /*CharacterMaxLevel*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 328 /*PotentialBonusStatMaxLevelMaxHP*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 330 /*PotentialBonusStatMaxLevelAttackPower*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 332 /*PotentialBonusStatMaxLevelHealPower*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 334 /*PotentialOpenConditionCharacterLevel*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 336 /*AssistStrangerMinLevel*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 338 /*ClanChattingNoticeCautionDelay*/, 4 /*float*/, 4, false)
+      && verifier.VerifyField(tablePos, 340 /*CallNameWaitTimeGL*/, 4 /*float*/, 4, false)
+      && verifier.VerifyField(tablePos, 342 /*AssistStrangerMaxLevel*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 344 /*MaxBlockedUserCount*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 346 /*CafeRandomVisitMinComfortBonus*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 348 /*CafeRandomVisitMinLastLogin*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 350 /*CafeTravelSyncIntervalByMillisec*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 352 /*RankBracketPercentage1*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 354 /*RankBracketPercentage2*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 356 /*RankBracketPercentage3*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 358 /*RankBracketPercentage4*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 360 /*RankBracketPercentage5*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 362 /*RankBracketPercentage6*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 364 /*RankBracketPercentage7*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 366 /*ExpiryBattlePassItemReceiveDay*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 368 /*BattlePassFlavorTextIdleDurationMilliSec*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 370 /*BattlePassEndImminentDay*/, 4 /*int*/, 4, false)
+      && verifier.VerifyString(tablePos, 372 /*BattlePassExpIconPath*/, false)
+      && verifier.VerifyField(tablePos, 374 /*CafeCameraDragThreshold*/, 4 /*float*/, 4, false)
+      && verifier.VerifyField(tablePos, 376 /*CafeSummonTicketBuyLimitForValidate*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 378 /*BattlePassNotifyDateGL*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 380 /*PurchaseMailExpiredDayGL*/, 4 /*int*/, 4, false)
+      && verifier.VerifyString(tablePos, 382 /*ReviewEventDateGL*/, false)
+      && verifier.VerifyField(tablePos, 384 /*ReviewEventStageIDGL*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 386 /*ReviewEventCharIDGL*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 388 /*AutoCraftPresetCountLimit*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 390 /*AutoCraftNodeSelectCount*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 392 /*CraftPresetNameMaxLength*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 394 /*SelectionWaitTime*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 396 /*RewardWaitTime*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 398 /*EpisodeContinueWaitTime*/, 8 /*long*/, 8, false)
+      && verifier.VerifyField(tablePos, 400 /*ScenarioAutoDelayMillisecLong*/, 4 /*float*/, 4, false)
+      && verifier.VerifyField(tablePos, 402 /*ScenarioAutoDelayMillisec*/, 4 /*float*/, 4, false)
+      && verifier.VerifyField(tablePos, 404 /*ScenarioAutoDelayMillisecShort*/, 4 /*float*/, 4, false)
+      && verifier.VerifyField(tablePos, 406 /*ScenarioAutoDelayMillisecVeryShort*/, 4 /*float*/, 4, false)
+      && verifier.VerifyField(tablePos, 408 /*PcBuildEnterInformation*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 410 /*ComebackUserStandardDay*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 412 /*ComebackUserLogSaveDay*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 414 /*ComeBackActivateCooldown*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 416 /*CafeCopyPresetSlotCount*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 418 /*ExpiryProductDailyRecordItemReceiveDay*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 420 /*NewbieUserStandardDay*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 422 /*NewbieStateHoldDay*/, 4 /*int*/, 4, false)
+      && verifier.VerifyString(tablePos, 424 /*QRIconUrlDev*/, false)
+      && verifier.VerifyString(tablePos, 426 /*QRIconUrlLive*/, false)
+      && verifier.VerifyString(tablePos, 428 /*ProbablityInfoBtnLinkKR*/, false)
+      && verifier.VerifyField(tablePos, 430 /*ClearDeckEchelonShowMaxCount*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 432 /*ExpiryStreakRecordItemReceiveDay*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 434 /*ExpirySeasonRecordItemReceiveDay*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 436 /*EngraveContentsIsOpen*/, 1 /*bool*/, 1, false)
+      && verifier.VerifyField(tablePos, 438 /*TacticalRelayContentsIsOpen*/, 1 /*bool*/, 1, false)
+      && verifier.VerifyField(tablePos, 440 /*ExSkillLevelMaxByEngrave*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 442 /*ExSkillUpgradeLevelMax*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 444 /*RaidResetCount*/, 4 /*int*/, 4, false)
       && verifier.VerifyTableEnd(tablePos);
   }
 }

@@ -64,11 +64,9 @@ public class EventHandler : ProtocolHandlerBase
         EventRewardIncreaseRequest request,
         EventRewardIncreaseResponse response)
     {
-        var account = await _sessionService.GetAuthenticatedUser(db, request.SessionKey);
+        await _sessionService.GetAuthenticatedUser(db, request.SessionKey);
 
         response.EventRewardIncreaseDBs = [];
-        if (account.GameSettings.EnableMultiFloorRaid)
-            response.ServerTimeTicks = MultiFloorRaidHandler.MultiFloorRaidDateTime.Ticks;
 
         return response;
     }

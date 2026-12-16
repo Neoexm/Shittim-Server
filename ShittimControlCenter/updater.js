@@ -22,7 +22,7 @@ function extractZip(zipPath, destDir) {
   if (process.platform !== 'win32') return run('unzip', ['-o', zipPath, '-d', destDir]);
   // -DestinationPath has no -Literal counterpart and is wildcard-interpreted, so an install under a folder like "Blue Archive [EN]" fails with "already exists" and extracts nothing, while "Games [SSD" fails as an invalid pattern. Escaping is the documented way out. tar needs none of this but loses non-ASCII in its argv - it converts to the ANSI codepage and then cannot chdir - so a Japanese path arrives here having already fallen through.
   const strictPs = `$ProgressPreference='SilentlyContinue'; $ErrorActionPreference='Stop'; ` +
-    `try { Expand-Archive -LiteralPath ${psQuote(zipPath)} -DestinationPath ([System.Management.Automation.WildcardPattern]::Escape(${psQuote(destDir)})) -Force } ` +
+    `try { Import-Module (Join-Path $PSHOME 'Modules/Microsoft.PowerShell.Archive/Microsoft.PowerShell.Archive.psd1'); Expand-Archive -LiteralPath ${psQuote(zipPath)} -DestinationPath ([System.Management.Automation.WildcardPattern]::Escape(${psQuote(destDir)})) -Force } ` +
     `catch { [Console]::Error.WriteLine($_.Exception.Message); exit 1 }`;
   const psFallback = () => run('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', strictPs]);
   const tar = path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'tar.exe');

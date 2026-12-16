@@ -63,8 +63,33 @@ public class CafeManager
         SchaleDataContext context, AccountDBServer account, long cafeDBId)
     {
         var cafe = context.Cafes.GetCafeByCafeDBId(account.ServerId, cafeDBId);
-        await RefreshVisitors(context, account, [cafe]);
+        if (cafe.IsNew)
+        {
+            cafe.VisitAcknowledgedTime = cafe.VisitUpdateTime;
+            await context.SaveChangesAsync();
+        }
         return cafe;
+    }
+
+    internal async Task PrepareGuestCafe(SchaleDataContext context, AccountDBServer account)
+    {
+        var cafes = await context.GetAccountCafes(account.ServerId).ToListAsync();
+        if (!cafes.Any(x => x.CafeId == 1))
+        {
+            var cafe = new CafeDBServer(account, 1);
+            context.Cafes.Add(cafe);
+            await context.SaveChangesAsync();
+            cafes.Add(cafe);
+        }
+
+        await RepairFurniture(context, account, cafes);
+        await RefreshVisitors(context, account, cafes);
+        foreach (var cafe in cafes)
+        {
+            cafe.ProductionDB ??= new CafeProductionDBServer();
+            cafe.ProductionDB.CafeDBId = cafe.CafeDBId;
+            await UpdateCafeData(context, account, cafe);
+        }
     }
 
     // visitors turn over on the 04:00/16:00 resets like live. the client mostly never asks for cafe data outside login sync, so this has to run wherever cafes go out on the wire.
@@ -84,7 +109,7 @@ public class CafeManager
         {
             cafe.CafeVisitCharacterDBs = CafeService.CreateRandomVisitor(characters, _characterExcel);
             cafe.VisitUpdateTime = now;
-            cafe.IsNew = true;
+            cafe.LastUpdate = now;
             context.Cafes.Update(cafe);
         }
 
@@ -345,67 +370,91 @@ public class CafeManager
         return (consumeResultData.ConsumeResult, parcelResolver.ParcelResult);
     }
 
-    public async Task<(List<CafeDBServer>, List<FurnitureDBServer>)> CafeApplyTemplate(
+    public Task<(List<CafeDBServer>, List<FurnitureDBServer>)> CafeApplyTemplate(
         SchaleDataContext context, AccountDBServer account, CafeApplyTemplateRequest req)
     {
-        var cafeDb = context.Cafes.GetCafeByCafeDBId(account.ServerId, req.CafeDBId);
+        var template = _furnitureTemplateElementExcel.Where(x => x.FurnitureTemplateId == req.TemplateId).OrderBy(x => x.Order)
+            .Select(x => new CafeLayoutPlacement { FurnitureId = x.FurnitureId, Location = x.Location, PositionX = x.PositionX, PositionY = x.PositionY, Rotation = x.Rotation }).ToList();
+        if (template.Count == 0)
+            throw new WebAPIException(WebAPIErrorCode.CafeTemplateNotFound);
 
-        var deployedFurnitures = context.GetAccountFurnitures(account.ServerId)
-            .Where(x =>
-                x.CafeDBId == req.CafeDBId &&
-                x.ItemDeploySequence != 0 &&
-                x.Location != FurnitureLocation.Inventory
-            ).ToList();
+        return ApplyCafeLayout(context, account, req.CafeDBId, req.UseOtherCafeFurniture, template);
+    }
 
-        if (deployedFurnitures.Count > 0)
-            context.Furnitures.RemoveRange(deployedFurnitures);
+    internal async Task<(List<CafeDBServer>, List<FurnitureDBServer>)> ApplyCafeLayout(
+        SchaleDataContext context, AccountDBServer account, long cafeDbId, bool useOtherCafeFurniture, List<CafeLayoutPlacement> layout)
+    {
+        await using var transaction = await context.Database.BeginTransactionAsync();
+        var cafes = context.GetAccountCafes(account.ServerId).ToList();
+        if (!cafes.Any(x => x.CafeDBId == cafeDbId))
+            throw new WebAPIException(WebAPIErrorCode.CafeNotFound);
 
-        CafeService.AddToInventory(context, account.ServerId, deployedFurnitures);
-        await context.SaveChangesAsync();
+        var furniture = context.GetAccountFurnitures(account.ServerId).OrderBy(x => x.ServerId).ToList();
+        var deployed = furniture.Where(x => x.ItemDeploySequence != 0 && x.Location > FurnitureLocation.Inventory).ToList();
+        var current = deployed.Where(x => x.CafeDBId == cafeDbId).ToList();
+        var stacks = furniture.Where(x => x.ItemDeploySequence == 0 && x.Location == FurnitureLocation.Inventory && x.StackCount > 0).ToList();
+        var interiors = _furnitureExcel.Where(x => _nonInteriorSubCategories.Contains(x.SubCategory)).ToDictionary(x => x.Id, x => x.SubCategory);
+        var otherRooms = cafes.Where(x => x.CafeDBId != cafeDbId).Select(x => x.CafeDBId).ToHashSet();
+        var otherFurniture = useOtherCafeFurniture
+            ? deployed.Where(x => otherRooms.Contains(x.CafeDBId) && !interiors.ContainsKey(x.UniqueId)).ToList()
+            : [];
 
-        var furnitureData = _furnitureTemplateElementExcel
-            .Where(x => x.FurnitureTemplateId == req.TemplateId)
-            .Select(x => new FurnitureDBServer
-            {
-                CafeDBId = req.CafeDBId,
-                UniqueId = x.FurnitureId,
-                Location = x.Location,
-                PositionX = x.PositionX,
-                PositionY = x.PositionY,
-                Rotation = x.Rotation,
-                StackCount = 1
-            })
-            .ToList();
-
-        context.AddFurnitures(account.ServerId, [.. furnitureData]);
-        await context.SaveChangesAsync();
-
-        foreach (var furniture in furnitureData)
+        var placed = new HashSet<FurnitureDBServer>();
+        var replacedInteriors = new HashSet<FurnitureSubCategory>();
+        var changedCafes = new HashSet<long> { cafeDbId };
+        foreach (var element in layout)
         {
-            furniture.ItemDeploySequence = furniture.ServerId;
-        }
-        // sequences have to hit the database before the stack lookup below - the fresh template rows sit at sequence 0 until then and the inventory query would eat them instead of the stacks
-        await context.SaveChangesAsync();
+            var interior = interiors.TryGetValue(element.FurnitureId, out var category);
+            if (interior && replacedInteriors.Contains(category))
+                continue;
 
-        foreach (var furniture in furnitureData)
-        {
-            // the rows added above are already the deployed copies - only an owned stack needs consuming, anything the account lacks is simply granted
-            var inventoryFurniture = context.Furnitures.FirstOrDefault(x =>
-                x.AccountServerId == account.ServerId && x.UniqueId == furniture.UniqueId && x.ItemDeploySequence == 0);
-            if (inventoryFurniture != null)
+            var piece = current.FirstOrDefault(x => x.UniqueId == element.FurnitureId && !placed.Contains(x));
+            if (piece == null)
             {
-                inventoryFurniture.StackCount--;
-                if (inventoryFurniture.StackCount <= 0)
-                    context.Furnitures.Remove(inventoryFurniture);
+                var stack = stacks.FirstOrDefault(x => x.UniqueId == element.FurnitureId && x.StackCount > 0);
+                if (stack != null)
+                {
+                    stack.StackCount--;
+                    piece = new FurnitureDBServer { AccountServerId = account.ServerId, UniqueId = stack.UniqueId, StackCount = 1 };
+                    context.Furnitures.Add(piece);
+                }
+                else
+                {
+                    piece = otherFurniture.FirstOrDefault(x => x.UniqueId == element.FurnitureId && !placed.Contains(x));
+                    if (piece == null)
+                        continue;
+                    changedCafes.Add(piece.CafeDBId);
+                }
             }
+
+            piece.CafeDBId = cafeDbId;
+            piece.Location = element.Location;
+            piece.PositionX = element.PositionX;
+            piece.PositionY = element.PositionY;
+            piece.Rotation = element.Rotation;
+            placed.Add(piece);
+            if (interior)
+                replacedInteriors.Add(category);
         }
+
+        if (placed.Count == 0)
+            return (cafes, furniture);
+
+        var stored = current.Where(x => !placed.Contains(x) && (!interiors.TryGetValue(x.UniqueId, out var category) || replacedInteriors.Contains(category))).ToList();
+        context.Furnitures.RemoveRange(stored);
+        context.Furnitures.RemoveRange(stacks.Where(x => x.StackCount == 0));
         await context.SaveChangesAsync();
-        await UpdateCafeData(context, account, cafeDb);
 
-        var allCafes = context.GetAccountCafes(account.ServerId).ToList();
-        var allFurnitures = context.GetAccountFurnitures(account.ServerId).ToList();
+        foreach (var piece in placed.Where(x => x.ItemDeploySequence == 0))
+            piece.ItemDeploySequence = piece.ServerId;
+        await context.SaveChangesAsync();
 
-        return (allCafes, allFurnitures);
+        CafeService.AddToInventory(context, account.ServerId, stored);
+        foreach (var cafe in cafes.Where(x => changedCafes.Contains(x.CafeDBId)))
+            await UpdateCafeData(context, account, cafe);
+
+        await transaction.CommitAsync();
+        return (cafes, context.GetAccountFurnitures(account.ServerId).ToList());
     }
 
     public async Task<(CafeDBServer, List<CafeDBServer>, ParcelResultDB)> CafeReceiveCurrency(

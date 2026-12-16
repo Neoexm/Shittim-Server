@@ -26,6 +26,7 @@ namespace Schale.Data
         public DbSet<EchelonPresetDBServer> EchelonPresets { get; set; }
         public DbSet<EchelonPresetGroupDBServer> EchelonPresetGroups { get; set; }
         public DbSet<CafeDBServer> Cafes { get; set; }
+        public DbSet<CafeLayoutDBServer> CafeLayouts { get; set; }
         public DbSet<FurnitureDBServer> Furnitures { get; set; }
         public DbSet<MemoryLobbyDBServer> MemoryLobbies { get; set; }
         public DbSet<MailDBServer> Mails { get; set; }
@@ -199,6 +200,10 @@ namespace Schale.Data
             modelBuilder.Entity<EchelonPresetGroupDBServer>().Property(x => x.ServerId).ValueGeneratedOnAdd();
             modelBuilder.Entity<EchelonPresetGroupDBServer>().Property(x => x.PresetDBs).HasJsonConversion();
             modelBuilder.Entity<EchelonPresetGroupDBServer>().Property(x => x.Item).HasJsonConversion();
+
+            modelBuilder.Entity<CafeLayoutDBServer>().HasOne<AccountDBServer>().WithMany().HasForeignKey(x => x.AccountServerId);
+            modelBuilder.Entity<CafeLayoutDBServer>().HasIndex(x => new { x.AccountServerId, x.SlotId }).IsUnique();
+            modelBuilder.Entity<CafeLayoutDBServer>().Property(x => x.Furniture).HasJsonConversion();
 
             modelBuilder.Entity<CafeDBServer>().Property(x => x.CafeDBId).ValueGeneratedOnAdd();
             modelBuilder.Entity<CafeDBServer>().Property(x => x.CafeVisitCharacterDBs).HasJsonConversion();

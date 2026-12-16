@@ -18,16 +18,16 @@ namespace Shittim.Managers
             services.AddSingleton<GearManager>();
             services.AddSingleton<ItemManager>();
             services.AddSingleton<MailManager>();
-            services.AddSingleton<RaidManager>();
             services.AddSingleton<ScenarioManager>();
             services.AddSingleton<SchoolDungeonManager>();
             services.AddSingleton<ShopManager>();
             services.AddSingleton<TimeAttackDungeonManager>();
             services.AddSingleton<WeekDungeonManager>();
-            services.AddSingleton<WorldRaidManager>();
             services.AddSingleton<EventContentCampaignManager>();
             services.AddSingleton<MissionService>();
             services.AddSingleton<AttendanceService>();
+            services.AddSingleton<SeasonRecordService>();
+            services.AddSingleton<StreakRecordService>();
             services.AddSingleton<EventContentCollectionService>();
             services.AddSingleton<MiniGameMissionService>();
             services.AddSingleton<TableBoardMapService>();

@@ -33,7 +33,7 @@ Both HTTP ports are configurable. If the gateway port is set to the same value a
 ## Startup order
 
 1. Console hardening (disables QuickEdit on Windows and replaces `Console.Out` with a non-blocking writer, so a saturated pipe buffer can never block a request thread).
-2. `Config.Load()`, then the saved server notice, the event schedule override and the cached world raid manifest.
+2. `Config.Load()`, then the saved server notice and the event schedule override.
 3. The version resolver decides the data version and CDN base URL.
 4. Console commands are discovered by reflection.
 5. Excel resources are checked and downloaded if the version moved.
@@ -48,7 +48,7 @@ Both HTTP ports are configurable. If the gateway port is set to the same value a
 
 Progress lives in SQLite (`shittim.sqlite3` by default) through EF Core. Game data - characters, stages, items, events, everything static - lives in `ExcelDB.db`, a SQLCipher-encrypted database shipped with the client. See [Excel data](excel-data.md).
 
-A handful of things live in JSON files next to the build rather than in either database: the gacha rate override, the server notice, the event schedule override, the world raid manifest, and the custom character registry.
+A handful of things live in JSON files next to the build rather than in either database: the gacha rate override, the server notice, the event schedule override, and the custom character registry.
 
 ## Error handling
 

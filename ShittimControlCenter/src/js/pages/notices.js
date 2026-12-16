@@ -8,7 +8,6 @@ const FLAG_DESC = {
   HasUnreadMail: 'Lights the mailbox badge. The server already raises this by itself whenever the account has unread mail.',
   NewToastDetected: 'Client fetches and shows its queued toast notifications.',
   CanReceiveArenaDailyReward: 'Badges the arena daily reward as claimable.',
-  CanReceiveRaidReward: 'Badges Total Assault rewards as claimable.',
   ServerMaintenance: 'Read on every reply, but the maintenance screen itself comes from the gate on the right, not from this bit.',
   CannotReceiveMail: 'Mailbox is full, so the client stops offering to claim.',
   InventoryFullRewardMail: 'Tells the player rewards went to mail because the inventory was full.',

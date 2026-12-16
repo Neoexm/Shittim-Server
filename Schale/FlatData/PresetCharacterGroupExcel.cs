@@ -59,6 +59,9 @@ public struct PresetCharacterGroupExcel : IFlatbufferObject
   public int PotentialLevel02 { get { int o = __p.__offset(64); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
   public Schale.FlatData.PotentialStatBonusRateType PotentialType03 { get { int o = __p.__offset(66); return o != 0 ? (Schale.FlatData.PotentialStatBonusRateType)__p.bb.GetInt(o + __p.bb_pos) : Schale.FlatData.PotentialStatBonusRateType.None; } }
   public int PotentialLevel03 { get { int o = __p.__offset(68); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int EngraveLevelEgo { get { int o = __p.__offset(70); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int EngraveLevelConscious { get { int o = __p.__offset(72); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
+  public int EngraveLevelUnconscious { get { int o = __p.__offset(74); return o != 0 ? __p.bb.GetInt(o + __p.bb_pos) : (int)0; } }
 
   public static Offset<Schale.FlatData.PresetCharacterGroupExcel> CreatePresetCharacterGroupExcel(FlatBufferBuilder builder,
       long PresetCharacterGroupId = 0,
@@ -93,9 +96,15 @@ public struct PresetCharacterGroupExcel : IFlatbufferObject
       Schale.FlatData.PotentialStatBonusRateType PotentialType02 = Schale.FlatData.PotentialStatBonusRateType.None,
       int PotentialLevel02 = 0,
       Schale.FlatData.PotentialStatBonusRateType PotentialType03 = Schale.FlatData.PotentialStatBonusRateType.None,
-      int PotentialLevel03 = 0) {
-    builder.StartTable(33);
+      int PotentialLevel03 = 0,
+      int EngraveLevelEgo = 0,
+      int EngraveLevelConscious = 0,
+      int EngraveLevelUnconscious = 0) {
+    builder.StartTable(36);
     PresetCharacterGroupExcel.AddPresetCharacterGroupId(builder, PresetCharacterGroupId);
+    PresetCharacterGroupExcel.AddEngraveLevelUnconscious(builder, EngraveLevelUnconscious);
+    PresetCharacterGroupExcel.AddEngraveLevelConscious(builder, EngraveLevelConscious);
+    PresetCharacterGroupExcel.AddEngraveLevelEgo(builder, EngraveLevelEgo);
     PresetCharacterGroupExcel.AddPotentialLevel03(builder, PotentialLevel03);
     PresetCharacterGroupExcel.AddPotentialType03(builder, PotentialType03);
     PresetCharacterGroupExcel.AddPotentialLevel02(builder, PotentialLevel02);
@@ -131,7 +140,7 @@ public struct PresetCharacterGroupExcel : IFlatbufferObject
     return PresetCharacterGroupExcel.EndPresetCharacterGroupExcel(builder);
   }
 
-  public static void StartPresetCharacterGroupExcel(FlatBufferBuilder builder) { builder.StartTable(33); }
+  public static void StartPresetCharacterGroupExcel(FlatBufferBuilder builder) { builder.StartTable(36); }
   public static void AddPresetCharacterGroupId(FlatBufferBuilder builder, long presetCharacterGroupId) { builder.AddLong(0, presetCharacterGroupId, 0); }
   public static void AddGetPresetType(FlatBufferBuilder builder, StringOffset getPresetTypeOffset) { builder.AddOffset(1, getPresetTypeOffset.Value, 0); }
   public static void AddLevel(FlatBufferBuilder builder, int level) { builder.AddInt(2, level, 0); }
@@ -165,6 +174,9 @@ public struct PresetCharacterGroupExcel : IFlatbufferObject
   public static void AddPotentialLevel02(FlatBufferBuilder builder, int potentialLevel02) { builder.AddInt(30, potentialLevel02, 0); }
   public static void AddPotentialType03(FlatBufferBuilder builder, Schale.FlatData.PotentialStatBonusRateType potentialType03) { builder.AddInt(31, (int)potentialType03, 0); }
   public static void AddPotentialLevel03(FlatBufferBuilder builder, int potentialLevel03) { builder.AddInt(32, potentialLevel03, 0); }
+  public static void AddEngraveLevelEgo(FlatBufferBuilder builder, int engraveLevelEgo) { builder.AddInt(33, engraveLevelEgo, 0); }
+  public static void AddEngraveLevelConscious(FlatBufferBuilder builder, int engraveLevelConscious) { builder.AddInt(34, engraveLevelConscious, 0); }
+  public static void AddEngraveLevelUnconscious(FlatBufferBuilder builder, int engraveLevelUnconscious) { builder.AddInt(35, engraveLevelUnconscious, 0); }
   public static Offset<Schale.FlatData.PresetCharacterGroupExcel> EndPresetCharacterGroupExcel(FlatBufferBuilder builder) {
     int o = builder.EndTable();
     return new Offset<Schale.FlatData.PresetCharacterGroupExcel>(o);
@@ -209,6 +221,9 @@ public struct PresetCharacterGroupExcel : IFlatbufferObject
     _o.PotentialLevel02 = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.PotentialLevel02, key) : this.PotentialLevel02;
     _o.PotentialType03 = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.PotentialType03, key) : this.PotentialType03;
     _o.PotentialLevel03 = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.PotentialLevel03, key) : this.PotentialLevel03;
+    _o.EngraveLevelEgo = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.EngraveLevelEgo, key) : this.EngraveLevelEgo;
+    _o.EngraveLevelConscious = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.EngraveLevelConscious, key) : this.EngraveLevelConscious;
+    _o.EngraveLevelUnconscious = TableEncryptionService.UseEncryption ? TableEncryptionService.Convert(this.EngraveLevelUnconscious, key) : this.EngraveLevelUnconscious;
   }
   public static Offset<Schale.FlatData.PresetCharacterGroupExcel> Pack(FlatBufferBuilder builder, PresetCharacterGroupExcelT _o) {
     if (_o == null) return default(Offset<Schale.FlatData.PresetCharacterGroupExcel>);
@@ -247,7 +262,10 @@ public struct PresetCharacterGroupExcel : IFlatbufferObject
       _o.PotentialType02,
       _o.PotentialLevel02,
       _o.PotentialType03,
-      _o.PotentialLevel03);
+      _o.PotentialLevel03,
+      _o.EngraveLevelEgo,
+      _o.EngraveLevelConscious,
+      _o.EngraveLevelUnconscious);
   }
 }
 
@@ -286,6 +304,9 @@ public class PresetCharacterGroupExcelT
   public int PotentialLevel02 { get; set; }
   public Schale.FlatData.PotentialStatBonusRateType PotentialType03 { get; set; }
   public int PotentialLevel03 { get; set; }
+  public int EngraveLevelEgo { get; set; }
+  public int EngraveLevelConscious { get; set; }
+  public int EngraveLevelUnconscious { get; set; }
 
   public PresetCharacterGroupExcelT() {
     this.PresetCharacterGroupId = 0;
@@ -321,6 +342,9 @@ public class PresetCharacterGroupExcelT
     this.PotentialLevel02 = 0;
     this.PotentialType03 = Schale.FlatData.PotentialStatBonusRateType.None;
     this.PotentialLevel03 = 0;
+    this.EngraveLevelEgo = 0;
+    this.EngraveLevelConscious = 0;
+    this.EngraveLevelUnconscious = 0;
   }
 }
 
@@ -363,6 +387,9 @@ static public class PresetCharacterGroupExcelVerify
       && verifier.VerifyField(tablePos, 64 /*PotentialLevel02*/, 4 /*int*/, 4, false)
       && verifier.VerifyField(tablePos, 66 /*PotentialType03*/, 4 /*Schale.FlatData.PotentialStatBonusRateType*/, 4, false)
       && verifier.VerifyField(tablePos, 68 /*PotentialLevel03*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 70 /*EngraveLevelEgo*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 72 /*EngraveLevelConscious*/, 4 /*int*/, 4, false)
+      && verifier.VerifyField(tablePos, 74 /*EngraveLevelUnconscious*/, 4 /*int*/, 4, false)
       && verifier.VerifyTableEnd(tablePos);
   }
 }

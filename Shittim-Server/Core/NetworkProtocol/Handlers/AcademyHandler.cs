@@ -208,6 +208,7 @@ public class AcademyHandler : ProtocolHandlerBase
 
         var resolver = await _parcelHandler.BuildParcel(db, account, parcels);
         response.ParcelResultDB = resolver.ParcelResult;
+        response.ParcelResultDB.DisplaySequence = response.ParcelResultDB.DisplaySequence?.Where(x => x.Amount > 0).ToList();
 
         zoneRecords.Add(rewardRow.Id);
         academy.LastUpdate = account.GameSettings.ServerDateTime();
@@ -216,13 +217,12 @@ public class AcademyHandler : ProtocolHandlerBase
         else
             db.Academies.Update(academy);
 
-        await db.SaveChangesAsync();
-
-        response.AcademyDB = _mapper.Map<AcademyDB>(academy);
-
         // Official's Academy_AttendSchedule ticks the schedule dailies (MissionProgressDBs on every captured attend).
         var updatedMissions = _missionService.UpdateMissionProgress(
             db, account, MissionCompleteConditionType.Reset_CompleteScheduleCount);
+        await db.SaveChangesAsync();
+
+        response.AcademyDB = _mapper.Map<AcademyDB>(academy);
         if (updatedMissions.Count > 0)
             response.MissionProgressDBs = updatedMissions;
 

@@ -14,6 +14,8 @@ public enum PurchaseSourceType : int
   ProductSelect = 4,
   ProductGooglePoint = 5,
   ProductDailyRecord = 6,
+  ProductStreakRecord = 7,
+  ProductPickupPackage_UseGlobal = 8,
 };
 
 

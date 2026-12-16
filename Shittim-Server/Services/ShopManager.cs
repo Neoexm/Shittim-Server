@@ -387,15 +387,29 @@ public class ShopManager
     {
         var dateTime = account.GameSettings.ServerDateTime();
         var purchases = context.GetAccountShopPurchases(account.ServerId).ToList();
+        var shopInfos = _excelTableService.GetTable<ShopInfoExcelT>();
+        var month = PeriodStart(PurchaseCountResetType.Month, dateTime).Month;
 
         List<ShopInfoDB> CategoryList = [];
         foreach (ShopCategoryType shopCategoryType in reqCategoryList)
         {
+            if (shopCategoryType == ShopCategoryType.GemDaily || shopCategoryType == ShopCategoryType.GemWeekly)
+            {
+                CategoryList.Add(GetRefreshShopInfo(context, account, shopCategoryType));
+                continue;
+            }
+
             var ShopProductList = new List<ShopProductDB>();
             var nonSaleProduct = shopExcel.GetNonSaleShopExcel();
             var saleProduct = shopExcel.GetAssignedSaleShopExcel().GetTimelinedShopExcel(dateTime);
             var combinedProduct = nonSaleProduct.Concat(saleProduct).DistinctBy(x => x.Id).ToList();
             var products = combinedProduct.GetCategorizedShopExcel(shopCategoryType).ToList();
+            var shopInfo = shopInfos.FirstOrDefault(x => x.CategoryType == shopCategoryType);
+            if (shopInfo != null)
+            {
+                var groups = new[] { shopInfo.ShopUpdateGroupId1, shopInfo.ShopUpdateGroupId2, shopInfo.ShopUpdateGroupId3, shopInfo.ShopUpdateGroupId4, shopInfo.ShopUpdateGroupId5, shopInfo.ShopUpdateGroupId6, shopInfo.ShopUpdateGroupId7, shopInfo.ShopUpdateGroupId8, shopInfo.ShopUpdateGroupId9, shopInfo.ShopUpdateGroupId10, shopInfo.ShopUpdateGroupId11, shopInfo.ShopUpdateGroupId12 };
+                products = products.Where(x => x.ShopUpdateGroupId == 0 || x.ShopUpdateGroupId == groups[month - 1]).ToList();
+            }
 
             foreach (var product in products)
             {
@@ -430,6 +444,58 @@ public class ShopManager
         }
 
         return CategoryList;
+    }
+
+    public ShopInfoDB GetRefreshShopInfo(SchaleDataContext context, AccountDBServer account, ShopCategoryType category)
+    {
+        var info = _excelTableService.GetTable<ShopInfoExcelT>().First(x => x.CategoryType == category);
+        var now = account.GameSettings.ServerDateTime();
+        var resetType = (PurchaseCountResetType)info.ShopRefreshPeriodType;
+        var periodStart = PeriodStart(resetType, now);
+        var nextRefresh = (resetType == PurchaseCountResetType.Week ? periodStart.AddDays(7) : periodStart.AddDays(1)).AddHours(4);
+        var purchases = context.GetAccountShopPurchases(account.ServerId).ToList();
+        var rows = _excelTableService.GetTable<ShopRefreshExcelT>().Where(x => x.CategoryType == category && !x.IsLegacy).ToList();
+        var random = new Random(unchecked((int)(account.ServerId ^ (account.ServerId >> 32) ^ periodStart.Ticks ^ (periodStart.Ticks >> 32) ^ ((long)category << 16))));
+        var products = new List<ShopProductDB>();
+
+        foreach (var group in rows.GroupBy(x => x.RefreshGroup).OrderBy(x => x.Key))
+        {
+            var roll = random.Next(group.Sum(x => x.Prob));
+            var picked = group.Last();
+            foreach (var row in group)
+            {
+                roll -= row.Prob;
+                if (roll < 0)
+                {
+                    picked = row;
+                    break;
+                }
+            }
+
+            var history = purchases.FirstOrDefault(x => x.ShopUniqueId == picked.Id);
+            var purchased = history != null && history.PeriodStart == periodStart ? history.PurchaseCount : 0;
+            products.Add(new ShopProductDB
+            {
+                ShopExcelId = picked.Id,
+                Category = category,
+                DisplayOrder = picked.DisplayOrder,
+                PurchaseCount = purchased,
+                SoldOut = picked.PurchaseCountLimit > 0 && purchased >= picked.PurchaseCountLimit,
+                PurchaseCountLimit = picked.PurchaseCountLimit,
+                ProductType = ShopProductType.Refresh
+            });
+        }
+
+        return new ShopInfoDB
+        {
+            Category = category,
+            IsRefresh = true,
+            ShopGroupType = ShopGroupType.Gem,
+            ManualRefreshCount = 0,
+            LastAutoRefreshDate = periodStart.AddHours(4),
+            NextAutoRefreshDate = nextRefresh,
+            ShopProductList = products
+        };
     }
 
     /// <summary>

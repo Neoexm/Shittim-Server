@@ -3,6 +3,7 @@ using Schale.Data;
 using Schale.Data.GameModel;
 using Schale.FlatData;
 using Schale.Excel;
+using Shittim.GameMasters;
 
 namespace Shittim.Commands
 {
@@ -18,18 +19,19 @@ namespace Shittim.Commands
         {
             using var context = await connection.Context.CreateDbContextAsync();
             var characterExcel = connection.ExcelTableService.GetTable<CharacterExcelT>();
+            var maxLevel = connection.ExcelTableService.GetTable<CharacterLevelExcelT>().Count;
 
             if (CharacterName.ToLower() == "all")
             {
-                await MaxAllCharacters(context, characterExcel);
+                await MaxAllCharacters(context, characterExcel, maxLevel);
             }
             else
             {
-                await MaxSingleCharacter(context, characterExcel, CharacterName);
+                await MaxSingleCharacter(context, characterExcel, CharacterName, maxLevel);
             }
         }
 
-        private async Task MaxAllCharacters(SchaleDataContext context, List<CharacterExcelT> characterExcel)
+        private async Task MaxAllCharacters(SchaleDataContext context, List<CharacterExcelT> characterExcel, int maxLevel)
         {
             var ownedCharacters = context.Characters
                 .Where(x => x.AccountServerId == connection.AccountServerId)
@@ -47,7 +49,7 @@ namespace Shittim.Commands
                 var characterData = characterExcel.FirstOrDefault(x => x.Id == character.UniqueId);
                 if (characterData != null)
                 {
-                    character.Level = 90;
+                    character.Level = maxLevel;
                     character.Exp = 0;
                     character.StarGrade = characterData.MaxStarGrade;
                     character.FavorRank = 100;
@@ -63,24 +65,14 @@ namespace Shittim.Commands
                 }
             }
 
-            var ownedWeapons = context.Weapons
-                .Where(x => x.AccountServerId == connection.AccountServerId)
-                .ToList();
-
-            int weaponCount = 0;
-            foreach (var weapon in ownedWeapons)
-            {
-                weapon.StarGrade = 4;
-                weapon.Level = 60;
-                context.Weapons.Update(weapon);
-                weaponCount++;
-            }
-
             await context.SaveChangesAsync();
-            await connection.SendChatMessage($"Maxed out {count} characters and {weaponCount} weapons!");
+            await InventoryGM.AddAllWeapons(connection, "max");
+            await InventoryGM.AddAllEquipment(connection, "max");
+            await InventoryGM.AddAllGears(connection, "max");
+            await connection.SendChatMessage($"Maxed out {count} characters!");
         }
 
-        private async Task MaxSingleCharacter(SchaleDataContext context, List<CharacterExcelT> characterExcel, string name)
+        private async Task MaxSingleCharacter(SchaleDataContext context, List<CharacterExcelT> characterExcel, string name, int maxLevel)
         {
             var characterData = characterExcel.FirstOrDefault(x => 
                 x.DevName != null && 
@@ -102,7 +94,7 @@ namespace Shittim.Commands
                 return;
             }
 
-            character.Level = 90;
+            character.Level = maxLevel;
             character.Exp = 0;
             character.StarGrade = characterData.MaxStarGrade;
             character.FavorRank = 100;
@@ -115,7 +107,14 @@ namespace Shittim.Commands
 
             context.Characters.Update(character);
             await context.SaveChangesAsync();
-            await connection.SendChatMessage($"Maxed out {characterData.DevName}! (Lv90, {characterData.MaxStarGrade}★, Favor 100, Skills 10/5/10/10, PotentialStats maxed)");
+            var account = context.GetAccount(connection.AccountServerId);
+            var weapon = connection.ExcelTableService.GetTable<CharacterWeaponExcelT>().FirstOrDefault(x => x.Id == character.UniqueId);
+            if (weapon != null)
+                await CharacterGM.AddWeapon(context, account, (uint)character.UniqueId, weapon.MaxLevel.Last());
+            await CharacterGM.AddEquipment(context, account, (uint)character.UniqueId);
+            if (CharacterGM.uniqueGearExcel.Any(x => x.CharacterId == character.UniqueId && x.Tier == 2))
+                await CharacterGM.AddGear(context, account, (uint)character.UniqueId, "max");
+            await connection.SendChatMessage($"Maxed out {characterData.DevName}! (Lv{maxLevel}, {characterData.MaxStarGrade}★, Favor 100, Skills 10/5/10/10, PotentialStats maxed)");
         }
     }
 }

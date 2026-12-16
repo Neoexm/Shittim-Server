@@ -1,5 +1,10 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
+using Microsoft.EntityFrameworkCore.Migrations;
+using Microsoft.EntityFrameworkCore.Migrations.Operations;
+using Microsoft.EntityFrameworkCore.Storage;
+using Schale.Data.GameModel;
 
 namespace Schale.Data
 {
@@ -11,6 +16,9 @@ namespace Schale.Data
     {
         public static async Task<IReadOnlyList<string>> ReconcileAsync(SchaleDataContext context)
         {
+            if (context.Database.IsSqlServer())
+                return await ReconcileSqlServerCafeAsync(context);
+
             var applied = new List<string>();
 
             if (!context.Database.IsSqlite())
@@ -65,6 +73,56 @@ namespace Schale.Data
             }
 
             return applied;
+        }
+
+        private static async Task<IReadOnlyList<string>> ReconcileSqlServerCafeAsync(SchaleDataContext context)
+        {
+            var model = context.GetService<IDesignTimeModel>().Model;
+            var cafeEntity = model.FindEntityType(typeof(CafeDBServer))!;
+            var layoutEntity = model.FindEntityType(typeof(CafeLayoutDBServer))!;
+            var operations = context.GetService<IMigrationsModelDiffer>().GetDifferences(null, model.GetRelationalModel());
+            var tables = operations.OfType<CreateTableOperation>();
+            var cafe = tables.Single(x => x.Name == cafeEntity.GetTableName() && x.Schema == cafeEntity.GetSchema());
+            var layout = tables.Single(x => x.Name == layoutEntity.GetTableName() && x.Schema == layoutEntity.GetSchema());
+            var store = StoreObjectIdentifier.Table(cafe.Name, cafe.Schema);
+            var columnName = cafeEntity.FindProperty(nameof(CafeDBServer.VisitAcknowledgedTime))!.GetColumnName(store);
+            var column = cafe.Columns.Single(x => x.Name == columnName);
+            var slotIndex = layoutEntity.FindIndex([layoutEntity.FindProperty(nameof(CafeLayoutDBServer.AccountServerId))!,
+                layoutEntity.FindProperty(nameof(CafeLayoutDBServer.SlotId))!])!.GetDatabaseName();
+            var index = operations.OfType<CreateIndexOperation>().Single(x => x.Table == layout.Name && x.Schema == layout.Schema && x.Name == slotIndex);
+
+            var sql = context.GetService<ISqlGenerationHelper>();
+            var cafeName = sql.DelimitIdentifier(cafe.Name, cafe.Schema).Replace("'", "''");
+            var layoutName = sql.DelimitIdentifier(layout.Name, layout.Schema).Replace("'", "''");
+            var layoutId = $"OBJECT_ID(N'{layoutName}', N'U')";
+            var upgrades = new (MigrationOperation Operation, string Condition, string Message)[]
+            {
+                (column, $"COL_LENGTH(N'{cafeName}', N'{column.Name.Replace("'", "''")}') IS NULL", $"added column {cafe.Name}.{column.Name}"),
+                (layout, $"{layoutId} IS NULL", $"created table {layout.Name}"),
+                (index, $"NOT EXISTS (SELECT 1 FROM sys.indexes WHERE object_id = {layoutId} AND name = N'{index.Name.Replace("'", "''")}')", $"created index {index.Name}")
+            };
+
+            var generator = context.GetService<IMigrationsSqlGenerator>();
+            return await context.Database.CreateExecutionStrategy().ExecuteAsync(async () =>
+            {
+                var applied = new List<string>();
+                await using var transaction = await context.Database.BeginTransactionAsync();
+                await using var command = context.Database.GetDbConnection().CreateCommand();
+                command.Transaction = transaction.GetDbTransaction();
+                command.CommandText = "DECLARE @result int; EXEC @result = sp_getapplock N'ShittimCafeSchema', N'Exclusive'; IF @result < 0 THROW 50000, 'Could not lock the Cafe schema.', 1;";
+                await command.ExecuteNonQueryAsync();
+
+                foreach (var upgrade in upgrades)
+                {
+                    var ddl = string.Join("\n", generator.Generate([upgrade.Operation], model).Select(x => x.CommandText));
+                    command.CommandText = $"IF {upgrade.Condition}\nBEGIN\n{ddl}\nSELECT CAST(1 AS bit);\nEND\nELSE SELECT CAST(0 AS bit);";
+                    if (await command.ExecuteScalarAsync() is true)
+                        applied.Add(upgrade.Message);
+                }
+
+                await transaction.CommitAsync();
+                return applied;
+            });
         }
 
         private static IEnumerable<string> CreateStatementsFor(SchaleDataContext context, string table)

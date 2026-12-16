@@ -124,32 +124,40 @@ namespace Shittim.GameMasters
             var equipmentExcel = connection.ExcelTableService.GetTable<EquipmentExcelT>();
             var characterExcel = connection.ExcelTableService.GetTable<CharacterExcelT>();
 
-            var allCharacterEquipment = characterExcel.FindAll(x => context.Characters.Any(y => y.AccountServerId == account.ServerId && y.UniqueId == x.Id)).ToList();
+            var characters = context.GetAccountCharacters(account.ServerId).ToList();
+            var equipped = context.GetAccountEquipments(account.ServerId).Where(x => x.BoundCharacterServerId != 0).ToList();
+            var allCharacterEquipment = characterExcel.FindAll(x => characters.Any(y => y.UniqueId == x.Id));
+            var assignedEquipment = new List<(CharacterDBServer Character, List<EquipmentDBServer> Equipment)>();
             foreach (var characterEquipmentData in allCharacterEquipment)
             {
-                var characterEquipment = characterEquipmentData.EquipmentSlot.Select(x =>
+                var character = characters.First(x => x.UniqueId == characterEquipmentData.Id);
+                var characterEquipment = new List<EquipmentDBServer>();
+                for (var i = 0; i < characterEquipmentData.EquipmentSlot.Count; i++)
                 {
                     var equipmentData = equipmentExcel
-                        .GetEquipmentExcelByCategory(x)
+                        .GetEquipmentExcelByCategory(characterEquipmentData.EquipmentSlot[i])
                         .GetCharacterEquipment()
                         .OrderByDescending(y => y.MaxLevel)
                         .FirstOrDefault();
-                    return new EquipmentDBServer()
+                    var currentId = i < character.EquipmentServerIds.Count ? character.EquipmentServerIds[i] : 0;
+                    var equipment = equipped.FirstOrDefault(x => x.ServerId == currentId && x.BoundCharacterServerId == character.ServerId);
+                    if (equipment == null)
                     {
-                        UniqueId = equipmentData.Id,
-                        Level = equipmentData.MaxLevel,
-                        Tier = (int)equipmentData.TierInit,
-                        StackCount = 1,
-                        BoundCharacterServerId = context.Characters.FirstOrDefault(y => y.AccountServerId == account.ServerId && y.UniqueId == characterEquipmentData.Id).ServerId
-                    };
-                }).ToList();
-                context.AddEquipment(account.ServerId, [.. characterEquipment]);
-                await context.SaveChangesAsync();    
-                context.Characters.FirstOrDefault(x =>
-                    x.AccountServerId == connection.AccountServerId && x.UniqueId == characterEquipmentData.Id).EquipmentServerIds.Clear();
-                context.Characters.FirstOrDefault(x =>
-                    x.AccountServerId == connection.AccountServerId && x.UniqueId == characterEquipmentData.Id).EquipmentServerIds.AddRange(characterEquipment.Select(x => x.ServerId));
+                        equipment = new EquipmentDBServer { AccountServerId = account.ServerId, BoundCharacterServerId = character.ServerId, StackCount = 1 };
+                        context.Equipments.Add(equipment);
+                    }
+                    equipment.UniqueId = equipmentData.Id;
+                    equipment.Level = equipmentData.MaxLevel;
+                    equipment.Exp = 0;
+                    equipment.Tier = (int)equipmentData.TierInit;
+                    characterEquipment.Add(equipment);
+                }
+                assignedEquipment.Add((character, characterEquipment));
             }
+            await context.SaveChangesAsync();
+
+            foreach (var (character, equipment) in assignedEquipment)
+                character.EquipmentServerIds = equipment.Select(x => x.ServerId).Concat(character.EquipmentServerIds.Skip(3)).ToList();
             await context.SaveChangesAsync();
 
             await connection.SendChatMessage("Added all Equipment!");
@@ -186,18 +194,29 @@ namespace Shittim.GameMasters
             }
 
             var weaponExcel = connection.ExcelTableService.GetTable<CharacterWeaponExcelT>();
-            var allWeapons = context.GetAccountCharacters(connection.AccountServerId).ToList().Select(x =>
+            var characters = context.GetAccountCharacters(account.ServerId).ToList();
+            var weapons = context.GetAccountWeapons(account.ServerId).ToList();
+            foreach (var character in characters)
             {
-                return new WeaponDBServer()
-                {
-                    UniqueId = x.UniqueId,
-                    BoundCharacterServerId = x.ServerId,
-                    StarGrade = weaponStar,
-                    Level = weaponLevel
-                };
-            });
+                var weaponData = weaponExcel.FirstOrDefault(x => x.Id == character.UniqueId);
+                if (weaponData == null) continue;
 
-            context.AddWeapons(account.ServerId, [.. allWeapons]);
+                var weapon = weapons.FirstOrDefault(x => x.BoundCharacterServerId == character.ServerId);
+                if (weapon == null)
+                {
+                    weapon = new WeaponDBServer
+                    {
+                        AccountServerId = account.ServerId,
+                        UniqueId = weaponData.Id,
+                        BoundCharacterServerId = character.ServerId
+                    };
+                    context.Weapons.Add(weapon);
+                }
+
+                weapon.StarGrade = addOption == "max" ? weaponData.MaxLevel.Count : weaponStar;
+                weapon.Level = addOption == "max" ? weaponData.MaxLevel.Last() : weaponLevel;
+                weapon.Exp = 0;
+            }
             await context.SaveChangesAsync();
             
             await connection.SendChatMessage("Added all Weapons!");
@@ -236,21 +255,34 @@ namespace Shittim.GameMasters
 
             var uniqueGearExcel = connection.ExcelTableService.GetTable<CharacterGearExcelT>();
 
-            var uniqueGear = uniqueGearExcel.GetGearExcelByTier(useGear ? 2 : 1)
-                .Where(x => context.Characters.Any(y => y.AccountServerId == account.ServerId && y.UniqueId == x.CharacterId))
-                .Select(x => 
-                new GearDBServer()
+            var characters = context.GetAccountCharacters(account.ServerId).ToList();
+            var gears = context.GetAccountGears(account.ServerId).ToList();
+            var assignedGears = new List<(CharacterDBServer Character, GearDBServer Gear)>();
+            foreach (var gearData in uniqueGearExcel.GetGearExcelByTier(2))
+            {
+                var character = characters.FirstOrDefault(x => x.UniqueId == gearData.CharacterId);
+                if (character == null) continue;
+                var gear = gears.FirstOrDefault(x => x.BoundCharacterServerId == character.ServerId);
+                if (gear == null)
                 {
-                    UniqueId = x.Id,
-                    Level = 1,
-                    SlotIndex = 4,
-                    BoundCharacterServerId = context.Characters.FirstOrDefault(z => z.AccountServerId == account.ServerId && z.UniqueId == x.CharacterId).ServerId,
-                    Tier = (int)x.Tier,
-                    Exp = 0
+                    gear = new GearDBServer { AccountServerId = account.ServerId, BoundCharacterServerId = character.ServerId };
+                    context.Gears.Add(gear);
                 }
-            );
+                gear.UniqueId = gearData.Id;
+                gear.Level = addOption == "max" ? (int)gearData.MaxLevel : 1;
+                gear.Tier = (int)gearData.Tier;
+                gear.SlotIndex = 4;
+                gear.Exp = 0;
+                assignedGears.Add((character, gear));
+            }
+            await context.SaveChangesAsync();
 
-            context.AddGears(account.ServerId, [.. uniqueGear]);
+            foreach (var (character, gear) in assignedGears)
+            {
+                while (character.EquipmentServerIds.Count < 4)
+                    character.EquipmentServerIds.Add(0);
+                character.EquipmentServerIds[3] = gear.ServerId;
+            }
             await context.SaveChangesAsync();
 
             await connection.SendChatMessage("Added all Gears!");

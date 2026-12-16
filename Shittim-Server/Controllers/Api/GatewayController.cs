@@ -87,7 +87,8 @@ namespace Shittim_Server.Controllers.Api
                 var valueProvider = property.ValueProvider;
                 property.ShouldSerialize = instance =>
                     (previous == null || previous(instance))
-                    && valueProvider?.GetValue(instance) is not System.Collections.ICollection { Count: 0 };
+                    && (instance is Schale.MX.GameLogic.Parcel.ParcelResultDB result && result.IncludeEmptyDisplaySequence && property.PropertyName == nameof(Schale.MX.GameLogic.Parcel.ParcelResultDB.DisplaySequence)
+                        || valueProvider?.GetValue(instance) is not System.Collections.ICollection { Count: 0 });
             }
 
             return property;
