@@ -1,5 +1,15 @@
 # Changelog
 
+## v2026.12.17 - 2026-12-16
+
+Replaces the v2026.12.16 release.
+
+- Fixed the mitmproxy installer failing on `/VERYSILENT`. The bundled setup now uses mitmproxy's InstallBuilder unattended options.
+- `Install missing` skips prerequisites that are already ready and stops after a failed install.
+- Fixed CA trust setup when the certificate path contains spaces.
+- Error details in the Control Center are displayed as text in the overview, page loader and page error views.
+- The Control Center release workflow now runs its tests before publishing.
+
 ## v2026.12.16 - 2026-12-16
 
 Changes since v2026.8.18.
