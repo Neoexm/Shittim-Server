@@ -5,6 +5,7 @@ const assert = require('node:assert');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
+const vm = require('vm');
 
 const { findMitmBinDir } = require('../paths');
 
@@ -20,16 +21,35 @@ function installMitmSource() {
   return body;
 }
 
-// Inno Setup takes /VERYSILENT. Written --verysilent it is not an unknown-switch error, it is an unrecognised argument that Inno ignores, so the installer comes up as a normal GUI wizard behind the -Wait and the setup step hangs on a window nobody can see.
-test('the mitmproxy installer is driven with Inno switches and not GNU ones', () => {
-  const body = installMitmSource();
-  const args = body.match(/const innoArgs = `([^`]+)`/);
-  assert.ok(args, 'no installer argument list found');
+function setupFunction(deps) {
+  const src = fs.readFileSync(path.join(__dirname, '..', 'main.js'), 'utf8');
+  const from = src.indexOf('async function runSetup(which)');
+  assert.ok(from > 0);
+  const end = src.slice(from).search(/\r?\n\}\r?\n/);
+  assert.ok(end > 0);
+  const close = src.slice(from + end).match(/^\r?\n\}/)[0].length;
+  return vm.runInNewContext(`(${src.slice(from, from + end + close)})`, deps);
+}
 
-  for (const flag of ['/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/DIR=']) {
-    assert.ok(args[1].includes(flag), `${flag} is not being passed`);
-  }
-  assert.ok(!/--\w/.test(args[1]), `double-dash switch in the Inno arguments: ${args[1]}`);
+test('the mitmproxy installer uses InstallBuilder unattended mode', () => {
+  const body = installMitmSource();
+  const args = body.match(/const installerArgs = '([^']+)'/);
+  assert.ok(args, 'no installer argument list found');
+  assert.equal(args[1], '--mode unattended --unattendedmodeui none');
+});
+
+test('install missing skips ready tools and stops after a failure', async () => {
+  const called = [];
+  const runSetup = setupFunction({
+    runEnvChecks: async () => ({ dotnet: { status: 'ready' }, mitmproxy: { status: 'missing' }, certificate: { status: 'missing' } }),
+    installDotnet: async () => { called.push('dotnet'); return { ok: true }; },
+    installMitmproxy: async () => { called.push('mitmproxy'); return { ok: false }; },
+    installCertificate: async () => { called.push('certificate'); return { ok: true }; },
+    broadcast: () => {},
+  });
+  const result = await runSetup('all');
+  assert.equal(result.ok, false);
+  assert.deepEqual(called, ['mitmproxy']);
 });
 
 // A silent installer that the user cancelled at the UAC prompt, or that failed part way, still leaves the step looking like it ran. Both halves are needed: the exit code, and then whether the thing it was supposed to install is there.
