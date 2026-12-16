@@ -1,5 +1,9 @@
 using BlueArchiveAPI.Services;
+using Microsoft.EntityFrameworkCore;
+using Schale.Data;
+using Schale.Data.GameModel;
 using Schale.FlatData;
+using Shittim_Server.Core.NetworkProtocol.Handlers;
 using Xunit;
 using Xunit.Abstractions;
 
@@ -39,6 +43,44 @@ public class RecoveredExcelLayoutTests
             "among 4-byte neighbours, so the structural checks cannot tell them apart - or a client build " +
             "moved it. First few: " +
             string.Join(", ", orphans.Take(5).Select(s => $"Id {s.Id} -> CashProductId {s.CashProductId}")));
+    }
+
+    [Fact]
+    public void BattlePassPurchasesUseTheMatchingSteamCatalogGroup()
+    {
+        if (Service is null)
+        {
+            SkipNote();
+            return;
+        }
+
+        var season = Service.GetTable<BattlePassInfoExcelT>().MaxBy(x => x.Id)!;
+        var products = Service.GetTable<ProductBattlePassExcelT>().Where(x => x.StoreType == StoreType.STEAM).ToList();
+        var normal = Assert.Single(products, x => x.BattlePassProductGroupId == season.NormalProductGroupID);
+        var premium = Assert.Single(products, x => x.BattlePassProductGroupId == season.PremiumProductGroupID);
+        var listings = Service.GetTable<ShopCashExcelT>();
+
+        using var db = new SchaleDataContext(new DbContextOptionsBuilder<SchaleDataContext>().UseSqlite("Data Source=:memory:").Options);
+        db.Database.OpenConnection();
+        db.Database.EnsureCreated();
+        db.Accounts.AddRange(new AccountDBServer { ServerId = 1, Nickname = "Sensei1" }, new AccountDBServer { ServerId = 2, Nickname = "Sensei2" });
+        var legacy = new BattlePassDBServer { AccountServerId = 1, BattlePassId = season.Id, PurchaseGroupId = 1, PassLevel = 12 };
+        db.BattlePasses.AddRange(legacy, new BattlePassDBServer { AccountServerId = 2, BattlePassId = season.Id, PurchaseGroupId = season.PremiumProductGroupID });
+        db.SaveChanges();
+
+        var legacyPurchase = Assert.Single(BillingHandler.GetBattlePassProducts(db, 1, Service, StoreType.STEAM));
+        Assert.Equal(Assert.Single(listings, x => x.CashProductId == normal.Id).Id, legacyPurchase.ProductId);
+        Assert.Equal(season.NormalProductGroupID, legacyPurchase.PurchaseBattlePassGroupId);
+        Assert.Equal(season.Id, legacyPurchase.BattlePassId);
+
+        var progress = new BattlePassHandler(null!, null!, Service, null!).GetBattlePassInfo(legacy);
+        Assert.Equal(legacyPurchase.PurchaseBattlePassGroupId, progress.PurchaseGroupId);
+        Assert.Equal(12, progress.PassLevel);
+        Assert.Equal(1, legacy.PurchaseGroupId);
+
+        var premiumPurchase = Assert.Single(BillingHandler.GetBattlePassProducts(db, 2, Service, StoreType.STEAM));
+        Assert.Equal(Assert.Single(listings, x => x.CashProductId == premium.Id).Id, premiumPurchase.ProductId);
+        Assert.Equal(season.PremiumProductGroupID, premiumPurchase.PurchaseBattlePassGroupId);
     }
 
     // GroundExcel writes 59 slots and the model declared 58 consecutively, so from data slot 54 on every field read its neighbour; a string among them threw and took 227 of 4424 rows with it.

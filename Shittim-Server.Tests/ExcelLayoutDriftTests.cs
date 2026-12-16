@@ -234,6 +234,9 @@ public class ExcelLayoutDriftTests
             var path = Path.Combine(excelDir, $"{excelName.ToLower()}.bytes");
             if (!File.Exists(path))
                 continue;
+            var wrapper = reader.Assembly.GetType($"{reader.Namespace}.{excelName}");
+            if (wrapper == null)
+                continue;
 
             var bytes = File.ReadAllBytes(path);
             TableEncryptionService.XOR(excelName, bytes);
@@ -255,7 +258,7 @@ public class ExcelLayoutDriftTests
             }
 
             // Verified through the wrapper, which recurses into every row, so one call covers the table.
-            var failed = Verifies(bytes, VerifyActionFor(reader.Assembly.GetType($"{reader.Namespace}.{excelName}")!)!)
+            var failed = Verifies(bytes, VerifyActionFor(wrapper)!)
                 ? 0
                 : rows;
 

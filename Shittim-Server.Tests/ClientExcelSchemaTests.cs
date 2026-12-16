@@ -127,6 +127,22 @@ public class ClientExcelSchemaTests
         Assert.Equal("", ((TestRow)RealignedRowReader.Read(patched, typeof(TestRow), [0, 2, 3, 4])).Name);
     }
 
+    [Fact]
+    public void ChangingAScalarKeepsTheOtherFieldsAndOriginalRow()
+    {
+        var original = ShiftedRow();
+        var patched = RealignedRowReader.WithUInt32(original, 3, 55, 99);
+
+        Assert.NotNull(patched);
+        Assert.Null(RealignedRowReader.WithUInt32(original, 3, 56, 99));
+        Assert.Equal(55, ((TestRow)RealignedRowReader.Read(original, typeof(TestRow), [0, 2, 3, 4])).Amount);
+        var row = (TestRow)RealignedRowReader.Read(patched, typeof(TestRow), [0, 2, 3, 4]);
+        Assert.Equal(99, row.Amount);
+        Assert.Equal(4021, row.Id);
+        Assert.Equal("Serika", row.Name);
+        Assert.Equal(new List<long> { 7, 8 }, row.Tags);
+    }
+
     // flatbuffers omit a field left at its default, and there is nowhere to point a string the row never allocated
     [Fact]
     public void ARowThatDoesNotCarryTheFieldCannotBeRepointed()

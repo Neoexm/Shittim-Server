@@ -74,7 +74,7 @@ public class EventContentSeasonLayoutTests
     [Fact]
     public void WidestRowReachesItsLastField()
     {
-        // 38 slots is the widest vtable in the table and this is the last of them. It reads as 0 under any layout that is short by a field, so it pins the total field count as well.
+        // 41 slots is the widest vtable in the table and this is the last of them. It reads as 0 under any layout that is short by a field, so it pins the total field count as well.
         var row = Row("widest_70000");
 
         Assert.Equal(70000, row.EventContentId);

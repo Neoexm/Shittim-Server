@@ -5,7 +5,7 @@ using Xunit;
 
 namespace Shittim_Server.Tests;
 
-// Both stamp base builders sit next to the sandbox and pre spellings of the same URL, and the live route is a prefix of live01, so a definition that is even slightly too loose eats a neighbour.
+// The stamp base builder sits next to the sandbox and pre spellings of the same URL, and the live route is a prefix of live01, so a definition that is even slightly too loose eats a neighbour.
 // The offsets below keep the real spacing gamescale.core.dll has so the slot lengths are tested against the layout they were measured from.
 [Collection("native-ias-patch")]
 public class StampBaseUrlPatchTests : IDisposable
@@ -42,13 +42,14 @@ public class StampBaseUrlPatchTests : IDisposable
     }
 
     [Fact]
-    public async Task BothLiveStampBasesEndUpOnTheLoopbackServer()
+    public async Task TheLiveStampBaseEndsUpOnTheLoopbackServer()
     {
         await new ClientNativeIasPatchService(_log).StartAsync(CancellationToken.None);
 
         var data = File.ReadAllBytes(_path);
-        Assert.Equal("http://127.0.0.1:5000/stamp/live", Read(data, FullLive));
-        Assert.Equal("127.0.0.1:5000/stamp/live", Read(data, HostLive));
+        var patched = Read(data, FullLive);
+        Assert.StartsWith("http://127.0.0.1:5000/stamp/live/", patched);
+        Assert.Equal("https://public.api.nexon.com/stamp/live".Length, patched.Length);
     }
 
     [Fact]
@@ -59,6 +60,8 @@ public class StampBaseUrlPatchTests : IDisposable
         var data = File.ReadAllBytes(_path);
         Assert.Equal("https://public.api.nexon.com/stamp/pre", Read(data, FullPre));
         Assert.Equal("public.api.nexon.com/stamp/pre", Read(data, HostPre));
+        Assert.Equal("https://public.api.nexon.com/stamp/live01", Read(data, FullLive01));
+        Assert.Equal("public.api.nexon.com/stamp/live01", Read(data, HostLive01));
     }
 
     [Fact]

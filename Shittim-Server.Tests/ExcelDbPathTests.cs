@@ -1,5 +1,8 @@
 using System.Text;
 using BlueArchiveAPI.Services;
+using Google.FlatBuffers;
+using Microsoft.Data.Sqlite;
+using Schale.FlatData;
 using Xunit;
 
 namespace Shittim_Server.Tests;
@@ -85,6 +88,28 @@ public class ExcelDbPathTests : IDisposable
         File.WriteAllBytes(Path.Combine(_dumped, "ExcelDB.db"), PlainSqlite());
 
         ExcelTableService.ValidateExcelDbKey();
+    }
+
+    [Fact]
+    public void AnOldBytesTableWithoutAReaderDoesNotHideExcelDbRows()
+    {
+        var excel = Directory.CreateDirectory(Path.Combine(_dumped, "Excel"));
+        File.WriteAllBytes(Path.Combine(excel.FullName, "characterexceltable.bytes"), [1, 2, 3]);
+        var path = Path.Combine(_dumped, "ExcelDB.db");
+        File.WriteAllBytes(path, PlainSqlite());
+
+        var builder = new FlatBufferBuilder(128);
+        builder.Finish(CharacterExcel.Pack(builder, new CharacterExcelT { Id = 10000 }).Value);
+        using (var connection = new SqliteConnection($"Data Source={path};Pooling=False"))
+        {
+            connection.Open();
+            using var command = connection.CreateCommand();
+            command.CommandText = "INSERT INTO CharacterDBSchema (Bytes) VALUES ($row)";
+            command.Parameters.AddWithValue("$row", builder.SizedByteArray());
+            command.ExecuteNonQuery();
+        }
+
+        Assert.Equal(10000, Assert.Single(new ExcelTableService().GetTable<CharacterExcelT>()).Id);
     }
 
     private static byte[] PlainSqlite()

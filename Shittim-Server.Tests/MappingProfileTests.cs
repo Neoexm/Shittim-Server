@@ -1,5 +1,6 @@
 using AutoMapper;
 using Microsoft.Extensions.DependencyInjection;
+using Newtonsoft.Json.Linq;
 using Schale.Data.GameModel;
 using Schale.FlatData;
 using Schale.MappingProfiles;
@@ -105,6 +106,18 @@ public class MappingProfileTests
         var mapped = Mapper.Map<AccountCurrencyDB>(source);
 
         Assert.Equal(stamp, mapped.UpdateTimeDict![CurrencyTypes.ActionPoint]);
+    }
+
+    [Fact]
+    public void CharacterMappingSendsUnallocatedEngraveTrees()
+    {
+        var mapped = Mapper.Map<CharacterDB>(new CharacterDBServer(1, 10118));
+        var packet = JObject.Parse(Newtonsoft.Json.JsonConvert.SerializeObject(mapped, Shittim_Server.Controllers.Api.GatewayController.OfficialPacketJsonSettings));
+
+        Assert.Equal(JTokenType.Object, packet["EngraveFlagByTreeType"]!.Type);
+        Assert.Equal(0, (int)packet["EngraveFlagByTreeType"]!["1"]!);
+        Assert.Equal(0, (int)packet["EngraveFlagByTreeType"]!["2"]!);
+        Assert.Equal(0, (int)packet["EngraveFlagByTreeType"]!["3"]!);
     }
 
     [Fact]

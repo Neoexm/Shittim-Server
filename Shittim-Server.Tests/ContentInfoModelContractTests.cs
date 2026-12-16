@@ -54,9 +54,11 @@ public class ContentInfoModelContractTests : IDisposable
     [Fact]
     public void EveryContentBlockDeserialisesToSomethingFromAnEmptyObject()
     {
+        var nullability = new NullabilityInfoContext();
         var missing = typeof(ContentInfoDB)
             .GetProperties(BindingFlags.Public | BindingFlags.Instance)
             .Where(p => !p.PropertyType.IsValueType && p.PropertyType != typeof(string))
+            .Where(p => nullability.Create(p).WriteState == NullabilityState.NotNull)
             .Where(p => p.GetValue(new ContentInfoDB()) == null)
             .Select(p => p.Name)
             .ToList();

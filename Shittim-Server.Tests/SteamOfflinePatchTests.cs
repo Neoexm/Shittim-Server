@@ -53,6 +53,18 @@ public class SteamOfflinePatchTests : IDisposable
         Assert.Equal(before, File.ReadAllBytes(_path));
     }
 
+    // only the precheck signature is in this module, like a client build the other six were never re-found for
+    [Fact]
+    public async Task WithThePatchOffMissingSignaturesAreNotWarnedAbout()
+    {
+        Environment.SetEnvironmentVariable("SHITTIM_AUTO_PATCH_STEAM_OFFLINE", "false");
+
+        var logger = new RecordingLogger();
+        await new ClientSteamOfflinePatchService(logger).StartAsync(CancellationToken.None);
+
+        Assert.DoesNotContain(logger.Levels, x => x >= LogLevel.Warning);
+    }
+
     private static byte[] Bytes(string hex) => hex.Split(' ').Select(x => Convert.ToByte(x, 16)).ToArray();
 
     public void Dispose()
@@ -69,5 +81,14 @@ public class SteamOfflinePatchTests : IDisposable
         public IDisposable BeginScope<TState>(TState state) where TState : notnull => null;
         public bool IsEnabled(LogLevel logLevel) => true;
         public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception exception, Func<TState, Exception, string> formatter) { }
+    }
+
+    private sealed class RecordingLogger : ILogger<ClientSteamOfflinePatchService>
+    {
+        public List<LogLevel> Levels { get; } = [];
+
+        public IDisposable BeginScope<TState>(TState state) where TState : notnull => null;
+        public bool IsEnabled(LogLevel logLevel) => true;
+        public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception exception, Func<TState, Exception, string> formatter) => Levels.Add(logLevel);
     }
 }
