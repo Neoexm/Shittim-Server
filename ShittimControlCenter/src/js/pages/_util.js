@@ -49,6 +49,7 @@ export async function loadInto(container, loader, render) {
     clear(container);
     render(container, data);
   } catch (e) {
-    container.innerHTML = `<div class="empty"><b>Couldn't load</b><span>${String(e.message || e)}</span></div>`;
+    clear(container);
+    container.appendChild(el('div.empty', {}, el('b', { text: "Couldn't load" }), el('span', { text: String(e.message || e) })));
   }
 }

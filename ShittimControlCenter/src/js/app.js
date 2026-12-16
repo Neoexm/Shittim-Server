@@ -343,7 +343,7 @@ function navigate(id, force = false) {
 
   Promise.resolve(page.mount(root, { rerender: () => navigate(page.id, true) }))
     .then((c) => { cleanup = typeof c === 'function' ? c : null; })
-    .catch((e) => { root.appendChild(frag(`<div class="empty"><b>Page failed</b><span>${String(e.message || e)}</span></div>`)); });
+    .catch((e) => { root.appendChild(el('div.empty', {}, el('b', { text: 'Page failed' }), el('span', { text: String(e.message || e) }))); });
 }
 
 let wasReady = false;

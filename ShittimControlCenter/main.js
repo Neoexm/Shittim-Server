@@ -787,7 +787,7 @@ async function rebuildServer() {
 const DOTNET_DIR = () => path.join(process.env.LOCALAPPDATA || os.homedir(), 'Microsoft', 'dotnet');
 const CERT_PATH = () => path.join(os.homedir(), '.mitmproxy', 'mitmproxy-ca-cert.cer');
 
-// mitmproxy ships an official, per-version Windows installer (Inno Setup, admin-only - its manifest is requireAdministrator). We pin a known-good version, install it into Program Files silently+elevated, then add it to PATH ourselves because the installer does not modify PATH.
+// mitmproxy's Windows installer uses InstallBuilder and installs under Program Files.
 const MITM_VERSION = '12.2.3';
 const MITM_INSTALLER_URL = (v) => `https://downloads.mitmproxy.org/${v}/mitmproxy-${v}-windows-x86_64-installer.exe`;
 const MITM_INSTALL_DIR = () => path.join(process.env.ProgramFiles || 'C:\\Program Files', 'mitmproxy');
@@ -880,7 +880,7 @@ async function installDotnet() {
   }
 }
 
-// mitmproxy: download the official pinned Windows installer and run it silently+elevated into Program Files, then add the install dir to PATH (the installer itself never modifies PATH).
+// mitmproxy: download the pinned Windows installer and run it unattended into Program Files.
 async function installMitmproxy() {
   const step = 'mitmproxy';
   if (process.platform !== 'win32') {
@@ -898,10 +898,8 @@ async function installMitmproxy() {
     const dir = MITM_INSTALL_DIR();
     setupPhase(step, 'running', { message: 'Approve the elevation prompt' });
     setupLog(step, `> running installer silently into ${dir} (requires elevation)`);
-    // Inno Setup silent switches; -Verb RunAs raises the one UAC prompt the requireAdministrator manifest forces.
-    // ArgumentList as a single string is passed verbatim so /DIR="...with spaces..." reaches Inno intact.
-    const innoArgs = `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /DIR="${dir}"`;
-    const ps = `$p = Start-Process -FilePath ${psQuote(installer)} -ArgumentList ${psQuote(innoArgs)} -Verb RunAs -PassThru -Wait; exit $p.ExitCode`;
+    const installerArgs = '--mode unattended --unattendedmodeui none';
+    const ps = `$p = Start-Process -FilePath ${psQuote(installer)} -ArgumentList ${psQuote(installerArgs)} -Verb RunAs -PassThru -Wait; exit $p.ExitCode`;
     const r = await runPwsh(ps, (l) => setupLog(step, l));
     if (!r.ok) { setupPhase(step, 'failed', { message: 'installer failed or elevation was declined' }); return { ok: false, error: 'mitmproxy installer failed or elevation was declined', out: r.out }; }
 
@@ -955,7 +953,8 @@ async function installCertificate() {
     if (!fs.existsSync(certPath)) throw new Error('mitmproxy CA certificate was not generated - install mitmproxy first.');
     setupLog(step, '> trusting CA in machine root store (certutil - approve the elevation prompt)...');
     // Machine root store is what the Steam client validates against, so it needs admin. Start-Process -Verb RunAs raises the single UAC prompt.
-    const ps = `$p = Start-Process -FilePath 'certutil.exe' -ArgumentList @('-addstore','-f','Root', ${psQuote(certPath)}) -Verb RunAs -PassThru -Wait; exit $p.ExitCode`;
+    const args = `-addstore -f Root "${certPath}"`;
+    const ps = `$p = Start-Process -FilePath 'certutil.exe' -ArgumentList ${psQuote(args)} -Verb RunAs -PassThru -Wait; exit $p.ExitCode`;
     const r = await runPwsh(ps, (l) => setupLog(step, l));
     if (!r.ok) { setupPhase(step, 'failed', { message: 'certutil failed or elevation was declined' }); return { ok: false, error: 'certutil failed or elevation was declined', out: r.out }; }
     setupPhase(step, 'done', { message: 'CA certificate trusted', certPath });
@@ -968,13 +967,17 @@ async function installCertificate() {
 
 // Orchestrate one step, or all three in dependency order (the cert step needs mitmproxy's mitmdump, so mitmproxy is installed before it).
 async function runSetup(which) {
-  const order = which === 'all' ? ['dotnet', 'mitmproxy', 'certificate'] : [which];
+  const order = ['dotnet', 'mitmproxy', 'certificate'];
+  if (which !== 'all' && !order.includes(which)) return { ok: false, error: `unknown setup step: ${which}` };
+  const ready = which === 'all' ? await runEnvChecks() : null;
   const results = {};
   for (const step of order) {
+    if (which !== 'all' && step !== which) continue;
+    if (ready?.[step]?.status === 'ready') continue;
     if (step === 'dotnet') results.dotnet = await installDotnet();
     else if (step === 'mitmproxy') results.mitmproxy = await installMitmproxy();
     else if (step === 'certificate') results.certificate = await installCertificate();
-    else return { ok: false, error: `unknown setup step: ${step}` };
+    if (!results[step].ok) break;
   }
   const ok = Object.values(results).every((r) => r && r.ok);
   broadcast('setup:progress', { step: which, status: ok ? 'all-done' : 'all-failed' });

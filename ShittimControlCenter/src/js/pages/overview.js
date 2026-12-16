@@ -96,7 +96,8 @@ export default {
         const anyMissing = ['dotnet', 'mitmproxy', 'certificate'].some((k) => (env[k]?.status || 'missing') !== 'ready');
         setupBtn.disabled = busy || !anyMissing;
       } catch (e) {
-        diagBody.innerHTML = `<div class="empty"><b>Check failed</b><span>${String(e.message || e)}</span></div>`;
+        clear(diagBody);
+        diagBody.appendChild(el('div.empty', {}, el('b', { text: 'Check failed' }), el('span', { text: String(e.message || e) })));
       }
     }
 
