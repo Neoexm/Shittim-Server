@@ -133,11 +133,36 @@ public class PermanentRaidHandler : ProtocolHandlerBase
         if (battle.Status == RaidStatus.Playing)
         {
             var cleared = !summary.IsAbort && summary.EndType == BattleEndType.Clear && summary.Winner == GroupTag.Group01;
-            battle.Status = cleared ? RaidStatus.Clear : RaidStatus.Close;
-            battle.EndDate = account.GameSettings.ServerDateTime();
+            battle.Status = cleared ? RaidStatus.Clear : RaidStatus.Playing;
+            if (cleared)
+                battle.EndDate = account.GameSettings.ServerDateTime();
             var party = summary.Group01Summary;
-            battle.ParticipateCharacterUniqueIds = (party?.Heroes ?? []).Concat(party?.Supporters ?? [])
-                .Select(x => x.CharacterId).Where(x => x != 0).Distinct().ToList();
+            battle.ParticipateCharacterUniqueIds = (battle.ParticipateCharacterUniqueIds ?? []).Concat((party?.Heroes ?? []).Concat(party?.Supporters ?? [])
+                .Select(x => x.CharacterId)).Where(x => x != 0).Distinct().ToList();
+
+            if (!cleared && !summary.IsAbort && summary.RaidSummary?.RaidBossResults != null)
+            {
+                foreach (var result in summary.RaidSummary.RaidBossResults)
+                {
+                    var index = result.RaidDamage.Index;
+                    if (index < 0 || index >= battle.RaidBossDBs!.Count)
+                        throw new WebAPIException(WebAPIErrorCode.PermanentRaidDataNotFound);
+                    var boss = battle.RaidBossDBs[index];
+                    boss.BossCurrentHP = Math.Max(0, boss.BossCurrentHP - Math.Max(0, result.RaidDamage.GivenDamage));
+                    boss.BossGroggyPoint += Math.Max(0, result.RaidDamage.GivenGroggyPoint);
+                    battle.RaidBattleDB!.RaidBossIndex = index;
+                    battle.RaidBattleDB.CurrentBossHP = boss.BossCurrentHP;
+                    battle.RaidBattleDB.CurrentBossGroggy = boss.BossGroggyPoint;
+                    battle.RaidBattleDB.CurrentBossAIPhase = result.AIPhase;
+                    battle.RaidBattleDB.SubPartsHPs = result.SubPartsHPs;
+                    if (boss.BossCurrentHP == 0 && index + 1 < battle.RaidBossDBs.Count)
+                    {
+                        battle.RaidBattleDB.RaidBossIndex = index + 1;
+                        battle.RaidBattleDB.CurrentBossHP = battle.RaidBossDBs[index + 1].BossCurrentHP;
+                        battle.RaidBattleDB.CurrentBossGroggy = battle.RaidBossDBs[index + 1].BossGroggyPoint;
+                    }
+                }
+            }
 
             var score = new RaidScoreInfo { BestRankingPoint = state.PermanentRaidBestScores.GetValueOrDefault(stage.Id) };
             if (cleared)
