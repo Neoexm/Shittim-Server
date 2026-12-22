@@ -117,7 +117,11 @@ public static class EventScheduleService
             conn.Open();
             ApplyKey(conn);
 
-            var rows = new List<(long RowId, EventContentSeasonExcelT Season, int Size)>();
+            var properties = typeof(EventContentSeasonExcelT).GetProperties();
+            var compiledSlots = Enumerable.Range(0, properties.Length).ToArray();
+            var clientSlots = ClientExcelSchema.SlotMapFor(typeof(EventContentSeasonExcelT), "EventContentSeasonExcel");
+            var dateNames = new[] { nameof(EventContentSeasonExcelT.BeforehandExposedTime), nameof(EventContentSeasonExcelT.EventContentOpenTime), nameof(EventContentSeasonExcelT.EventContentCloseTime), nameof(EventContentSeasonExcelT.ExtensionTime), nameof(EventContentSeasonExcelT.EventContentCloseNoteTime) };
+            var rows = new List<(long RowId, EventContentSeasonExcelT Season, byte[] Bytes, int[] Slots)>();
             using (var cmd = conn.CreateCommand())
             {
                 cmd.CommandText = $"SELECT rowid, Bytes FROM [{SchemaTable}]";
@@ -125,8 +129,21 @@ public static class EventScheduleService
                 while (reader.Read())
                 {
                     var bytes = (byte[])reader[1];
-                    var season = EventContentSeasonExcel.GetRootAsEventContentSeasonExcel(new ByteBuffer(bytes)).UnPack();
-                    rows.Add((reader.GetInt64(0), season, bytes.Length));
+                    var slots = compiledSlots;
+                    if (clientSlots != null)
+                    {
+                        var (compiled, candidate) = RealignedRowReader.ScoreMaps(bytes, properties, clientSlots);
+                        if (candidate < compiled)
+                            slots = clientSlots;
+                    }
+                    EventContentSeasonExcelT season;
+                    try { season = (EventContentSeasonExcelT)RealignedRowReader.Read(bytes, typeof(EventContentSeasonExcelT), slots); }
+                    catch when (clientSlots != null && slots == compiledSlots)
+                    {
+                        slots = clientSlots;
+                        season = (EventContentSeasonExcelT)RealignedRowReader.Read(bytes, typeof(EventContentSeasonExcelT), slots);
+                    }
+                    rows.Add((reader.GetInt64(0), season, bytes, slots));
                 }
             }
 
@@ -176,9 +193,16 @@ public static class EventScheduleService
                     if (dates == (rec.BeforehandExposedTime, rec.EventContentOpenTime, rec.EventContentCloseTime, rec.ExtensionTime, rec.EventContentCloseNoteTime))
                         continue;
 
-                    var fbb = new FlatBufferBuilder(row.Size + 64);
-                    fbb.Finish(EventContentSeasonExcel.Pack(fbb, rec).Value);
-                    var newBytes = fbb.SizedByteArray();
+                    var newBytes = row.Bytes;
+                    var oldDates = new[] { dates.Item1, dates.Item2, dates.Item3, dates.Item4, dates.Item5 };
+                    var newDates = new[] { rec.BeforehandExposedTime, rec.EventContentOpenTime, rec.EventContentCloseTime, rec.ExtensionTime, rec.EventContentCloseNoteTime };
+                    for (var i = 0; i < dateNames.Length; i++)
+                    {
+                        if (oldDates[i] == newDates[i] || (string.IsNullOrEmpty(oldDates[i]) && string.IsNullOrEmpty(newDates[i])))
+                            continue;
+                        var slot = row.Slots[Array.FindIndex(properties, x => x.Name == dateNames[i])];
+                        newBytes = RealignedRowReader.WithString(newBytes, slot, newDates[i]) ?? throw new InvalidOperationException($"EventContentSeasonExcel row {row.RowId} has no {dateNames[i]} field to rewrite");
+                    }
 
                     using var upd = conn.CreateCommand();
                     upd.Transaction = tx;
