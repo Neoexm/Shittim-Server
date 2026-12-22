@@ -71,7 +71,7 @@ namespace Shittim.Commands
                     }
                     else if (isValidId)
                     {
-                        if (characterDB.Any(x => x.UniqueId == characterId))
+                        if (characterDB.Any(x => x.AccountServerId == account.ServerId && x.UniqueId == characterId))
                         {
                             await connection.SendChatMessage($"{characterId} already exists!");
                             return;
@@ -134,7 +134,7 @@ namespace Shittim.Commands
 
         private async Task ShowCharacters(SchaleDataContext context)
         {
-            var characters = context.Characters
+            var characters = context.Characters.Where(x => x.AccountServerId == connection.AccountServerId)
                 .OrderBy(x => x.UniqueId);
 
             await connection.SendChatMessage("Current Characters:");
