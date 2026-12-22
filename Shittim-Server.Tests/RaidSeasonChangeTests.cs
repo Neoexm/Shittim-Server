@@ -13,6 +13,7 @@ using Schale.FlatData;
 using Schale.MX.GameLogic.Services;
 using Schale.MX.Logic.Battles;
 using Schale.MX.Logic.Battles.Summary;
+using Schale.MX.Logic.Data;
 using Schale.MX.NetworkProtocol;
 using Shittim.Commands;
 using Shittim.GameMasters;
@@ -258,6 +259,37 @@ public class RaidSeasonChangeTests : IDisposable
         var lobby = await handler.Lobby(after, new PermanentRaidLobbyRequest { SessionKey = key }, new PermanentRaidLobbyResponse());
         Assert.Null(lobby.BattleHistoryDB);
         Assert.Equal(score, Assert.Single(lobby.BestScoreHistoryDBs!).Score);
+    }
+
+    [Fact]
+    public async Task MockRaidKeepsBossDamageAcrossTeams()
+    {
+        var handler = new PermanentRaidHandler(null!, new FixedSessionService(), _excels);
+        var key = new SessionKey { AccountServerId = 1, MxToken = "t" };
+        var enter = new PermanentRaidEnterBattleRequest { SessionKey = key, StageId = 1 };
+        long hp;
+        using (var db = NewContext())
+            hp = (await handler.EnterBattle(db, enter, new PermanentRaidEnterBattleResponse())).BattleHistoryDB!.RaidBattleDB!.CurrentBossHP;
+
+        var results = new RaidBossResultCollection();
+        results.Add(new RaidBossResult { RaidDamage = new RaidDamage { Index = 0, GivenDamage = 12345 } });
+        var end = new PermanentRaidEndBattleRequest
+        {
+            SessionKey = key,
+            Summary = new BattleSummary { StageId = 1, EndType = BattleEndType.TimeOut, RaidSummary = new RaidSummary { RaidBossResults = results } }
+        };
+        using (var db = NewContext())
+        {
+            var reply = await handler.EndBattle(db, end, new PermanentRaidEndBattleResponse());
+            Assert.Equal(RaidStatus.Playing, reply.BattleHistoryDB!.Status);
+            Assert.Equal(hp - 12345, reply.BattleHistoryDB.RaidBattleDB!.CurrentBossHP);
+        }
+
+        using var after = NewContext();
+        var lobby = await handler.Lobby(after, new PermanentRaidLobbyRequest { SessionKey = key }, new PermanentRaidLobbyResponse());
+        Assert.Equal(hp - 12345, lobby.BattleHistoryDB!.RaidBossDBs![0].BossCurrentHP);
+        var next = await handler.EnterBattle(after, enter, new PermanentRaidEnterBattleResponse());
+        Assert.Equal(hp - 12345, next.BattleHistoryDB!.RaidBattleDB!.CurrentBossHP);
     }
 
     private static IMapper Mapper()
