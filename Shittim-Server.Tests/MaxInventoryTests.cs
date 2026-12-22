@@ -7,6 +7,7 @@ using Microsoft.EntityFrameworkCore;
 using Schale.Data;
 using Schale.Data.GameModel;
 using Schale.FlatData;
+using Shittim.Commands;
 using Shittim.GameMasters;
 using Shittim.Services.Client;
 using Shittim.Services.IrcClient;
@@ -16,6 +17,47 @@ namespace Shittim_Server.Tests;
 
 public class MaxInventoryTests
 {
+    [Fact]
+    public async Task CharacterCommandAddsStudentOwnedByAnotherAccount()
+    {
+        var path = Path.Combine(Path.GetTempPath(), $"shittim-character-command-{Guid.NewGuid():N}.sqlite3");
+        var oldCharacters = CharacterGM.characterExcel;
+        var oldLevels = CharacterGM.characterLevelExcel;
+        try
+        {
+            CharacterGM.characterExcel = [new CharacterExcelT { Id = 10020, DefaultStarGrade = 3 }];
+            CharacterGM.characterLevelExcel = [new CharacterLevelExcelT()];
+            var factory = new Factory(path);
+            using (var db = factory.CreateDbContext())
+            {
+                db.Database.EnsureCreated();
+                db.Accounts.AddRange(new AccountDBServer { ServerId = 1, Nickname = "First" }, new AccountDBServer { ServerId = 2, Nickname = "Second" });
+                db.Characters.Add(new CharacterDBServer(1, 10020));
+                db.SaveChanges();
+            }
+
+            if (CommandFactory.commands.Count == 0) CommandFactory.LoadCommands();
+            var connection = new Connection(factory, new ExcelTableService()) { AccountServerId = 2 };
+            await CommandFactory.CreateCommand("character", connection, ["add", "10020", "barebone"])!.Execute();
+            Assert.Contains("10020 added!", connection.Messages);
+
+            using var result = factory.CreateDbContext();
+            Assert.Equal(2, result.Characters.Count(x => x.UniqueId == 10020));
+            Assert.Single(result.Characters, x => x.AccountServerId == 2 && x.UniqueId == 10020);
+
+            connection.Messages.Clear();
+            await CommandFactory.CreateCommand("character", connection, ["show"])!.Execute();
+            Assert.Single(connection.Messages, x => x == "Character ID: 10020");
+        }
+        finally
+        {
+            CharacterGM.characterExcel = oldCharacters;
+            CharacterGM.characterLevelExcel = oldLevels;
+            SqliteConnection.ClearAllPools();
+            if (File.Exists(path)) File.Delete(path);
+        }
+    }
+
     [Fact]
     public async Task MaxUpdatesExistingGearAndCreatesMissingGearOnce()
     {
@@ -167,7 +209,8 @@ public class MaxInventoryTests
         public IMapper Mapper { get; set; } = null!;
         public ExcelTableService ExcelTableService { get; set; } = tables;
         public long AccountServerId { get; set; } = 1;
-        public Task SendChatMessage(string text) => Task.CompletedTask;
+        public List<string> Messages { get; } = [];
+        public Task SendChatMessage(string text) { Messages.Add(text); return Task.CompletedTask; }
         public Task SendChatMessage(string text, string nickname, long pfpCharacterId, long stickerId, IrcMessageType messageType) => Task.CompletedTask;
         public Task SendEmote(long stickerId) => Task.CompletedTask;
     }
