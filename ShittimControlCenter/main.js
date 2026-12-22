@@ -389,7 +389,7 @@ async function runEnvChecks() {
     certificate,
     gateway,
     database: { status: fs.existsSync(p.dbPath) ? 'ready' : 'warning', detail: fs.existsSync(p.dbPath) ? p.dbPath : 'created on first server run' },
-    server: { status: vs.buildStale ? 'warning' : p.exePath ? 'ready' : (fs.existsSync(p.csproj) ? 'warning' : 'missing'), detail: serverDetail },
+    server: { status: vs.buildStale || vs.releaseSkew ? 'warning' : p.exePath ? 'ready' : (fs.existsSync(p.csproj) ? 'warning' : 'missing'), detail: serverDetail },
     redirect: { status: fs.existsSync(p.redirectScript) ? 'ready' : 'missing', detail: fs.existsSync(p.redirectScript) ? p.redirectScript : 'redirect_server.py missing' },
   };
 }

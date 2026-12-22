@@ -37,7 +37,7 @@ export default {
           const body = el('div.list-scroll', { style: { maxHeight: '40vh' } });
           const card = el('div.card', { style: { minWidth: '0' } },
             el('div.card-head', {}, el('span.tab-mark', {}), el('h3', { text: t.title }),
-              el('div.spacer', {}), live ? frag(`<span class="pill good"><span class="dot"></span>On season ${live}</span>`) : null),
+              el('div.spacer', {}), live ? frag(`<span class="pill blue"><span class="dot"></span>Selected season ${live}</span>`) : null),
             body);
 
           if (!seasons.length) {
@@ -56,7 +56,7 @@ export default {
               apply.addEventListener('click', async (e) => {
                 e.stopPropagation();
                 const ok = await confirmDialog({ title: `${t.title} → season ${s.seasonId}`, confirmLabel: 'Apply season',
-                  message: `Set ${acc.nickname}'s ${t.title} to season ${s.seasonId}? Pending battles in this mode will be closed.` });
+                  message: `Set ${acc.nickname}'s ${t.title} to season ${s.seasonId}? Pending battles in this mode will be closed.${t.key === 'grand' ? ' Grand Assault only opens during its scheduled window.' : ''}` });
                 if (!ok) return;
                 try {
                   // the bridge answers 200 even when the command bailed ("Season ID does not exist", "Invalid type!"), so trust the command's own confirmation line rather than the status code
@@ -67,7 +67,7 @@ export default {
                 catch (err) { toast(err.message, 'bad'); }
               });
               tr.lastElementChild.appendChild(apply);
-              if (s.seasonId === live) tr.firstElementChild.querySelector('b').appendChild(frag('<span class="pill good" style="margin-left:6px">Current</span>'));
+              if (s.seasonId === live) tr.firstElementChild.querySelector('b').appendChild(frag('<span class="pill blue" style="margin-left:6px">Selected</span>'));
               tb.appendChild(tr);
             }
             body.appendChild(tbl);

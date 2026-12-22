@@ -128,7 +128,7 @@ function componentVersions(repoRoot, appVersion, marker) {
 
   // Not a block: a control center pointed at an older tree still drives it, and the only cure is updating one of them.
   const releaseSkew = appVersion && sources && appVersion !== sources
-    ? `This control center is ${appVersion} and the server files are ${sources}.`
+    ? `This control center is ${appVersion} and the server files are ${sources}. Open Updates to install matching server files.`
     : null;
 
   return { controlCenter: appVersion || null, sources, built, buildStale, releaseSkew };

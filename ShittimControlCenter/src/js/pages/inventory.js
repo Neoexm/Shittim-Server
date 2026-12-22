@@ -122,7 +122,15 @@ export default {
             cancel.addEventListener('click', ref.close);
             add.addEventListener('click', async () => {
               const opt = (lvl.value.trim() || 'max').toLowerCase();
-              try { await api.command(uid, `character add ${it.id} ${opt}`); ref.close(); toast(`Added ${it.name}`, 'good'); notifyRestart(); reloadChars(); }
+              try {
+                const result = await api.command(uid, `character add ${it.id} ${opt}`);
+                if (/already exists!/i.test(result.output || '')) throw new Error(`${it.name} is already owned`);
+                const rows = await api.characters(uid);
+                if (!rows.some((row) => row.uniqueId === it.id)) throw new Error(`Could not add ${it.name}`);
+                charRows = rows;
+                paintChars();
+                ref.close(); toast(`Added ${it.name}`, 'good'); notifyRestart();
+              }
               catch (e) { toast(e.message, 'bad'); }
             });
           } });
