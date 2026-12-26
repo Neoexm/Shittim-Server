@@ -172,7 +172,7 @@ public class RaidHandler : ProtocolHandlerBase
             throw new WebAPIException(WebAPIErrorCode.RaidSeasonNotOpen);
 
         var stage = _excelService.GetTable<RaidStageExcelT>().FirstOrDefault(x => x.Id == request.RaidUniqueId);
-        if (stage == null || stage.BossCharacterId.Count == 0 || stage.RaidRoomLifeTime <= 0 || !schedule.Season.OpenRaidBossGroup.Contains(stage.RaidBossGroup))
+        if (stage == null || !RaidManager.IsPlayableStage(stage) || !schedule.Season.OpenRaidBossGroup.Contains(stage.RaidBossGroup))
             throw new WebAPIException(WebAPIErrorCode.RaidExcelDataNotFound);
 
         await _raidManager.GetUpdatedLobby(db, account);

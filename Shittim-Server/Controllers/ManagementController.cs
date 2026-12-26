@@ -764,7 +764,7 @@ public class ManagementController : ControllerBase
             endsAt = schedule.End == DateTime.MinValue ? (DateTime?)null : schedule.End,
             bestScore = seasonId == scores.SeasonId ? scores.BestRankingPoint : 0,
             totalScore = seasonId == scores.SeasonId ? scores.TotalRankingPoint : 0,
-            seasons = _excel.GetTable<RaidSeasonManageExcelT>().Where(x => x.OpenRaidBossGroup.Count > 0)
+            seasons = RaidManager.PlayableSeasons(_excel)
                 .OrderByDescending(x => x.SeasonId)
                 .Select(x => new { seasonId = x.SeasonId, boss = string.Join(" / ", x.OpenRaidBossGroup), start = x.SeasonStartData, end = x.SeasonEndData })
         });
@@ -786,7 +786,7 @@ public class ManagementController : ControllerBase
 
         if (request.SeasonId is long seasonId)
         {
-            if (!_excel.GetTable<RaidSeasonManageExcelT>().Any(x => x.SeasonId == seasonId && x.OpenRaidBossGroup.Count > 0))
+            if (!RaidManager.PlayableSeasons(_excel).Any(x => x.SeasonId == seasonId))
                 return BadRequest("Season not found");
             await manager.SelectSeason(db, account, seasonId, account.GameSettings.ServerDateTime());
         }

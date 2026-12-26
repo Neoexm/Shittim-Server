@@ -33,10 +33,18 @@ public class RaidManager
         return new DateTime(ticks - ticks % TimeSpan.TicksPerSecond);
     }
 
+    internal static bool IsPlayableStage(RaidStageExcelT stage) => stage.BossCharacterId.Count > 0 && stage.RaidRoomLifeTime > 0;
+
+    internal static IEnumerable<RaidSeasonManageExcelT> PlayableSeasons(ExcelTableService excel)
+    {
+        var bossGroups = excel.GetTable<RaidStageExcelT>().Where(IsPlayableStage).Select(x => x.RaidBossGroup).ToHashSet();
+        return excel.GetTable<RaidSeasonManageExcelT>().Where(x => x.OpenRaidBossGroup.Any(bossGroups.Contains));
+    }
+
     internal static (RaidSeasonManageExcelT Season, RaidSeasonType State, DateTime Start, DateTime End, DateTime Settlement) SeasonFor(ExcelTableService excel, AccountDBServer account)
     {
         var now = account.GameSettings.ServerDateTime();
-        var seasons = excel.GetTable<RaidSeasonManageExcelT>();
+        var seasons = PlayableSeasons(excel).ToList();
         var selected = seasons.FirstOrDefault(x => x.SeasonId == account.ContentInfo.RaidDataInfo.SeasonId);
         if (selected != null && account.ContentInfo.TotalAssaultOpenedAt is DateTime opened)
         {
@@ -145,7 +153,7 @@ public class RaidManager
         var raidLobby = GetLobbyData(context, account);
 
         var now = GetRaidTimeTicks(account);
-        var nextSeason = raidSeasonExcels.Where(x => DateTime.TryParse(x.SeasonStartData, CultureInfo.InvariantCulture, DateTimeStyles.None, out var start) && start > now)
+        var nextSeason = PlayableSeasons(excelTableService).Where(x => DateTime.TryParse(x.SeasonStartData, CultureInfo.InvariantCulture, DateTimeStyles.None, out var start) && start > now)
             .OrderBy(x => DateTime.Parse(x.SeasonStartData, CultureInfo.InvariantCulture)).FirstOrDefault();
 
         if (raidLobby == null)
