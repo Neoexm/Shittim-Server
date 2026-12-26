@@ -120,3 +120,4 @@ docs/deploy.sh
 # *.key, *.crt and other rules above (Git uses last-match-wins).
 !/Shittim-Server/config/
 !/Shittim-Server/config/**
+/Shittim-Server/config/ba_version_cache.json
