@@ -255,6 +255,26 @@ public class EchelonRepairTests
     }
 
     [Fact]
+    public async Task SavingAnotherFormationReturnsAllOfItsSlotsAfterReload()
+    {
+        using var db = await NewContext();
+        var account = db.Accounts.Single();
+        var first = db.GetAccountEchelons(account.ServerId).Single();
+        var second = new EchelonDB { EchelonType = first.EchelonType, EchelonNumber = 2, MainSlotServerIds = [first.LeaderServerId] };
+        var handler = PresetHandler();
+
+        var saved = await handler.Save(db, new EchelonSaveRequest { SessionKey = Key(account), EchelonDB = second }, new EchelonSaveResponse());
+        Assert.Equal(new long[] { first.LeaderServerId, 0, 0, 0 }, saved.EchelonDB!.MainSlotServerIds);
+        Assert.Equal(new long[2], saved.EchelonDB.SupportSlotServerIds);
+        Assert.Equal(new int[6], saved.EchelonDB.CombatStyleIndex);
+
+        db.ChangeTracker.Clear();
+        var list = await handler.List(db, new EchelonListRequest { SessionKey = Key(account) }, new EchelonListResponse());
+        Assert.Equal(2, list.EchelonDBs!.Count);
+        Assert.Equal(saved.EchelonDB.MainSlotServerIds, list.EchelonDBs.Single(x => x.EchelonNumber == 2).MainSlotServerIds);
+    }
+
+    [Fact]
     public async Task EchelonRepliesKeepServerTimeBeforeMultiFloorRaidSync()
     {
         using var db = await NewContext();
