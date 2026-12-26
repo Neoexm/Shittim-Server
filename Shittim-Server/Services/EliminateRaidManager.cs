@@ -92,16 +92,23 @@ public class EliminateRaidManager
     public async Task<EliminateRaidLobbyInfoDBServer> GetUpdatedLobby(SchaleDataContext context, AccountDBServer account)
     {
         var now = account.GameSettings.ServerDateTime();
+        var openSeason = raidSeasonExcels.Where(x => DateTime.TryParse(x.SeasonStartData, CultureInfo.InvariantCulture, DateTimeStyles.None, out var start) &&
+            DateTime.TryParse(x.SeasonEndData, CultureInfo.InvariantCulture, DateTimeStyles.None, out var end) && start <= now && now < end)
+            .OrderByDescending(x => x.SeasonId).FirstOrDefault();
         var currentSeason = raidSeasonExcels.Where(x => DateTime.TryParse(x.SeasonStartData, CultureInfo.InvariantCulture, DateTimeStyles.None, out var start) && start <= now)
             .OrderByDescending(x => x.SeasonId).FirstOrDefault();
-        if (currentSeason != null && currentSeason.SeasonId > account.ContentInfo.EliminateRaidDataInfo.SeasonId)
+        var selected = account.ContentInfo.EliminateRaidDataInfo.SeasonId;
+        var seasonToApply = openSeason?.SeasonId ?? (currentSeason?.SeasonId > selected ? currentSeason.SeasonId : selected);
+        if (seasonToApply != selected)
         {
-            await ContentGM.SetEliminateRaidSeason(context, account, excelTableService, currentSeason.SeasonId);
+            await ContentGM.SetEliminateRaidSeason(context, account, excelTableService, seasonToApply);
             context.Entry(account).Property(x => x.ContentInfo).IsModified = true;
         }
 
         var targetSeason = raidSeasonExcels.FirstOrDefault(x => x.SeasonId == account.ContentInfo.EliminateRaidDataInfo.SeasonId);
-        var nextSeason = raidSeasonExcels.FirstOrDefault(x => x.SeasonId == targetSeason.SeasonId + 1);
+        var nextSeason = raidSeasonExcels.Where(x => DateTime.TryParse(x.SeasonStartData, CultureInfo.InvariantCulture, DateTimeStyles.None, out var start) && start > now)
+            .OrderBy(x => DateTime.Parse(x.SeasonStartData, CultureInfo.InvariantCulture)).FirstOrDefault();
+        var nextSeasonId = nextSeason?.SeasonId ?? targetSeason.SeasonId + 1;
 
         var raidLobby = GetLobbyData(context, account);
 
@@ -146,7 +153,7 @@ public class EliminateRaidManager
                 SeasonStartDate = serverTime,
                 SeasonEndDate = seasonEnd,
                 SettlementEndDate = settlementEnd,
-                NextSeasonId = account.ContentInfo.EliminateRaidDataInfo.SeasonId + 1,
+                NextSeasonId = nextSeasonId,
                 NextSeasonStartDate = nextStart,
                 NextSeasonEndDate = nextEnd,
                 NextSettlementEndDate = nextSettlementEnd,
@@ -165,7 +172,6 @@ public class EliminateRaidManager
                 raidLobby.SeasonStartDate = serverTime;
                 raidLobby.SeasonEndDate = seasonEnd;
                 raidLobby.SettlementEndDate = settlementEnd;
-                raidLobby.NextSeasonId = account.ContentInfo.EliminateRaidDataInfo.SeasonId + 1;
                 raidLobby.NextSeasonStartDate = nextStart;
                 raidLobby.NextSeasonEndDate = nextEnd;
                 raidLobby.NextSettlementEndDate = nextSettlementEnd;
@@ -195,6 +201,7 @@ public class EliminateRaidManager
             raidLobby.SeasonEndDate = seasonEnd;
             raidLobby.SettlementEndDate = settlementEnd;
             raidLobby.NextSeasonStartDate = nextStart;
+            raidLobby.NextSeasonId = nextSeasonId;
             raidLobby.NextSeasonEndDate = nextEnd;
             raidLobby.NextSettlementEndDate = nextSettlementEnd;
 
