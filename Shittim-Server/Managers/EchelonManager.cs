@@ -12,16 +12,18 @@ namespace Shittim_Server.Managers
     {
         private readonly IMapper mapper = _mapper;
 
-        public async Task SaveEchelon(SchaleDataContext context, AccountDBServer account, EchelonDB echelonData)
+        public async Task<EchelonDB> SaveEchelon(SchaleDataContext context, AccountDBServer account, EchelonDB echelonData)
         {
             echelonData.AccountServerId = account.ServerId;
             var echelon = mapper.Map<EchelonDBServer>(echelonData);
             var existing = EchelonService.GetEchelon(context, echelon);
             if (existing != null)
-                context.Echelons.Remove(existing);
-            context.AddEchelons(account.ServerId, [echelon]);
+                echelon = mapper.Map(echelonData, existing);
+            else
+                context.AddEchelons(account.ServerId, echelon);
 
             await context.SaveChangesAsync();
+            return mapper.Map<EchelonDB>(echelon);
         }
 
         public async Task<EchelonPresetDB> SaveEchelonPreset(SchaleDataContext context, AccountDBServer account, EchelonPresetDB? presetData)

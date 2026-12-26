@@ -45,6 +45,14 @@ namespace Schale.MappingProfiles
         private static Dictionary<Language, string>? ToOfficialLocalized(Dictionary<Language, string>? source)
             => source == null ? null : OfficialMailLanguages.ToDictionary(l => l, l => source.TryGetValue(l, out var v) ? v : string.Empty);
 
+        private static T[] FillSlots<T>(IEnumerable<T>? slots, int count)
+        {
+            var values = slots?.ToArray() ?? [];
+            if (values.Length < count)
+                Array.Resize(ref values, count);
+            return values;
+        }
+
         public GameModelsMappingProfile()
         {
             ConfigureUserDataMappings();
@@ -68,7 +76,15 @@ namespace Schale.MappingProfiles
             CreateMap<EquipmentDBServer, EquipmentDB>();
             CreateMap<WeaponDBServer, WeaponDB>();
             CreateMap<GearDBServer, GearDB>();
-            CreateMap<EchelonDBServer, EchelonDB>();
+            CreateMap<EchelonDBServer, EchelonDB>().AfterMap((_, team) =>
+            {
+                var extension = team.ExtensionType == EchelonExtensionType.Extension;
+                team.MainSlotCount = extension ? 6 : 4;
+                team.SupportSlotCount = extension ? 4 : 2;
+                team.MainSlotServerIds = FillSlots(team.MainSlotServerIds, team.MainSlotCount).ToList();
+                team.SupportSlotServerIds = FillSlots(team.SupportSlotServerIds, team.SupportSlotCount).ToList();
+                team.CombatStyleIndex = FillSlots(team.CombatStyleIndex, team.MainSlotCount + team.SupportSlotCount);
+            });
             CreateMap<EchelonPresetDBServer, EchelonPresetDB>();
             CreateMap<EchelonPresetGroupDBServer, EchelonPresetGroupDB>();
             CreateMap<CafeDBServer, CafeDB>();

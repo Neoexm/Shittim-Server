@@ -52,9 +52,7 @@ public class EchelonHandler : ProtocolHandlerBase
     {
         var account = await _sessionService.GetAuthenticatedUser(db, request.SessionKey);
 
-        await _echelonManager.SaveEchelon(db, account, request.EchelonDB);
-
-        response.EchelonDB = request.EchelonDB;
+        response.EchelonDB = await _echelonManager.SaveEchelon(db, account, request.EchelonDB);
         if (account.GameSettings.EnableMultiFloorRaid && MultiFloorRaidHandler.MultiFloorRaidDateTime != default)
             response.ServerTimeTicks = MultiFloorRaidHandler.MultiFloorRaidDateTime.Ticks;
 
