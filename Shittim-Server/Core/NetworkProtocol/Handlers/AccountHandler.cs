@@ -409,8 +409,9 @@ public class AccountHandler : ProtocolHandlerBase
 
         response.MemoryLobbyListResponse = new MemoryLobbyListResponse
         {
-            MemoryLobbyDBs = db.GetAccountMemoryLobbies(account.ServerId).ToMapList(_mapper)
+            MemoryLobbyDBs = (await MomoTalkService.GetEarnedMemoryLobbies(db, account.ServerId, _excelService)).ToMapList(_mapper)
         };
+        response.MemoryLobbyListResponse.MemoryLobbyIds = response.MemoryLobbyListResponse.MemoryLobbyDBs.Select(x => x.MemoryLobbyUniqueId).Distinct().ToList();
 
         response.CampaignListResponse = new CampaignListResponse
         {

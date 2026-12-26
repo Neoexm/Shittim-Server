@@ -4765,6 +4765,7 @@ namespace Schale.MX.NetworkProtocol
     {
         public override Protocol Protocol { get => Protocol.MemoryLobby_List; }
         public List<MemoryLobbyDB>? MemoryLobbyDBs { get; set; }
+        public List<long>? MemoryLobbyIds { get; set; }
     }
 
     public class MemoryLobbySetMainRequest : RequestPacket

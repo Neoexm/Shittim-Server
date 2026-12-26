@@ -13,14 +13,17 @@ public class MemoryLobbyHandler : ProtocolHandlerBase
 {
     private readonly ISessionKeyService _sessionService;
     private readonly IMapper _mapper;
+    private readonly ExcelTableService _excelService;
 
     public MemoryLobbyHandler(
         IProtocolHandlerRegistry registry,
         ISessionKeyService sessionService,
-        IMapper mapper) : base(registry)
+        IMapper mapper,
+        ExcelTableService excelService) : base(registry)
     {
         _sessionService = sessionService;
         _mapper = mapper;
+        _excelService = excelService;
     }
 
     [ProtocolHandler(Protocol.MemoryLobby_List)]
@@ -31,7 +34,8 @@ public class MemoryLobbyHandler : ProtocolHandlerBase
     {
         var account = await _sessionService.GetAuthenticatedUser(db, request.SessionKey);
 
-        response.MemoryLobbyDBs = db.GetAccountMemoryLobbies(account.ServerId).ToMapList(_mapper);
+        response.MemoryLobbyDBs = (await MomoTalkService.GetEarnedMemoryLobbies(db, account.ServerId, _excelService)).ToMapList(_mapper);
+        response.MemoryLobbyIds = response.MemoryLobbyDBs.Select(x => x.MemoryLobbyUniqueId).Distinct().ToList();
 
         return response;
     }

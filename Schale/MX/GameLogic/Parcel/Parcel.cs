@@ -233,6 +233,7 @@ namespace Schale.MX.GameLogic.Parcel
         public Dictionary<long, IdCardBackgroundDB> IdCardBackgroundDBs { get; set; } = new();
         public Dictionary<long, ItemDB> ItemDBs { get; set; } = new();
         public List<MemoryLobbyDB> MemoryLobbyDBs { get; set; } = new();
+        public List<long> MemoryLobbyIds => MemoryLobbyDBs.Select(x => x.MemoryLobbyUniqueId).ToList();
         public List<SNSPostDB> SNSPostDBs { get; set; } = [];
         public long NewbieBoostAccountExp { get; set; }
         public List<ParcelInfo> ParcelForMission { get; set; } = new();
