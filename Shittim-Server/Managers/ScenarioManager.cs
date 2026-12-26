@@ -25,6 +25,9 @@ namespace Shittim_Server.Managers
             scenarioModeRewardExcels = excelTableService.GetTable<ScenarioModeRewardExcelT>();
         }
 
+        internal ScenarioModeExcelT GetMode(long id) => excelTableService.GetTable<ScenarioModeExcelT>().FirstOrDefault(x => x.ModeId == id)
+            ?? throw new WebAPIException(WebAPIErrorCode.DataEntityNotFound);
+
         public async Task<ScenarioGroupHistoryDBServer> ScenarioGroupHistoryUpdate(
             SchaleDataContext context, AccountDBServer account, ScenarioGroupHistoryUpdateRequest req)
         {
@@ -53,6 +56,7 @@ namespace Shittim_Server.Managers
         public async Task<(ScenarioHistoryDBServer, ParcelResultDB?)> ScenarioClear(
             SchaleDataContext context, AccountDBServer account, ScenarioClearRequest req)
         {
+            var mode = GetMode(req.ScenarioId);
             var scenario = await context.ScenarioHistories
                 .FirstOrDefaultAsync(x => x.AccountServerId == account.ServerId && x.ScenarioUniqueId == req.ScenarioId);
 
@@ -66,9 +70,8 @@ namespace Shittim_Server.Managers
                     ClearDateTime = account.GameSettings.ServerDateTime(),
                 };
                 context.ScenarioHistories.Add(scenario);
-                await context.SaveChangesAsync();
 
-                var scenarioRewards = scenarioModeRewardExcels.GetScenarioRewardsById(req.ScenarioId);
+                var scenarioRewards = scenarioModeRewardExcels.GetScenarioRewardsById(mode.ScenarioModeRewardId != 0 ? mode.ScenarioModeRewardId : mode.ModeId);
                 if (scenarioRewards.Count != 0)
                 {
                     List<ParcelResult> parcelResult = [];
@@ -77,6 +80,8 @@ namespace Shittim_Server.Managers
                     var parcelResolver = await parcelHandler.BuildParcel(context, account, parcelResult);
                     parcelResultDB = parcelResolver.ParcelResult;
                 }
+                else
+                    await context.SaveChangesAsync();
             }
 
             return (scenario, parcelResultDB);

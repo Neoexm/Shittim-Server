@@ -121,9 +121,6 @@ public class AccountHandler : ProtocolHandlerBase
 
         var account = await _sessionService.GetAuthenticatedUser(db, request.SessionKey);
 
-        // The client evaluates content locks (cafe, clan, crafting, schedule, ...) client-side from OpenConditionExcel's ScenarioModeId prerequisites against the account's scenario history. Seed every referenced mode as cleared so all content is unlocked by default, which also repairs accounts whose rows predate the seeding.
-        await EnsureOpenConditionScenariosCleared(db, account);
-
         // The client always sends Version: 0 here; the official server answers with its own current data-build number (446690 against the captured 1.90.443855 client).
         response.CurrentVersion = Config.Instance.ServerConfiguration.AuthCurrentVersion;
         response.MinimumVersion = 0;
@@ -192,38 +189,6 @@ public class AccountHandler : ProtocolHandlerBase
 
     internal static Dictionary<OpenConditionContent, OpenConditionLockReason> BuildStaticOpenConditions()
         => OfficialStaticOpenConditionKeys.ToDictionary(c => c, c => c == OpenConditionContent.Raid ? OpenConditionLockReason.Time : OpenConditionLockReason.None);
-
-    private async Task EnsureOpenConditionScenariosCleared(SchaleDataContext db, AccountDBServer account)
-    {
-        var requiredModeIds = _excelService.GetTable<OpenConditionExcelT>()
-            .Where(x => x.ScenarioModeId != 0)
-            .Select(x => x.ScenarioModeId)
-            .Distinct()
-            .ToList();
-
-        if (requiredModeIds.Count == 0)
-            return;
-
-        var cleared = db.GetAccountScenarioHistories(account.ServerId)
-            .Select(x => x.ScenarioUniqueId)
-            .ToHashSet();
-
-        var now = account.GameSettings.ServerDateTime();
-        var added = false;
-        foreach (var modeId in requiredModeIds.Where(id => !cleared.Contains(id)))
-        {
-            db.ScenarioHistories.Add(new ScenarioHistoryDBServer
-            {
-                AccountServerId = account.ServerId,
-                ScenarioUniqueId = modeId,
-                ClearDateTime = now
-            });
-            added = true;
-        }
-
-        if (added)
-            await db.SaveChangesAsync();
-    }
 
     // Deterministic 26-char base32 (A-Z2-7) support UID, mirroring the official format (e.g. "2YIXKGSNBP435QRHVUZD3VYUHE"). Opaque to the client.
     private static string BuildEncryptedUid(long publisherAccountId)
@@ -499,6 +464,7 @@ public class AccountHandler : ProtocolHandlerBase
             ScenarioHistoryDBs = db.GetAccountScenarioHistories(account.ServerId).ToMapList(_mapper),
             ScenarioGroupHistoryDBs = db.GetAccountScenarioGroupHistories(account.ServerId).ToMapList(_mapper)
         };
+        response.ScenarioListResponse.ScenarioHistoryIds = response.ScenarioListResponse.ScenarioHistoryDBs.Select(x => x.ScenarioUniqueId).Distinct().ToList();
 
         response.ShopGachaRecruitListResponse = new ShopGachaRecruitListResponse
         {

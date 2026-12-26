@@ -79,8 +79,6 @@ namespace Shittim.Commands
                     break;
 
                 case "story":
-                    // Story (scenario) progression is what the client keys campaign/story unlocks on: an episode is cleared iff its ModeId is in ScenarioHistoryDBs (Scenario_List / login sync), and ScenarioModeExcel.ClearedModeId chains episodes together.
-                    // Stage histories alone leave everything visually locked.
                     var scenarioModeExcel = connection.ExcelTableService.GetTable<ScenarioModeExcelT>();
                     var existingScenarioIds = context.ScenarioHistories
                         .Where(x => x.AccountServerId == account.ServerId)
@@ -88,27 +86,25 @@ namespace Shittim.Commands
                         .ToHashSet();
                     var newScenarioCount = 0;
 
-                    foreach (var mode in scenarioModeExcel)
+                    var modesById = scenarioModeExcel.ToLookup(x => x.ModeId);
+                    var pendingModes = new Queue<long>(scenarioModeExcel.Where(x => x.EventContentId == 0 && x.ModeType is ScenarioModeTypes.Main or ScenarioModeTypes.Sub or ScenarioModeTypes.Prologue or ScenarioModeTypes.SpecialOperation or ScenarioModeTypes.Mini).Select(x => x.ModeId));
+                    var visited = new HashSet<long>();
+                    while (pendingModes.TryDequeue(out var modeId))
                     {
-                        // Event stories are granted through the event-content protocols; forcing them here would put ids in the account the client can only resolve mid-event.
-                        if (mode.EventContentId != 0)
+                        if (modeId <= 0 || !visited.Add(modeId) || !modesById.Contains(modeId))
                             continue;
 
-                        // SpecialOperation is the "Ex." tab (Decagrammaton etc.), Mini the short stories - both permanent content, same clear mechanism.
-                        if (mode.ModeType != ScenarioModeTypes.Main &&
-                            mode.ModeType != ScenarioModeTypes.Sub &&
-                            mode.ModeType != ScenarioModeTypes.Prologue &&
-                            mode.ModeType != ScenarioModeTypes.SpecialOperation &&
-                            mode.ModeType != ScenarioModeTypes.Mini)
-                            continue;
+                        foreach (var mode in modesById[modeId])
+                            foreach (var prerequisite in mode.ClearedModeId ?? [])
+                                pendingModes.Enqueue(prerequisite);
 
-                        if (!existingScenarioIds.Add(mode.ModeId))
+                        if (!existingScenarioIds.Add(modeId))
                             continue;
 
                         context.ScenarioHistories.Add(new()
                         {
                             AccountServerId = account.ServerId,
-                            ScenarioUniqueId = mode.ModeId,
+                            ScenarioUniqueId = modeId,
                             ClearDateTime = account.GameSettings.ServerDateTime(),
                         });
                         newScenarioCount++;

@@ -40,7 +40,16 @@ public class ScenarioHandler : ProtocolHandlerBase
         response.ScenarioCollectionDBs = [];
         response.ScenarioGroupHistoryDBs = db.GetAccountScenarioGroupHistories(account.ServerId).ToMapList(_mapper);
         response.ScenarioHistoryDBs = db.GetAccountScenarioHistories(account.ServerId).ToMapList(_mapper);
+        response.ScenarioHistoryIds = response.ScenarioHistoryDBs.Select(x => x.ScenarioUniqueId).Distinct().ToList();
 
+        return response;
+    }
+
+    [ProtocolHandler(Protocol.Scenario_Enter)]
+    public async Task<ScenarioEnterResponse> Enter(SchaleDataContext db, ScenarioEnterRequest request, ScenarioEnterResponse response)
+    {
+        await _sessionService.GetAuthenticatedUser(db, request.SessionKey);
+        _scenarioManager.GetMode(request.ScenarioId);
         return response;
     }
 
@@ -104,6 +113,7 @@ public class ScenarioHandler : ProtocolHandlerBase
         var (scenario, parcelResultDB) = await _scenarioManager.ScenarioClear(db, account, request);
 
         response.ScenarioHistoryDB = scenario.ToMap(_mapper);
+        response.ScenarioHistoryId = scenario.ScenarioUniqueId;
         if (parcelResultDB != null)
             response.ParcelResultDB = parcelResultDB;
 
