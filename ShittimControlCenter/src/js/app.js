@@ -12,13 +12,14 @@ import accounts from './pages/accounts.js';
 import inventory from './pages/inventory.js';
 import mail from './pages/mail.js';
 import events from './pages/events.js';
+import totalAssault from './pages/total-assault.js';
 import schedule from './pages/schedule.js';
 import rates from './pages/rates.js';
 import notices from './pages/notices.js';
 import mods from './pages/mods.js';
 import updates from './pages/updates.js';
 
-const PAGES = [overview, accounts, inventory, mail, schedule, events, rates, notices, mods, config, updates];
+const PAGES = [overview, accounts, inventory, mail, schedule, events, totalAssault, rates, notices, mods, config, updates];
 const NAV = PAGES.map((p) => p.id);
 const byId = Object.fromEntries(PAGES.map((p) => [p.id, p]));
 const PAGE_SUBTITLES = {
@@ -28,6 +29,7 @@ const PAGE_SUBTITLES = {
   mail: 'Send rewards and review deliveries',
   schedule: 'Active and upcoming events',
   events: 'Raid seasons and account progress',
+  'total-assault': 'Ranked seasons and scores for the selected account',
   rates: 'Recruitment banners and rates',
   notices: 'Messages shown in game',
   mods: 'Client and character changes',

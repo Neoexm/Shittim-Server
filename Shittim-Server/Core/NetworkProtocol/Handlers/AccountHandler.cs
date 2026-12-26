@@ -188,7 +188,7 @@ public class AccountHandler : ProtocolHandlerBase
     };
 
     internal static Dictionary<OpenConditionContent, OpenConditionLockReason> BuildStaticOpenConditions()
-        => OfficialStaticOpenConditionKeys.ToDictionary(c => c, c => c == OpenConditionContent.Raid ? OpenConditionLockReason.Time : OpenConditionLockReason.None);
+        => OfficialStaticOpenConditionKeys.ToDictionary(c => c, _ => OpenConditionLockReason.None);
 
     // Deterministic 26-char base32 (A-Z2-7) support UID, mirroring the official format (e.g. "2YIXKGSNBP435QRHVUZD3VYUHE"). Opaque to the client.
     private static string BuildEncryptedUid(long publisherAccountId)
@@ -437,7 +437,7 @@ public class AccountHandler : ProtocolHandlerBase
 
         response.RaidLoginResponse = new RaidLoginResponse
         {
-            SeasonType = RaidSeasonType.Close
+            SeasonType = RaidManager.SeasonFor(_excelService, account).State
         };
 
         // Official EliminateRaidLoginResponse carries only Protocol + SeasonType.

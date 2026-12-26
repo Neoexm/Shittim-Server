@@ -745,6 +745,58 @@ public class ManagementController : ControllerBase
         });
     }
 
+    [HttpGet("raids/total")]
+    public async Task<IActionResult> TotalAssault([FromQuery] long uid)
+    {
+        await using var db = await _dbFactory.CreateDbContextAsync();
+        var account = await db.Accounts.FindAsync(uid);
+        if (account == null)
+            return NotFound("Account not found");
+
+        var schedule = RaidManager.SeasonFor(_excel, account);
+        var scores = account.ContentInfo.RaidDataInfo;
+        var seasonId = schedule.Season?.SeasonId;
+        return Ok(new
+        {
+            seasonId,
+            state = schedule.State.ToString(),
+            localSeason = account.ContentInfo.TotalAssaultOpenedAt.HasValue,
+            endsAt = schedule.End == DateTime.MinValue ? (DateTime?)null : schedule.End,
+            bestScore = seasonId == scores.SeasonId ? scores.BestRankingPoint : 0,
+            totalScore = seasonId == scores.SeasonId ? scores.TotalRankingPoint : 0,
+            seasons = _excel.GetTable<RaidSeasonManageExcelT>().Where(x => x.OpenRaidBossGroup.Count > 0)
+                .OrderByDescending(x => x.SeasonId)
+                .Select(x => new { seasonId = x.SeasonId, boss = string.Join(" / ", x.OpenRaidBossGroup), start = x.SeasonStartData, end = x.SeasonEndData })
+        });
+    }
+
+    public class TotalAssaultSeasonRequest
+    {
+        public long Uid { get; set; }
+        public long? SeasonId { get; set; }
+    }
+
+    [HttpPost("raids/total")]
+    public async Task<IActionResult> SetTotalAssault([FromBody] TotalAssaultSeasonRequest request, [FromServices] RaidManager manager)
+    {
+        await using var db = await _dbFactory.CreateDbContextAsync();
+        var account = await db.Accounts.FindAsync(request.Uid);
+        if (account == null)
+            return NotFound("Account not found");
+
+        if (request.SeasonId is long seasonId)
+        {
+            if (!_excel.GetTable<RaidSeasonManageExcelT>().Any(x => x.SeasonId == seasonId && x.OpenRaidBossGroup.Count > 0))
+                return BadRequest("Season not found");
+            await manager.SelectSeason(db, account, seasonId, account.GameSettings.ServerDateTime());
+        }
+        else
+        {
+            await manager.SelectSeason(db, account, account.ContentInfo.RaidDataInfo.SeasonId, null);
+        }
+        return Ok(new { ok = true });
+    }
+
     [HttpGet("notice")]
     public IActionResult GetNotice()
     {

@@ -158,7 +158,7 @@ public static class EventScheduleService
                     var dates = (rec.BeforehandExposedTime, rec.EventContentOpenTime, rec.EventContentCloseTime, rec.ExtensionTime, rec.EventContentCloseNoteTime);
 
                     // WorldRaidData loads the season rows even when the events are closed.
-                    if (rec.EventContentType is EventContentType.WorldRaid or EventContentType.Raid || raidIds.Contains(rec.EventContentId))
+                    if (rec.EventContentType == EventContentType.WorldRaid || rec.EventContentType != EventContentType.Raid && raidIds.Contains(rec.EventContentId))
                     {
                         rec.BeforehandExposedTime = ForcedClose;
                         rec.EventContentOpenTime = ForcedClose;
@@ -213,6 +213,7 @@ public static class EventScheduleService
                     seasonChanges++;
                 }
 
+                var shippedRaidConditions = excel.GetTable<OpenConditionExcelT>().Where(x => x.OpenConditionContentType == OpenConditionContent.Raid).ToList();
                 var raidConditions = new List<(long RowId, OpenConditionExcelT Condition)>();
                 using (var cmd = conn.CreateCommand())
                 {
@@ -222,15 +223,21 @@ public static class EventScheduleService
                     while (reader.Read())
                     {
                         var condition = OpenConditionExcel.GetRootAsOpenConditionExcel(new ByteBuffer((byte[])reader[1]));
-                        if (condition.OpenConditionContentType == OpenConditionContent.Raid && (!condition.HideWhenLocked || condition.ContentsOpenShow))
-                            raidConditions.Add((reader.GetInt64(0), condition.UnPack()));
+                        if (condition.OpenConditionContentType != OpenConditionContent.Raid || !condition.HideWhenLocked || condition.ContentsOpenShow)
+                            continue;
+                        var row = condition.UnPack();
+                        var shipped = shippedRaidConditions.FirstOrDefault(x => x.CampaignStageId == row.CampaignStageId && x.ScenarioModeId == row.ScenarioModeId &&
+                            x.LockUI.SequenceEqual(row.LockUI) && (x.ContentsOpenShow || !x.HideWhenLocked));
+                        if (shipped == null)
+                            continue;
+                        row.HideWhenLocked = shipped.HideWhenLocked;
+                        row.ContentsOpenShow = shipped.ContentsOpenShow;
+                        raidConditions.Add((reader.GetInt64(0), row));
                     }
                 }
 
                 foreach (var (rowId, raidCondition) in raidConditions)
                 {
-                    raidCondition.HideWhenLocked = true;
-                    raidCondition.ContentsOpenShow = false;
                     var fbb = new FlatBufferBuilder(256);
                     fbb.Finish(OpenConditionExcel.Pack(fbb, raidCondition).Value);
 
@@ -250,15 +257,20 @@ public static class EventScheduleService
                     {
                         var buffer = new ByteBuffer(bytes);
                         var mission = MissionExcel.GetRootAsMissionExcel(buffer);
-                        if (mission.Id == 400006 && mission.Category == MissionCategory.Daily && mission.ViewFlag &&
+                        if (mission.Id == 400006 && mission.Category == MissionCategory.Daily && !mission.ViewFlag &&
                             mission.CompleteConditionType == MissionCompleteConditionType.Reset_UseTiket &&
-                            mission.CompleteConditionParameterLength == 1 && mission.CompleteConditionParameter(0) == (long)CurrencyTypes.RaidTicket)
+                            mission.CompleteConditionParameterLength == 1 && mission.CompleteConditionParameter(0) == (long)CurrencyTypes.RaidTicket &&
+                            excel.GetTable<MissionExcelT>().Any(x => x.Id == mission.Id && x.ViewFlag))
                         {
                             var table = new Table(buffer.GetInt(0), buffer);
-                            buffer.Put(table.bb_pos + table.__offset(16), 0);
-                            cmd.CommandText = "UPDATE MissionDBSchema SET Bytes = @b WHERE Id = 400006";
-                            cmd.Parameters.Add("@b", SqliteType.Blob).Value = bytes;
-                            cmd.ExecuteNonQuery();
+                            var slot = table.__offset(16);
+                            if (slot != 0)
+                            {
+                                buffer.Put(table.bb_pos + slot, 1);
+                                cmd.CommandText = "UPDATE MissionDBSchema SET Bytes = @b WHERE Id = 400006";
+                                cmd.Parameters.Add("@b", SqliteType.Blob).Value = bytes;
+                                cmd.ExecuteNonQuery();
+                            }
                         }
                     }
                 }

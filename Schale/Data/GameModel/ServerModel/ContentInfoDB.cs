@@ -7,6 +7,7 @@ namespace Schale.Data.GameModel
     {
         // Rows written before one of these blocks existed come back without the key at all, and the column is serialised with WhenWritingNull so a null block never gets written back either. Login sync dereferences them unguarded, so they have to default to something.
         public RaidDataInfo RaidDataInfo { get; set; } = new();
+        public DateTime? TotalAssaultOpenedAt { get; set; }
         public TimeAttackDungeonDataInfo TimeAttackDungeonDataInfo { get; set; } = new();
         public EliminateRaidDataInfo EliminateRaidDataInfo { get; set; } = new();
         public ArenaDataInfo ArenaDataInfo { get; set; } = new();
@@ -48,6 +49,7 @@ namespace Schale.Data.GameModel
         public Difficulty CurrentDifficulty { get; set; }
         public long BestRankingPoint { get; set; } = 0;
         public long TotalRankingPoint { get; set; } = 0;
+        public long LastReportHash { get; set; }
     }
 
     public class EliminateRaidDataInfo : RaidDataInfo

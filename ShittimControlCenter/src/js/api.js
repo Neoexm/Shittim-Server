@@ -114,6 +114,8 @@ export const api = {
   setGachaConfig: (b) => req('POST', '/api/admin/gacha/config', b),
   gachaBanners: () => req('GET', '/api/admin/gacha/banners'),
   eventSeasons: (uid) => req('GET', `/api/admin/events/seasons${uid ? `?uid=${uid}` : ''}`),
+  totalAssault: (uid) => req('GET', `/api/admin/raids/total?uid=${uid}`),
+  setTotalAssault: (uid, seasonId) => req('POST', '/api/admin/raids/total', { uid, seasonId }),
 
   // the import rewrites three 300MB ExcelDB copies and takes a backup of each the first time, so it gets a much longer leash than a normal admin call
   modsCharacters: () => req('GET', '/api/admin/mods/characters'),

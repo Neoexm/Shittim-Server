@@ -14,6 +14,7 @@ namespace Shittim.Managers
             services.AddSingleton<ConcentrateCampaignManager>();
             services.AddSingleton<EchelonManager>();
             services.AddSingleton<EliminateRaidManager>();
+            services.AddSingleton<RaidManager>();
             services.AddSingleton<EquipmentManager>();
             services.AddSingleton<GearManager>();
             services.AddSingleton<ItemManager>();
