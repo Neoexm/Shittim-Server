@@ -41,7 +41,14 @@ namespace Shittim_Server.Managers
         public async Task<(CharacterDBServer, EquipmentDBServer, EquipmentDBServer)> EquipmentEquip(
             SchaleDataContext context, AccountDBServer account, EquipmentItemEquipRequest req)
         {
-            var originalStack = context.Equipments.FirstOrDefault(x => x.ServerId == req.EquipmentServerId)
+            if (req.SlotIndex < 0 || req.SlotIndex >= 3)
+                throw new WebAPIException(WebAPIErrorCode.EquipmentNotMatchingSlotItemCategory);
+
+            await using var transaction = await context.Database.BeginTransactionAsync();
+            var equippedCharacter = context.GetAccountCharacters(account.ServerId).FirstOrDefault(x => x.ServerId == req.CharacterServerId)
+                ?? throw new WebAPIException(WebAPIErrorCode.CharacterNotFound);
+            var originalStack = context.GetAccountEquipments(account.ServerId)
+                .FirstOrDefault(x => x.ServerId == req.EquipmentServerId && x.StackCount > 0 && x.BoundCharacterServerId == 0)
                 ?? throw new WebAPIException(WebAPIErrorCode.EquipmentNotFound);
 
             originalStack.StackCount--;
@@ -57,8 +64,6 @@ namespace Shittim_Server.Managers
             context.AddEquipment(account.ServerId, [newEquipment]);
             await context.SaveChangesAsync();
 
-            var equippedCharacter = context.Characters.FirstOrDefault(x => x.ServerId == req.CharacterServerId)
-                ?? throw new WebAPIException(WebAPIErrorCode.CharacterNotFound);
             equippedCharacter.EquipmentServerIds ??= [];
 
             while (equippedCharacter.EquipmentServerIds.Count < 3)
@@ -68,6 +73,7 @@ namespace Shittim_Server.Managers
             context.Characters.Update(equippedCharacter);
 
             await context.SaveChangesAsync();
+            await transaction.CommitAsync();
 
             return (equippedCharacter, originalStack, newEquipment);
         }
