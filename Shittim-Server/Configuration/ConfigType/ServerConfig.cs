@@ -25,7 +25,7 @@ namespace BlueArchiveAPI.Configuration.ConfigType
         public bool AutoPatchClientGamescaleIas { get; set; } = true;
         public string ClientGamescaleCorePath { get; set; } = "";
         public string ClientPluginDirectory { get; set; } = "";
-        public bool AutoManageGrap64 { get; set; } = false;
+        public bool AutoManageGrap64 { get; set; } = true;
         public string ClientGrap64Path { get; set; } = "";
         public bool AutoPatchClientResourceFiles { get; set; } = false;
         public bool AutoPatchClientBanners { get; set; } = true;
