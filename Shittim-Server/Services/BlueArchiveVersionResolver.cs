@@ -182,9 +182,16 @@ namespace BlueArchiveAPI.Services
         {
             if (!string.IsNullOrWhiteSpace(overrideVersionId) && !string.IsNullOrWhiteSpace(overrideCdnBaseUrl))
             {
-                _logger.LogWarning("Using manual override for VersionId: {VersionId} and CdnBaseUrl: {CdnBaseUrl}", overrideVersionId, overrideCdnBaseUrl);
-                return (overrideVersionId, overrideCdnBaseUrl);
+                if (!Version.TryParse(overrideVersionId, out _))
+                {
+                    _logger.LogWarning("Using manual override for VersionId: {VersionId} and CdnBaseUrl: {CdnBaseUrl}", overrideVersionId, overrideCdnBaseUrl);
+                    return (overrideVersionId, overrideCdnBaseUrl);
+                }
+
+                _logger.LogWarning("OverrideVersionId contains a game build number. Use the resource version ID from the patch URL. Using automatic version lookup.");
             }
+            else if (!string.IsNullOrWhiteSpace(overrideVersionId) || !string.IsNullOrWhiteSpace(overrideCdnBaseUrl))
+                _logger.LogWarning("Set both OverrideVersionId and OverrideCdnBaseUrl to pin the resource version. Using automatic version lookup.");
 
             VersionIdCache? cache = null;
             try

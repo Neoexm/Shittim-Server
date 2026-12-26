@@ -62,8 +62,8 @@ const GROUPS = [
   {
     title: 'Version & data sources', icon: 'clock',
     fields: [
-      { key: 'OverrideVersionId', label: 'Override version id', type: 'text', hint: 'blank = auto' },
-      { key: 'OverrideCdnBaseUrl', label: 'Override CDN base URL', type: 'text', hint: 'blank = auto' },
+      { key: 'OverrideVersionId', label: 'Override version id', type: 'text', hint: 'Resource ID from the patch URL. Leave both overrides blank for auto.' },
+      { key: 'OverrideCdnBaseUrl', label: 'Override CDN base URL', type: 'text', hint: 'Required with a version ID.' },
       { key: 'ServerInfoUrl', label: 'Server info URL', type: 'text' },
     ],
   },
