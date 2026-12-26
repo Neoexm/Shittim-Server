@@ -358,6 +358,8 @@ namespace Schale.MX.NetworkProtocol
         public List<PickupFirstGetHistoryDB>? PickupFirstGetHistoryDBs { get; set; }
         public List<long>? AccountLevelRewardIds { get; set; }
         public List<SNSPostDB>? SNSPostDBs { get; set; }
+        [Newtonsoft.Json.JsonIgnore]
+        public List<MomoTalkChoiceDB>? MomoTalkChoiceDBs { get; set; }
     }
 
     public class CheckAccountLevelRewardRequest : RequestPacket

@@ -86,6 +86,8 @@ namespace Shittim.Utils
 		public CraftInfoListResponse CraftInfoListResponse { get; set; }
 		public ClanLoginResponse ClanLoginResponse { get; set; }
 		public MomoTalkOutLineResponse MomotalkOutlineResponse { get; set; }
+		public List<MomoTalkChoiceDB>? MomoTalkChoiceDBs { get; set; }
+		public List<SNSPostDB>? SNSPostDBs { get; set; }
 		public ScenarioListResponse ScenarioListResponse { get; set; }
 		public ShopGachaRecruitListResponse ShopGachaRecruitListResponse { get; set; }
 		public TimeAttackDungeonLoginResponse TimeAttackDungeonLoginResponse { get; set; }

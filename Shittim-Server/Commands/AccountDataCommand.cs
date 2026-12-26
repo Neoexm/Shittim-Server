@@ -1,4 +1,5 @@
 using System.Text.Json;
+using BlueArchiveAPI.Services;
 using Shittim.Services.Client;
 using Shittim.Utils;
 using Schale.Data;
@@ -217,10 +218,13 @@ namespace Shittim.Commands
                 }
             }
 
-            context.MemoryLobbies.RemoveRange(context.MemoryLobbies.Where(x => x.AccountServerId == connection.AccountServerId));
-            var memoryLobbyData = connection.Mapper.Map<List<MemoryLobbyDBServer>>(accountLoginSyncData.MemoryLobbyListResponse.MemoryLobbyDBs);
-            memoryLobbyData.ForEach(x => x.ServerId = 0);
-            context.AddMemoryLobbies(connection.AccountServerId, memoryLobbyData.ToArray());
+            var memoryLobbies = accountLoginSyncData.MemoryLobbyListResponse;
+            if (memoryLobbies != null)
+            {
+                context.MemoryLobbies.RemoveRange(context.GetAccountMemoryLobbies(account.ServerId));
+                var lobbyIds = (memoryLobbies.MemoryLobbyIds ?? []).Concat((memoryLobbies.MemoryLobbyDBs ?? []).Select(x => x.MemoryLobbyUniqueId));
+                context.AddMemoryLobbies(account.ServerId, lobbyIds.Where(x => x > 0).Distinct().Select(x => new MemoryLobbyDBServer { MemoryLobbyUniqueId = x }).ToArray());
+            }
 
             Dictionary<long, long> oldCafeDbIdToCafeId = new();
 
@@ -322,6 +326,9 @@ namespace Shittim.Commands
                 await context.SaveChangesAsync();
 
                 var scenarioHistories = connection.Mapper.Map<List<ScenarioHistoryDBServer>>(scenarioList.ScenarioHistoryDBs ?? []);
+                var historyIds = scenarioHistories.Select(x => x.ScenarioUniqueId).ToHashSet();
+                scenarioHistories.AddRange((scenarioList.ScenarioHistoryIds ?? []).Where(x => x > 0 && historyIds.Add(x))
+                    .Select(x => new ScenarioHistoryDBServer { ScenarioUniqueId = x, ClearDateTime = account.GameSettings.ServerDateTime() }));
                 foreach (var row in scenarioHistories) { row.ServerId = 0; row.AccountServerId = connection.AccountServerId; }
                 context.ScenarioHistories.AddRange(scenarioHistories);
 
@@ -392,6 +399,7 @@ namespace Shittim.Commands
                 await context.SaveChangesAsync();
 
                 var momotalks = connection.Mapper.Map<List<MomoTalkOutLineDBServer>>(momotalkList);
+                var schedules = accountLoginSyncData.MomotalkOutlineResponse.FavorScheduleRecords;
                 foreach (var row in momotalks)
                 {
                     // CharacterDBId is a character ServerId, so it moves with the roster.
@@ -399,9 +407,25 @@ namespace Shittim.Commands
                         row.CharacterDBId = owner.ServerId;
                     row.ServerId = 0;
                     row.AccountServerId = connection.AccountServerId;
+                    if (schedules?.TryGetValue(row.CharacterId, out var completed) == true)
+                        row.ScheduleIds = completed.Distinct().ToList();
                 }
                 context.MomoTalkOutLines.AddRange(momotalks);
                 await context.SaveChangesAsync();
+            }
+            if (accountLoginSyncData.MomoTalkChoiceDBs is { } choices)
+            {
+                context.MomoTalkChoices.RemoveRange(context.GetAccountMomoTalkChoices(account.ServerId));
+                await context.SaveChangesAsync();
+                foreach (var choice in choices)
+                    if (oldToNewCharacterServerId.TryGetValue(choice.CharacterDBId, out var owner))
+                        context.MomoTalkChoices.Add(new MomoTalkChoiceDBServer { AccountServerId = account.ServerId, CharacterDBId = owner.ServerId,
+                            MessageGroupId = choice.MessageGroupId, ChosenMessageId = choice.ChosenMessageId, ChosenDate = choice.ChosenDate });
+            }
+            if (accountLoginSyncData.SNSPostDBs is { } posts)
+            {
+                account.ContentInfo.SNSPosts = posts.Where(x => x.PostId > 0 && x.SNSId > 0).DistinctBy(x => x.PostId).ToList();
+                context.Entry(account).Property(x => x.ContentInfo).IsModified = true;
             }
 
             var eventPermanentList = accountLoginSyncData.EventContentPermanentListResponse?.PermanentDBs;
@@ -574,7 +598,10 @@ namespace Shittim.Commands
                 MomotalkOutlineResponse = new MomoTalkOutLineResponse()
                 {
                     MomoTalkOutLineDBs = context.GetAccountMomoTalkOutLines(account.ServerId).ToMapList(mapper),
+                    FavorScheduleRecords = MomoTalkService.GetAllFavorSchedules(context.GetAccountMomoTalkOutLines(account.ServerId).ToList()),
                 },
+                MomoTalkChoiceDBs = mapper.Map<List<MomoTalkChoiceDB>>(context.GetAccountMomoTalkChoices(account.ServerId).ToList()),
+                SNSPostDBs = account.ContentInfo.SNSPosts,
                 ScenarioListResponse = new ScenarioListResponse()
                 {
                     ScenarioHistoryDBs = context.GetAccountScenarioHistories(account.ServerId).ToMapList(mapper),
