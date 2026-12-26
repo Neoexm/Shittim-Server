@@ -11,7 +11,9 @@ namespace Shittim.Services.Client
             while (true)
             {
                 var input = Console.ReadLine();
-                if (string.IsNullOrEmpty(input) || connection == null)
+                if (input == null)
+                    return;
+                if (input.Length == 0 || connection == null)
                     continue;
 
                 if (input.StartsWith('/'))
@@ -23,7 +25,8 @@ namespace Shittim.Services.Client
                         var commandArgs = args.Skip(1).ToArray();
 
                         var command = CommandFactory.CreateCommand(commandName, connection, commandArgs);
-                        command?.Execute();
+                        if (command != null)
+                            await command.Execute();
                     }
                     catch (Exception ex)
                     {
