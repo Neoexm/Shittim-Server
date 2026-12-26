@@ -39,6 +39,30 @@ public class MomoTalkReadTests
     }
 
     [Fact]
+    public async Task MemorialLobbyRewardUsesTheClientIdListEvenWithALargeInventory()
+    {
+        using var db = NewContext();
+        var account = NewAccount(db);
+        var schedule = Excels.GetTable<AcademyFavorScheduleExcelT>().Single(x => x.Id == 100332);
+        var character = GiveCharacter(db, account, schedule.CharacterId, (int)schedule.FavorRank);
+        GiveOutline(db, account, character);
+        db.Items.AddRange(Enumerable.Range(1, 2000).Select(id => new ItemDBServer { AccountServerId = account.ServerId, UniqueId = id, StackCount = 999 }));
+        await db.SaveChangesAsync();
+
+        var request = new MomoTalkFavorScheduleRequest { SessionKey = Key(account), ScheduleId = schedule.Id };
+        var reward = await Handler().FavorSchedule(db, request, new MomoTalkFavorScheduleResponse());
+        var packet = Newtonsoft.Json.Linq.JObject.Parse(Newtonsoft.Json.JsonConvert.SerializeObject(reward, Shittim_Server.Controllers.Api.GatewayController.OfficialPacketJsonSettings));
+        Assert.Equal(10033, (long?)packet["ParcelResultDB"]?["MemoryLobbyIds"]?[0]);
+        Assert.Null(packet["ParcelResultDB"]?["ItemDBs"]);
+
+        db.ChangeTracker.Clear();
+        Assert.Equal(2000, db.Items.Count());
+        Assert.Contains(schedule.Id, db.MomoTalkOutLines.Single().ScheduleIds);
+        var lobby = await new MemoryLobbyHandler(null!, new FixedSessionService(), Mapper, Excels).List(db, new MemoryLobbyListRequest { SessionKey = Key(account) }, new MemoryLobbyListResponse());
+        Assert.Equal(10033, Assert.Single(lobby.MemoryLobbyIds!));
+    }
+
+    [Fact]
     public async Task AnsweringStoresTheChosenRowKeyedByTheAnswerGroup()
     {
         using var db = NewContext();
@@ -94,6 +118,29 @@ public class MomoTalkReadTests
             new MomoTalkFavorScheduleResponse());
 
         Assert.DoesNotContain(schedule.Id, db.MomoTalkOutLines.Single().ScheduleIds);
+    }
+
+    [Fact]
+    public async Task ACompletedRelationshipStoryRestoresItsMissingMemorialLobby()
+    {
+        using var db = NewContext();
+        var account = NewAccount(db);
+        var schedule = Excels.GetTable<AcademyFavorScheduleExcelT>().Single(x => x.Id == 100332);
+        var character = GiveCharacter(db, account, schedule.CharacterId, (int)schedule.FavorRank);
+        GiveOutline(db, account, character);
+        db.MomoTalkOutLines.Single().ScheduleIds.Add(schedule.Id);
+        await db.SaveChangesAsync();
+        db.ChangeTracker.Clear();
+
+        var handler = new MemoryLobbyHandler(null!, new FixedSessionService(), Mapper, Excels);
+        var request = new MemoryLobbyListRequest { SessionKey = Key(account) };
+        var reply = await handler.List(db, request, new MemoryLobbyListResponse());
+        Assert.Equal(10033, Assert.Single(reply.MemoryLobbyDBs!).MemoryLobbyUniqueId);
+
+        db.ChangeTracker.Clear();
+        var reload = await handler.List(db, request, new MemoryLobbyListResponse());
+        Assert.Equal(10033, Assert.Single(reload.MemoryLobbyDBs!).MemoryLobbyUniqueId);
+        Assert.Single(db.MemoryLobbies);
     }
 
     private static CharacterDBServer GiveCharacter(SchaleDataContext db, AccountDBServer account, long uniqueId, int favorRank = 1)

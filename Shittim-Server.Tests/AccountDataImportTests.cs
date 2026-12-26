@@ -6,6 +6,7 @@ using Microsoft.Extensions.Logging.Abstractions;
 using Schale.Data;
 using Schale.Data.GameModel;
 using Schale.FlatData;
+using Schale.MX.GameLogic.DBModel;
 using Shittim.Commands;
 using Shittim.Services.Client;
 using Shittim.Services.IrcClient;
@@ -61,6 +62,10 @@ public class AccountDataImportTests
                     MainSlotServerIds = [leader.ServerId, weaponless.ServerId, 0, 0], SupportSlotServerIds = [0, 0], SkillCardMulliganCharacterIds = [],
                 });
                 db.ScenarioHistories.Add(new ScenarioHistoryDBServer { AccountServerId = 1, ScenarioUniqueId = 777 });
+                db.MomoTalkOutLines.Add(new MomoTalkOutLineDBServer { AccountServerId = 1, CharacterDBId = leader.ServerId, CharacterId = 10020, LatestMessageGroupId = 301, ScheduleIds = [300] });
+                db.MomoTalkChoices.Add(new MomoTalkChoiceDBServer { AccountServerId = 1, CharacterDBId = leader.ServerId, MessageGroupId = 301, ChosenMessageId = 302 });
+                db.MemoryLobbies.Add(new MemoryLobbyDBServer { AccountServerId = 1, MemoryLobbyUniqueId = 10020 });
+                db.Accounts.Single(x => x.ServerId == 1).ContentInfo.SNSPosts.Add(new SNSPostDB { SNSId = 1, PostId = 2, ReadDate = new DateTime(2026, 12, 5) });
                 db.CampaignStageHistories.Add(new CampaignStageHistoryDBServer { AccountServerId = 1, StageUniqueId = 1011101 });
                 db.SaveChanges();
             }
@@ -86,6 +91,14 @@ public class AccountDataImportTests
                 Assert.Equal(56, currency.CurrencyDict[CurrencyTypes.ActionPoint]);
                 Assert.True(currency.UpdateTimeDict[CurrencyTypes.ActionPoint] < DateTime.Now.AddDays(1));
                 Assert.Equal(777, result.ScenarioHistories.Single(x => x.AccountServerId == id).ScenarioUniqueId);
+                var outline = Assert.Single(result.GetAccountMomoTalkOutLines(id));
+                Assert.Equal(leader.ServerId, outline.CharacterDBId);
+                Assert.Equal(300, Assert.Single(outline.ScheduleIds));
+                var choice = Assert.Single(result.GetAccountMomoTalkChoices(id));
+                Assert.Equal(leader.ServerId, choice.CharacterDBId);
+                Assert.Equal(302, choice.ChosenMessageId);
+                Assert.Equal(10020, Assert.Single(result.GetAccountMemoryLobbies(id)).MemoryLobbyUniqueId);
+                Assert.Equal(2, Assert.Single(account.ContentInfo.SNSPosts).PostId);
                 Assert.Equal(1011101, result.CampaignStageHistories.Single(x => x.AccountServerId == id).StageUniqueId);
             }
 
