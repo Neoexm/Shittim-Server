@@ -29,6 +29,7 @@ namespace Schale.Data.GameModel
         public List<ClanAssistSlotDB> ClanAssistSlots { get; set; } = [];
         public PermanentRaidBattleHistoryDB? PermanentRaidBattle { get; set; }
         public RaidScoreInfo? PermanentRaidLastScore { get; set; }
+        public long PermanentRaidLastBattleHash { get; set; }
         public Dictionary<long, long> PermanentRaidBestScores { get; set; } = [];
     }
 

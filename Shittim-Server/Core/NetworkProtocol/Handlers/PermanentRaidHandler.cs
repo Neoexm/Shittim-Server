@@ -74,8 +74,13 @@ public class PermanentRaidHandler : ProtocolHandlerBase
         }
 
         var battle = account.ContentInfo.PermanentRaidBattle;
-        if (battle?.Status == RaidStatus.Playing && battle.StageId == stage.Id && battle.AssistCharacterDBId == assistId && battle.EndDate > now)
+        if (battle?.Status == RaidStatus.Playing && battle.StageId == stage.Id && battle.EndDate > now)
         {
+            if (battle.AssistCharacterDBId != assistId)
+            {
+                battle.AssistCharacterDBId = assistId;
+                await db.SaveChangesAsync();
+            }
             response.BattleHistoryDB = battle;
             return response;
         }
@@ -109,6 +114,7 @@ public class PermanentRaidHandler : ProtocolHandlerBase
         };
         account.ContentInfo.PermanentRaidBattle = battle;
         account.ContentInfo.PermanentRaidLastScore = null;
+        account.ContentInfo.PermanentRaidLastBattleHash = 0;
         await db.SaveChangesAsync();
 
         response.BattleHistoryDB = battle;
@@ -130,7 +136,8 @@ public class PermanentRaidHandler : ProtocolHandlerBase
             (summary.StageId != 0 && summary.StageId != stage.Id && summary.StageId != stage.GroundId))
             throw new WebAPIException(WebAPIErrorCode.PermanentRaidDataNotFound);
 
-        if (battle.Status == RaidStatus.Playing)
+        var hash = summary.HashKey != 0 ? summary.HashKey : request.Hash;
+        if (battle.Status == RaidStatus.Playing && (hash == 0 || state.PermanentRaidLastBattleHash != hash))
         {
             var cleared = !summary.IsAbort && summary.EndType == BattleEndType.Clear && summary.Winner == GroupTag.Group01;
             battle.Status = cleared ? RaidStatus.Clear : RaidStatus.Playing;
@@ -140,7 +147,7 @@ public class PermanentRaidHandler : ProtocolHandlerBase
             battle.ParticipateCharacterUniqueIds = (battle.ParticipateCharacterUniqueIds ?? []).Concat((party?.Heroes ?? []).Concat(party?.Supporters ?? [])
                 .Select(x => x.CharacterId)).Where(x => x != 0).Distinct().ToList();
 
-            if (!cleared && !summary.IsAbort && summary.RaidSummary?.RaidBossResults != null)
+            if (!cleared && summary.RaidSummary?.RaidBossResults != null)
             {
                 foreach (var result in summary.RaidSummary.RaidBossResults)
                 {
@@ -181,6 +188,7 @@ public class PermanentRaidHandler : ProtocolHandlerBase
             }
 
             state.PermanentRaidLastScore = score;
+            state.PermanentRaidLastBattleHash = hash;
             await db.SaveChangesAsync();
         }
 
@@ -198,6 +206,7 @@ public class PermanentRaidHandler : ProtocolHandlerBase
         var account = await _sessionService.GetAuthenticatedUser(db, request.SessionKey);
         account.ContentInfo.PermanentRaidBattle = null;
         account.ContentInfo.PermanentRaidLastScore = null;
+        account.ContentInfo.PermanentRaidLastBattleHash = 0;
         await db.SaveChangesAsync();
         return response;
     }
