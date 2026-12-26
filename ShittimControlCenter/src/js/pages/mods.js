@@ -1,6 +1,6 @@
 import { el, frag, clear, button, input, field, toast, confirmDialog, modal, openPicker, escapeHtml } from '../ui.js';
 import { api } from '../api.js';
-import { gate } from './_util.js';
+import { gate, loadInto, offlinePanel } from './_util.js';
 
 const SECTIONS = [
   { id: 'characters', name: 'Custom characters', desc: 'Clone a student onto a free id and edit her profile, stats and school.' },
@@ -15,12 +15,14 @@ export default {
     let view = 'menu';
     let openId = null;
     let host = null;
+    let online = false;
 
-    return gate(root, { needServer: true }, (r) => { host = r; paint(); });
+    return gate(root, {}, (r, state) => { host = r; online = state.online; paint(); });
 
     function paint() {
       clear(host);
       if (view === 'menu') menu();
+      else if (!online) host.append(button('Back', { variant: 'ghost', sm: true, onClick: () => go('menu') }), offlinePanel());
       else if (view === 'characters') characters();
       else editor(openId);
     }
@@ -35,9 +37,39 @@ export default {
         list.appendChild(row);
       }
       host.appendChild(el('div.card', {},
-        el('div.card-head', {}, el('span.tab-mark', {}), el('h3', { text: 'Mods' }), el('span.sub', { text: 'edits the game data, not the account' })),
+        el('div.card-head', {}, el('span.tab-mark', {}), el('h3', { text: 'Game data' })),
         el('div.card-body', {}, list,
-          frag('<p class="muted" style="font-size:12px;margin:12px 0 0;line-height:1.6">Everything here writes to the ExcelDB the server reads and to the copy inside the game install, so the server has to be restarted and the game relaunched before a change shows up.</p>'))));
+          frag('<p class="muted" style="font-size:12px;margin:12px 0 0;line-height:1.6">Restart the server and game after editing custom characters.</p>'))));
+
+      const incident = el('div.card-body', {});
+      host.appendChild(el('section.card', { style: { marginTop: '14px' } },
+        el('div.card-head', {}, el('span.tab-mark', {}), el('h3', { text: 'Koyuki Incident' })), incident));
+      async function readConfig() {
+        const cfg = await window.host.configRead();
+        if (!cfg.ok) throw new Error('Start the server once to create its configuration.');
+        return cfg.data;
+      }
+      const refresh = () => loadInto(incident, readConfig, (body, data) => {
+        const on = data.ServerConfiguration?.KoyukiIncident === true;
+        const change = button(on ? 'Disable' : 'Enable', { sm: true, variant: on ? 'ghost' : 'primary' });
+        change.addEventListener('click', async () => {
+          change.disabled = true;
+          try {
+            const latest = await readConfig();
+            (latest.ServerConfiguration ??= {}).KoyukiIncident = !on;
+            const saved = await window.host.configWrite(latest);
+            if (!saved.ok) throw new Error(saved.error || 'Save failed');
+            toast(on ? 'Koyuki Incident disabled' : 'Koyuki Incident enabled', 'good');
+            await refresh();
+          } catch (err) {
+            toast(err.message, 'bad');
+            change.disabled = false;
+          }
+        });
+        body.appendChild(el('div.row.wrap', {}, el('p', { text: 'Adds a lobby banner and Koyuki cafe visitors. Changes apply after a server restart.' }),
+          el('div.spacer', {}), el(on ? 'span.pill.good' : 'span.pill', { text: on ? 'Enabled' : 'Disabled' }), change));
+      });
+      refresh();
     }
 
     function characters() {
