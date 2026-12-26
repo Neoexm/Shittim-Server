@@ -116,6 +116,9 @@ public class ParcelHandler
                     case ParcelType.MemoryLobby:
                         await parcelResolver.UpdateMemoryLobby(parcel);
                         break;
+                    case ParcelType.SNSPost:
+                        parcelResolver.AddSNSPost(parcel, _excelService.GetTable<SNSPostExcelT>());
+                        break;
                     case ParcelType.AccountExp:
                         await parcelResolver.UpdateAccountExp(parcel, _accountLevelExcels);
                         break;

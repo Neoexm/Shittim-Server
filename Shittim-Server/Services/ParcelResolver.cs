@@ -257,6 +257,21 @@ public class ParcelResolver
         CreateParcelInfo(parcel);
     }
 
+    public void AddSNSPost(ParcelResult parcel, List<SNSPostExcelT> posts)
+    {
+        if (IsConsume || parcel.Amount <= 0 || Account.ContentInfo.SNSPosts.Any(x => x.PostId == parcel.Id))
+            return;
+        var entry = posts.FirstOrDefault(x => x.Id == parcel.Id);
+        if (entry == null)
+            return;
+
+        var post = new SNSPostDB { SNSId = entry.SNSInfoId, PostId = entry.Id, ReceiveDate = Account.GameSettings.ServerDateTime() };
+        Account.ContentInfo.SNSPosts.Add(post);
+        Context.Entry(Account).Property(x => x.ContentInfo).IsModified = true;
+        ParcelResult.SNSPostDBs.Add(post);
+        CreateParcelInfo(new ParcelResult(ParcelType.SNSPost, post.PostId, 1));
+    }
+
     public async Task UpdateAccountExp(ParcelResult parcel, List<AccountLevelExcelT> accountLevelExcels)
     {
         if (parcel.Amount <= 0) return;

@@ -465,6 +465,7 @@ public class AccountHandler : ProtocolHandlerBase
             ScenarioGroupHistoryDBs = db.GetAccountScenarioGroupHistories(account.ServerId).ToMapList(_mapper)
         };
         response.ScenarioListResponse.ScenarioHistoryIds = response.ScenarioListResponse.ScenarioHistoryDBs.Select(x => x.ScenarioUniqueId).Distinct().ToList();
+        response.SNSPostDBs = await SNSService.GetEarnedPosts(db, account, _excelService);
 
         response.ShopGachaRecruitListResponse = new ShopGachaRecruitListResponse
         {

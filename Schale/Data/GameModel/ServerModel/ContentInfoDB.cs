@@ -22,6 +22,7 @@ namespace Schale.Data.GameModel
         public List<ShiftingCraftInfoDB> ShiftingCrafts { get; set; } = [];
         public FriendIdCardDB IdCard { get; set; } = new();
         public List<FieldSnapshot> FieldSeasons { get; set; } = [];
+        public List<SNSPostDB> SNSPosts { get; set; } = [];
         public Dictionary<long, SeasonRecordProgress> SeasonRecords { get; set; } = [];
         public Dictionary<long, StreakRecordProgress> StreakRecords { get; set; } = [];
         public DateTime? LastClanVisitTime { get; set; }

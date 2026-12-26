@@ -524,6 +524,7 @@ namespace Schale.MX.NetworkProtocol
         PermanentRaid_EnterBattle = 54001,
         PermanentRaid_EndBattle = 54002,
         PermanentRaid_GiveUp = 54003,
+        SNS_PostRead = 55000,
     }
 
     public enum ServerNotificationFlag : int

@@ -357,6 +357,7 @@ namespace Schale.MX.NetworkProtocol
         public string? FriendCode { get; set; }
         public List<PickupFirstGetHistoryDB>? PickupFirstGetHistoryDBs { get; set; }
         public List<long>? AccountLevelRewardIds { get; set; }
+        public List<SNSPostDB>? SNSPostDBs { get; set; }
     }
 
     public class CheckAccountLevelRewardRequest : RequestPacket
@@ -6357,6 +6358,18 @@ namespace Schale.MX.NetworkProtocol
         public long ScenarioHistoryId { get; set; }
         public ParcelResultDB? ParcelResultDB { get; set; }
         public List<ScenarioCollectionDB>? ScenarioCollectionDBs { get; set; }
+    }
+
+    public class SNSPostReadRequest : RequestPacket
+    {
+        public override Protocol Protocol { get => Protocol.SNS_PostRead; }
+        public long SNSId { get; set; }
+    }
+
+    public class SNSPostReadResponse : ResponsePacket
+    {
+        public override Protocol Protocol { get => Protocol.SNS_PostRead; }
+        public List<SNSPostDB> SNSPostDBs { get; set; } = [];
     }
 
     public class ScenarioEnterRequest : RequestPacket

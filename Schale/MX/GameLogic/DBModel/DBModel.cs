@@ -2216,6 +2216,17 @@ namespace Schale.MX.GameLogic.DBModel
         public DateTime ClearDateTime { get; set; }
     }
 
+    public class SNSPostDB : ParcelBase
+    {
+        public override ParcelType Type => ParcelType.SNSPost;
+        public long SNSId { get; set; }
+        public long PostId { get; set; }
+        public DateTime ReceiveDate { get; set; }
+        public DateTime? ReadDate { get; set; }
+
+        public override IEnumerable<ParcelInfo> ParcelInfos => [new() { Key = new ParcelKeyPair { Type = Type, Id = PostId }, Amount = 1 }];
+    }
+
     public class ScenarioGroupHistoryDB
     {
         [Newtonsoft.Json.JsonIgnore]
