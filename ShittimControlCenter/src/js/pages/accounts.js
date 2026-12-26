@@ -195,7 +195,8 @@ export default {
         if (!picked || picked.canceled) return null;
         if (!picked.ok) { toast(picked.error || 'Could not read that file', 'bad'); return null; }
         try {
-          const up = await api.accountDataUpload({ name: picked.name, content: picked.content });
+          // the load command splits its arguments on spaces, so a name with one in it would never be found
+          const up = await api.accountDataUpload({ name: picked.name.replace(/\s+/g, '_'), content: picked.content });
           return up?.name || picked.name;
         } catch (e) { toast(e.message, 'bad'); return null; }
       }
