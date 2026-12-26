@@ -113,7 +113,7 @@ public class RaidSeasonChangeTests : IDisposable
         var mapper = Mapper();
         var handler = new RaidHandler(null!, new FixedSessionService(), _excels, mapper, manager, new ParcelHandler(_excels, mapper));
         var key = new SessionKey { AccountServerId = 1, MxToken = "t" };
-        var season = _excels.GetTable<RaidSeasonManageExcelT>().Last(x => x.OpenRaidBossGroup.Count > 0);
+        var season = RaidManager.PlayableSeasons(_excels).MaxBy(x => x.SeasonId)!;
         var stage = _excels.GetTable<RaidStageExcelT>().First(x => season.OpenRaidBossGroup.Contains(x.RaidBossGroup) && x.BossCharacterId.Count > 0 && x.RaidRoomLifeTime > 0);
         using (var db = NewContext())
         {
@@ -152,6 +152,31 @@ public class RaidSeasonChangeTests : IDisposable
         Assert.True(clear.RankingPoint > 0);
         var ranking = await handler.OpponentList(reload, new RaidOpponentListRequest { SessionKey = key, IsFirstRequest = true }, new RaidOpponentListResponse());
         Assert.Equal(clear.RankingPoint, Assert.Single(ranking.OpponentUserDBs!).BestRankingPoint);
+    }
+
+    [Fact]
+    public void RankedSeasonWithoutAStageStaysClosed()
+    {
+        var account = new AccountDBServer(12345);
+        var now = new DateTimeOffset(2020, 1, 1, 0, 0, 0, TimeSpan.Zero);
+        SetClock(account, now);
+        var seasons = _excels.GetTable<RaidSeasonManageExcelT>();
+        var season = new RaidSeasonManageExcelT
+        {
+            SeasonId = seasons.Max(x => x.SeasonId) + 1,
+            OpenRaidBossGroup = ["MissingRaidStage"],
+            SeasonStartData = "2019-12-31 00:00:00",
+            SeasonEndData = "2020-01-07 00:00:00",
+            SettlementEndDate = "2020-01-08 00:00:00"
+        };
+        seasons.Add(season);
+
+        Assert.DoesNotContain(season, RaidManager.PlayableSeasons(_excels));
+        Assert.Equal(RaidSeasonType.Close, RaidManager.SeasonFor(_excels, account).State);
+
+        account.ContentInfo.RaidDataInfo.SeasonId = season.SeasonId;
+        account.ContentInfo.TotalAssaultOpenedAt = now.UtcDateTime;
+        Assert.Equal(RaidSeasonType.Close, RaidManager.SeasonFor(_excels, account).State);
     }
 
     [Fact]
