@@ -161,7 +161,7 @@ public class EventSchedulePatchTests : IDisposable
     }
 
     [Fact]
-    public void TotalAssaultIsHiddenWhenLocked()
+    public void TotalAssaultVisibilityIsRestored()
     {
         EventScheduleService.Set([], new ExcelTableService());
 
@@ -177,8 +177,8 @@ public class EventSchedulePatchTests : IDisposable
         Assert.Equal(2, raids.Count);
         Assert.All(raids, raid =>
         {
-            Assert.True(raid.HideWhenLocked);
-            Assert.False(raid.ContentsOpenShow);
+            Assert.False(raid.HideWhenLocked);
+            Assert.True(raid.ContentsOpenShow);
             Assert.Equal(1041101, raid.CampaignStageId);
             Assert.Equal("UIRaidLobby", Assert.Single(raid.LockUI));
         });
@@ -188,7 +188,7 @@ public class EventSchedulePatchTests : IDisposable
     }
 
     [Fact]
-    public void TheTotalAssaultDailyTaskIsHidden()
+    public void TheTotalAssaultDailyTaskKeepsItsVisibility()
     {
         EventScheduleService.Set([], new ExcelTableService());
 
@@ -199,7 +199,7 @@ public class EventSchedulePatchTests : IDisposable
         Assert.True(reader.Read());
         var raid = MissionExcel.GetRootAsMissionExcel(new ByteBuffer((byte[])reader[0]));
         Assert.Equal(400006, raid.Id);
-        Assert.False(raid.ViewFlag);
+        Assert.True(raid.ViewFlag);
         Assert.Equal(1, raid.CompleteConditionCount);
         Assert.Equal((long)CurrencyTypes.RaidTicket, raid.CompleteConditionParameter(0));
         Assert.True(reader.Read());

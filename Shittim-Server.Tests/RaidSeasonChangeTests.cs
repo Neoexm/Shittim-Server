@@ -21,6 +21,7 @@ using Shittim.Services.WebClient;
 using Shittim_Server.Controllers.Api;
 using Shittim_Server.Core;
 using Shittim_Server.Core.NetworkProtocol.Handlers;
+using Shittim_Server.Managers;
 using Shittim_Server.Services;
 using Xunit;
 using EventHandler = Shittim_Server.Core.NetworkProtocol.Handlers.EventHandler;
@@ -64,6 +65,8 @@ public class RaidSeasonChangeTests : IDisposable
     {
         using (var db = NewContext())
         {
+            var account = db.GetAccount(1);
+            SetClock(account, new DateTimeOffset(2020, 1, 1, 0, 0, 0, TimeSpan.Zero));
             db.Currencies.Add(new AccountCurrencyDBServer(1));
             db.Raids.Add(new RaidDBServer { AccountServerId = 1, ContentType = ContentType.Raid, RaidState = RaidStatus.Playing, SeasonId = 4 });
             await db.SaveChangesAsync();
@@ -75,6 +78,8 @@ public class RaidSeasonChangeTests : IDisposable
         services.AddSingleton<ISessionKeyService, FixedSessionService>();
         services.AddSingleton(_excels);
         services.AddSingleton(Mapper());
+        services.AddSingleton<RaidManager>();
+        services.AddSingleton<ParcelHandler>();
         services.AddProtocolHandlers();
         using var provider = services.BuildServiceProvider();
         var registry = provider.GetRequiredService<IProtocolHandlerRegistry>();
@@ -93,12 +98,60 @@ public class RaidSeasonChangeTests : IDisposable
         var worldRaid = await Assert.ThrowsAsync<WebAPIException>(() => registry.InvokeHandler(Protocol.WorldRaid_Lobby, new WorldRaidLobbyRequest { SessionKey = key }));
         Assert.Equal(WebAPIErrorCode.WorldRaidSeasonNotOpen, worldRaid.ErrorCode);
         var locks = AccountHandler.BuildStaticOpenConditions();
-        Assert.Equal(OpenConditionLockReason.Time, locks[OpenConditionContent.Raid]);
+        Assert.Equal(OpenConditionLockReason.None, locks[OpenConditionContent.Raid]);
         Assert.Equal(OpenConditionLockReason.None, locks[OpenConditionContent.EliminateRaid]);
 
         using var check = NewContext();
         Assert.Equal(RaidStatus.Playing, Assert.Single(check.Raids).RaidState);
-        Assert.Empty(check.SingleRaidLobbyInfos);
+        Assert.Null(Assert.Single(check.SingleRaidLobbyInfos).PlayingRaidDB);
+    }
+
+    [Fact]
+    public async Task RankedTotalAssaultKeepsTheRoomAndSpendsOneTicket()
+    {
+        var manager = new RaidManager(_excels);
+        var mapper = Mapper();
+        var handler = new RaidHandler(null!, new FixedSessionService(), _excels, mapper, manager, new ParcelHandler(_excels, mapper));
+        var key = new SessionKey { AccountServerId = 1, MxToken = "t" };
+        var season = _excels.GetTable<RaidSeasonManageExcelT>().Last(x => x.OpenRaidBossGroup.Count > 0);
+        var stage = _excels.GetTable<RaidStageExcelT>().First(x => season.OpenRaidBossGroup.Contains(x.RaidBossGroup) && x.BossCharacterId.Count > 0 && x.RaidRoomLifeTime > 0);
+        using (var db = NewContext())
+        {
+            var account = db.GetAccount(1);
+            var currency = new AccountCurrencyDBServer(1);
+            currency.CurrencyDict[CurrencyTypes.RaidTicket] = 3;
+            db.Currencies.Add(currency);
+            await manager.SelectSeason(db, account, season.SeasonId, account.GameSettings.ServerDateTime());
+        }
+
+        long roomId;
+        var request = new RaidCreateBattleRequest { SessionKey = key, RaidUniqueId = stage.Id, Difficulty = stage.Difficulty };
+        using (var db = NewContext())
+        {
+            var lobby = await handler.Lobby(db, new RaidLobbyRequest { SessionKey = key }, new RaidLobbyResponse());
+            Assert.Equal(RaidSeasonType.Open, lobby.SeasonType);
+            Assert.Equal(season.SeasonId, lobby.RaidLobbyInfoDB!.SeasonId);
+            var room = await handler.CreateBattle(db, request, new RaidCreateBattleResponse());
+            roomId = room.RaidDB!.ServerId;
+            Assert.Equal(2, room.AccountCurrencyDB!.CurrencyDict![CurrencyTypes.RaidTicket]);
+        }
+
+        using var reload = NewContext();
+        var retry = await handler.CreateBattle(reload, request, new RaidCreateBattleResponse());
+        Assert.Equal(roomId, retry.RaidDB!.ServerId);
+        Assert.Equal(2, retry.AccountCurrencyDB!.CurrencyDict![CurrencyTypes.RaidTicket]);
+
+        var results = new RaidBossResultCollection();
+        foreach (var boss in retry.RaidDB.RaidBossDBs!)
+            results.Add(new RaidBossResult { RaidDamage = new RaidDamage { Index = boss.BossIndex, GivenDamage = boss.BossCurrentHP }, SubPartsHPs = [] });
+        var clear = await handler.EndBattle(reload, new RaidEndBattleRequest { SessionKey = key, Summary = new BattleSummary
+        {
+            StageId = stage.Id, HashKey = 9, Winner = GroupTag.Group01, EndType = BattleEndType.Clear, EndFrame = 900,
+            Group01Summary = new GroupSummary { Heroes = [] }, RaidSummary = new RaidSummary { RaidBossResults = results }
+        } }, new RaidEndBattleResponse());
+        Assert.True(clear.RankingPoint > 0);
+        var ranking = await handler.OpponentList(reload, new RaidOpponentListRequest { SessionKey = key, IsFirstRequest = true }, new RaidOpponentListResponse());
+        Assert.Equal(clear.RankingPoint, Assert.Single(ranking.OpponentUserDBs!).BestRankingPoint);
     }
 
     [Fact]
@@ -137,10 +190,12 @@ public class RaidSeasonChangeTests : IDisposable
 
         using (var db = NewContext())
         {
-            var lobby = await manager.GetUpdatedLobby(db, db.GetAccount(1));
+            var account = db.GetAccount(1);
+            SetClock(account, new DateTimeOffset(2026, 12, 15, 19, 5, 0, TimeSpan.Zero));
+            var lobby = await manager.GetUpdatedLobby(db, account);
             var season = _excels.GetTable<EliminateRaidSeasonManageExcelT>().First(x => x.SeasonId == 40);
             Assert.Equal(40, lobby.SeasonId);
-            Assert.Equal(41, lobby.NextSeasonId);
+            Assert.Equal(40, lobby.NextSeasonId);
             Assert.Equal(season.OpenRaidBossGroup01, lobby.OpenedBossGroups.First());
             Assert.Contains(season.OpenRaidBossGroup01, lobby.BestRankingPointPerBossGroup.Keys);
             Assert.Contains(season.OpenRaidBossGroup01, lobby.PlayableHighestDifficulty.Keys);
@@ -173,6 +228,7 @@ public class RaidSeasonChangeTests : IDisposable
         using var db = NewContext();
         var account = db.GetAccount(1);
         account.ContentInfo.EliminateRaidDataInfo.SeasonId = 36;
+        SetClock(account, new DateTimeOffset(2026, 12, 15, 19, 5, 0, TimeSpan.Zero));
         var manager = new EliminateRaidManager(_excels);
         var handler = new EliminateRaidHandler(null!, new FixedSessionService(), _excels, Mapper(), manager, null!);
         var request = new EliminateRaidLobbyRequest { SessionKey = new SessionKey { AccountServerId = 1, MxToken = "t" } };
@@ -185,6 +241,29 @@ public class RaidSeasonChangeTests : IDisposable
         Assert.Equal(39, reply.RaidLobbyInfoDB.SeasonId);
         Assert.Equal(new DateTime(2026, 12, 29, 11, 0, 0), reply.RaidLobbyInfoDB.NextSeasonStartDate);
         Assert.True(Math.Abs(reply.ServerTimeTicks - account.GameSettings.ServerDateTimeTicks()) < TimeSpan.FromMinutes(1).Ticks);
+    }
+
+    [Fact]
+    public async Task ASelectedFutureGrandAssaultDoesNotReplaceTheOpenSeason()
+    {
+        using var db = NewContext();
+        var account = db.GetAccount(1);
+        account.ContentInfo.EliminateRaidDataInfo.SeasonId = 40;
+        SetClock(account, new DateTimeOffset(2026, 12, 7, 19, 5, 0, TimeSpan.Zero));
+        var handler = new EliminateRaidHandler(null!, new FixedSessionService(), _excels, Mapper(), new EliminateRaidManager(_excels), null!);
+
+        var reply = await handler.Lobby(db, new EliminateRaidLobbyRequest { SessionKey = new SessionKey { AccountServerId = 1, MxToken = "t" } }, new EliminateRaidLobbyResponse());
+
+        Assert.Equal(RaidSeasonType.Open, reply.SeasonType);
+        Assert.Equal(39, reply.RaidLobbyInfoDB!.SeasonId);
+        Assert.Equal(40, reply.RaidLobbyInfoDB.NextSeasonId);
+    }
+
+    private static void SetClock(AccountDBServer account, DateTimeOffset date)
+    {
+        account.GameSettings.ForceDateTime = true;
+        account.GameSettings.CurrentDateTime = DateTimeOffset.Now;
+        account.GameSettings.ForceDateTimeOffset = date;
     }
 
     [Fact]
@@ -261,8 +340,10 @@ public class RaidSeasonChangeTests : IDisposable
         Assert.Equal(score, Assert.Single(lobby.BestScoreHistoryDBs!).Score);
     }
 
-    [Fact]
-    public async Task MockRaidKeepsBossDamageAcrossTeams()
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task MockRaidKeepsBossDamageAcrossTeams(bool forfeited)
     {
         var handler = new PermanentRaidHandler(null!, new FixedSessionService(), _excels);
         var key = new SessionKey { AccountServerId = 1, MxToken = "t" };
@@ -276,7 +357,7 @@ public class RaidSeasonChangeTests : IDisposable
         var end = new PermanentRaidEndBattleRequest
         {
             SessionKey = key,
-            Summary = new BattleSummary { StageId = 1, EndType = BattleEndType.TimeOut, RaidSummary = new RaidSummary { RaidBossResults = results } }
+            Summary = new BattleSummary { StageId = 1, HashKey = 21, IsAbort = forfeited, EndType = forfeited ? BattleEndType.None : BattleEndType.TimeOut, RaidSummary = new RaidSummary { RaidBossResults = results } }
         };
         using (var db = NewContext())
         {
@@ -286,6 +367,8 @@ public class RaidSeasonChangeTests : IDisposable
         }
 
         using var after = NewContext();
+        var repeated = await handler.EndBattle(after, end, new PermanentRaidEndBattleResponse());
+        Assert.Equal(hp - 12345, repeated.BattleHistoryDB!.RaidBattleDB!.CurrentBossHP);
         var lobby = await handler.Lobby(after, new PermanentRaidLobbyRequest { SessionKey = key }, new PermanentRaidLobbyResponse());
         Assert.Equal(hp - 12345, lobby.BattleHistoryDB!.RaidBossDBs![0].BossCurrentHP);
         var next = await handler.EnterBattle(after, enter, new PermanentRaidEnterBattleResponse());
@@ -329,6 +412,101 @@ public class RaidSeasonChangeTests : IDisposable
             await Run("grand", seasonId, failures);
 
         Assert.True(failures.Length == 0, failures.ToString());
+    }
+
+    [Fact]
+    public async Task UnlockStoryIncludesEventEpisodesThatPermanentChaptersRequire()
+    {
+        using var output = new MemoryStream();
+        using var writer = new StreamWriter(output) { AutoFlush = true };
+        var connection = new WebClientConnection(new Factory(_path), null!, _excels, writer, 1);
+        await CommandFactory.CreateCommand("unlockall", connection, ["story"]).Execute();
+        await CommandFactory.CreateCommand("unlockall", connection, ["story"]).Execute();
+
+        using var db = NewContext();
+        foreach (var id in new long[] { 102210, 103160, 104070, 90002110, 90002220 })
+            Assert.Single(db.ScenarioHistories.Where(x => x.AccountServerId == 1 && x.ScenarioUniqueId == id));
+    }
+
+    [Fact]
+    public async Task StoryClearKeepsTheReportedEpisodeInTheNextStoryList()
+    {
+        var mapper = Mapper();
+        var handler = new ScenarioHandler(null!, new FixedSessionService(), mapper, new ScenarioManager(_excels, new ParcelHandler(_excels, mapper)));
+        var key = new SessionKey { AccountServerId = 1, MxToken = "t" };
+        var request = new ScenarioClearRequest { SessionKey = key, ScenarioId = 11010 };
+        using (var db = NewContext())
+        {
+            db.Currencies.Add(new AccountCurrencyDBServer(1));
+            await db.SaveChangesAsync();
+            var reply = await handler.Clear(db, request, new ScenarioClearResponse());
+            Assert.Equal(11010, reply.ScenarioHistoryDB!.ScenarioUniqueId);
+            Assert.NotNull(reply.ParcelResultDB);
+        }
+
+        using var reload = NewContext();
+        var saved = await handler.List(reload, new ScenarioListRequest { SessionKey = key }, new ScenarioListResponse());
+        Assert.Equal(11010, Assert.Single(saved.ScenarioHistoryDBs!).ScenarioUniqueId);
+        Assert.Null((await handler.Clear(reload, request, new ScenarioClearResponse())).ParcelResultDB);
+    }
+
+    [Fact]
+    public async Task ActTwoSavesTheClearIdThatTheNextEpisodeRequires()
+    {
+        var mapper = Mapper();
+        var handler = new ScenarioHandler(null!, new FixedSessionService(), mapper, new ScenarioManager(_excels, new ParcelHandler(_excels, mapper)));
+        var key = new SessionKey { AccountServerId = 1, MxToken = "t" };
+        var next = _excels.GetTable<ScenarioModeExcelT>().Single(x => x.ModeId == 201020);
+        Assert.Contains(201010, next.ClearedModeId);
+        using (var db = NewContext())
+        {
+            db.Currencies.Add(new AccountCurrencyDBServer(1));
+            await db.SaveChangesAsync();
+            var request = new ScenarioClearRequest { SessionKey = key, ScenarioId = 201010 };
+            var clear = await handler.Clear(db, request, new ScenarioClearResponse());
+            var packet = JObject.Parse(JsonConvert.SerializeObject(clear, GatewayController.OfficialPacketJsonSettings));
+            Assert.Equal(201010, (long?)packet["ScenarioHistoryId"]);
+        }
+
+        using var reload = NewContext();
+        var list = await handler.List(reload, new ScenarioListRequest { SessionKey = key }, new ScenarioListResponse());
+        Assert.All(next.ClearedModeId, id => Assert.Contains(id, list.ScenarioHistoryIds!));
+        Assert.DoesNotContain(next.ModeId, list.ScenarioHistoryIds!);
+        await handler.Enter(reload, new ScenarioEnterRequest { SessionKey = key, ScenarioId = next.ModeId }, new ScenarioEnterResponse());
+        Assert.Equal(next.ModeId, (await handler.Clear(reload, new ScenarioClearRequest { SessionKey = key, ScenarioId = next.ModeId }, new ScenarioClearResponse())).ScenarioHistoryId);
+    }
+
+    [Fact]
+    public async Task FruLinkKeepsNewAndRecoveredPostsAndTheirReadDates()
+    {
+        var mapper = Mapper();
+        var session = new FixedSessionService();
+        var story = new ScenarioHandler(null!, session, mapper, new ScenarioManager(_excels, new ParcelHandler(_excels, mapper)));
+        var sns = new SNSHandler(null!, session, _excels);
+        var key = new SessionKey { AccountServerId = 1, MxToken = "t" };
+        using (var db = NewContext())
+        {
+            db.Currencies.Add(new AccountCurrencyDBServer(1));
+            db.ScenarioHistories.Add(new ScenarioHistoryDBServer { AccountServerId = 1, ScenarioUniqueId = 90100010, ClearDateTime = new DateTime(2026, 12, 1) });
+            await db.SaveChangesAsync();
+            var clear = await story.Clear(db, new ScenarioClearRequest { SessionKey = key, ScenarioId = 201100 }, new ScenarioClearResponse());
+            Assert.Contains(clear.ParcelResultDB!.SNSPostDBs, x => x.PostId == 1 && x.SNSId == 1 && x.ReadDate == null);
+        }
+
+        var request = new SNSPostReadRequest { SessionKey = key, SNSId = 1 };
+        DateTime? readAt;
+        using (var db = NewContext())
+        {
+            var response = await sns.PostRead(db, request, new SNSPostReadResponse());
+            Assert.Contains(response.SNSPostDBs, x => x.PostId == 10);
+            readAt = response.SNSPostDBs.Single(x => x.PostId == 1).ReadDate;
+            Assert.NotNull(readAt);
+        }
+
+        using var reload = NewContext();
+        var result = await sns.PostRead(reload, request, new SNSPostReadResponse());
+        Assert.Equal(readAt, result.SNSPostDBs.Single(x => x.PostId == 1).ReadDate);
+        Assert.Single(result.SNSPostDBs, x => x.PostId == 10);
     }
 
     private async Task Run(string type, long seasonId, StringBuilder failures)
